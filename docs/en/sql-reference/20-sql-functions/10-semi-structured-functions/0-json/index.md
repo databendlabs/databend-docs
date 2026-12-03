@@ -22,6 +22,7 @@ This section provides reference information for JSON functions in Databend. JSON
 | Function | Description | Example |
 |----------|-------------|---------|
 | [JSON_TO_STRING](json/json-to-string) | Converts a JSON value to a string | `JSON_TO_STRING({"name":"John"})` → `'{"name":"John"}'` |
+| [TO_JSON](json/to-json) | Converts a JSON value to JSON text | `TO_JSON(PARSE_JSON('"John"'))` → `'"John"'` |
 
 ## JSON Path Operations
 

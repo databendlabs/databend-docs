@@ -22,6 +22,7 @@ title: JSON 函数
 | 函数 | 描述 | 示例 |
 |----------|-------------|---------|
 | [JSON_TO_STRING](json/json-to-string) | 将 JSON 值转换为字符串 | `JSON_TO_STRING({"name":"John"})` → `'{"name":"John"}'` |
+| [TO_JSON](json/to-json) | 将 JSON 值转换为 JSON 文本 | `TO_JSON(PARSE_JSON('"John"'))` → `'"John"'` |
 
 ## JSON 路径操作
 
