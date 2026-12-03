@@ -5,6 +5,14 @@ sidebar_position: 11
 
 A VARIANT can store a value of any other type, including NULL, BOOLEAN, NUMBER, STRING, ARRAY, and OBJECT, and the internal value can be any level of nested structure, which is very flexible to store various data. VARIANT can also be called JSON, for more information, please refer to [JSON website](https://www.json.org/json-en.html).
 
+:::note
+A VARIANT value has the following limits:
+- Each string or binary value, and each array or object nested inside another value, must be smaller than 256 MiB (at most 268,435,455 bytes).
+- Each array or object can hold at most 536,870,911 (2^29 - 1) elements.
+
+A value that exceeds a limit returns an error, for example in `PARSE_JSON`, `TO_VARIANT`, or when inserting or loading data. `TRY_PARSE_JSON` and `TRY_TO_VARIANT` return NULL instead.
+:::
+
 Here's an example of inserting and querying Variant data in Databend:
 
 Create a table:
