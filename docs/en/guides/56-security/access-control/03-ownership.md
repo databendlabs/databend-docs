@@ -14,9 +14,9 @@ Databend assigns ownership of a new object to the session's current role. You ca
 
 ## Creation Privileges and the Current Role
 
-Databend checks creation privileges against privileges granted directly to the user and the session's current role. Secondary roles do not authorize creation. For connections and sequences, the required privileges are `CREATE CONNECTION` and `CREATE SEQUENCE`. `SUPER` alone does not supply either privilege.
+Databend checks creation privileges only against the session's current role. Secondary roles and roles inherited by the current role do not authorize creation. You cannot grant creation privileges directly to a user. Grant them to a role instead. For connections and sequences, the required privileges are `CREATE CONNECTION` and `CREATE SEQUENCE`. `SUPER` alone does not supply either privilege.
 
-The current role is also the owner of the new object. Before creating an object, use [SET ROLE](/sql/sql-commands/ddl/user/user-set-role) to switch to the role that holds the creation privilege and should own the object. Alternatively, set `DEFAULT_ROLE` with [CREATE USER](/sql/sql-commands/ddl/user/user-create-user) or [ALTER USER](/sql/sql-commands/ddl/user/user-alter-user); the default role becomes the current role at the start of a new session. If the current role is `public`, creation succeeds only when `public` or the user holds the privilege directly, and `public` owns the new object.
+The current role is also the owner of the new object. Before creating an object, use [SET ROLE](/sql/sql-commands/ddl/user/user-set-role) to switch to the role that holds the creation privilege and should own the object. Alternatively, set `DEFAULT_ROLE` with [CREATE USER](/sql/sql-commands/ddl/user/user-create-user) or [ALTER USER](/sql/sql-commands/ddl/user/user-alter-user); the default role becomes the current role at the start of a new session. If the current role is `public`, creation succeeds only when `public` has the privilege, and `public` owns the new object.
 
 `CREATE ... IF NOT EXISTS` does not change the owner of an existing object. `CREATE OR REPLACE` makes the current role the owner of the replacement object.
 
