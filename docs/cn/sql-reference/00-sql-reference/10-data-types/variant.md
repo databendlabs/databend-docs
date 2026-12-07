@@ -5,6 +5,14 @@ sidebar_position: 11
 
 VARIANT 可以存储任意类型的值，包括 NULL、BOOLEAN、NUMBER、STRING、ARRAY 和 OBJECT。其内部值可以是任意层级的嵌套结构，这使得存储各种数据非常灵活。VARIANT 通常也被称为 JSON，更多信息请参考 [JSON 官网](https://www.json.org/json-en.html)。
 
+:::note
+VARIANT 值有以下限制：
+- 每个字符串或二进制值，以及嵌套在其他值中的每个数组或对象，都必须小于 256 MiB（最多 268,435,455 字节）。
+- 每个数组或对象最多包含 536,870,911（2^29 - 1）个元素。
+
+超出限制的值会报错，例如在 `PARSE_JSON`、`TO_VARIANT` 中，或者在插入、导入数据时。`TRY_PARSE_JSON` 和 `TRY_TO_VARIANT` 则返回 NULL。
+:::
+
 以下是在 Databend 中插入和查询 Variant 数据的示例：
 
 创建表：
