@@ -49,7 +49,7 @@ BEGIN
 END;
 $$;
 
-CALL PROCEDURE convert_kg_to_lb(10);
+CALL PROCEDURE convert_kg_to_lb(10::double);
 ```
 
 ## 存储过程内的语言基础

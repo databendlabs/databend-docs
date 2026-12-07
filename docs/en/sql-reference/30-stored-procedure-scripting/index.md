@@ -49,7 +49,7 @@ BEGIN
 END;
 $$;
 
-CALL PROCEDURE convert_kg_to_lb(10);
+CALL PROCEDURE convert_kg_to_lb(10::double);
 ```
 
 ## Language Basics Inside Procedures
