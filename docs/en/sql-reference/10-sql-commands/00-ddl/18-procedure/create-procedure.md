@@ -13,7 +13,7 @@ Defines a stored procedure that executes SQL operations and returns a result.
 CREATE PROCEDURE <procedure_name>(<parameter_name> <data_type>, ...)
 RETURNS <return_data_type> [NOT NULL]
 LANGUAGE <language>
-[ COMMENT '<comment>' ]
+[ COMMENT = '<comment>' ]
 AS $$
 BEGIN
     <procedure_body>
@@ -57,6 +57,14 @@ BEGIN
     RETURN kg * 2.20462;
 END;
 $$;
+
+CALL PROCEDURE convert_kg_to_lb(10.00);
+
+┌────────────┐
+│   Result   │
+├────────────┤
+│ 22.0462000 │
+└────────────┘
 ```
 
 You can also define a stored procedure that works with loops, conditions, and dynamic variables.
