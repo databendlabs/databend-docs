@@ -1,7 +1,7 @@
 ---
 title: "Account"
 sidebar_label: "Account"
-description: "Get the account that owns an API token, the organizations of the account, and its pending invitations."
+description: "Get the account that owns an API token and the organizations of the account."
 ---
 
 Read the [Overview](./index.md) first for authentication, request conventions, and errors.
@@ -73,20 +73,3 @@ Response example. `memberKind` is `admin` or `collaborator`. `memberRole` is `ac
   ]
 }
 ```
-
-## List My Pending Invitations
-
-`GET /api/v1/my/org-membership-requests` · Read · Self
-
-Returns the organization invitations that the account has not answered. To accept or reject an invitation, use the Cloud console.
-
-```json
-{
-  "success": true,
-  "data": [
-    { "orgName": "Globex", "orgSlug": "globex", "creator": "Bob", "accountID": 7, "state": 1, "createdAt": "2026-11-09T02:00:00Z", "updatedAt": "2026-11-09T02:00:00Z" }
-  ]
-}
-```
-
-`state` `1` means invited.

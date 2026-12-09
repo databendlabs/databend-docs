@@ -164,7 +164,6 @@ Catalog 和计算集群接口还会应用您账户的 SQL 权限。成员只能�
 | | `POST` | `/api/v1/orgs/{orgSlug}/tenant/tasks-runs/query` | Read | Member |
 | [账户](./08-account.md) | `GET` | `/api/v1/account/info` | Read | Self |
 | | `GET` | `/api/v1/my/orgs` | Read | Self |
-| | `GET` | `/api/v1/my/org-membership-requests` | Read | Self |
 | [组织](./09-organization.md) | `GET` | `/api/v1/orgs/{orgSlug}` | Read | Member |
 | | `GET` | `/api/v1/orgs/{orgSlug}/members` | Read | Member |
 | [账单](./10-billing.md) | `GET` | `/api/v1/billing/orgs/{orgSlug}/billing-histories` | Read | Member |

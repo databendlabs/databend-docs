@@ -1,7 +1,7 @@
 ---
 title: "账户"
 sidebar_label: "账户"
-description: "获取 API token 所属的账户、该账户所在的组织，以及待处理的邀请。"
+description: "获取 API token 所属的账户和该账户所在的组织。"
 ---
 
 调用前请先阅读[概览](./index.md)，了解鉴权、请求约定和错误处理。
@@ -73,20 +73,3 @@ description: "获取 API token 所属的账户、该账户所在的组织，以�
   ]
 }
 ```
-
-## 列出我待处理的邀请 {/* #list-my-pending-invitations */}
-
-`GET /api/v1/my/org-membership-requests` · Read · Self
-
-返回账户尚未处理的组织邀请。接受或拒绝邀请请在 Cloud 控制台中操作。
-
-```json
-{
-  "success": true,
-  "data": [
-    { "orgName": "Globex", "orgSlug": "globex", "creator": "Bob", "accountID": 7, "state": 1, "createdAt": "2026-11-09T02:00:00Z", "updatedAt": "2026-11-09T02:00:00Z" }
-  ]
-}
-```
-
-`state` 为 `1` 表示已邀请。
