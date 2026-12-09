@@ -17,6 +17,13 @@ description: 面向 Agent 的 Databend Cloud API 的变更记录，最新的在�
 
 可能导致现有调用失败的变更会标注 **不兼容变更**，并给出迁移步骤。
 
+## 2026-12-09 {/* #2026-12-09 */}
+
+### 变更
+
+- [账户](./08-account.md)不再介绍“列出我待处理的邀请”（`GET /api/v1/my/org-membership-requests`），[接口索引](./index.md#endpoint-index)中也已移除。该接口不再属于本节 API，Agent、skill 和脚本不要依赖它。查看和处理邀请请在 Cloud 控制台中操作。
+- [Query API](./01-query-api.md) 不再介绍会话接口（`/v1/session/login`、`/v1/session/heartbeat`、`/v1/session/logout`）。会话接口只用于 BendSQL 这类在多个查询之间维持会话的 SQL 驱动。执行 SQL 只需 `POST /v1/query` 及其状态、分页、final 和 kill 请求，这些不受影响。
+
 ## 2026-11-19 {/* #2026-11-19 */}
 
 ### 新增

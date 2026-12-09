@@ -17,6 +17,13 @@ Each entry has a date. An entry can have these parts:
 
 A change that can cause existing calls to fail has the mark **Breaking**. The entry gives the steps to migrate.
 
+## 2026-12-09
+
+### Changed
+
+- The [Account](./08-account.md) page no longer documents List My Pending Invitations (`GET /api/v1/my/org-membership-requests`), and the [Endpoint Index](./index.md#endpoint-index) no longer lists it. The endpoint is no longer part of this API; do not rely on it in agents, skills, or scripts. To view and answer invitations, use the Cloud console.
+- The [Query API](./01-query-api.md) page no longer documents the session endpoints (`/v1/session/login`, `/v1/session/heartbeat`, `/v1/session/logout`). They are for SQL drivers such as BendSQL that keep one session across several queries. To run SQL, use `POST /v1/query` and its status, page, final, and kill requests, which are unchanged.
+
 ## 2026-11-19
 
 ### Added
