@@ -14,9 +14,9 @@ Databend 会将新对象的所有权授予创建时会话的当前角色。您�
 
 ## 创建权限与当前角色
 
-Databend 根据直接授予用户的权限和会话当前角色的权限检查创建权限，辅助角色不能授权创建。创建 Connection 和 Sequence 分别需要 `CREATE CONNECTION` 和 `CREATE SEQUENCE` 权限，仅有 `SUPER` 不代表拥有这两项权限。
+Databend 只根据会话当前角色的权限检查创建权限。辅助角色和当前角色继承的角色不能授权创建。创建权限不能直接授予用户，请将其授予角色。创建 Connection 和 Sequence 分别需要 `CREATE CONNECTION` 和 `CREATE SEQUENCE` 权限，仅有 `SUPER` 不代表拥有这两项权限。
 
-当前角色同时会成为新对象的所有者。创建对象前，请通过 [SET ROLE](/sql/sql-commands/ddl/user/user-set-role) 切换到拥有创建权限、并且应当拥有该对象的角色。也可以通过 [CREATE USER](/sql/sql-commands/ddl/user/user-create-user) 或 [ALTER USER](/sql/sql-commands/ddl/user/user-alter-user) 设置 `DEFAULT_ROLE`，新会话开始时会使用该角色作为当前角色。如果当前角色是 `public`，只有 `public` 或用户本身直接拥有所需权限时才能创建，且新对象的所有权归 `public`。
+当前角色同时会成为新对象的所有者。创建对象前，请通过 [SET ROLE](/sql/sql-commands/ddl/user/user-set-role) 切换到拥有创建权限、并且应当拥有该对象的角色。也可以通过 [CREATE USER](/sql/sql-commands/ddl/user/user-create-user) 或 [ALTER USER](/sql/sql-commands/ddl/user/user-alter-user) 设置 `DEFAULT_ROLE`，新会话开始时会使用该角色作为当前角色。如果当前角色是 `public`，只有 `public` 拥有所需权限时才能创建，且新对象的所有权归 `public`。
 
 对已存在的对象执行 `CREATE ... IF NOT EXISTS` 不会改变其所有者。`CREATE OR REPLACE` 会让当前角色成为替换后对象的所有者。
 
