@@ -20,6 +20,7 @@ import Debezium from "@site/static/icons/debezium.png";
 import FlinkCdc from "@site/static/icons/flink.svg";
 import Tapdata from "@site/static/icons/tapdata.png";
 import Vector from "@site/static/icons/vertor.png";
+import Airflow from "@site/static/icons/airflow.svg";
 import DeepNote from "@site/static/icons/deepnote.svg";
 import Jpyter from "@site/static/icons/jpyter.svg";
 import Metabase from "@site/static/icons/metabase.svg";
@@ -179,6 +180,11 @@ const DocsOverview: FC = (): ReactElement => {
       icon: imgIcon(Vector),
       text: "Vector",
       to: "/guides/load-data/load-db/vector/",
+    },
+    {
+      icon: <Airflow width={24} />,
+      text: "Airflow",
+      to: "/guides/load-data/load-db/airflow/",
     },
     {
       icon: <MySQL width={24} />,
