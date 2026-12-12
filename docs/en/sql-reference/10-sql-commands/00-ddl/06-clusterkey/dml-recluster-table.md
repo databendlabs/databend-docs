@@ -60,26 +60,18 @@ insert into t values(1,1),(3,3);
 insert into t values(2,2),(5,5);
 insert into t values(4,4);
 
-select * from clustering_information('default','t')\G
+select cluster_key, type, info from clustering_information('default','t')\G
 *************************** 1. row ***************************
-            cluster_key: ((a + 1))
-      total_block_count: 3
-   constant_block_count: 1
-unclustered_block_count: 0
-       average_overlaps: 1.3333
-          average_depth: 2.0
-  block_depth_histogram: {"00002":3}
+cluster_key: (a + 1)
+       type: linear
+       info: {"average_depth":2.0,"average_overlaps":1.3333,"block_depth_histogram":{"00002":3},"constant_block_count":1,"max_depth":2,"p95_depth":2,"p99_depth":2,"total_block_count":3}
 
 -- alter table recluster
 ALTER TABLE t RECLUSTER FINAL WHERE a != 4;
 
-select * from clustering_information('default','t')\G
+select cluster_key, type, info from clustering_information('default','t')\G
 *************************** 1. row ***************************
-            cluster_key: ((a + 1))
-      total_block_count: 2
-   constant_block_count: 1
-unclustered_block_count: 0
-       average_overlaps: 1.0
-          average_depth: 2.0
-  block_depth_histogram: {"00002":2}
+cluster_key: (a + 1)
+       type: linear
+       info: {"average_depth":2.0,"average_overlaps":1.0,"block_depth_histogram":{"00002":2},"constant_block_count":1,"max_depth":2,"p95_depth":2,"p99_depth":2,"total_block_count":2}
 ```
