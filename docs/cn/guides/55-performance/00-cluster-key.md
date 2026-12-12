@@ -91,7 +91,7 @@ ALTER TABLE sales CLUSTER BY (region, order_date);
 -- 检查聚类效果
 SELECT * FROM clustering_information('database_name', 'table_name');
 
--- 关键指标：
+-- info 列中的关键指标：
 -- average_depth: 值越低越好（<2 为优）
 -- average_overlaps: 值越低越好
 -- block_depth_histogram: 深度 1-2 的块占比越高越好
@@ -103,14 +103,16 @@ SELECT * FROM clustering_information('database_name', 'table_name');
 
 ```sql
 -- 检查是否需重聚类
-SELECT IF(average_depth > 2 * LEAST(GREATEST(total_block_count * 0.001, 1), 16),
+SELECT IF(info:average_depth::FLOAT > 2 * LEAST(GREATEST(info:total_block_count::INT * 0.001, 1), 16),
           'Re-cluster needed',
-          'Clustering is good')
+          'Clustering is good') AS status
 FROM clustering_information('your_database', 'your_table');
 
 -- 重聚类操作
 ALTER TABLE your_table RECLUSTER;
 ```
+
+此检查只适用于线性聚类键。Hilbert 聚类键没有 `average_depth`。
 
 ## 性能调优
 
