@@ -91,7 +91,7 @@ Select columns based on your most common query filters:
 -- Check clustering effectiveness
 SELECT * FROM clustering_information('database_name', 'table_name');
 
--- Key metrics to watch:
+-- Key metrics in the info column:
 -- average_depth: Lower is better (< 2 ideal)
 -- average_overlaps: Lower is better
 -- block_depth_histogram: More blocks at depth 1-2
@@ -103,14 +103,16 @@ Tables become disorganized over time with data changes:
 
 ```sql
 -- Check if re-clustering is needed
-SELECT IF(average_depth > 2 * LEAST(GREATEST(total_block_count * 0.001, 1), 16),
+SELECT IF(info:average_depth::FLOAT > 2 * LEAST(GREATEST(info:total_block_count::INT * 0.001, 1), 16),
           'Re-cluster needed',
-          'Clustering is good')
+          'Clustering is good') AS status
 FROM clustering_information('your_database', 'your_table');
 
 -- Re-cluster the table
 ALTER TABLE your_table RECLUSTER;
 ```
+
+This check applies only to linear cluster keys. A Hilbert cluster key has no `average_depth`.
 
 ## Performance Tuning
 
