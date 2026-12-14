@@ -52,6 +52,22 @@ Your data in Databend Cloud is physically stored in Amazon S3. Storage costs in 
 | Personal Edition | $0.023                 |
 | Business Edition | $0.023                 |
 
+**Storage usage includes:**
+
+- Table data, indexes, and related metadata.
+- Historical data that Time Travel retains.
+- Files in internal stages.
+- Previous versions of objects if object versioning is enabled.
+- Other data that occupies space in object storage.
+
+:::note
+
+Data retention policies and object storage lifecycle rules can delay the release of storage space after you delete data. The data still counts toward your storage usage until the space is released.
+
+Even after the Time Travel retention period ends and `VACUUM` removes the data, object storage may still retain previous versions of the files. If so, contact the Databend Cloud team before those versions expire to request help with data recovery.
+
+:::
+
 Storage requests to Amazon S3 on AWS are also billed. The price depends on the request type.
 
 | Request Type   | Price per 1,000 Requests |
