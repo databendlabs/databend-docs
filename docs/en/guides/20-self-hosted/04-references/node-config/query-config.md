@@ -6,7 +6,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 import LanguageDocs from '@site/src/components/LanguageDocs';
 import DetailsWrap from '@site/src/components/DetailsWrap';
 
-<FunctionDescription description="Introduced or updated: v1.2.957"/>
+<FunctionDescription description="Introduced or updated: v1.2.969"/>
 
 This page describes the Query node configurations available in the [databend-query.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-query.toml) configuration file.
 
@@ -236,42 +236,108 @@ The following is a list of the parameters available within the [meta] section:
 
 The following is a list of the parameters available within the [storage] section:
 
-| Parameter                            | Description                                                                                                                                                                                                                                          |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| type                                 | The type of storage used. It can be one of the following: fs, s3, azblob, gcs, oss, cos.                                                                                                                                                             |
-| allow_insecure                       | Defaults to false. Set it to true when deploying Databend on MinIO or loading data via a URL prefixed by `http://`, otherwise, you may encounter the following error: "copy from insecure storage is not allowed. Please set `allow_insecure=true`". |
-| `storage_retry_timeout`              | _(in seconds)_ Retries an OpenDAL read/write operation if it exceeds this threshold. Default: `10`.                                                                                                                                                  |
-| `storage_retry_io_timeout`           | _(in seconds)_ Retries an OpenDAL HTTP request if it exceeds this threshold. Default: `60`.                                                                                                                                                          |
-| `storage_pool_max_idle_per_host`     | Maximum connection pool size per host. Default: unlimit.                                                                                                                                                                                             |
-| `storage_connect_timeout`            | _(in seconds)_ TCP connection timeout. Default: `30`.                                                                                                                                                                                                |
-| `storage_tcp_keepalive`              | _(in seconds)_ TCP keepalive duration. Default: None.                                                                                                                                                                                                |
-| `storage_max_concurrent_io_requests` | Maximum number of concurrent I/O requests. Default: unlimit.                                                                                                                                                                                         |
+| Parameter                            | Description                                                                                                                                                                                                                            |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| type                                 | The type of storage used. It can be one of the following: fs, s3, azblob, gcs, oss, obs, cos, webhdfs, hdfs. To use hdfs, build Databend with the `storage-hdfs` feature. Default: `fs`.                                               |
+| num_cpus                             | The minimum number of worker threads for the query runtime. Databend uses the largest of this value, half of the CPU cores, and 2. Default: `0`.                                                                                       |
+| allow_insecure                       | Allows SQL statements to use insecure external storage. Default: `false`. See [External Storage Access Control](#external-storage-access-control).                                                                                     |
+| endpoint_url_policy                  | Sets how Databend validates the endpoint URL of external storage in SQL statements. Valid values: `permissive`, `strict`, `allowlist`. Default: `permissive`. See [External Storage Access Control](#external-storage-access-control). |
+| endpoint_url_allowed_hosts           | Host names that the endpoint URL policy allows. Use an exact host name or a wildcard such as `*.example.com`. A wildcard matches subdomains only. Default: `[]`.                                                                       |
+| endpoint_url_allowed_cidrs           | IP addresses or CIDR blocks that the endpoint URL policy allows. Default: `[]`.                                                                                                                                                        |
+| endpoint_url_blocked_hosts           | Host names that the endpoint URL policy rejects. Use an exact host name or a wildcard such as `*.example.com`. This list has priority over the allow lists. Default: `[]`.                                                             |
+| endpoint_url_blocked_cidrs           | IP addresses or CIDR blocks that the endpoint URL policy rejects. This list has priority over the allow lists. Default: `[]`.                                                                                                          |
+| stage_path_traversal_policy          | Controls stage paths that contain parent directory components (`../`). `disable` rejects these paths for read and write. `enable` allows them for read and write. `readonly` allows read and rejects write. Default: `disable`.        |
+| disable_config_load                  | Stops Databend from loading S3 credentials from environment variables, shared configuration files, and web identity token files. Default: `false`.                                                                                     |
+| disable_instance_profile             | Stops Databend from loading S3 credentials from the instance profile (instance metadata service). Default: `false`.                                                                                                                    |
+| `storage_retry_timeout`              | _(in seconds)_ Retries an OpenDAL read/write operation if it exceeds this threshold. Default: `10`.                                                                                                                                    |
+| `storage_retry_io_timeout`           | _(in seconds)_ Retries an OpenDAL HTTP request if it exceeds this threshold. Default: `60`.                                                                                                                                            |
+| `storage_pool_max_idle_per_host`     | Maximum connection pool size per host. Default: unlimit.                                                                                                                                                                               |
+| `storage_connect_timeout`            | _(in seconds)_ TCP connection timeout. Default: `30`.                                                                                                                                                                                  |
+| `storage_tcp_keepalive`              | _(in seconds)_ TCP keepalive duration. Default: None.                                                                                                                                                                                  |
+| `storage_max_concurrent_io_requests` | Maximum number of concurrent I/O requests. Default: unlimit.                                                                                                                                                                           |
+
+### External Storage Access Control
+
+The parameters `allow_insecure`, `endpoint_url_policy`, and the `endpoint_url_*` lists control the external storage that users can access with SQL statements. External storage includes these locations:
+
+- Locations in `CREATE STAGE` and `CREATE CONNECTION`.
+- URI locations in `SELECT` and `COPY INTO`, including an inline `CONNECTION`.
+- Locations of Iceberg tables and `ALTER DATABASE`.
+- Existing external stages that a query uses.
+
+These parameters do not apply to the storage that you configure for Databend in the `[storage]` section.
+
+#### allow_insecure
+
+Databend considers these locations insecure:
+
+- An endpoint URL that does not start with `https://`.
+- An FTP endpoint that does not start with `ftps://`.
+- A location of the `fs`, `hdfs`, or `memory` storage type.
+
+If `allow_insecure` is `false`, Databend rejects an insecure location before it connects to the endpoint. The error message is:
+
+```text
+insecure storage s3 is not allowed, set storage.allow_insecure to enable it
+```
+
+Set `allow_insecure` to `true` only if users must access external storage that does not use HTTPS, for example a MinIO server without TLS. When `allow_insecure` is `true`, users can also read local files on the Query node with `fs://` locations. Run the Query node with the minimum file system permissions.
+
+#### endpoint_url_policy
+
+| Value        | Behavior                                                                                                                                                  |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `permissive` | Rejects only the hosts and addresses in the block lists. For loopback, private, link-local, and metadata addresses, Databend writes a warning to the log. |
+| `strict`     | Rejects loopback, private, link-local, multicast, unspecified, and cloud metadata addresses. Hosts and addresses in the allow lists are permitted.        |
+| `allowlist`  | Rejects all endpoints that are not in `endpoint_url_allowed_hosts` or `endpoint_url_allowed_cidrs`. This includes public addresses.                       |
+
+Databend applies this policy independently of `allow_insecure`. In `strict` and `allowlist` modes, Databend resolves the host name and checks the resolved IP addresses. Databend sends the request to the checked addresses and does not follow HTTP redirects.
+
+The allow lists and the block lists match the host name or the IP address. They do not check the port. If you allow a host, users can access all ports on that host.
+
+The following example allows only an internal MinIO server over HTTP:
+
+```toml
+[storage]
+allow_insecure = true
+endpoint_url_policy = "allowlist"
+endpoint_url_allowed_hosts = ["minio.internal"]
+```
+
+Run MinIO on a dedicated host. Use a firewall to limit the outbound traffic of the Query node to the MinIO port.
+
+Restart the Query node after you change these parameters. To see the current values, run this query:
+
+```sql
+SELECT * FROM system.configs WHERE "group" = 'storage';
+```
 
 ### [storage.fs] Section
 
 The following is a list of the parameters available within the [storage.fs] section:
 
-| Parameter | Description                            |
-| --------- | -------------------------------------- |
-| data_path | The path to the data storage location. |
+| Parameter | Description                                              |
+| --------- | -------------------------------------------------------- |
+| data_path | The path to the data storage location. Default: `_data`. |
 
 ### [storage.s3] Section
 
 The following is a list of the parameters available within the [storage.s3] section:
 
-| Parameter                 | Description                                                                                                                                                            |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| bucket                    | The name of your Amazon S3-like storage bucket.                                                                                                                        |
-| endpoint_url              | The URL endpoint for the S3-like storage service. Defaults to "https://s3.amazonaws.com".                                                                              |
-| access_key_id             | The access key ID for authenticating with the storage service.                                                                                                         |
-| secret_access_key         | The secret access key for authenticating with the storage service.                                                                                                     |
-| enable_virtual_host_style | A boolean flag indicating whether to enable virtual host-style addressing.                                                                                             |
-| external_id               | External ID for authentication.                                                                                                                                        |
-| master_key                | Master key for authentication.                                                                                                                                         |
-| region                    | The region for the S3-like storage service.                                                                                                                            |
-| role_arn                  | ARN (Amazon Resource Name) for authentication.                                                                                                                         |
-| root                      | Specifies a directory within the bucket from which Databend will operate. Example: if a bucket's root directory has a folder called `myroot`, then `root = "myroot/"`. |
-| security_token            | Security token for authentication.                                                                                                                                     |
+| Parameter                 | Description                                                                                                                                                                                       |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| bucket                    | The name of your Amazon S3-like storage bucket.                                                                                                                                                   |
+| endpoint_url              | The URL endpoint for the S3-like storage service. Defaults to "https://s3.amazonaws.com".                                                                                                         |
+| access_key_id             | The access key ID for authenticating with the storage service.                                                                                                                                    |
+| secret_access_key         | The secret access key for authenticating with the storage service.                                                                                                                                |
+| enable_virtual_host_style | A boolean flag indicating whether to enable virtual host-style addressing.                                                                                                                        |
+| external_id               | External ID for authentication.                                                                                                                                                                   |
+| master_key                | Master key for authentication.                                                                                                                                                                    |
+| region                    | The region for the S3-like storage service.                                                                                                                                                       |
+| role_arn                  | ARN (Amazon Resource Name) for authentication.                                                                                                                                                    |
+| root                      | Specifies a directory within the bucket from which Databend will operate. Example: if a bucket's root directory has a folder called `myroot`, then `root = "myroot/"`.                            |
+| security_token            | Security token for authentication.                                                                                                                                                                |
+| storage_class             | The S3 storage class for Fuse table data. Valid values: `standard`, `intelligent_tiering`. Default: `standard`. Some S3-compatible services, such as MinIO, do not support `intelligent_tiering`. |
 
 ### [storage.azblob] Section
 
@@ -289,11 +355,12 @@ The following is a list of the parameters available within the [storage.azblob] 
 
 The following is a list of the parameters available within the [storage.gcs] section:
 
-| Parameter  | Description                                                                                                                                                            |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| bucket     | The name of your Google Cloud Storage bucket.                                                                                                                          |
-| credential | The base64 encoded service account key file for Google Cloud Storage authentication.                                                                                   |
-| root       | Specifies a directory within the bucket from which Databend will operate. Example: if a bucket's root directory has a folder called `myroot`, then `root = "myroot/"`. |
+| Parameter    | Description                                                                                                                                                            |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| bucket       | The name of your Google Cloud Storage bucket.                                                                                                                          |
+| endpoint_url | The URL endpoint for Google Cloud Storage. Default: `https://storage.googleapis.com`.                                                                                  |
+| credential   | The base64 encoded service account key file for Google Cloud Storage authentication.                                                                                   |
+| root         | Specifies a directory within the bucket from which Databend will operate. Example: if a bucket's root directory has a folder called `myroot`, then `root = "myroot/"`. |
 
 To get the `credential`, you could follow the topic [Create a service account key](https://cloud.google.com/iam/docs/keys-create-delete#creating)
 from the Google documentation to create and download a service account key file. After downloading the service account key file, you could
@@ -307,14 +374,17 @@ base64 -i -o ~/Desktop/base64-encoded-key.txt
 
 The following is a list of the parameters available within the [storage.oss] section:
 
-| Parameter            | Description                                                                                                                                                            |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| bucket               | The name of your Alibaba Cloud OSS bucket.                                                                                                                             |
-| endpoint_url         | The URL endpoint for Alibaba Cloud OSS.                                                                                                                                |
-| access_key_id        | The access key ID for authenticating with Alibaba Cloud OSS.                                                                                                           |
-| access_key_secret    | The access key secret for authenticating with Alibaba Cloud OSS.                                                                                                       |
-| presign_endpoint_url | The URL endpoint for presigned operations with Alibaba Cloud OSS.                                                                                                      |
-| root                 | Specifies a directory within the bucket from which Databend will operate. Example: if a bucket's root directory has a folder called `myroot`, then `root = "myroot/"`. |
+| Parameter                     | Description                                                                                                                                                            |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| bucket                        | The name of your Alibaba Cloud OSS bucket.                                                                                                                             |
+| endpoint_url                  | The URL endpoint for Alibaba Cloud OSS.                                                                                                                                |
+| access_key_id                 | The access key ID for authenticating with Alibaba Cloud OSS.                                                                                                           |
+| access_key_secret             | The access key secret for authenticating with Alibaba Cloud OSS.                                                                                                       |
+| presign_endpoint_url          | The URL endpoint for presigned operations with Alibaba Cloud OSS.                                                                                                      |
+| role_arn                      | The ARN of the RAM role that Databend assumes to access Alibaba Cloud OSS.                                                                                             |
+| server_side_encryption        | The server-side encryption method for Alibaba Cloud OSS.                                                                                                               |
+| server_side_encryption_key_id | The KMS key ID for server-side encryption with Alibaba Cloud OSS.                                                                                                      |
+| root                          | Specifies a directory within the bucket from which Databend will operate. Example: if a bucket's root directory has a folder called `myroot`, then `root = "myroot/"`. |
 
 <LanguageDocs
 cn=
@@ -324,12 +394,13 @@ cn=
 
 以下是 [storage.obs] 部分中可用的参数列表：
 
-| 参数              | 描述                                          |
-| ----------------- | --------------------------------------------- |
-| bucket            | 您的华为云 OBS 桶的 名称。                    |
-| endpoint_url      | 华为云 OBS 的 URL 端点。                      |
-| access_key_id     | 用于与华为云 OBS 进行身份验证的访问密钥 ID。  |
-| secret_access_key | 用于与华为云 OBS 进行身份验证的访问密钥秘密。 |
+| 参数              | 描述                                                                                                   |
+| ----------------- | ------------------------------------------------------------------------------------------------------ |
+| bucket            | 您的华为云 OBS 桶的 名称。                                                                             |
+| endpoint_url      | 华为云 OBS 的 URL 端点。                                                                               |
+| access_key_id     | 用于与华为云 OBS 进行身份验证的访问密钥 ID。                                                           |
+| secret_access_key | 用于与华为云 OBS 进行身份验证的访问密钥秘密。                                                          |
+| root              | Databend 在桶中使用的目录。例如：桶的根目录下有一个名为 `myroot` 的文件夹，则设置 `root = "myroot/"`。 |
 
 '/>
 
@@ -344,6 +415,27 @@ The following is a list of the parameters available within the [storage.cos] sec
 | secret_id    | The secret ID for authenticating with Tencent COS.                                                                                                                     |
 | secret_key   | The secret key for authenticating with Tencent COS.                                                                                                                    |
 | root         | Specifies a directory within the bucket from which Databend will operate. Example: if a bucket's root directory has a folder called `myroot`, then `root = "myroot/"`. |
+
+### [storage.webhdfs] Section
+
+The following is a list of the parameters available within the [storage.webhdfs] section:
+
+| Parameter          | Description                                                                            |
+| ------------------ | -------------------------------------------------------------------------------------- |
+| endpoint_url       | The URL endpoint for the WebHDFS service.                                              |
+| root               | The directory in HDFS from which Databend will operate.                                |
+| delegation         | The delegation token for authentication with WebHDFS.                                  |
+| user_name          | The user name for WebHDFS requests.                                                    |
+| disable_list_batch | Set it to `true` if the HDFS service does not support batch listing. Default: `false`. |
+
+### [storage.hdfs] Section
+
+To use this section, build Databend with the `storage-hdfs` feature. The following is a list of the parameters available within the [storage.hdfs] section:
+
+| Parameter | Description                                             |
+| --------- | ------------------------------------------------------- |
+| name_node | The address of the HDFS NameNode.                       |
+| root      | The directory in HDFS from which Databend will operate. |
 
 ## [cache] Section
 
