@@ -111,7 +111,7 @@ GRANT ROLE vector_role TO user1;
 
 #### 2.1 安装 Nginx
 
-如果您尚未安装 Nginx，请参阅 [如何安装 Nginx](https://www.nginx.com/resources/wiki/start/topics/tutorials/install/)。
+如果您尚未安装 Nginx，请参阅 [如何安装 Nginx](https://docs.f5.com/nginx/admin-guide/installing-nginx/installing-nginx-open-source/)。
 
 #### 2.2 配置 Nginx
 

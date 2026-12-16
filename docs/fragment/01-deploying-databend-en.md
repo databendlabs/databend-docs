@@ -92,9 +92,9 @@ For information about how to manage buckets and Access Keys for your cloud objec
 
 For information about how to manage buckets and Access Keys for your CubeFS, refer to the user manual from the solution provider. Here are some useful links you may need:
 
-- [https://cubefs.io/docs/master/quick-start/node.html](https://cubefs.io/docs/master/quick-start/node.html)
-- [https://cubefs.io/docs/master/user-guide/objectnode.html](https://cubefs.io/docs/master/user-guide/objectnode.html)
-- [https://cubefs.io/docs/master/maintenance/admin-api/master/user.html](https://cubefs.io/docs/master/maintenance/admin-api/master/user.html)
+- [Deploy a Single-Node CubeFS Cluster](https://github.com/cubefs/cubefs/blob/master/docs/source/quickstart/single-deploy.md)
+- [Object Storage (ObjectNode)](https://github.com/cubefs/cubefs/blob/master/docs/source/user-guide/objectnode.md)
+- [User Management API](https://github.com/cubefs/cubefs/blob/master/docs/source/dev-guide/admin-api/master/user.md)
 
 </TabItem>
 </Tabs>
