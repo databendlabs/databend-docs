@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { buildIndex } = require('./webmcp-index.cjs');
 
 function cleanMarkdownForDisplay(content) {
   content = content.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
@@ -14,6 +15,7 @@ module.exports = function (context, options) {
     async postBuild({ plugins, outDir }) {
       console.log('[markdown-source-plugin] Generating .md source files...');
       let processedCount = 0;
+      const pages = [];
       
       const docsPlugins = plugins.filter(p => p.name === 'docusaurus-plugin-content-docs');
       
@@ -50,6 +52,9 @@ module.exports = function (context, options) {
                 }
 
                 fs.writeFileSync(destPath, cleanedContent, 'utf8');
+                if (!doc.draft && !doc.unlisted && !doc.frontMatter?.unlisted && !doc.frontMatter?.draft) {
+                  pages.push({ path: permalink || '/', title: doc.title, description: doc.description, markdown: cleanedContent });
+                }
                 processedCount++;
               } catch (error) {
                 console.error(`[markdown-source-plugin] Error processing doc:`, error.message);
@@ -58,6 +63,7 @@ module.exports = function (context, options) {
           }
         }
       }
+      buildIndex(outDir, pages);
       console.log(`[markdown-source-plugin] Successfully generated ${processedCount} .md files.`);
     }
   };
