@@ -143,9 +143,9 @@ base64 -i <path-to-your-key-file> -o ~/Desktop/base64-encoded-key.txt
 
 有关如何管理 CubeFS 的存储桶和访问密钥的信息，请参阅解决方案提供商的用户手册。以下是一些可能有用的链接：
 
-- [https://cubefs.io/docs/master/quick-start/node.html](https://cubefs.io/docs/master/quick-start/node.html)
-- [https://cubefs.io/docs/master/user-guide/objectnode.html](https://cubefs.io/docs/master/user-guide/objectnode.html)
-- [https://cubefs.io/docs/master/maintenance/admin-api/master/user.html](https://cubefs.io/docs/master/maintenance/admin-api/master/user.html)
+- [CubeFS 单机部署](https://github.com/cubefs/cubefs/blob/master/docs/source/quickstart/single-deploy.md)
+- [对象存储（ObjectNode）](https://github.com/cubefs/cubefs/blob/master/docs/source/user-guide/objectnode.md)
+- [用户管理 API](https://github.com/cubefs/cubefs/blob/master/docs/source/dev-guide/admin-api/master/user.md)
 
 </TabItem>
 </Tabs>

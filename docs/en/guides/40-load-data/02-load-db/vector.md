@@ -111,7 +111,7 @@ GRANT ROLE vector_role TO user1;
 
 #### 2.1 Install Nginx
 
-If you haven't install Nginx, please refer to [How to Install Nginx](https://www.nginx.com/resources/wiki/start/topics/tutorials/install/).
+If you have not installed NGINX, see [Installing NGINX Open Source](https://docs.f5.com/nginx/admin-guide/installing-nginx/installing-nginx-open-source/).
 
 #### 2.2 Configure Nginx
 
