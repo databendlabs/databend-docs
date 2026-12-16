@@ -6,7 +6,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 import LanguageDocs from '@site/src/components/LanguageDocs';
 import DetailsWrap from '@site/src/components/DetailsWrap';
 
-<FunctionDescription description="Introduced or updated: v1.2.957"/>
+<FunctionDescription description="Introduced or updated: v1.2.969"/>
 
 本页介绍 [databend-query.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-query.toml) 配置文件中可用的 Query 节点配置。
 
@@ -242,8 +242,17 @@ on = true
 
 | 参数 | 描述 |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| type | 存储类型，可选值：fs、s3、azblob、gcs、oss、cos。 |
-| allow_insecure | 默认为 false。在 MinIO 部署或通过 `http://` 前缀 URL 加载数据时需设为 true，否则报错：“copy from insecure storage is not allowed. Please set `allow_insecure=true`”。 |
+| type | 存储类型，可选值：fs、s3、azblob、gcs、oss、obs、cos、webhdfs、hdfs。使用 hdfs 时，需要在编译 Databend 时启用 `storage-hdfs` 特性。默认为 `fs`。 |
+| num_cpus | 查询运行时的最少工作线程数。Databend 取该值、CPU 核数的一半和 2 三者中的最大值。默认为 `0`。 |
+| allow_insecure | 允许 SQL 语句访问不安全的外部存储。默认为 `false`。参见[外部存储访问控制](#external-storage-access-control)。 |
+| endpoint_url_policy | 设置 Databend 如何校验 SQL 语句中外部存储的 endpoint URL。可选值：`permissive`、`strict`、`allowlist`。默认为 `permissive`。参见[外部存储访问控制](#external-storage-access-control)。 |
+| endpoint_url_allowed_hosts | endpoint URL 策略允许的主机名。可以写精确主机名，也可以写 `*.example.com` 这样的通配符，通配符只匹配子域名。默认为 `[]`。 |
+| endpoint_url_allowed_cidrs | endpoint URL 策略允许的 IP 地址或 CIDR 网段。默认为 `[]`。 |
+| endpoint_url_blocked_hosts | endpoint URL 策略拒绝的主机名。可以写精确主机名，也可以写 `*.example.com` 这样的通配符。该列表优先于允许列表。默认为 `[]`。 |
+| endpoint_url_blocked_cidrs | endpoint URL 策略拒绝的 IP 地址或 CIDR 网段。该列表优先于允许列表。默认为 `[]`。 |
+| stage_path_traversal_policy | 控制 stage 路径中的上级目录（`../`）。`disable` 读写都拒绝；`enable` 读写都允许；`readonly` 允许读、拒绝写。默认为 `disable`。 |
+| disable_config_load | 禁止 Databend 从环境变量、共享配置文件和 Web Identity Token 文件加载 S3 凭据。默认为 `false`。 |
+| disable_instance_profile | 禁止 Databend 从实例配置文件（实例元数据服务）加载 S3 凭据。默认为 `false`。 |
 | `storage_retry_timeout` | _（秒）_ OpenDAL 读写操作超时后的重试阈值，默认为 `10`。 |
 | `storage_retry_io_timeout` | _（秒）_ OpenDAL HTTP 请求超时后的重试阈值，默认为 `60`。 |
 | `storage_pool_max_idle_per_host` | 每主机最大连接池大小，默认为无限制。 |
@@ -251,13 +260,69 @@ on = true
 | `storage_tcp_keepalive` | _（秒）_ TCP keepalive 持续时间，默认为无。 |
 | `storage_max_concurrent_io_requests` | 最大并发 I/O 请求数，默认为无限制。 |
 
+### 外部存储访问控制 {/* #external-storage-access-control */}
+
+`allow_insecure`、`endpoint_url_policy` 和 `endpoint_url_*` 列表控制用户能通过 SQL 语句访问哪些外部存储。外部存储包括：
+
+- `CREATE STAGE` 和 `CREATE CONNECTION` 中的位置。
+- `SELECT` 和 `COPY INTO` 中的 URI 位置，包括内联的 `CONNECTION`。
+- Iceberg 表和 `ALTER DATABASE` 的位置。
+- 查询使用的已有外部 stage。
+
+这些参数不影响你在 `[storage]` 部分为 Databend 自身配置的存储。
+
+#### allow_insecure
+
+Databend 认为以下位置不安全：
+
+- 不以 `https://` 开头的 endpoint URL。
+- 不以 `ftps://` 开头的 FTP endpoint。
+- `fs`、`hdfs` 或 `memory` 类型的存储位置。
+
+`allow_insecure` 为 `false` 时，Databend 会在连接 endpoint 之前拒绝不安全的位置，报错信息为：
+
+```text
+insecure storage s3 is not allowed, set storage.allow_insecure to enable it
+```
+
+只有在用户必须访问不使用 HTTPS 的外部存储时，才把 `allow_insecure` 设为 `true`，例如没有启用 TLS 的 MinIO。`allow_insecure` 为 `true` 时，用户也可以通过 `fs://` 位置读取 Query 节点上的本地文件。请以最小的文件系统权限运行 Query 节点。
+
+#### endpoint_url_policy
+
+| 取值 | 行为 |
+| ------------ | ---------------------------------------------------------------------------------------------- |
+| `permissive` | 只拒绝拒绝列表中的主机和地址。对于回环、私网、链路本地和元数据地址，Databend 会在日志中记录警告。 |
+| `strict` | 拒绝回环、私网、链路本地、组播、未指定地址和云元数据地址。允许列表中的主机和地址除外。 |
+| `allowlist` | 拒绝所有不在 `endpoint_url_allowed_hosts` 或 `endpoint_url_allowed_cidrs` 中的 endpoint，公网地址也会被拒绝。 |
+
+该策略与 `allow_insecure` 分别检查。在 `strict` 和 `allowlist` 模式下，Databend 会解析主机名并检查解析出的 IP 地址，然后只向已检查的地址发送请求，并且不跟随 HTTP 重定向。
+
+允许列表和拒绝列表只匹配主机名或 IP 地址，不检查端口。允许某个主机后，用户可以访问该主机上的所有端口。
+
+以下示例只允许通过 HTTP 访问内网的 MinIO：
+
+```toml
+[storage]
+allow_insecure = true
+endpoint_url_policy = "allowlist"
+endpoint_url_allowed_hosts = ["minio.internal"]
+```
+
+请将 MinIO 部署在独立的主机上，并用防火墙限制 Query 节点的出站流量，只允许访问 MinIO 的端口。
+
+修改这些参数后，需要重启 Query 节点。执行以下查询可以查看当前取值：
+
+```sql
+SELECT * FROM system.configs WHERE "group" = 'storage';
+```
+
 ### [storage.fs] 部分
 
 [storage.fs] 部分可用参数如下：
 
 | 参数 | 描述 |
 | --------- | -------------------------------------- |
-| data_path | 数据存储路径。 |
+| data_path | 数据存储路径，默认为 `_data`。 |
 
 ### [storage.s3] 部分
 
@@ -276,6 +341,7 @@ on = true
 | role_arn | 认证用的 ARN（Amazon Resource Name）。 |
 | root | 指定桶内 Databend 操作的目录。示例：若桶根目录有 `myroot` 文件夹，则 `root = "myroot/"`。 |
 | security_token | 认证用的安全令牌。 |
+| storage_class | Fuse 表数据使用的 S3 存储类别，可选值：`standard`、`intelligent_tiering`，默认为 `standard`。部分 S3 兼容服务（如 MinIO）不支持 `intelligent_tiering`。 |
 
 ### [storage.azblob] 部分
 
@@ -296,6 +362,7 @@ on = true
 | 参数 | 描述 |
 | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | bucket | Google Cloud Storage 桶名称。 |
+| endpoint_url | Google Cloud Storage 的 URL 端点，默认为 `https://storage.googleapis.com`。 |
 | credential | 用于 GCS 认证的 base64 编码服务账户密钥文件。 |
 | root | 指定桶内 Databend 操作的目录。示例：若桶根目录有 `myroot` 文件夹，则 `root = "myroot/"`。 |
 
@@ -318,6 +385,9 @@ base64 -i -o ~/Desktop/base64-encoded-key.txt
 | access_key_id | 阿里云 OSS 认证用的 Access Key ID。 |
 | access_key_secret | 阿里云 OSS 认证用的 Access Key Secret。 |
 | presign_endpoint_url | 阿里云 OSS 预签名操作的 URL 端点。 |
+| role_arn | Databend 访问阿里云 OSS 时扮演的 RAM 角色 ARN。 |
+| server_side_encryption | 阿里云 OSS 的服务端加密方式。 |
+| server_side_encryption_key_id | 阿里云 OSS 服务端加密使用的 KMS 密钥 ID。 |
 | root | 指定桶内 Databend 操作的目录。示例：若桶根目录有 `myroot` 文件夹，则 `root = "myroot/"`。 |
 
 <LanguageDocs
@@ -334,6 +404,7 @@ cn=
 | endpoint_url      | 华为云 OBS 的 URL 端点。                      |
 | access_key_id     | 用于华为云 OBS 认证的 Access Key ID。  |
 | secret_access_key | 用于华为云 OBS 认证的 Secret Access Key。 |
+| root | 指定桶内 Databend 操作的目录。示例：若桶根目录有 `myroot` 文件夹，则 `root = "myroot/"`。 |
 
 '/>
 
@@ -348,6 +419,27 @@ cn=
 | secret_id | 腾讯云 COS 认证用的 Secret ID。 |
 | secret_key | 腾讯云 COS 认证用的 Secret Key。 |
 | root | 指定桶内 Databend 操作的目录。示例：若桶根目录有 `myroot` 文件夹，则 `root = "myroot/"`。 |
+
+### [storage.webhdfs] 部分
+
+[storage.webhdfs] 部分可用参数如下：
+
+| 参数 | 描述 |
+| ------------------ | ---------------------------------------------- |
+| endpoint_url | WebHDFS 服务的 URL 端点。 |
+| root | Databend 在 HDFS 中操作的目录。 |
+| delegation | WebHDFS 认证用的委托令牌（delegation token）。 |
+| user_name | WebHDFS 请求使用的用户名。 |
+| disable_list_batch | HDFS 服务不支持批量列举时设为 `true`，默认为 `false`。 |
+
+### [storage.hdfs] 部分
+
+使用该部分前，需要在编译 Databend 时启用 `storage-hdfs` 特性。[storage.hdfs] 部分可用参数如下：
+
+| 参数 | 描述 |
+| --------- | ------------------------------------ |
+| name_node | HDFS NameNode 的地址。 |
+| root | Databend 在 HDFS 中操作的目录。 |
 
 ## [cache] 部分
 
