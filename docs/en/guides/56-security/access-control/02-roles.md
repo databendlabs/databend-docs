@@ -63,6 +63,8 @@ A user can be granted multiple roles in Databend. These roles are categorized in
 
 - Secondary roles are additional roles that provide extra permissions and are active by default. Users can activate or deactivate secondary roles with the [SET SECONDARY ROLES](/sql/sql-commands/ddl/user/user-set-2nd-roles) command to temporarily adjust their permission scope.
 
+- Secondary roles do not authorize object creation. Databend checks creation privileges only against the active role. The active role becomes the owner of the new object. For more information, see [Ownership](03-ownership.md#creation-privileges-and-the-current-role).
+
 ## Billing Role
 
 In addition to the standard built-in roles, you can create a custom role named `billing` in Databend Cloud to cater specifically to the needs of finance personnel. The role `billing` provides access only to billing-related information, ensuring that finance personnel can view necessary financial data without exposure to other business-related pages.

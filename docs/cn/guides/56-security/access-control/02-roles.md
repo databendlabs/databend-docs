@@ -63,6 +63,8 @@ ALTER USER eric WITH DEFAULT_ROLE = 'account_admin';
 
 - **辅助角色**：提供额外权限的角色，默认处于激活状态。用户可以使用 [SET SECONDARY ROLES](/sql/sql-commands/ddl/user/user-set-2nd-roles) 命令来启用或禁用这些角色，从而临时调整权限范围。
 
+- 辅助角色不能授权创建对象。Databend 只根据激活角色的权限检查创建权限。激活角色会成为新对象的所有者。更多信息，请参见 [所有权](03-ownership.md)。
+
 ## 账单角色
 
 除了标准的内置角色，Databend Cloud 还支持创建名为 `billing` 的自定义角色，专为财务人员设计。`billing` 角色仅拥有账单信息的访问权限，确保财务人员在查看财务数据时，无法访问其他业务页面。
