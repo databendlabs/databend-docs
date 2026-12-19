@@ -103,7 +103,7 @@ Databend offers a range of privileges that allow you to exercise fine-grained co
 | SELECT            | Database, Table               | Selects rows from a table. Shows or uses a database.                                                                                               |
 | UPDATE            | Table                         | Updates rows in a table.                                                                                                                           |
 | GRANT             | Global                        | Grants / revokes privileges to / from a role.                                                                                                      |
-| SUPER             | Global, Table                 | Kills a query. Sets global configs. Optimizes a table. Analyzes a table. Operates a stage(Lists stages. Creates, Drops a stage), catalog or share. |
+| SUPER             | Global, Table                 | Kills a query. Sets global configs. Optimizes a table. Analyzes a table. Creates or drops stages and catalogs. |
 | USAGE             | Global                        | Synonym for “no privileges”.                                                                                                                       |
 | CREATE ROLE       | Global                        | Creates a role.                                                                                                                                    |
 | DROP ROLE         | Global                        | Drops a role.                                                                                                                                      |
@@ -138,7 +138,7 @@ The same requirements apply to `CREATE TABLE` with `STORAGE_PREFIX`. Ordinary ta
 | DROPUSER          | Drops a user.                                                                                                     |
 | CREATEUSER        | Creates a user.                                                                                                   |
 | DROPROLE          | Drops a role.                                                                                                     |
-| SUPER             | Kills a query. Sets or unsets a setting. Operates a stage, catalog or share. Calls a function. COPY INTO a stage. |
+| SUPER             | Kills a query. Sets or unsets a setting. Creates or drops stages and catalogs. Calls a function. COPY INTO a stage. |
 | USAGE             | Connects to a databend query only.                                                                                |
 | CREATE            | Creates a table.                                                                                                    |
 | DROP              | Drops a UDF.                                                                                                      |
@@ -230,6 +230,10 @@ Creating a UDF requires global `SUPER`, not ordinary `CREATE`. For remote UDFs w
 > 
 > 1. Don't check the udf auth if it's already be constantly folded.
 > 2. Don't check the udf auth if it's a value in insert.
+
+### Share Privileges
+
+`CREATE SHARE`, `ALTER SHARE`, and `DROP SHARE` require global `GRANT`. You also need global `GRANT` to grant privileges to a share or revoke them from a share. `SUPER` alone does not authorize these operations.
 
 ### Catalog Privileges
 
