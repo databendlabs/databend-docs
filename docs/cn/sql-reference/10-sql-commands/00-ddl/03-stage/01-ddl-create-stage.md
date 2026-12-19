@@ -62,7 +62,7 @@ externalStageParams ::=
 
 | 权限  | 对象类型 | 描述                                               |
 | :---- | :------- | :------------------------------------------------- |
-| SUPER | 全局、表 | 操作 Stage（列出、创建、删除 Stage）、目录或共享。 |
+| SUPER | 全局 | 创建 Stage。 |
 
 创建 Stage 时，执行操作的用户或其 [current_role](/guides/security/access-control/roles) 必须拥有 SUPER [privilege](/guides/security/access-control/privileges)。
 
