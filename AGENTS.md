@@ -11,6 +11,7 @@ Guidance for any AI agent or contributor working in the databend-docs repo. Foll
 5. If you delete or move a page (change its URL), add a redirect in `site-redirects.ts` to avoid 404s.
 6. Doc content must follow the ASD-STE100 (Simplified Technical English) specification: short sentences, one instruction per sentence, active voice, and consistent terminology.
 7. Write comments in docs with MDX syntax `{/* ... */}`. Do not use HTML comments `<!-- ... -->`.
+8. Keep docs concise and scannable. Avoid walls of prose — lead with syntax and minimal examples, use tables and short bullets instead of long paragraphs, and tuck deep edge cases into `<DetailsWrap><details>`.
 
 ## Repository layout
 
@@ -56,6 +57,15 @@ Supporting files:
    - Scope: translate only the files you created or edited in this task. Do not touch unrelated CN files and do not scan the whole tree.
    - Check `sync_exclusions.txt` first; skip translation for anything listed there.
 6. Verify the build: `npm run build:en` and `npm run build:cn` (or `npm run start:en` / `start:cn` for a quick local preview).
+
+## Writing style (concise and scannable)
+
+- **Lead with action**: Summarize what the feature does and when to use it in 1–2 short sentences, then move directly to syntax and examples.
+- **Avoid walls of text**: Keep paragraphs to 2–3 lines max. Use tables or short bullets instead of multi-sentence prose.
+- **Show, don't over-explain**: Prefer minimal, realistic SQL/code examples over lengthy explanations. Skip boilerplate setup DDL unless needed to understand the feature.
+- **State each rule once**: Do not repeat information from tables in prose paragraphs, or duplicate caveats across sections.
+- **Fold deep edge cases**: Keep the main flow focused on common usage. Move low-level internals or operational edge cases into a `<DetailsWrap><details>` block.
+- **Follow ASD-STE100**: Short sentences, one idea or instruction per sentence, active voice, and consistent terminology.
 
 ## Comments
 
@@ -167,7 +177,7 @@ Removing a doc or changing its path changes its public URL and will 404 for exis
 
 - [ ] New/edited EN docs have matching CN files at the same relative path (excluding `sync_exclusions.txt` entries).
 - [ ] Only the touched files were translated — no global re-translation.
-- [ ] Doc content follows the ASD-STE100 specification.
+- [ ] Doc content is concise, scannable (no walls of prose or repeated notes), and follows ASD-STE100.
 - [ ] Every `<details>` is inside a `<DetailsWrap>`, with the import present.
 - [ ] Comments use `{/* ... */}`, not `<!-- ... -->`.
 - [ ] `FunctionDescription` version strings updated where behavior changed.
