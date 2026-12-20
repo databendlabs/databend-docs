@@ -1,5 +1,6 @@
 ---
-title: 数据集成 (Data Integration)
+title: 数据集成（Data Integration）
+sidebar_label: 数据集成
 sidebar_position: 1
 ---
 

@@ -1,6 +1,6 @@
 ---
-title: "TPC-H SF1000 性能对比：Small / Medium / Large Warehouse"
-sidebar_label: "TPC-H SF1000 基准测试"
+title: TPC-H SF1000 规格扩展对比：Small / Medium / Large 计算集群
+sidebar_label: TPC-H SF1000 弹性基准
 slug: tpch-sf1000
 benchmark_card:
   title: TPC-H SF1000 · 1 TB
@@ -99,4 +99,4 @@ Medium 约为 Small 的 1.73x。Large 约为 Small 的 3.34x，可在 3 分钟�
 
 整体查询性能随 Warehouse 规格提升有清晰收益。个别 Query 不完全线性，通常与查询形态、执行计划、调度和缓存行为有关。
 
-<SignupCard title="在 Databend Cloud 上选择适合您的 Warehouse 规格" />
+<SignupCard title="在 Databend Cloud 上选择适合你的 Warehouse 规格" />

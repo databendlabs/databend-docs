@@ -16,4 +16,4 @@ This page provides a comprehensive overview of virtual column operations in Data
 
 ## Related Topics
 
-- [Virtual Column Performance](/guides/performance/virtual-column)
+- [Virtual Column Performance](/guides/query/acceleration/virtual-column)

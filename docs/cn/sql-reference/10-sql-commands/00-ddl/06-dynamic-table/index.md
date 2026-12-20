@@ -34,4 +34,4 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 优化器不会将针对源表的查询替换为读取动态表。请在查询中直接引用动态表。
 
-完整示例请参阅[动态表](/guides/load-data/continuous-data-pipelines/dynamic-table)。
+完整示例请参阅[动态表](/guides/pipelines/dynamic-tables#dynamic-tables)。

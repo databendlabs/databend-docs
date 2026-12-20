@@ -1,4 +1,461 @@
 const siteRedirects = [
+  // Guides IA simplification redirects
+  {
+    from: '/guides/cloud/administration/ai-features',
+    to: '/guides/cloud/cloud-agent'
+  },
+  {
+    from: '/guides/ai-functions',
+    to: '/guides/ai-agents'
+  },
+  {
+    from: '/guides/ai-functions/external-functions',
+    to: '/guides/ai-agents/external-functions'
+  },
+  {
+    from: '/guides/ai-functions/mcp',
+    to: '/guides/ai-agents/mcp-integration'
+  },
+  {
+    from: '/guides/ai-functions/mcp-integration',
+    to: '/guides/ai-agents/mcp-integration'
+  },
+  {
+    from: '/guides/ai-functions/document-pipeline',
+    to: '/guides/ai-agents/document-pipeline'
+  },
+  {
+    from: '/guides/connect/agent-skills',
+    to: '/guides/ai-agents/agent-skills'
+  },
+  {
+    from: '/guides/connect/cloud-api',
+    to: '/guides/ai-agents/cloud-api'
+  },
+  {
+    from: '/guides/connect/cloud-api/query-api',
+    to: '/guides/ai-agents/cloud-api#query-api'
+  },
+  {
+    from: '/guides/load-data/load-db/airflow',
+    to: '/integrations/data-ingestion/airflow'
+  },
+  {
+    from: '/guides/connect/cloud-api/query-results',
+    to: '/guides/ai-agents/cloud-api#console-endpoints'
+  },
+  {
+    from: '/guides/connect/cloud-api/query-history',
+    to: '/guides/ai-agents/cloud-api#console-endpoints'
+  },
+  {
+    from: '/guides/connect/cloud-api/warehouses',
+    to: '/guides/ai-agents/cloud-api#console-endpoints'
+  },
+  {
+    from: '/guides/connect/cloud-api/organization-and-metrics',
+    to: '/guides/ai-agents/cloud-api#console-endpoints'
+  },
+  {
+    from: '/guides/connect/cloud-api/catalog',
+    to: '/guides/ai-agents/cloud-api#console-endpoints'
+  },
+  {
+    from: '/guides/connect/cloud-api/sql-tasks',
+    to: '/guides/ai-agents/cloud-api#console-endpoints'
+  },
+  {
+    from: '/guides/connect/cloud-api/account',
+    to: '/guides/ai-agents/cloud-api#console-endpoints'
+  },
+  {
+    from: '/guides/connect/cloud-api/organization',
+    to: '/guides/ai-agents/cloud-api#console-endpoints'
+  },
+  {
+    from: '/guides/connect/cloud-api/billing',
+    to: '/guides/ai-agents/cloud-api#console-endpoints'
+  },
+  {
+    from: '/guides/connect/cloud-api/support-tickets',
+    to: '/guides/ai-agents/cloud-api#console-endpoints'
+  },
+  {
+    from: '/guides/connect/cloud-api/task-flows',
+    to: '/guides/ai-agents/cloud-api#console-endpoints'
+  },
+  {
+    from: '/guides/connect/cloud-api/data-sources',
+    to: '/guides/ai-agents/cloud-api#data-integration'
+  },
+  {
+    from: '/guides/connect/cloud-api/data-integration-tasks',
+    to: '/guides/ai-agents/cloud-api#data-integration'
+  },
+  {
+    from: '/guides/connect/cloud-api/example-mysql-sync',
+    to: '/guides/ai-agents/cloud-api#data-integration'
+  },
+  {
+    from: '/guides/connect/cloud-api/changelog',
+    to: '/guides/ai-agents/cloud-api#security'
+  },
+  {
+    from: '/guides/connect/sql-clients',
+    to: '/guides/connect'
+  },
+  {
+    from: '/guides/connect/sql-clients/bendsql',
+    to: '/guides/connect/bendsql'
+  },
+  {
+    from: '/guides/connect/sql-clients/jdbc',
+    to: '/guides/connect'
+  },
+  {
+    from: '/guides/connect/sql-clients/libredb-studio',
+    to: '/guides/connect'
+  },
+  {
+    from: '/guides/connect/drivers/golang',
+    to: '/developer/drivers/golang'
+  },
+  {
+    from: '/guides/connect/drivers/python',
+    to: '/developer/drivers/python'
+  },
+  {
+    from: '/guides/connect/drivers/nodejs',
+    to: '/developer/drivers/nodejs'
+  },
+  {
+    from: '/guides/connect/drivers/java',
+    to: '/developer/drivers/jdbc'
+  },
+  {
+    from: '/guides/connect/drivers/rust',
+    to: '/developer/drivers/rust'
+  },
+  {
+    from: '/guides/connect/visualization',
+    to: '/integrations'
+  },
+  {
+    from: '/guides/connect/visualization/grafana',
+    to: '/integrations/bi-and-notebooks/grafana'
+  },
+  {
+    from: '/guides/connect/visualization/metabase',
+    to: '/integrations/bi-and-notebooks/metabase'
+  },
+  {
+    from: '/guides/connect/visualization/superset',
+    to: '/integrations/bi-and-notebooks/superset'
+  },
+  {
+    from: '/guides/connect/visualization/tableau',
+    to: '/integrations/bi-and-notebooks/tableau'
+  },
+  {
+    from: '/guides/connect/visualization/jupyter',
+    to: '/integrations/bi-and-notebooks/jupyter'
+  },
+  {
+    from: '/guides/connect/visualization/redash',
+    to: '/integrations'
+  },
+  {
+    from: '/guides/connect/visualization/mindsdb',
+    to: '/integrations'
+  },
+  {
+    from: '/guides/connect/visualization/deepnote',
+    to: '/integrations'
+  },
+  {
+    from: '/guides/load-data/load-db',
+    to: '/integrations'
+  },
+  {
+    from: '/guides/load-data/load-db/kafka',
+    to: '/integrations/data-ingestion/kafka'
+  },
+  {
+    from: '/guides/load-data/load-db/airbyte',
+    to: '/integrations/data-ingestion/airbyte'
+  },
+  {
+    from: '/guides/load-data/load-db/dbt',
+    to: '/integrations/data-ingestion/dbt'
+  },
+  {
+    from: '/guides/load-data/load-db/debezium',
+    to: '/integrations/data-ingestion/debezium'
+  },
+  {
+    from: '/guides/load-data/load-db/vector',
+    to: '/integrations/data-ingestion/vector'
+  },
+  {
+    from: '/guides/load-data/load-db/flink-cdc',
+    to: '/tutorials/migrate/migrating-from-mysql-with-flink-cdc'
+  },
+  {
+    from: '/guides/load-data/load-db/addax',
+    to: '/tutorials/migrate/migrating-from-mysql-with-addax'
+  },
+  {
+    from: '/guides/load-data/load-db/datax',
+    to: '/tutorials/migrate/migrating-from-mysql-with-datax'
+  },
+  {
+    from: '/guides/load-data/load-db/tapdata',
+    to: '/integrations'
+  },
+  {
+    from: '/guides/load-data/stage',
+    to: '/guides/load-data/stages'
+  },
+  {
+    from: '/guides/load-data/stage/what-is-stage',
+    to: '/guides/load-data/stages'
+  },
+  {
+    from: '/guides/load-data/stage/stage-files',
+    to: '/guides/load-data/stages'
+  },
+  {
+    from: '/guides/load-data/load',
+    to: '/guides/load-data/copy-into'
+  },
+  {
+    from: '/guides/load-data/load/stage',
+    to: '/guides/load-data/stages'
+  },
+  {
+    from: '/guides/load-data/load/s3',
+    to: '/guides/load-data/stages#prepare-s3-data'
+  },
+  {
+    from: '/guides/load-data/load/local',
+    to: '/guides/load-data/local-and-http#local-and-http'
+  },
+  {
+    from: '/guides/load-data/load/http',
+    to: '/guides/load-data/local-and-http#local-and-http'
+  },
+  {
+    from: '/guides/load-data/load-semistructured',
+    to: '/guides/load-data/copy-into'
+  },
+  {
+    from: '/guides/load-data/load-semistructured/load-parquet',
+    to: '/guides/load-data/copy-into'
+  },
+  {
+    from: '/guides/load-data/load-semistructured/load-csv',
+    to: '/guides/load-data/copy-into'
+  },
+  {
+    from: '/guides/load-data/load-semistructured/load-tsv',
+    to: '/guides/load-data/copy-into'
+  },
+  {
+    from: '/guides/load-data/load-semistructured/load-ndjson',
+    to: '/guides/load-data/copy-into'
+  },
+  {
+    from: '/guides/load-data/load-semistructured/load-orc',
+    to: '/guides/load-data/copy-into'
+  },
+  {
+    from: '/guides/load-data/load-semistructured/load-avro',
+    to: '/guides/load-data/copy-into'
+  },
+  {
+    from: '/guides/load-data/transform/querying-stage',
+    to: '/guides/load-data/stages'
+  },
+  {
+    from: '/guides/load-data/transform/querying-parquet',
+    to: '/guides/load-data/stages'
+  },
+  {
+    from: '/guides/load-data/transform/querying-csv',
+    to: '/guides/load-data/stages'
+  },
+  {
+    from: '/guides/load-data/transform/querying-tsv',
+    to: '/guides/load-data/stages'
+  },
+  {
+    from: '/guides/load-data/transform/querying-ndjson',
+    to: '/guides/load-data/stages'
+  },
+  {
+    from: '/guides/load-data/transform/querying-avro',
+    to: '/guides/load-data/stages'
+  },
+  {
+    from: '/guides/load-data/transform/querying-orc',
+    to: '/guides/load-data/stages'
+  },
+  {
+    from: '/guides/load-data/transform/data-load-transform',
+    to: '/guides/load-data/copy-into#transform-on-load'
+  },
+  {
+    from: '/guides/load-data/transform/schema-evolution',
+    to: '/guides/load-data/schema-evolution'
+  },
+  {
+    from: '/guides/unload-data',
+    to: '/guides/load-data/unload-data'
+  },
+  {
+    from: '/guides/unload-data/unload-parquet',
+    to: '/guides/load-data/unload-data'
+  },
+  {
+    from: '/guides/unload-data/unload-csv',
+    to: '/guides/load-data/unload-data'
+  },
+  {
+    from: '/guides/unload-data/unload-tsv',
+    to: '/guides/load-data/unload-data'
+  },
+  {
+    from: '/guides/unload-data/unload-ndjson',
+    to: '/guides/load-data/unload-data'
+  },
+  {
+    from: '/guides/unload-data/download-files',
+    to: '/guides/load-data/unload-data'
+  },
+  {
+    from: '/guides/load-data/continuous-data-pipelines',
+    to: '/guides/pipelines'
+  },
+  {
+    from: '/guides/load-data/continuous-data-pipelines/stream',
+    to: '/guides/pipelines/streams'
+  },
+  {
+    from: '/guides/load-data/continuous-data-pipelines/task',
+    to: '/guides/pipelines/tasks'
+  },
+  {
+    from: '/guides/load-data/continuous-data-pipelines/dynamic-table',
+    to: '/guides/pipelines/dynamic-tables'
+  },
+  {
+    from: '/guides/query/lakehouse-etl',
+    to: '/guides/pipelines/tasks'
+  },
+  {
+    from: '/guides/data-management/data-lifecycle',
+    to: '/guides/data-management/time-travel'
+  },
+  {
+    from: '/guides/data-management/data-recovery',
+    to: '/guides/data-management/time-travel'
+  },
+  {
+    from: '/guides/data-management/data-recycle',
+    to: '/guides/data-management/vacuum'
+  },
+  {
+    from: '/guides/security/recovery-from-operational-errors',
+    to: '/guides/data-management/time-travel'
+  },
+  {
+    from: '/guides/data-management/data-sharing/providers',
+    to: '/guides/data-management/data-sharing'
+  },
+  {
+    from: '/guides/data-management/data-sharing/consumers',
+    to: '/guides/data-management/data-sharing'
+  },
+  {
+    from: '/guides/data-management/data-sharing/manage-shares',
+    to: '/guides/data-management/data-sharing#manage-shares'
+  },
+  {
+    from: '/guides/data-management/data-sharing/troubleshooting',
+    to: '/guides/data-management/data-sharing'
+  },
+  {
+    from: '/guides/performance',
+    to: '/guides/query/acceleration'
+  },
+  {
+    from: '/guides/performance/cluster-key',
+    to: '/guides/query/acceleration/cluster-key'
+  },
+  {
+    from: '/guides/performance/partition-by',
+    to: '/guides/query/acceleration/partition-by'
+  },
+  {
+    from: '/guides/performance/virtual-column',
+    to: '/guides/query/acceleration/virtual-column'
+  },
+  {
+    from: '/guides/performance/fulltext-index',
+    to: '/guides/query/acceleration/fulltext-index'
+  },
+  {
+    from: '/guides/performance/ngram-index',
+    to: '/guides/query/acceleration/ngram-index'
+  },
+  {
+    from: '/guides/performance/query-result-cache',
+    to: '/guides/query/acceleration/query-result-cache'
+  },
+  {
+    from: '/guides/diagnose',
+    to: '/guides/security/audit-trail'
+  },
+  {
+    from: '/guides/how-databend-works',
+    to: '/developer/architecture'
+  },
+  {
+    from: '/guides/how-databend-works/how-databend-fuse-engine-works',
+    to: '/developer/architecture/how-databend-fuse-engine-works'
+  },
+  {
+    from: '/guides/how-databend-works/how-databend-optimizer-works',
+    to: '/developer/architecture/how-databend-optimizer-works'
+  },
+  {
+    from: '/guides/how-databend-works/how-databend-json-variant-works',
+    to: '/developer/architecture/how-databend-json-variant-works'
+  },
+  {
+    from: '/guides/how-databend-works/how-databend-share-data-works',
+    to: '/developer/architecture/how-databend-share-data-works'
+  },
+  {
+    from: '/guides/security/data-protection',
+    to: '/guides/security'
+  },
+  {
+    from: '/guides/data-management/data-protection',
+    to: '/guides/security'
+  },
+  {
+    from: '/guides/security/data-protection/masking-policy',
+    to: '/guides/security/masking-policy'
+  },
+  {
+    from: '/guides/security/data-protection/row-access-policy',
+    to: '/guides/security/row-access-policy'
+  },
+  {
+    from: '/guides/security/fail-safe',
+    to: '/sql/sql-functions/table-functions/fuse-amend'
+  },
   // Aggregating indexes replaced by materialized views
   {
     from: '/sql/sql-commands/ddl/aggregating-index/create-aggregating-index',
@@ -28,15 +485,7 @@ const siteRedirects = [
   // Security data protection guide reorg
   {
     from: '/guides/security/data-protection-overview',
-    to: '/guides/security/data-protection'
-  },
-  {
-    from: '/guides/security/masking-policy',
-    to: '/guides/security/data-protection/masking-policy'
-  },
-  {
-    from: '/guides/security/row-access-policy',
-    to: '/guides/security/data-protection/row-access-policy'
+    to: '/guides/security'
   },
   // UDF doc consolidation (Embedded -> Scalar Function)
   {
@@ -71,7 +520,7 @@ const siteRedirects = [
   // Lance unload removed (databend#20463)
   {
     from: '/guides/unload-data/unload-lance',
-    to: '/guides/unload-data'
+    to: '/guides/load-data/unload-data'
   },
   {
     from: '/sql/sql-reference/sql-variables',
@@ -105,19 +554,19 @@ const siteRedirects = [
   },
   {
     from: '/sql/sql-functions/ai-functions/ai-text-completion',
-    to: '/guides/ai-functions/'
+    to: '/guides/ai-agents'
   },
   {
     from: '/sql/sql-functions/ai-functions/ai-embedding-vector',
-    to: '/guides/ai-functions/'
+    to: '/guides/ai-agents'
   },
   {
     from: '/sql/sql-functions/ai-functions/ai-to-sql',
-    to: '/guides/ai-functions/'
+    to: '/guides/ai-agents'
   },
   {
     from: '/sql/sql-functions/ai-functions/',
-    to: '/guides/ai-functions/'
+    to: '/guides/ai-agents'
   },
   {
     from: '/guides/migrate/',
@@ -1284,11 +1733,11 @@ const siteRedirects = [
   },
   {
     from: '/guides/query/query-profile',
-    to: '/guides/performance/'
+    to: '/guides/query/acceleration'
   },
   {
     from: '/guides/query/query-hash',
-    to: '/guides/performance/'
+    to: '/guides/query/acceleration'
   },
   // Dictionary page removed - redirect to unified query index
   {
@@ -1315,11 +1764,11 @@ const siteRedirects = [
   },
   {
     from: '/guides/sql-clients/bendsql',
-    to: '/guides/connect/sql-clients/bendsql'
+    to: '/guides/connect/bendsql'
   },
   {
     from: '/guides/sql-clients/jdbc',
-    to: '/guides/connect/sql-clients/jdbc'
+    to: '/guides/connect'
   },
   {
     from: '/guides/sql-clients/developers',
@@ -1327,59 +1776,59 @@ const siteRedirects = [
   },
   {
     from: '/guides/sql-clients/developers/golang',
-    to: '/guides/connect/drivers/golang'
+    to: '/developer/drivers/golang'
   },
   {
     from: '/guides/sql-clients/developers/python',
-    to: '/guides/connect/drivers/python'
+    to: '/developer/drivers/python'
   },
   {
     from: '/guides/sql-clients/developers/nodejs',
-    to: '/guides/connect/drivers/nodejs'
+    to: '/developer/drivers/nodejs'
   },
   {
     from: '/guides/sql-clients/developers/jdbc',
-    to: '/guides/connect/drivers/java'
+    to: '/developer/drivers/jdbc'
   },
   {
     from: '/guides/sql-clients/developers/rust',
-    to: '/guides/connect/drivers/rust'
+    to: '/developer/drivers/rust'
   },
   {
     from: '/guides/visualize',
-    to: '/guides/connect/visualization'
+    to: '/integrations'
   },
   {
     from: '/guides/visualize/grafana',
-    to: '/guides/connect/visualization/grafana'
+    to: '/integrations/bi-and-notebooks/grafana'
   },
   {
     from: '/guides/visualize/tableau',
-    to: '/guides/connect/visualization/tableau'
+    to: '/integrations/bi-and-notebooks/tableau'
   },
   {
     from: '/guides/visualize/superset',
-    to: '/guides/connect/visualization/superset'
+    to: '/integrations/bi-and-notebooks/superset'
   },
   {
     from: '/guides/visualize/metabase',
-    to: '/guides/connect/visualization/metabase'
+    to: '/integrations/bi-and-notebooks/metabase'
   },
   {
     from: '/guides/visualize/jupyter',
-    to: '/guides/connect/visualization/jupyter'
+    to: '/integrations/bi-and-notebooks/jupyter'
   },
   {
     from: '/guides/visualize/deepnote',
-    to: '/guides/connect/visualization/deepnote'
+    to: '/integrations'
   },
   {
     from: '/guides/visualize/mindsdb',
-    to: '/guides/connect/visualization/mindsdb'
+    to: '/integrations'
   },
   {
     from: '/guides/visualize/redash',
-    to: '/guides/connect/visualization/redash'
+    to: '/integrations'
   },
   // Cloud and Self-Hosted reorganization
   {
@@ -1489,7 +1938,7 @@ const siteRedirects = [
   },
   {
     from: '/guides/cloud/manage/ai-features',
-    to: '/guides/cloud/administration/ai-features'
+    to: '/guides/cloud/cloud-agent'
   },
   {
     from: '/guides/cloud/advanced',

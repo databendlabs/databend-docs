@@ -1,5 +1,6 @@
 ---
 title: 快速开始
+sidebar_label: 快速开始
 ---
 
 import LanguageFileParse from '@site/src/components/LanguageDocs/file-parse'

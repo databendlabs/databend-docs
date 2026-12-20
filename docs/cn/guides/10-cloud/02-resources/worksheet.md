@@ -1,5 +1,6 @@
 ---
-title: 工作区（Worksheet）
+title: SQL 工作区（Worksheet）
+sidebar_label: SQL 工作区
 ---
 
 import DbSVG from '@site/static/img/icon/database.svg'
@@ -73,7 +74,7 @@ Databend Cloud 中的工作区（Worksheet）用于组织、运行和保存 SQL 
 
 :::tip[大结果集下载]
 
-通过工作区页面下载大结果集时，可能出现超时或下载失败。建议先将结果导出到 Stage 或外部存储，再直接下载结果文件。具体操作请参阅[下载导出的文件](/guides/unload-data/download-files)。
+通过工作区页面下载大结果集时，可能出现超时或下载失败。建议先将结果导出到 Stage 或外部存储，再直接下载结果文件。具体操作请参阅[下载导出的文件](/guides/load-data/unload-data)。
 
 :::
 

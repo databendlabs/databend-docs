@@ -109,7 +109,7 @@ PARTITION BY (BUCKET(32, customer_id))
 WRITE_DISTRIBUTION_MODE = 'hash';
 ```
 
-The hash write mode requires `PARTITION BY`; its default value is `'none'`. See [Hash-Distributed Writes](/guides/performance/partition-by#hash-distributed-writes) for supported write operations and layout guidance.
+The hash write mode requires `PARTITION BY`; its default value is `'none'`. See [Hash-Distributed Writes](/guides/query/acceleration/partition-by#hash-distributed-writes) for supported write operations and layout guidance.
 
 :::note
 

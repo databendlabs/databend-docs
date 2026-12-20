@@ -8,11 +8,11 @@ toc_max_heading_level: 4
 
 通过 AWS IAM 角色，Databend Cloud 无需在 Databend 中保存 AWS 访问密钥，即可访问 Amazon S3。您在自己的 AWS 账户中创建角色，并控制该角色可以访问的存储桶、路径和操作。
 
-本指南负责[从存储桶导入数据](/guides/load-data/load/s3)流程中的 **AWS 授权**。完成下方三个 AWS 配置任务后，返回导入教程，统一创建 Connection 和 Stage、验证访问并导入数据。
+本指南负责[从存储桶导入数据](/guides/load-data/stages#prepare-s3-data)流程中的 **AWS 授权**。完成下方三个 AWS 配置任务后，返回导入教程，统一创建 Connection 和 Stage、验证访问并导入数据。
 
 **任务路径：**[获取 Databend 主体](#步骤-1获取-databend-cloud-主体信息) → [创建只读策略](#s3-permissions) → [创建受信任角色](#步骤-3创建-iam-角色和信任策略) → [连接并验证](#步骤-4创建-connection-和-stage)。
 
-如需使用访问密钥认证，请参阅[配置访问密钥](/guides/load-data/load/s3#access-keys)。
+如需使用访问密钥认证，请参阅[配置访问密钥](/guides/load-data/stages#access-keys)。
 
 ## 工作原理
 
@@ -61,7 +61,7 @@ Databend Cloud 通过 AWS STS 获取角色的临时凭证。Databend 访问 S3 �
 
 准备一个 Databend Cloud 组织，以及创建 IAM 策略和角色的 AWS 权限。如无此权限，请让 AWS 管理员执行 AWS 侧的配置任务。
 
-本指南与导入教程使用相同的示例位置：`us-east-2` 区域的 `s3://databend-toronto/load/`。请将存储桶、前缀和区域替换为您的实际配置。如果尚未准备存储桶和示例文件，请先完成[准备 S3 数据](/guides/load-data/load/s3#prepare-s3-data)。
+本指南与导入教程使用相同的示例位置：`us-east-2` 区域的 `s3://databend-toronto/load/`。请将存储桶、前缀和区域替换为您的实际配置。如果尚未准备存储桶和示例文件，请先完成[准备 S3 数据](/guides/load-data/stages#prepare-s3-data)。
 
 :::note
 本指南介绍通过 Connection 和 Stage 进行 SQL 访问。[Amazon SQS (S3) 数据源](/guides/cloud/data-integration/datasource/sqs-s3)使用独立的配置流程。请先核对 SQL 连接的要求，不要直接复用该数据源的平台角色 ARN 或外部 ID。
@@ -222,7 +222,7 @@ Databend Cloud 主体 ARN 与您的 IAM 角色 ARN 是两个不同的值。信�
 
 ## 在 Databend 中使用角色 {/* #步骤-4创建-connection-和-stage */}
 
-AWS 侧配置已完成。接下来请在导入教程中[创建 Connection 和 Stage](/guides/load-data/load/s3#connect-to-s3)，并选择其中的 **IAM 角色**选项卡。
+AWS 侧配置已完成。接下来请在导入教程中[创建 Connection 和 Stage](/guides/load-data/stages#connect-to-s3)，并选择其中的 **IAM 角色**选项卡。
 
 使用本指南中准备的值：
 
@@ -239,9 +239,9 @@ AWS 侧配置已完成。接下来请在导入教程中[创建 Connection 和 St
 <span id="读取测试文件" />
 <span id="导入测试文件" />
 
-导入前，请先[验证 S3 访问](/guides/load-data/load/s3#verify-s3-access)。`LIST` 应显示 `books.parquet`，读取文件应返回两条示例记录。仅列举成功不能证明具备对象读取或 KMS 解密权限。
+导入前，请先[验证 S3 访问](/guides/load-data/stages#verify-s3-access)。`LIST` 应显示 `books.parquet`，读取文件应返回两条示例记录。仅列举成功不能证明具备对象读取或 KMS 解密权限。
 
-然后继续[导入示例数据](/guides/load-data/load/s3#load-sample-data)。目标表应包含两行数据。请保持 `PURGE = FALSE`，以保留源对象。
+然后继续[导入示例数据](/guides/load-data/stages#load-sample-data)。目标表应包含两行数据。请保持 `PURGE = FALSE`，以保留源对象。
 
 导入教程提供两种认证方式共用的 SQL。无需为每篇指南分别创建 Connection、Stage 或表。
 
@@ -285,4 +285,4 @@ AWS 侧配置已完成。接下来请在导入教程中[创建 Connection 和 St
 - Stage 通常会在创建时复制 Connection 参数。替换 Connection 不会更新这些已保存的参数。如需修改已有 Stage 的角色 ARN 或外部 ID，请使用新的 Connection 参数重新创建 Stage。详情请参阅 [CREATE CONNECTION](/sql/sql-commands/ddl/connection/create-connection)。
 - 如需撤销 AWS 访问权限，请移除相应的权限或信任关系。不要认为删除 Connection 就会撤销已有 Stage 的访问权限。代入角色使用临时凭证，因此仅修改信任策略不会使 STS 已签发的凭证失效。详情请参阅[撤销 IAM 角色临时安全凭证](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html)。
 
-Databend 测试对象请按导入教程的[清理资源](/guides/load-data/load/s3#cleanup)部分移除。这些 SQL 命令不会删除 S3 对象或 AWS IAM 资源。不再需要测试专用的 AWS 角色和策略时，请单独清理。
+Databend 测试对象请按导入教程的[清理资源](/guides/load-data/stages#cleanup)部分移除。这些 SQL 命令不会删除 S3 对象或 AWS IAM 资源。不再需要测试专用的 AWS 角色和策略时，请单独清理。

@@ -59,4 +59,4 @@ Migrating from Snowflake to Databend involves a three-step process:
 ## Related Topics
 
 - [Loading Data](/guides/load-data)
-- [Unloading Data](/guides/unload-data)
+- [Unloading Data](/guides/load-data/unload-data)

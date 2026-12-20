@@ -47,7 +47,7 @@ ALTER SHARE [ IF EXISTS ] <share_name> SET
 `SET ACCOUNTS` 替换完整列表。语句中未列出的账号失去访问权限。
 :::
 
-所需权限参见[访问控制](/guides/data-management/data-sharing#access-control)。操作步骤参见[管理 Share](/guides/data-management/data-sharing/manage-shares)。
+所需权限参见[访问控制](/guides/data-management/data-sharing#access-control)。操作步骤参见[管理 Share](/guides/data-management/data-sharing#manage-shares)。
 
 ## 示例
 

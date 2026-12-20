@@ -20,7 +20,7 @@ title: 流（Stream）
 
 ## 相关主题
 
-- [通过流跟踪和转换数据](/guides/load-data/continuous-data-pipelines/stream)
+- [通过流跟踪和转换数据](/guides/pipelines/streams)
 
 :::note
 Databend 中的流用于跟踪和捕获表变更，实现持续数据管道和实时数据处理。

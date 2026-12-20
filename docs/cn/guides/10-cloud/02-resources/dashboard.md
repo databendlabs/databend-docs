@@ -1,5 +1,6 @@
 ---
-title: 仪表盘
+title: 仪表盘（Dashboard）
+sidebar_label: 仪表盘
 ---
 
 import StepsWrap from '@site/src/components/StepsWrap';

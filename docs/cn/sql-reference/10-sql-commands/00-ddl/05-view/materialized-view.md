@@ -29,7 +29,7 @@ import EEFeature from '@site/src/components/EEFeature';
 
 <FunctionDescription description="Introduced or updated: v1.2.962-nightly"/>
 
-物化视图不能使用具有[行访问策略](/guides/security/data-protection/row-access-policy)或[脱敏策略](/guides/security/data-protection/masking-policy)的源表。即使视图未引用脱敏列，脱敏策略也会阻止创建。物化视图存储的数据不会按每个读取者应用源表策略。
+物化视图不能使用具有[行访问策略](/guides/security/row-access-policy)或[脱敏策略](/guides/security/masking-policy)的源表。即使视图未引用脱敏列，脱敏策略也会阻止创建。物化视图存储的数据不会按每个读取者应用源表策略。
 
 如需向源表附加任一策略，必须先删除所有依赖该表的物化视图。失效的物化视图同样会阻止附加策略。不要为启用物化视图而移除必需的安全策略。
 

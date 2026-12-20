@@ -1,5 +1,6 @@
 ---
-title: 访问控制
+title: 访问控制（RBAC）
+sidebar_label: 访问控制
 ---
 
 Databend 结合了 [基于角色的访问控制 (RBAC)](https://en.wikipedia.org/wiki/Role-based_access_control) 和 [自主访问控制 (DAC)](https://en.wikipedia.org/wiki/Discretionary_access_control) 两种模型。用户访问数据对象时，必须拥有相应的权限或角色，或者是该对象的所有者。这里的"数据对象"包括数据库、表、视图、Stage、UDF 等。

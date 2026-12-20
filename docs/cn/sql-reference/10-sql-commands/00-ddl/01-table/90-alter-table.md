@@ -98,7 +98,7 @@ DROP [ COLUMN ] <column_name>
 
 设置为 `false`、再次执行不带 `OPTIONS` 的 `SET MASKING POLICY`，或取消策略绑定，都会清除此选项。通常的表权限和策略权限要求仍然适用。
 
-有关示例、别名和子查询的适用范围，以及混合版本部署的限制，请参阅[在 SELECT WHERE 中按原始值过滤](/guides/security/data-protection/masking-policy#filter-on-original-values-in-select-where)。
+有关示例、别名和子查询的适用范围，以及混合版本部署的限制，请参阅[在 SELECT WHERE 中按原始值过滤](/guides/security/masking-policy#filter-on-original-values-in-select-where)。
 
 ### 示例
 
@@ -230,7 +230,7 @@ PARTITION BY ( <expr> [ , <expr> ... ] )
 
 - 每个分区表达式必须是确定性的，并且只能引用一个源列。
 - 只修改表定义。已有数据不会重新分布，之后写入的数据才会分区。
-- 请对空表执行。对已有数据的表执行后，在重写整张表之前，对已有行执行 `UPDATE`、`DELETE` 和 `MERGE INTO` 都会失败。参见[为已有表添加分区键](/guides/performance/partition-by#add-partition-key-to-existing-table)。
+- 请对空表执行。对已有数据的表执行后，在重写整张表之前，对已有行执行 `UPDATE`、`DELETE` 和 `MERGE INTO` 都会失败。参见[为已有表添加分区键](/guides/query/acceleration/partition-by#add-partition-key-to-existing-table)。
 - 重复执行相同的定义不会产生变化；换成不同的定义会失败，需要先执行 `DROP PARTITION KEY`。
 - 分区键引用的列不能删除，也不能修改数据类型。重命名被引用的列时，分区表达式会同步更新。
 - 当 Catalog、Database 或 Table 不存在时，`IF EXISTS` 会忽略错误。
@@ -254,7 +254,7 @@ INSERT INTO events VALUES
     (1, '2026-07-08 10:00:00', PARSE_JSON('{"type":"login"}'));
 ```
 
-有关分区键选择、哈希分区和查询裁剪示例，请参见 [Fuse 表分区](/guides/performance/partition-by)。
+有关分区键选择、哈希分区和查询裁剪示例，请参见 [Fuse 表分区](/guides/query/acceleration/partition-by)。
 
 ## 删除分区键
 

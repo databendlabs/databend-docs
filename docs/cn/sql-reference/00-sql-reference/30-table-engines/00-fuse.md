@@ -52,14 +52,14 @@ CREATE TABLE <table_name> (
 #### `PARTITION BY`
 
 - **描述：**
-  使用一个或多个确定性表达式对数据进行物理隔离，并支持分区级裁剪。每个表达式只能引用一个源列。有关分区策略和示例，请参见 [Fuse 表分区](/guides/performance/partition-by)。
+  使用一个或多个确定性表达式对数据进行物理隔离，并支持分区级裁剪。每个表达式只能引用一个源列。有关分区策略和示例，请参见 [Fuse 表分区](/guides/query/acceleration/partition-by)。
 
 ---
 
 #### `CLUSTER BY`
 
 - **描述：**
-  指定由多个表达式组成的数据的排序方法。有关更多信息，请参见 [Cluster Key](/guides/performance/cluster-key)。
+  指定由多个表达式组成的数据的排序方法。有关更多信息，请参见 [Cluster Key](/guides/query/acceleration/cluster-key)。
 
 ---
 
@@ -143,7 +143,7 @@ CREATE TABLE <table_name> (
 - **描述：**
   控制分区表在写入前是否按计算后的分区键归并数据。默认值 `none` 保留原有 Writer 分布。`hash` 模式要求定义 `PARTITION BY`，并有助于减少小 Block 碎片。
 
-  哈希布局不保证集群内每个分区只有一个 Writer。支持的写入操作请参阅[哈希分布式写入](/guides/performance/partition-by#hash-distributed-writes)。
+  哈希布局不保证集群内每个分区只有一个 Writer。支持的写入操作请参阅[哈希分布式写入](/guides/query/acceleration/partition-by#hash-distributed-writes)。
 
   **示例：**
   ```sql
@@ -155,7 +155,7 @@ CREATE TABLE <table_name> (
   WRITE_DISTRIBUTION_MODE = 'hash';
   ```
 
-  使用建议参见 [Fuse 表分区](/guides/performance/partition-by#hash-distributed-writes)。
+  使用建议参见 [Fuse 表分区](/guides/query/acceleration/partition-by#hash-distributed-writes)。
 
 ---
 
@@ -196,7 +196,7 @@ CREATE TABLE <table_name> (
 - **语法：**
   `change_tracking = True / False`
 - **描述：**
-  将此选项设置为 `True` 可启用表的变更跟踪。在受支持的可写原生 FUSE 源表上创建 stream 或物化视图时，会自动启用此选项。变更跟踪会记录额外的隐藏元数据，并给数据修改操作增加维护开销。更多信息，请参见[通过 Stream 跟踪和转换数据](/guides/load-data/continuous-data-pipelines/stream)。
+  将此选项设置为 `True` 可启用表的变更跟踪。在受支持的可写原生 FUSE 源表上创建 stream 或物化视图时，会自动启用此选项。变更跟踪会记录额外的隐藏元数据，并给数据修改操作增加维护开销。更多信息，请参见[通过 Stream 跟踪和转换数据](/guides/pipelines/streams)。
 
   删除 stream 或物化视图不会关闭此选项。如果任何 stream、物化视图或 `CHANGES` 查询仍需要 tracking，请保持该选项开启。确认没有消费者需要 tracking 后，可手动关闭：
 
@@ -204,7 +204,7 @@ CREATE TABLE <table_name> (
   ALTER TABLE t SET OPTIONS(change_tracking = false);
   ```
 
-  对于基于共享表的 stream，必须由 provider 开启 tracking，consumer 不会修改 provider 的表选项。请参见[共享表上的 Stream](/guides/data-management/data-sharing/consumers#streams-on-shared-tables)。
+  对于基于共享表的 stream，必须由 provider 开启 tracking，consumer 不会修改 provider 的表选项。请参见[共享表上的 Stream](/guides/data-management/data-sharing#streams-on-shared-tables)。
 
 ---
 
@@ -295,7 +295,7 @@ CREATE TABLE <table_name> (
 - **语法：**
   `enable_schema_evolution = True / False`
 - **描述：**
-  控制表在 `COPY INTO` 操作中是否可以自动演进结构。启用后（设置为 `True`），当加载的 Parquet 文件结构包含目标表中不存在的列时，Databend 会自动将这些缺失的列添加到表中。已有行的缺失值将用 `NULL` 填充。更多信息请参阅 [Schema Evolution](/guides/load-data/transform/schema-evolution)。
+  控制表在 `COPY INTO` 操作中是否可以自动演进结构。启用后（设置为 `True`），当加载的 Parquet 文件结构包含目标表中不存在的列时，Databend 会自动将这些缺失的列添加到表中。已有行的缺失值将用 `NULL` 填充。更多信息请参阅 [Schema Evolution](/guides/load-data/schema-evolution#schema-evolution)。
 
   **示例：**
 

@@ -1,15 +1,13 @@
 ---
 title: 概述
+sidebar_label: 概述
 slug: /
+hide_table_of_contents: true
 ---
 
 import DocsOverview from '@site/src/components/DocsOverview'
 import Speaker from '@site/src/components/Speaker'
 
-欢迎来到 Databend（发音为 /ˈdeɪtəˌbɛnd/）<Speaker /> 文档。
-
-[**Databend**](https://github.com/databendlabs/databend) 是一款 100% Rust 打造、专为对象存储设计的新一代云原生数据仓库，为多模态数据提供统一的存储与计算。只需标准 SQL，即可在一个平台上轻松实现 BI 分析(Analytics)、AI 向量检索(Vector Database)、全文检索(Search)以及地理空间分析(Geospatial Analytics)；内置强大的 Stream + Task 能力，自动实现数据实时摄取、清洗与治理，彻底告别复杂 ETL 流程，让数据架构极致简洁，助您快速构建现代化数据平台。
-
-{/*raws: https://raw.githubusercontent.com/databendlabs/databend-docs/refs/heads/main/src/components/DocsOverview/index.tsx*/}
+[**Databend**](https://github.com/databendlabs/databend)（/ˈdeɪtəˌbɛnd/）<Speaker /> 是基于 Rust 构建、面向对象存储的开源云原生数仓。一套引擎融合**数据管道**（`Stream` + `Task` 增量 ETL）与**分析与检索**（SQL、全文、向量），原生提供**零拷贝克隆**、**动态数据脱敏**与 **SQL 审计日志**，让 BI 与 AI 智能体都能安全高效地驱动业务数据。
 
 <DocsOverview />

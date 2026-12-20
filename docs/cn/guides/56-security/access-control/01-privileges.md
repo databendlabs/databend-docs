@@ -1,5 +1,6 @@
 ---
-title: 权限
+title: 权限管理
+sidebar_label: 权限
 ---
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
@@ -215,7 +216,7 @@ Databend 提供多种权限，实现对数据库对象的细粒度控制，可�
 
 管理 Network Rule 和 integration 需要全局 `SUPER`。创建 UDF 需要全局 `SUPER`，修改 UDF 需要全局 `ALTER`。Integration `USAGE` 是这些权限之外的额外要求。调用已有 UDF 不需要 integration `USAGE`。
 
-Operator 限制与策略行为见[外部访问集成](/guides/security/external-access-integration)。
+Operator 限制与策略行为见[UDF 出站网络控制](/guides/security/external-access-integration)。
 
 ### UDF 权限
 

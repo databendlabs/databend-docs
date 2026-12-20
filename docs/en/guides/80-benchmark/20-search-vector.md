@@ -76,7 +76,7 @@ Above 12 concurrent clients, QPS stays at approximately 120–125 and latency in
 
 ### Load and Query
 
-Download the files with the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli), and upload them to a stage with [BendSQL](/guides/connect/sql-clients/bendsql):
+Download the files with the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli), and upload them to a stage with [BendSQL](/guides/connect/bendsql):
 
 ```bash
 # 1. Download files 0000–0100 (approximately 22 GB)

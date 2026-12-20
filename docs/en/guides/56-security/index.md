@@ -1,16 +1,15 @@
 ---
-title: Security & Reliability
+title: Security
 ---
 
-Databend offers **enterprise-grade security and reliability features** that safeguard your data throughout its lifecycle. From controlling who can access your data to protecting against network threats and recovering from operational errors, Databend's **multi-layered security approach** helps you maintain data integrity, compliance, and business continuity.
+Enforce least-privilege access, dynamic PII masking, row-level visibility, IP allowlists, password complexity, UDF outbound egress boundaries, and SQL audit trails across human users and AI agents.
 
-| Security Feature | Purpose | When to Use |
-|-----------------|---------|------------|
-| [**Access Control**](/guides/security/access-control) | Manage user permissions | When you need to control data access with role-based security and object ownership |
-| [**Audit Trail**](audit-trail.md) | Track database activities | When you need comprehensive audit trails for security monitoring, compliance, and performance analysis |
-| [**Network Policy**](/guides/security/network-policy) | Restrict network access | When you want to limit connections to specific IP ranges even with valid credentials |
-| [**External Access Integrations**](external-access-integration.md) | Restrict remote UDF destinations | When you need SQL-managed host/port rules for Arrow Flight UDF servers |
-| [**Password Policy**](/guides/security/password-policy) | Set password requirements | When you need to enforce password complexity, rotation, and account lockout rules |
-| [**Data Protection Policies**](/guides/security/data-protection) | Protect sensitive data at row and column level | When you need row-level filtering, column-level masking, or both |
-| [**Fail-Safe**](/guides/security/fail-safe) | Prevent data loss | When you need to recover accidentally deleted data from S3-compatible storage |
-| [**Recovery from Errors**](/guides/security/recovery-from-operational-errors) | Fix operational mistakes | When you need to recover from dropped databases/tables or incorrect data modifications |
+| Guide | Purpose |
+|-------|---------|
+| [**Access Control (RBAC)**](./access-control/index.md) | Manage privileges, role hierarchies, secondary roles, and object ownership |
+| [**Masking Policy**](./02-masking-policy.md) | Redact sensitive columns dynamically at query time (inherited automatically across table clones) |
+| [**Row Access Policy**](./03-row-access-policy.md) | Filter visible rows per role or tenant across SQL and vector/RAG queries |
+| [**Network Policy**](./04-network-policy.md) | Restrict client connections by IPv4 CIDR allowlists and blocklists |
+| [**Password Policy**](./05-password-policy.md) | Enforce password length, character complexity, rotation, and failed-login lockout |
+| [**External Access Integrations**](./06-external-access-integration.md) | Govern outbound host/port egress for sandboxed Python UDFs and remote Arrow Flight UDFs |
+| [**Audit Trail**](./07-audit-trail.md) | Inspect executed queries, column access (`access_history`), login events, and operator profiles (`profile_history`) |

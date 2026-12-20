@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 COPY INTO 允许你从以下任一位置的文件中加载数据：
 
-- 用户 / 内部 / 外部 Stage：关于 Databend 中的 Stage，请参阅 [什么是 Stage？](/guides/load-data/stage/what-is-stage)。
+- 用户 / 内部 / 外部 Stage：关于 Databend 中的 Stage，请参阅 [什么是 Stage？](/guides/load-data/stages)。
 - 在存储服务中创建的 Bucket 或容器。
 - 可通过 URL（以 "https://..." 开头）访问文件的远程服务器。
 - [IPFS](https://ipfs.tech) 和 Hugging Face 仓库。
@@ -195,7 +195,7 @@ copyOptions ::=
 
 - **FILES**：指定一个或多个待加载文件名（以逗号分隔）。
 
-- **PATTERN**：基于 [PCRE2](https://www.pcre.org/current/doc/html/) 的正则表达式模式字符串，用于匹配文件名。从 Stage 加载时，该模式匹配的是 `@<stage_name>[/<path>]` 之后的文件路径部分。参见 [使用 PATTERN 过滤 Stage 文件](/guides/load-data/stage/what-is-stage#filtering-staged-files-with-pattern) 和 [示例 4：使用模式过滤文件](#example-4-filtering-files-with-pattern)。
+- **PATTERN**：基于 [PCRE2](https://www.pcre.org/current/doc/html/) 的正则表达式模式字符串，用于匹配文件名。从 Stage 加载时，该模式匹配的是 `@<stage_name>[/<path>]` 之后的文件路径部分。参见 [使用 PATTERN 过滤 Stage 文件](/guides/load-data/stages#filtering-staged-files-with-pattern) 和 [示例 4：使用模式过滤文件](#example-4-filtering-files-with-pattern)。
 
 ## 格式类型选项
 
@@ -804,4 +804,4 @@ COPY INTO events
 
 Databend 会采样 staged NDJSON 文件，将推断出的 `city`、`score` 等字段追加为可空列，然后加载数据。
 
-更多详细信息，请参阅 [Schema Evolution](/guides/load-data/transform/schema-evolution)。
+更多详细信息，请参阅 [Schema Evolution](/guides/load-data/schema-evolution#schema-evolution)。

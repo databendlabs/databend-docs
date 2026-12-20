@@ -9,7 +9,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 Creates an internal or external stage.
 
-For an end-to-end S3 workflow, start with [Loading from Bucket](/guides/load-data/load/s3). That tutorial covers authentication, Connection and Stage creation, access verification, and loading. Use this page to check Stage syntax and options.
+For an end-to-end S3 workflow, start with [Loading from Bucket](/guides/load-data/stages#prepare-s3-data). That tutorial covers authentication, Connection and Stage creation, access verification, and loading. Use this page to check Stage syntax and options.
 
 ## Syntax
 
@@ -117,7 +117,7 @@ This example uses an IAM user's access keys. For Databend Cloud, [IAM role authe
 
 <span id="step-2-create-iam-user" />
 
-Follow [Configure Access Keys](/guides/load-data/load/s3#access-keys) to create a prefix-scoped read policy and an IAM user with an access key. That tutorial owns the AWS setup; you do not need a second policy or user for this example.
+Follow [Configure Access Keys](/guides/load-data/stages#access-keys) to create a prefix-scoped read policy and an IAM user with an access key. That tutorial owns the AWS setup; you do not need a second policy or user for this example.
 
 #### Create the Stage {/* #step-3-create-external-stage */}
 
@@ -135,7 +135,7 @@ CREATE STAGE s3_books_stage
   CONNECTION = (CONNECTION_NAME = 's3_books_conn');
 ```
 
-If these objects already exist from the loading tutorial, reuse them. Continue with [Verify S3 Access](/guides/load-data/load/s3#verify-s3-access) and [Load the Sample Data](/guides/load-data/load/s3#load-sample-data).
+If these objects already exist from the loading tutorial, reuse them. Continue with [Verify S3 Access](/guides/load-data/stages#verify-s3-access) and [Load the Sample Data](/guides/load-data/stages#load-sample-data).
 
 ### Example 4: Create External Stage on Cloudflare R2
 

@@ -7,7 +7,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 Creates a Fuse table in your own S3 or S3-compatible bucket. Databend Cloud manages storage for regular tables; use an external table only when you need your own storage location.
 
-For the complete workflow, see [External Tables](/guides/data-management/external-tables).
+For the complete workflow, see [External Tables](/guides/data-management/external-tables#s3-storage-class).
 
 ## Syntax
 

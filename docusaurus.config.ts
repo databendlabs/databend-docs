@@ -288,8 +288,8 @@ const config: Config = {
               to: `/guides`,
             },
             {
-              label: "AI",
-              to: `/guides/ai-functions`,
+              label: "AI Agents",
+              to: `/guides/ai-agents`,
             },
             {
               label: "Performance",

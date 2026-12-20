@@ -12,7 +12,7 @@ REPLACE INTO 语句可以使用以下数据源将多个新行插入到表中，�
 
 - 查询结果
 
-- Staged files: Databend 允许您使用 REPLACE INTO 语句将数据从 staged files 替换到表中。这是通过 Databend 的 [Query Staged Files](/guides/load-data/transform/querying-stage) 能力实现的，随后将查询结果合并到表中。
+- Staged files: Databend 允许您使用 REPLACE INTO 语句将数据从 staged files 替换到表中。这是通过 Databend 的 [Query Staged Files](/guides/load-data/stages) 能力实现的，随后将查询结果合并到表中。
 
 :::tip[atomic operations]
 Databend 通过原子操作确保数据完整性。插入、更新、替换和删除要么完全成功，要么完全失败。

@@ -15,7 +15,7 @@ title: 聚簇键（Cluster Key）
 
 ## 相关主题
 
-- [聚簇键](/guides/performance/cluster-key)
+- [聚簇键](/guides/query/acceleration/cluster-key)
 
 :::note
 Databend 中的聚簇键用于在物理层面组织表数据，通过将相关数据集中存储来提升查询性能。

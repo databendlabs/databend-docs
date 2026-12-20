@@ -1,5 +1,6 @@
 ---
-title: JSON 与搜索
+title: 全文与 JSON 检索
+sidebar_label: 全文与 JSON 检索
 ---
 
 > **场景：** CityDrive 会为每个提取的视频帧关联一份 JSON 元数据。这些 JSON 数据由后台工具从视频关键帧中提取，包含了场景识别、物体检测等丰富的非结构化信息。我们需要直接在 Databend 中使用类似 Elasticsearch 的语法对这些 JSON 进行检索，避免将数据复制到外部系统。

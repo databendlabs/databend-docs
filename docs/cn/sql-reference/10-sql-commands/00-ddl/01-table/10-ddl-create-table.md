@@ -109,7 +109,7 @@ PARTITION BY (BUCKET(32, customer_id))
 WRITE_DISTRIBUTION_MODE = 'hash';
 ```
 
-哈希写入模式必须与 `PARTITION BY` 一同使用，默认值为 `'none'`。支持的写入操作和布局建议请参阅[哈希分布式写入](/guides/performance/partition-by#hash-distributed-writes)。
+哈希写入模式必须与 `PARTITION BY` 一同使用，默认值为 `'none'`。支持的写入操作和布局建议请参阅[哈希分布式写入](/guides/query/acceleration/partition-by#hash-distributed-writes)。
 
 :::note
 

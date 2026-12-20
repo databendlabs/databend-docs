@@ -39,7 +39,7 @@ SELECT
 FROM <table_name> SAMPLE BLOCK (<percentage>)
 ```
 
-- SELECT 语句还允许您直接查询 Stage 文件。有关语法和示例，请参见 [使用 Databend 进行高效数据转换](/guides/load-data/transform/querying-stage)。
+- SELECT 语句还允许您直接查询 Stage 文件。有关语法和示例，请参见 [使用 Databend 进行高效数据转换](/guides/load-data/stages)。
 
 - 在此页面上的示例中，表 `numbers(N)` 用于测试，它具有一个 UInt64 类型的单列（名为 `number`），其中包含从 0 到 N-1 的整数。
 
@@ -279,7 +279,7 @@ FROM numbers(3) SELECT number;
 +--------+
 ```
 
-FROM 子句还可以指定一个位置，从而可以直接从各种来源查询数据，而无需先将其加载到表中。有关更多信息，请参见 [查询 Stage 文件](/guides/load-data/transform/querying-stage)。
+FROM 子句还可以指定一个位置，从而可以直接从各种来源查询数据，而无需先将其加载到表中。有关更多信息，请参见 [查询 Stage 文件](/guides/load-data/stages)。
 
 ### SAMPLE BLOCK
 

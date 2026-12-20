@@ -5,68 +5,53 @@ slug: /
 
 # Integrations
 
-Databend connects seamlessly with your existing data stack. Find the right tool for your workflow.
+Connect SQL clients, AI agents, language drivers, ingestion pipelines, and BI tools to **Databend Cloud** or **self-hosted Databend**.
 
-## Connect & Query
+## Connection Strings
 
-Build applications and run queries with your preferred tools.
+| Deployment | Format |
+|------------|--------|
+| **Databend Cloud** | `databend://<user>:<password>@<tenant>.gw.<region>.default.databend.com:443/<database>?warehouse=<warehouse>` |
+| **Self-Hosted** | `databend://<user>:<password>@<host>:<port>/<database>` |
 
-### SQL Clients
+## AI Agents
 
-| Tool | Description | |
-|------|-------------|:---:|
-| **BendSQL** | Native CLI for Databend. Fast, lightweight, scriptable. | [→ Guide](/guides/connect/sql-clients/bendsql) |
-| **DBeaver** | Popular database GUI with JDBC support. | [→ Guide](/guides/connect/sql-clients/jdbc) |
+| Integration | Description | |
+|-------------|-------------|:---:|
+| **Agent Skills** | Official `databend-cloud` skill for SQL, diagnostics, and warehouse ops | [→ Guide](/guides/ai-agents/agent-skills) |
+| **MCP Integration** | Connect Claude Code, Cursor, Codex, Gemini CLI, or VS Code with safe mode | [→ Guide](/guides/ai-agents/mcp-integration) |
+| **Cloud API for Agents** | REST endpoints for queries, warehouses, tasks, and data integration | [→ Guide](/guides/ai-agents/cloud-api) |
 
-### Language Drivers
+## CLI & Language Drivers
 
-| Language | Package | |
-|----------|---------|:---:|
+| Tool / Language | Description | |
+|-----------------|-------------|:---:|
+| **BendSQL** | Official CLI for Databend—fast, lightweight, and scriptable | [→ Guide](/guides/connect/bendsql) |
 | **Python** | `databend-driver`, `databend-sqlalchemy` | [→ Guide](/developer/drivers/python) |
-| **Go** | `databend-go` | [→ Guide](/developer/drivers/golang) |
-| **Java** | `databend-jdbc` | [→ Guide](/developer/drivers/jdbc) |
-| **Node.js** | `databend-driver` | [→ Guide](/developer/drivers/nodejs) |
+| **Go** | `databend-go` (`database/sql`) | [→ Guide](/developer/drivers/golang) |
+| **Java / JDBC** | `databend-jdbc` | [→ Guide](/developer/drivers/jdbc) |
+| **Node.js** | `databend-driver` (TypeScript / Promise API) | [→ Guide](/developer/drivers/nodejs) |
 | **Rust** | `databend-driver` | [→ Guide](/developer/drivers/rust) |
 
----
-
-## Visualize & Analyze
-
-Create dashboards, reports, and interactive data explorations.
-
-| Tool | Best For | |
-|------|----------|:---:|
-| **Metabase** | Self-service BI, quick dashboards | [→ Guide](/guides/connect/visualization/metabase) |
-| **Grafana** | Real-time monitoring, time-series | [→ Guide](/guides/connect/visualization/grafana) |
-| **Tableau** | Enterprise BI, complex visualizations | [→ Guide](/guides/connect/visualization/tableau) |
-| **Superset** | Open-source BI, SQL exploration | [→ Guide](/guides/connect/visualization/superset) |
-| **Redash** | SQL-first dashboards, sharing | [→ Guide](/guides/connect/visualization/redash) |
-| **Jupyter** | Data science, Python notebooks | [→ Guide](/guides/connect/visualization/jupyter) |
-| **Deepnote** | Collaborative notebooks, teams | [→ Guide](/guides/connect/visualization/deepnote) |
-
----
-
-## Load & Transform
-
-Move data into Databend from various sources.
+## Data Ingestion & CDC
 
 | Tool | Use Case | |
 |------|----------|:---:|
-| **Kafka** | Real-time streaming ingestion | [→ Guide](/guides/load-data/load-db/kafka) |
-| **Airbyte** | ELT from 300+ sources | [→ Guide](/guides/load-data/load-db/airbyte) |
-| **dbt** | SQL-based data transformation | [→ Guide](/guides/load-data/load-db/dbt) |
-| **Flink CDC** | Change data capture, streaming | [→ Guide](/guides/load-data/load-db/flink-cdc) |
-| **Debezium** | Database change capture | [→ Guide](/guides/load-data/load-db/debezium) |
-| **Vector** | Log and metrics pipeline | [→ Guide](/guides/load-data/load-db/vector) |
+| **Cloud Data Integration** | Managed sync from S3, SQS, MySQL, PostgreSQL, TiDB, and Kafka | [→ Guide](/guides/cloud/data-integration) |
+| **Kafka** | Real-time streaming ingestion | [→ Guide](./02-data-ingestion/kafka.md) |
+| **Airbyte** | ELT connectors from 300+ sources | [→ Guide](./02-data-ingestion/airbyte.md) |
+| **dbt** | SQL transformation models in Databend | [→ Guide](./02-data-ingestion/dbt.md) |
+| **Debezium** | Change data capture via Kafka | [→ Guide](./02-data-ingestion/debezium.md) |
+| **Flink CDC** | Real-time MySQL / PostgreSQL / Oracle CDC | [→ Guide](/tutorials/migrate/migrating-from-mysql-with-flink-cdc) |
+| **Vector** | High-throughput log and metrics pipelines | [→ Guide](./02-data-ingestion/vector.md) |
+| **Airflow** | Scheduled Python DAG workflows loading S3 files into Databend | [→ Guide](./02-data-ingestion/workflow-airflow.md) |
 
----
+## BI & Notebooks
 
-## AI & Machine Learning
-
-Integrate Databend with AI/ML platforms.
-
-| Tool | Description | |
-|------|-------------|:---:|
-| **MindsDB** | In-database machine learning | [→ Guide](/guides/connect/visualization/mindsdb) |
-| **MCP Server** | AI assistant integration | [→ Guide](/guides/ai-functions/mcp) |
-
+| Tool | Best For | |
+|------|----------|:---:|
+| **Grafana** | Real-time observability and time-series dashboards | [→ Guide](./03-bi-and-notebooks/grafana.md) |
+| **Metabase** | Self-service BI dashboards | [→ Guide](./03-bi-and-notebooks/metabase.md) |
+| **Superset** | Open-source BI and SQL exploration | [→ Guide](./03-bi-and-notebooks/superset.md) |
+| **Tableau** | Enterprise BI and visual analytics | [→ Guide](./03-bi-and-notebooks/tableau.md) |
+| **Jupyter** | Python notebooks and interactive analysis | [→ Guide](./03-bi-and-notebooks/jupyter.md) |

@@ -149,7 +149,7 @@ Configure the same values on every Query node and restart the nodes after changi
 | on | Enables lineage capture and persistence. Defaults to `false`. |
 | retention | Optional retention period for DML lineage, in hours. If omitted, lineage is retained permanently. |
 
-For usage instructions, see [Data Lineage](/guides/data-management/data-lineage).
+For usage instructions, see [Data Lineage](/guides/data-management/data-lineage#enable-data-lineage).
 
 ## [log] Section
 

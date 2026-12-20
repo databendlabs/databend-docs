@@ -1,5 +1,6 @@
 ---
-title: FeiShuBot
+title: 飞书机器人（FeiShuBot）
+sidebar_label: 飞书机器人
 ---
 
 本页介绍如何创建 `FeiShuBot` 数据源。该数据源用于保存飞书机器人地址和消息模板，通常用于任务失败通知等场景。

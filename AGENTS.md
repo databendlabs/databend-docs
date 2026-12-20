@@ -54,6 +54,9 @@ Supporting files:
 3. If you add a new folder, create its `_category_.json` with a `label`.
 4. Wire the doc into the sidebar/index pages as needed (relative links, `_category_.json`).
 5. Translate to Chinese: create the same file at the identical relative path under `docs/cn/`. Translate prose, `title`, `sidebar_label`, and `_category_.json` `label`. Keep code, SQL, identifiers, file paths, URLs, and component imports unchanged.
+   - Idiomatic and unified Chinese (`信达雅` + 全局统一):
+     - **Sidebar & headings**: Use a unified Chinese-led naming style across `_category_.json` `label`, `sidebar_label`, `title`, and section `index.md` tables—do not mix pure-English menu items with Chinese menu items in the same directory. Keep only untranslatable brand/protocol/SQL keywords embedded inside concise Chinese phrases (e.g., `Stage 管理`, `COPY INTO 批量导入`, `Stream 变更流`, `Task 任务调度`, `VACUUM 空间回收`, `BendSQL 命令行`, `HTTP 查询接口`, `MCP 客户端接入`, `Agent 运维技能`, `Cloud 管控接口`, `UDF 出站网络控制`). When showing the English term helps orientation, append it to `title` in full-width parentheses (e.g., `title: 历史快照与恢复（Time Travel）`) while keeping `sidebar_label` concise (`历史快照与恢复`).
+     - **Unified prose terminology**: Use consistent idiomatic Chinese terms across both navigation and body prose (`私有化部署` instead of 自托管/自建部署; `计算集群` instead of 计算仓库; `动态数据脱敏` instead of 掩码策略; `历史快照与恢复` instead of 时间旅行; `向量检索` / `全文检索` instead of 向量搜索/全文搜索; `应用开发驱动` instead of 多语言驱动/编程语言驱动; `你` instead of 您).
    - Scope: translate only the files you created or edited in this task. Do not touch unrelated CN files and do not scan the whole tree.
    - Check `sync_exclusions.txt` first; skip translation for anything listed there.
 6. Verify the build: `npm run build:en` and `npm run build:cn` (or `npm run start:en` / `start:cn` for a quick local preview).
@@ -114,12 +117,12 @@ Update the version string when the documented behavior changes. Add the same com
 
 ## Cloud API changelog
 
-`docs/en/guides/35-connect/04-cloud-api/16-changelog.md` (CN: same path under `docs/cn`) records changes to the Cloud API for Agents. Agents, skills, and scripts that call these endpoints read it to find what to update.
+`docs/en/guides/55-ai-agents/03-cloud-api.md` (under the `API Changelog` section; CN: same path under `docs/cn`) records changes to the Cloud API for Agents. Agents, skills, and scripts that call these endpoints read it to find what to update.
 
 Add an entry in the same PR when you:
 
-- add, change, deprecate, or remove an endpoint in `04-cloud-api/`, or change its request or response fields, limits, or access level;
-- change a convention in `04-cloud-api/index.md`: authentication, request styles, JSON rules, pagination, errors, access levels, or the endpoints that API tokens cannot call.
+- add, change, deprecate, or remove an endpoint in `03-cloud-api.md`, or change its request or response fields, limits, or access level;
+- change a convention in `03-cloud-api.md`: authentication, request styles, JSON rules, pagination, errors, access levels, or the endpoints that API tokens cannot call.
 
 Do not add an entry for wording or example fixes that do not change behavior.
 
@@ -130,7 +133,7 @@ How to write an entry:
 3. Write one item per endpoint or convention. Start with the method and path in code, for example `` `POST /api/v2/data-integration/datasource/create` ``, and link to its section on the reference page. Say what changed in one sentence.
 4. Mark a change that can cause existing calls to fail with **Breaking** (CN: **不兼容变更**), and give the steps to migrate.
 5. For a deprecation, say what to use instead and, if known, the removal date.
-6. In the same PR, update the reference page and the [Endpoint Index](docs/en/guides/35-connect/04-cloud-api/index.md#endpoint-index). The changelog does not replace the reference pages.
+6. In the same PR, update the endpoint tables in `docs/en/guides/55-ai-agents/03-cloud-api.md`. The changelog does not replace the reference sections.
 7. Do not edit past entries, except to correct an error in them.
 8. Write the CN entry in the same PR, with the same date and the same items.
 
@@ -181,7 +184,7 @@ Removing a doc or changing its path changes its public URL and will 404 for exis
 - [ ] Every `<details>` is inside a `<DetailsWrap>`, with the import present.
 - [ ] Comments use `{/* ... */}`, not `<!-- ... -->`.
 - [ ] `FunctionDescription` version strings updated where behavior changed.
-- [ ] Cloud API endpoint or convention changes have an entry in `04-cloud-api/16-changelog.md` (EN and CN).
+- [ ] Cloud API endpoint or convention changes have an entry in `55-ai-agents/03-cloud-api.md` (EN and CN).
 - [ ] Any UI component works in light AND dark mode using theme variables.
 - [ ] Removed/moved URLs have redirects in `site-redirects.ts`.
 - [ ] `npm run build:en` / `npm run build:cn` (or the dev servers) run without errors.

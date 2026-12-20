@@ -9,7 +9,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 创建内部或外部 Stage。
 
-完整的 S3 操作流程请从[从存储桶导入数据](/guides/load-data/load/s3)开始。该教程包含认证、Connection 和 Stage 创建、访问验证及数据导入。本页用于查询 Stage 语法和选项。
+完整的 S3 操作流程请从[从存储桶导入数据](/guides/load-data/stages#prepare-s3-data)开始。该教程包含认证、Connection 和 Stage 创建、访问验证及数据导入。本页用于查询 Stage 语法和选项。
 
 ## 语法
 
@@ -117,7 +117,7 @@ DESC STAGE my_s3_stage;
 
 <span id="步骤-2创建-iam-用户" />
 
-按照[配置访问密钥](/guides/load-data/load/s3#access-keys)创建限定前缀的只读策略、IAM 用户和访问密钥。AWS 侧配置统一在该教程中维护，无需为此示例再创建一套策略或用户。
+按照[配置访问密钥](/guides/load-data/stages#access-keys)创建限定前缀的只读策略、IAM 用户和访问密钥。AWS 侧配置统一在该教程中维护，无需为此示例再创建一套策略或用户。
 
 #### 创建 Stage {/* #步骤-3创建外部-stage */}
 
@@ -135,7 +135,7 @@ CREATE STAGE s3_books_stage
   CONNECTION = (CONNECTION_NAME = 's3_books_conn');
 ```
 
-如果已经在导入教程中创建这些对象，请直接复用。接下来请[验证 S3 访问](/guides/load-data/load/s3#verify-s3-access)，再[导入示例数据](/guides/load-data/load/s3#load-sample-data)。
+如果已经在导入教程中创建这些对象，请直接复用。接下来请[验证 S3 访问](/guides/load-data/stages#verify-s3-access)，再[导入示例数据](/guides/load-data/stages#load-sample-data)。
 
 ### 示例 4：在 Cloudflare R2 上创建外部 Stage
 

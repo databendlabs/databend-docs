@@ -1,6 +1,6 @@
 ---
-title: "向量检索与全文检索基准测试"
-sidebar_label: "向量与全文检索基准测试"
+title: 向量检索与全文混合检索性能基准
+sidebar_label: 向量与全文检索基准
 toc_max_heading_level: 2
 latency_cards:
   - title: 向量检索
@@ -76,7 +76,7 @@ Small warehouse，单集群。单位：ms（客户端）。1,000 个查询向量
 
 ### 加载与查询
 
-使用 [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli) 下载文件，再使用 [BendSQL](/guides/connect/sql-clients/bendsql) 上传到 stage：
+使用 [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/guides/cli) 下载文件，再使用 [BendSQL](/guides/connect/bendsql) 上传到 stage：
 
 ```bash
 # 1. Download files 0000–0100 (approximately 22 GB)

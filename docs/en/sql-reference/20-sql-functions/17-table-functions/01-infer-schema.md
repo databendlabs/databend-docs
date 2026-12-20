@@ -44,7 +44,7 @@ INFER_SCHEMA(
 | Parameter | Description | Default | Example |
 |-----------|-------------|---------|---------|
 | `LOCATION` | Stage location: `@<stage_name>[/<path>]` | Required | `'@my_stage/data/'` |
-| `PATTERN` | Regular expression pattern to match staged files. It matches the file path portion after `@<stage_name>[/<path>]`. See [Filtering Staged Files with PATTERN](/guides/load-data/stage/what-is-stage#filtering-staged-files-with-pattern). | All files | `'.*[.]csv'`, `'.*[.]parquet'` |
+| `PATTERN` | Regular expression pattern to match staged files. It matches the file path portion after `@<stage_name>[/<path>]`. See [Filtering Staged Files with PATTERN](/guides/load-data/stages#filtering-staged-files-with-pattern). | All files | `'.*[.]csv'`, `'.*[.]parquet'` |
 | `FILE_FORMAT` | File format name for parsing | Stage's format | `'csv_format'`, `'NDJSON'` |
 | `MAX_RECORDS_PRE_FILE` | Max records to sample per file | All records | `100`, `1000` |
 | `MAX_FILE_COUNT` | Max number of files to process | All files | `5`, `10` |

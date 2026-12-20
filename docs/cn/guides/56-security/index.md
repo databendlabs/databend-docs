@@ -1,16 +1,16 @@
 ---
-title: 安全与可靠性
+title: 数据安全
+sidebar_label: 数据安全
 ---
 
-Databend 提供**企业级安全与可靠性功能**，全方位保护您的数据。无论是权限管控、网络防护，还是误操作恢复，Databend 的**多层安全机制**都能帮您守护数据完整性、满足合规要求、保障业务连续运行。
+为业务用户与 AI 智能体提供多层次数据安全防护：细粒度 RBAC 访问控制、查询时动态数据脱敏、行级可见性隔离、客户端 IP 访问控制、密码安全策略、UDF 出站网络边界控制，以及全量 SQL 审计日志。
 
-| 功能 | 作用 | 适用场景 |
-|-----------------|---------|------------|
-| [**访问控制**](/guides/security/access-control) | 管理用户权限 | 需要通过角色和对象所有权精细控制数据访问 |
-| [**审计追踪**](audit-trail.md) | 记录数据库活动 | 需要完整审计日志用于安全监控、合规检查或性能分析 |
-| [**网络策略**](/guides/security/network-policy) | 限制网络访问 | 需要限制只有特定 IP 段才能连接，即使凭据正确也拒绝其他来源 |
-| [**外部访问集成**](external-access-integration.md) | 限制远程 UDF 目标 | 需要通过 SQL 管理 Arrow Flight UDF 服务器的主机/端口规则 |
-| [**密码策略**](/guides/security/password-policy) | 设定密码规则 | 需要强制密码复杂度、定期轮换或账户锁定策略 |
-| [**数据保护策略**](/guides/security/data-protection) | 行级和列级数据保护 | 需要行级过滤、列级脱敏或两者组合使用 |
-| [**故障保护**](/guides/security/fail-safe) | 防止数据丢失 | 需要从 S3 兼容存储中恢复误删数据 |
-| [**误操作恢复**](/guides/security/recovery-from-operational-errors) | 修复操作失误 | 需要恢复被删除的数据库/表，或撤销错误的数据修改 |
+| 指南 | 说明 |
+|------|------|
+| [**访问控制**](./access-control/index.md) | 管理库、表与计算集群的权限、角色继承层级、二级角色及对象所有权 |
+| [**动态数据脱敏**](./02-masking-policy.md) | 查询时按角色对敏感列做动态数据脱敏（克隆表自动继承策略） |
+| [**行级访问控制**](./03-row-access-policy.md) | 在 SQL 查询与向量检索中按角色或租户动态过滤可见行 |
+| [**网络访问控制**](./04-network-policy.md) | 按客户端 IPv4 CIDR 白名单与黑名单限制连接来源 |
+| [**密码安全策略**](./05-password-policy.md) | 配置密码最小长度、复杂度、定期轮换与连续失败锁定规则 |
+| [**UDF 出站网络控制**](./06-external-access-integration.md) | 通过 SQL 精确限定沙箱 Python UDF 与远程 UDF 允许访问的目标主机和端口 |
+| [**SQL 审计日志**](./07-audit-trail.md) | 基于 `system_history` 审计历史 SQL、列级访问明细（`access_history`）、登录记录与算子执行耗时（`profile_history`） |

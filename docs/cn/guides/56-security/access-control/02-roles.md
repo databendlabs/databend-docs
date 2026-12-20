@@ -1,5 +1,6 @@
 ---
-title: 角色
+title: 角色与继承层级
+sidebar_label: 角色
 ---
 
 角色在 Databend 的权限管理中起着关键作用。当多个用户需要相同的权限时，逐一授权会非常繁琐。通过角色，我们可以将一组权限打包，然后轻松地将其分配给多个用户。
@@ -23,7 +24,7 @@ Databend 附带以下内置角色：
 | account-admin | 拥有所有权限，是所有其他角色的父角色，可以无缝切换为租户内的任何角色。 |
 | public        | 不继承任何权限，所有其他角色都是它的父角色。任何角色都可以切换为 public 角色。 |
 
-在 Databend Cloud 中，您可以在邀请用户时直接分配 `account-admin` 角色，或者在用户加入后进行分配。如果您使用的是 Databend 社区版或企业版，请在部署时先配置好 `account-admin` 用户，然后再按需分配给其他用户。关于管理员用户的配置详情，请参阅[配置管理员用户](../../20-self-hosted/04-references/admin-users.md)。
+在 Databend Cloud 中，你可以在邀请用户时直接分配 `account-admin` 角色，或者在用户加入后进行分配。如果你使用的是 Databend 社区版或企业版，请在部署时先配置好 `account-admin` 用户，然后再按需分配给其他用户。关于管理员用户的配置详情，请参阅[配置管理员用户](../../20-self-hosted/04-references/admin-users.md)。
 
 ## 设置默认角色
 

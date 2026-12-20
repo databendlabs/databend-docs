@@ -47,7 +47,7 @@ ALTER SHARE [ IF EXISTS ] <share_name> SET
 `SET ACCOUNTS` replaces the full list. The accounts that are not in the statement lose access.
 :::
 
-For the privileges, see [Access Control](/guides/data-management/data-sharing#access-control). For the procedures, see [Manage Shares](/guides/data-management/data-sharing/manage-shares).
+For the privileges, see [Access Control](/guides/data-management/data-sharing#access-control). For the procedures, see [Manage Shares](/guides/data-management/data-sharing#manage-shares).
 
 ## Examples
 

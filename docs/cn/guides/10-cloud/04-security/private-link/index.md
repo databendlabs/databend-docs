@@ -1,10 +1,10 @@
 ---
-title: Private Link
+title: 私网连接（Private Link）
+sidebar_label: 私网连接
 ---
 
 import IndexOverviewList from '@site/src/components/IndexOverviewList';
 
-# 为什么选择 PrivateLink
 
 各大云厂商提供的 PrivateLink/Private Endpoint（AWS PrivateLink、Azure Private Link、Google Private Service Connect 等）允许您在自己的网络边界内通过私有 IP 访问 Databend Cloud，整个链路无需穿越公网。这能让数据集、凭据和管理操作都留在云厂商骨干网上，并遵循您现有的网络策略。
 

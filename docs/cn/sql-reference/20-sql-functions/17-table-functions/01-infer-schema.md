@@ -44,7 +44,7 @@ INFER_SCHEMA(
 | 参数 | 描述 | 默认值 | 示例 |
 |-----------|-------------|---------|---------|
 | `LOCATION` | 暂存区位置：`@<stage_name>[/<path>]` | 必需 | `'@my_stage/data/'` |
-| `PATTERN` | 用于匹配 Stage 文件的正则表达式模式。它匹配的是 `@<stage_name>[/<path>]` 之后的文件路径部分。参见 [使用 PATTERN 过滤 Stage 文件](/guides/load-data/stage/what-is-stage#filtering-staged-files-with-pattern)。 | 所有文件 | `'.*[.]csv'`, `'.*[.]parquet'` |
+| `PATTERN` | 用于匹配 Stage 文件的正则表达式模式。它匹配的是 `@<stage_name>[/<path>]` 之后的文件路径部分。参见 [使用 PATTERN 过滤 Stage 文件](/guides/load-data/stages#filtering-staged-files-with-pattern)。 | 所有文件 | `'.*[.]csv'`, `'.*[.]parquet'` |
 | `FILE_FORMAT` | 解析用的文件格式名称 | 暂存区格式 | `'csv_format'`, `'NDJSON'` |
 | `MAX_RECORDS_PRE_FILE` | 每文件采样的最大记录数 | 所有记录 | `100`, `1000` |
 | `MAX_FILE_COUNT` | 处理的最大文件数 | 所有文件 | `5`, `10` |

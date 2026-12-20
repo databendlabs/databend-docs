@@ -1,8 +1,7 @@
 ---
 title: Databend Cloud
+sidebar_label: Databend Cloud
 ---
-
-# Databend Cloud
 
 基于开源 [Databend](https://github.com/databendlabs/databend) 内核打造的全托管云数仓——不是简单的托管部署，而是从架构层重新设计的多租户 Serverless 云原生平台。
 
@@ -26,4 +25,4 @@ title: Databend Cloud
 
 1. [**注册账号**](cloud/getting-started) — 几分钟搞定
 2. [**熟悉功能**](cloud/resources/) — 计算集群、工作区、仪表盘
-3. [**连接使用**](/guides/connect) — BendSQL、Python、Go、Java、Node.js
+3. [**连接使用**](/integrations) — BendSQL、Python、Go、Java、Node.js

@@ -1,5 +1,6 @@
 ---
 title: 组织与成员
+sidebar_label: 组织与成员
 ---
 
 本主题介绍了 Databend Cloud 中组织及其成员的概念。
