@@ -29,9 +29,9 @@ title: 存储阶段（Stage）
 
 ## 相关主题
 
-- [使用 Stage](/guides/load-data/stage)
-- [从 Stage 加载数据](/guides/load-data/load/stage)
-- [查询和转换](/guides/load-data/transform/querying-stage)
+- [使用 Stage](/guides/load-data/stages)
+- [从 Stage 加载数据](/guides/load-data/stages)
+- [查询和转换](/guides/load-data/stages)
 - [文件格式 (DDL)](/sql/sql-commands/ddl/file-format)
 
 :::note

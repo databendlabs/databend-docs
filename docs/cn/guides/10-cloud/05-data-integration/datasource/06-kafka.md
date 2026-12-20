@@ -1,5 +1,6 @@
 ---
-title: Kafka - Credentials (Beta)
+title: Kafka - 连接凭证 (Beta)
+sidebar_label: Kafka - 连接凭证
 ---
 
 本页介绍如何创建 `Kafka - Credentials` 数据源。该数据源用于保存访问 Kafka 集群所需的 broker 地址、认证方式和连接凭据，可供 Kafka Consumer 任务复用。

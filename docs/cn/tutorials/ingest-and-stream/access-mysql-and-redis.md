@@ -6,7 +6,7 @@ title: 通过 Dictionary 访问 MySQL 和 Redis
 
 ## 准备工作
 
-开始前，请确保本机已安装 [Docker](https://www.docker.com/)，我们需要用它来启动 Databend、MySQL 和 Redis 容器。此外还需要一个 SQL 客户端连接 MySQL；连接 Databend 推荐使用 [BendSQL](/guides/connect/sql-clients/bendsql)。
+开始前，请确保本机已安装 [Docker](https://www.docker.com/)，我们需要用它来启动 Databend、MySQL 和 Redis 容器。此外还需要一个 SQL 客户端连接 MySQL；连接 Databend 推荐使用 [BendSQL](/guides/connect/bendsql)。
 
 ## 第一步：搭建环境
 

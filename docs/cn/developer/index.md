@@ -26,6 +26,11 @@ Databend 提供 REST API，用于直接集成和自定义应用程序。
 | API                         | 描述                                   | 使用场景                 |
 | --------------------------- | -------------------------------------- | ------------------------ |
 | [HTTP API](10-apis/http.md) | 用于 SQL 执行和数据操作的 RESTful 接口 | 自定义集成，直接执行 SQL |
+| [面向 Agent 的 Cloud API](/guides/ai-agents/cloud-api) | 管理 Cloud 查询、计算集群、任务与监控指标的 REST 接口 | AI Agent、自动化运维与平台集成 |
+
+## 架构与内核原理
+
+- **[Databend 原理解析](15-architecture/index.md)** - 深入了解 Fuse 列存引擎、基于代价的优化器、`VARIANT` 二进制编码以及零拷贝数据共享机制。
 
 ## 开发工具
 

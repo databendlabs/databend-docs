@@ -2,7 +2,7 @@
 title: FUSE_VIRTUAL_COLUMN
 ---
 
-返回表的最新或指定快照的虚拟列信息。有关详细信息，请参见 [Virtual Column](/guides/performance/virtual-column)。
+返回表的最新或指定快照的虚拟列信息。有关详细信息，请参见 [Virtual Column](/guides/query/acceleration/virtual-column)。
 
 ## 语法
 

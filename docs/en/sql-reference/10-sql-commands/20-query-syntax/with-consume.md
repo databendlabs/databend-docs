@@ -21,7 +21,7 @@ FROM <stream_name> WITH CONSUME [ AS <alias> ]
 As long as the query executes successfully, the WITH CONSUME clause will consume all data captured by the stream, even if only a portion of it is queried using a WHERE condition.
 :::
 
-A plain `SELECT` without `WITH CONSUME` does not consume the stream. DML that consumes a stream has a separate commit boundary: it can advance the stream even when no target row changes. See [Consumption and No-Op DML](/guides/load-data/continuous-data-pipelines/stream#consumption-and-no-op-dml) for offset commits, rollback and labeled retries.
+A plain `SELECT` without `WITH CONSUME` does not consume the stream. DML that consumes a stream has a separate commit boundary: it can advance the stream even when no target row changes. See [Consumption and No-Op DML](/guides/pipelines/streams#consumption-and-no-op-dml) for offset commits, rollback and labeled retries.
 
 ## Examples
 

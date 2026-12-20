@@ -1,57 +1,28 @@
 ---
-title: 连接 Databend
+title: 连接与驱动
+sidebar_label: 连接与驱动
 ---
 
-Databend 支持多种连接方式。SQL 客户端、驱动和可视化工具均支持 **Databend Cloud** 和**自建 Databend**。Agent Skills 指南仅适用于 Databend Cloud。
+使用统一的 DSN 连接串或 HTTP 接口，从命令行、应用开发驱动、HTTP 查询接口、BI 平台或 AI 智能体连接 **Databend Cloud** 与**私有化部署 Databend**。
 
-## 快速选择
+## 连接串（DSN）与协议端口
 
-| 我想要... | 推荐方式 | 链接 |
-|----------|---------|------|
-| 交互式执行 SQL 查询 | **BendSQL** (命令行) 或 **DBeaver** (图形界面) | [SQL 客户端](/guides/connect/sql-clients) |
-| 开发应用程序 | 各语言 **驱动** | [驱动](/guides/connect/drivers) |
-| 创建仪表盘和报表 | **BI/可视化工具** | [可视化](/guides/connect/visualization) |
-| 为 Agent 安装 Databend Cloud skill | **databend-cloud skill** | [Agent Skills](/guides/connect/agent-skills) |
+| 协议 | Databend Cloud（`:443` HTTPS） | 私有化部署（默认端口） |
+|------|--------------------------------|------------------------|
+| **标准 DSN**（`BendSQL`、Python、Go、Node.js、Rust） | `databend://<user>:<pwd>@<tenant>.gw.<region>.default.databend.com:443/<db>?warehouse=<wh>` | `databend://<user>:<pwd>@<host>:8000/<db>?sslmode=disable` |
+| **JDBC URL**（Java、BI 工具） | `jdbc:databend://<tenant>.gw.<region>.default.databend.com:443/<db>?warehouse=<wh>&ssl=true` | `jdbc:databend://<host>:8000/<db>?ssl=false` |
+| **Arrow Flight SQL** | 公网不直接暴露 | `databend+flight://<user>:<pwd>@<host>:8900/<db>` |
+| **HTTP 查询接口** | `POST https://<tenant>.gw.<region>.default.databend.com/v1/query/`（`X-DATABEND-WAREHOUSE: <wh>`） | `POST http://<host>:8000/v1/query/` |
 
-## 连接字符串
+- **获取 Cloud 连接串**：登录 Databend Cloud 控制台，点击 **连接（Connect）** 并选择数据库与计算集群即可复制 DSN。
+- **SQL 账号认证**：请使用 SQL 数据库用户（Cloud 默认 `cloudapp`、私有化默认 `root`，或通过 [`CREATE USER`](/sql/sql-commands/ddl/user/user-create-user) 创建的用户），**不能**使用登录 Cloud 控制台的注册邮箱。密码含特殊字符拼入 DSN URI 时需做 URL 编码。
 
-| 部署方式 | 格式 |
-|---------|------|
-| **Databend Cloud** | `databend://<用户>:<密码>@<租户>.gw.<区域>.default.databend.com:443/<数据库>?warehouse=<仓库名>` |
-| **自建部署** | `databend://<用户>:<密码>@<主机>:<端口>/<数据库>` |
+## 连接方式导航
 
-:::tip[获取连接字符串]
-- **Databend Cloud**：登录 → 点击 **Connect** → 复制生成的 DSN
-- **自建部署**：使用您配置的服务器地址和用户凭证
-:::
-
-## SQL 客户端
-
-| 工具 | 类型 | 适用场景 |
-|-----|------|---------|
-| [BendSQL](/guides/connect/sql-clients/bendsql) | 命令行 | 开发者、脚本、自动化 |
-| [DBeaver](/guides/connect/sql-clients/jdbc) | 图形界面 | 数据分析、可视化查询 |
-
-## 驱动
-
-| 语言 | 指南 |
-|-----|------|
-| Go | [Golang 驱动](/guides/connect/drivers/golang) |
-| Python | [Python 连接器](/guides/connect/drivers/python) |
-| Node.js | [Node.js 驱动](/guides/connect/drivers/nodejs) |
-| Java | [JDBC 驱动](/guides/connect/drivers/java) |
-| Rust | [Rust 驱动](/guides/connect/drivers/rust) |
-
-## 可视化工具
-
-| 工具 | 类型 |
-|-----|------|
-| [Grafana](/guides/connect/visualization/grafana) | 监控与仪表盘 |
-| [Tableau](/guides/connect/visualization/tableau) | 商业智能 |
-| [Superset](/guides/connect/visualization/superset) | 数据探索 |
-| [Metabase](/guides/connect/visualization/metabase) | 自助式 BI |
-| [Jupyter](/guides/connect/visualization/jupyter) | 数据科学笔记本 |
-| [Deepnote](/guides/connect/visualization/deepnote) | 协作笔记本 |
-| [MindsDB](/guides/connect/visualization/mindsdb) | 机器学习平台 |
-| [Redash](/guides/connect/visualization/redash) | SQL 仪表盘 |
-
+| 方式 | 适用场景 | 指南 |
+|------|----------|------|
+| **BendSQL 命令行** | 交互式 SQL 终端、CI 批处理脚本、Stage 文件 `PUT`/`GET` 与本地流式导入 | [**BendSQL 命令行**](./01-bendsql.md) |
+| **应用开发驱动** | **Python**、**Go**、**Java (JDBC)**、**Node.js** 与 **Rust** 业务应用开发 | [**应用开发驱动**](./02-drivers.md) |
+| **HTTP 查询接口** | 免驱动通过 `POST /v1/query/` 在脚本、Webhook 或自研平台中执行 SQL | [**HTTP 查询接口**](./03-http-api.md) |
+| **BI 看板与 Notebook** | [Grafana](/integrations/bi-and-notebooks/grafana) · [Metabase](/integrations/bi-and-notebooks/metabase) · [Superset](/integrations/bi-and-notebooks/superset) · [Tableau](/integrations/bi-and-notebooks/tableau) · [Jupyter](/integrations/bi-and-notebooks/jupyter) | [**生态集成**](/integrations) |
+| **AI 智能体** | [Agent 运维技能](/guides/ai-agents/agent-skills) · [MCP 客户端接入](/guides/ai-agents/mcp-integration) · [Cloud 管控接口](/guides/ai-agents/cloud-api) | [**AI 智能体**](/guides/ai-agents) |

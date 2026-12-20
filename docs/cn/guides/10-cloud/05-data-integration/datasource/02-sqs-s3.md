@@ -1,5 +1,6 @@
 ---
-title: Amazon SQS (S3) - IAM Role (Beta)
+title: Amazon SQS (S3) - IAM 角色凭证 (Beta)
+sidebar_label: Amazon SQS (S3) - 连接凭证
 ---
 
 本页介绍如何创建 `Amazon SQS (S3) - IAM Role` 数据源。该数据源用于保存访问 Amazon SQS 队列和对应 S3 存储桶所需的配置，适用于消费由 Amazon S3 发送到 SQS 的对象创建事件。

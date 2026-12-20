@@ -7,7 +7,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 在自己的 S3 或 S3 兼容存储桶中创建 Fuse 表。Databend Cloud 管理普通表的存储；需要自定义存储位置时，再使用外部表。
 
-完整操作流程请参阅[外部表](/guides/data-management/external-tables)。
+完整操作流程请参阅[外部表](/guides/data-management/external-tables#s3-storage-class)。
 
 ## 语法
 

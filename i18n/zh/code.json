@@ -446,8 +446,7 @@
     "description": "Easy Data Ingestion"
   },
   "Elastic Scaling": {
-    "message": "弹性扩展",
-    "description": "Elastic Scaling"
+    "message": "弹性算力扩展"
   },
   "Try it today": {
     "message": "注册体验",
@@ -514,8 +513,7 @@
     "description": "学习如何使用 Databend 的描述"
   },
   "Quick Start": {
-    "message": "快速开始",
-    "description": "快速入门部分的标题"
+    "message": "快速开始"
   },
   "Get started with Databend in 5 minutes": {
     "message": "5 分钟内开始使用 Databend",
@@ -598,8 +596,7 @@
     "description": "Databend 产品的文本"
   },
   "Security": {
-    "message": "安全",
-    "description": "安全的文本"
+    "message": "数据安全"
   },
   "Contact Support": {
     "message": "联系支持团队",
@@ -762,28 +759,23 @@
     "description": "Getting Started hint under title"
   },
   "Recommended": {
-    "message": "推荐",
-    "description": "Recommended badge"
+    "message": "推荐"
   },
   "Fully-managed serverless data warehouse. Zero infrastructure.": {
     "message": "全托管 Serverless 数仓，无需运维。",
     "description": "Databend Cloud short description"
   },
   "Start Free": {
-    "message": "免费开始",
-    "description": "CTA button text for Databend Cloud"
+    "message": "免费试用"
   },
   "Cold Start": {
-    "message": "毫秒级启动",
-    "description": "Cold Start metric label"
+    "message": "极速冷启动"
   },
   "Free Credits": {
-    "message": "代金券",
-    "description": "Free credits metric label"
+    "message": "免费体验额度"
   },
   "Type II": {
-    "message": "Type II",
-    "description": "Compliance label for SOC 2 Type II"
+    "message": "Type II 合规"
   },
   "Cost Savings": {
     "message": "成本节省",
@@ -794,8 +786,7 @@
     "description": "Open Source badge"
   },
   "Databend Cloud": {
-    "message": "Databend Cloud",
-    "description": "Title for Databend Cloud product"
+    "message": "Databend Cloud"
   },
   "Databend Enterprise": {
     "message": "Databend 企业版",
@@ -826,8 +817,7 @@
     "description": "Enterprise metric label"
   },
   "Support": {
-    "message": "服务",
-    "description": "Enterprise metric value"
+    "message": "联系支持"
   },
   "Enterprise Support": {
     "message": "企业级支持",
@@ -842,8 +832,7 @@
     "description": "Self-Hosted short description"
   },
   "Self-Hosted": {
-    "message": "私有部署",
-    "description": "Self-Hosted title"
+    "message": "私有化部署"
   },
   "Deploy on your own infrastructure. Full control, open source.": {
     "message": "部署在自己的环境，完全掌控，开源免费。",
@@ -958,16 +947,14 @@
     "description": "Tutorials"
   },
   "SQL Reference": {
-    "message": "SQL 参考",
-    "description": "SQL Reference"
+    "message": "SQL 参考"
   },
   "Integrations": {
     "message": "集成",
     "description": "Integrations"
   },
   "Releases": {
-    "message": "版本发布",
-    "description": "Releases"
+    "message": "版本发布"
   },
   "All rights reserved.": {
     "message": "© {year} Databend 社区。版权所有。",
@@ -988,5 +975,461 @@
   "Databend Cloud API for Agents": {
     "message": "面向 Agent 的 Databend Cloud API",
     "description": "Databend Cloud API for Agents 的文本"
+  },
+  "Get Started": {
+    "message": "快速开始"
+  },
+  "Launch a serverless warehouse on Databend Cloud or run a self-hosted container in seconds.": {
+    "message": "即刻开通 Databend Cloud 全托管计算集群，或使用 Docker 在本地秒级启动。"
+  },
+  "Fully managed serverless warehouse with built-in Data Integration, Task Flow, and Cloud Agent.": {
+    "message": "全托管 Serverless 云数仓，内置数据集成、任务流编排与 Cloud 智能助手。"
+  },
+  "Cloud Guide": {
+    "message": "Cloud 指南"
+  },
+  "Databend Self-Hosted": {
+    "message": "私有化部署"
+  },
+  "Enterprise & Open Source": {
+    "message": "企业版与开源版"
+  },
+  "Deploy on your own infrastructure and S3-compatible object storage with full data control.": {
+    "message": "部署在自有基础设施与 S3 兼容对象存储之上，数据完全自主可控。"
+  },
+  "Deployment Guide": {
+    "message": "部署指南"
+  },
+  "Jump to:": {
+    "message": "快速直达："
+  },
+  "Connect AI Agents": {
+    "message": "接入 AI Agent"
+  },
+  "Migrate from Snowflake / ES / MySQL": {
+    "message": "从 Snowflake / ES / MySQL 迁移"
+  },
+  "Benchmarks": {
+    "message": "性能基准测试"
+  },
+  "Architecture": {
+    "message": "架构与内核原理"
+  },
+  "Built for AI Agents — Safe, Governed & Auditable": {
+    "message": "原生面向 AI Agent — 安全隔离、可控且可审计"
+  },
+  "Engine-level isolation, security guardrails, and SQL audit trails so agents work on production data without risk.": {
+    "message": "在内核层内置零拷贝隔离沙箱、安全权限护栏与 SQL 审计追踪，让 Agent 无风险操作生产数据。"
+  },
+  "Explore AI Agents →": {
+    "message": "查看 AI Agents 专区 →"
+  },
+  "Zero-Copy Sandboxes & Instant Rollback": {
+    "message": "零拷贝沙箱与秒级无损恢复"
+  },
+  "Fork billion-row tables in <1s so agents test UPDATE, MERGE, or ALTER safely before atomic promotion or rollback.": {
+    "message": "<1s 秒级克隆百亿行表，支持 Agent 安全验证 UPDATE、MERGE 或改表操作，校验后原子切换或即时回滚。"
+  },
+  "Data Recovery": {
+    "message": "数据恢复"
+  },
+  "Least-Privilege, PII & Egress Guardrails": {
+    "message": "最小权限、数据脱敏与出站护栏"
+  },
+  "Keep sensitive fields masked in model context, inherit policies across clones, and restrict UDF outbound network calls.": {
+    "message": "动态掩码防止敏感字段泄露至模型上下文，克隆表自动继承安全策略，并通过 SQL 限制 UDF 出站网络访问。"
+  },
+  "Masking Policy": {
+    "message": "动态数据脱敏"
+  },
+  "Row Access Policy": {
+    "message": "行级访问策略"
+  },
+  "UDF Egress Rules": {
+    "message": "UDF 出站规则"
+  },
+  "Full SQL Auditability & Data Lineage": {
+    "message": "全链路 SQL 可审计与数据血缘"
+  },
+  "Trace every agent query, read or modified column, operator execution profile, and upstream/downstream dependency in SQL.": {
+    "message": "通过 SQL 实时追溯每条 Agent 查询、读写列明细、算子执行剖析（Profile）及上下游血缘依赖。"
+  },
+  "Audit Trail": {
+    "message": "SQL 审计日志"
+  },
+  "Data Lineage": {
+    "message": "表级与列级数据血缘"
+  },
+  "Network Policy": {
+    "message": "网络策略"
+  },
+  "Agent Skills, MCP Safe Mode & UDFs": {
+    "message": "Agent Skills、MCP 安全模式与沙箱 UDF"
+  },
+  "Connect coding and data agents with session-sandbox protection, REST Cloud APIs, or Python/ML functions over Arrow Flight.": {
+    "message": "支持会话沙箱保护的 MCP 直连、一行提示词安装 Skills、Cloud API 编排，或通过 Arrow Flight 调用 Python/ML 模型。"
+  },
+  "MCP (Safe Mode)": {
+    "message": "MCP（安全模式）"
+  },
+  "External UDFs": {
+    "message": "外部 AI 函数"
+  },
+  "Incremental ETL + Analytics & Search": {
+    "message": "内置增量 ETL + 分析与检索合一"
+  },
+  "Keep data fresh inside the warehouse and serve SQL analytics, full-text, and vector hybrid search on one copy.": {
+    "message": "在数仓内增量更新最新数据，并在同一份数据上同时提供 SQL 分析、全文检索与向量混合检索。"
+  },
+  "Reproducible Benchmarks →": {
+    "message": "可复现性能基准 →"
+  },
+  "Ingest & Incremental ETL": {
+    "message": "实时摄入与增量 ETL"
+  },
+  "High-throughput loads from S3, Kafka, and databases. Streams and Tasks compute only changed rows inside the warehouse.": {
+    "message": "高吞吐摄入 S3、Kafka 与业务库数据；内置 Stream 与 Task 只计算增量变化，无需重扫历史。"
+  },
+  "Cloud Data Integration": {
+    "message": "Cloud 数据集成"
+  },
+  "Unload Data": {
+    "message": "数据导出"
+  },
+  "Analytics & Search on One Copy": {
+    "message": "同一份数据上的分析与检索"
+  },
+  "Run ANSI SQL analytics alongside full-text inverted indexes, HNSW vector search, and geospatial queries on the same table.": {
+    "message": "在同一张表上同时运行标准 SQL 分析、全文倒排检索、HNSW 向量检索与地理空间查询。"
+  },
+  "SQL Analytics": {
+    "message": "SQL 分析"
+  },
+  "Full-Text & JSON": {
+    "message": "全文与 JSON"
+  },
+  "Vector & Hybrid": {
+    "message": "向量与混合检索"
+  },
+  "Geo": {
+    "message": "地理空间"
+  },
+  "Elastic Performance & Open Storage": {
+    "message": "弹性高性能与开放对象存储"
+  },
+  "Accelerate wide-table and JSON queries with clustering, partitioning, VARIANT virtual columns, and external S3 tables.": {
+    "message": "通过聚簇键、分区裁剪、VARIANT 虚拟列加速宽表与半结构化查询，并支持自有桶外部表与零拷贝共享。"
+  },
+  "Clustering & Indexes": {
+    "message": "聚簇与索引"
+  },
+  "Virtual Columns": {
+    "message": "虚拟列加速"
+  },
+  "External Tables": {
+    "message": "外部表"
+  },
+  "Data Sharing": {
+    "message": "数据共享"
+  },
+  "Faster · 91% Lower Cost": {
+    "message": "更快 · 成本降低 91%"
+  },
+  "Data Ingestion vs. Snowflake": {
+    "message": "数据摄入对比 Snowflake"
+  },
+  "Faster · ~60% Lower Cost": {
+    "message": "更快 · 成本降低约 60%"
+  },
+  "TPC-H SF100 vs. Snowflake": {
+    "message": "TPC-H SF100 对比 Snowflake"
+  },
+  "p50 Hybrid Retrieval": {
+    "message": "p50 混合检索延迟"
+  },
+  "10M-Doc Full-Text & Vector Search": {
+    "message": "千万级文档全文与向量检索"
+  },
+  "TPC-H SF1000 (1 TB) Multi-Warehouse": {
+    "message": "TPC-H SF1000 (1 TB) 计算集群扩展"
+  },
+  "Connect & Ecosystem": {
+    "message": "连接与生态工具"
+  },
+  "Jump directly to agents, SQL clients, drivers, data sources, and BI tools.": {
+    "message": "快速直达 AI Agent、SQL 客户端、各语言驱动、数据源连接器与 BI 可视化工具。"
+  },
+  "All 50+ Integrations →": {
+    "message": "全部 50+ 生态集成 →"
+  },
+  "AI Agents": {
+    "message": "AI 智能体"
+  },
+  "AI Document Pipeline": {
+    "message": "文档解析流水线"
+  },
+  "Clients & Drivers": {
+    "message": "客户端与驱动"
+  },
+  "Sources & CDC": {
+    "message": "数据源与实时同步"
+  },
+  "All Load Guides →": {
+    "message": "全部导入指南 →"
+  },
+  "BI & Resources": {
+    "message": "BI 与常用资源"
+  },
+  "All Integrations →": {
+    "message": "全部集成 →"
+  },
+  "Core Capabilities": {
+    "message": "核心能力"
+  },
+  "AI Agents (Skills, MCP & API)": {
+    "message": "AI Agents（Skills、MCP 与 API）"
+  },
+  "Connect agents via the databend-cloud skill, MCP Safe Mode, Cloud API, or Python/Arrow Flight UDFs.": {
+    "message": "通过 databend-cloud 技能、MCP 安全模式、Cloud API 或 Python / Arrow Flight UDF 接入 Agent。"
+  },
+  "Zero-Copy Clone & Recovery": {
+    "message": "零拷贝克隆与无损恢复"
+  },
+  "Fork billion-row tables in <1s with CLONE so agents test mutations safely before atomic SWAP or Time Travel.": {
+    "message": "<1s 秒级 CLONE 百亿行表，让 Agent 在隔离沙箱中验证变更后再原子 SWAP 或时间回溯恢复。"
+  },
+  "Security, Masking & SQL Audit": {
+    "message": "安全策略、脱敏与 SQL 审计"
+  },
+  "Enforce RBAC, inherited PII masking, UDF egress rules, and end-to-end system_history + lineage audits.": {
+    "message": "提供 RBAC、克隆自动继承的敏感列脱敏、UDF 出站管控，以及 system_history 与血缘全链路审计。"
+  },
+  "Load from S3, Kafka, and databases; Streams and Tasks compute only changed rows inside the warehouse.": {
+    "message": "从 S3、Kafka 与业务库高吞吐导入，内置 Stream 与 Task 在数仓内仅计算增量变化。"
+  },
+  "Analytics & Hybrid Search": {
+    "message": "SQL 分析与混合检索"
+  },
+  "Run ANSI SQL analytics, full-text inverted indexes, HNSW vector search, and geo queries on one copy.": {
+    "message": "在同一份数据上同时运行标准 SQL 分析、全文倒排索引、HNSW 向量检索与地理空间分析。"
+  },
+  "Verified Benchmarks": {
+    "message": "可复现性能基准"
+  },
+  "5.15× faster ingest (-91% cost), 1.25× faster TPC-H (-60% cost), and ~38 ms p50 10M-doc hybrid search.": {
+    "message": "相比 Snowflake 摄入快 5.15 倍（省 91%）、TPC-H 快 1.25 倍（省 60%），千万文档混合检索 p50 ~38 ms。"
+  },
+  "Data & SQL": {
+    "message": "数据与 SQL"
+  },
+  "Streams & Tasks": {
+    "message": "Stream 与 Task 管道"
+  },
+  "File Formats": {
+    "message": "文件格式（Parquet / CSV / JSON）"
+  },
+  "Vector & Hybrid Search": {
+    "message": "向量与混合检索"
+  },
+  "MCP Integration": {
+    "message": "MCP 客户端接入"
+  },
+  "Migrate & Operate": {
+    "message": "迁移与运维"
+  },
+  "Migrate from Snowflake / MySQL": {
+    "message": "从 Snowflake / MySQL 迁移"
+  },
+  "Indexes & Acceleration": {
+    "message": "索引与查询加速"
+  },
+  "Troubleshooting (system_history)": {
+    "message": "故障排查（system_history）"
+  },
+  "Engine Architecture": {
+    "message": "引擎架构原理"
+  },
+  "Guides by Workflow": {
+    "message": "按工作流浏览指南"
+  },
+  "Load & ETL": {
+    "message": "数据加载与 ETL"
+  },
+  "Stage files on object storage, ingest with COPY INTO, and run incremental Stream + Task pipelines.": {
+    "message": "在对象存储上管理 Stage，使用 COPY INTO 批量入库，并在数仓内编排 Stream + Task 增量计算。"
+  },
+  "Stages & Data Sources": {
+    "message": "Stage 与数据源接入"
+  },
+  "COPY INTO & File Formats": {
+    "message": "COPY INTO、格式与结构演进"
+  },
+  "Incremental ETL (Stream & Task)": {
+    "message": "增量 ETL（Stream 与 Task）"
+  },
+  "Unload & Export": {
+    "message": "数据导出与下载"
+  },
+  "Data Management": {
+    "message": "数据管理"
+  },
+  "Fork billion-row tables in <1s with CLONE, restore past snapshots, reclaim storage, and share across tenants.": {
+    "message": "<1s 秒级 CLONE 百亿行表，按历史快照回溯恢复，使用 VACUUM 回收空间并跨租户零拷贝共享。"
+  },
+  "Clone, Recovery & Vacuum": {
+    "message": "零拷贝克隆、恢复与空间回收"
+  },
+  "External Tables & S3 Tiering": {
+    "message": "S3 外部表与存储分层"
+  },
+  "Cross-Tenant Data Sharing": {
+    "message": "跨租户数据共享"
+  },
+  "Analytics & Search": {
+    "message": "分析与检索"
+  },
+  "Full-Text & JSON Search": {
+    "message": "全文与 JSON 检索"
+  },
+  "Connect coding and data agents via Skills, MCP Safe Mode, Cloud API, and Arrow Flight UDFs.": {
+    "message": "通过 Agent 运维技能、MCP 安全模式、Cloud 管控接口与外部 AI 函数接入各类智能体。"
+  },
+  "AI Functions & Document Pipeline": {
+    "message": "外部 AI 函数与文档向量流水线"
+  },
+  "Enforce least-privilege RBAC, inherited PII masking, network/UDF egress rules, and SQL audit trails.": {
+    "message": "实施最小权限访问控制、克隆自动继承的动态数据脱敏、UDF 出站网络控制与 SQL 审计日志。"
+  },
+  "Access Control (RBAC)": {
+    "message": "访问控制（RBAC）"
+  },
+  "Masking & Row Access Policies": {
+    "message": "动态列脱敏与行级访问策略"
+  },
+  "Network & UDF Egress Rules": {
+    "message": "网络黑白名单与 UDF 出站规则"
+  },
+  "SQL Audit & Query History": {
+    "message": "SQL 审计与查询历史（system_history）"
+  },
+  "Benchmarks & Migration": {
+    "message": "性能基准与迁移"
+  },
+  "Performance Benchmarks": {
+    "message": "性能基准"
+  },
+  "BendSQL CLI & Drivers": {
+    "message": "BendSQL 与多语言驱动"
+  },
+  "More Resources:": {
+    "message": "更多资源："
+  },
+  "Connect": {
+    "message": "连接与驱动"
+  },
+  "Connect from the CLI, GUI SQL editors, Python/Go/Java/Node/Rust drivers, or BI dashboards.": {
+    "message": "通过 CLI、可视化 SQL 编辑器、Python/Go/Java/Node/Rust 驱动或 BI 报表工具连接。"
+  },
+  "DBeaver & LibreDB Studio": {
+    "message": "DBeaver 与 LibreDB Studio"
+  },
+  "Drivers (Python, Go, JDBC, Node, Rust)": {
+    "message": "多语言驱动（Python / Go / JDBC / Node / Rust）"
+  },
+  "BI & Notebooks (Grafana, Metabase, Superset)": {
+    "message": "BI 看板与 Notebook（Grafana / Metabase / Superset）"
+  },
+  "Ingest from object storage, CDC databases, and Kafka; run Bronze → Silver → Gold Stream + Task DAGs.": {
+    "message": "从对象存储、业务库 CDC 与 Kafka 高吞吐导入，在仓内运行 Bronze → Silver → Gold 增量任务 DAG。"
+  },
+  "Object Storage (Stage & COPY)": {
+    "message": "对象存储批量加载（Stage & COPY）"
+  },
+  "Databases (CDC), Kafka & Local": {
+    "message": "数据库 CDC、Kafka 与本地导入"
+  },
+  "Connect from the CLI, official language drivers, the stateless HTTP Query API, or BI tools.": {
+    "message": "通过 CLI、官方多语言驱动、无状态 HTTP Query API 或 BI 工具连接。"
+  },
+  "Language Drivers": {
+    "message": "应用开发驱动"
+  },
+  "BI Integrations": {
+    "message": "BI 生态集成"
+  },
+  "Stage files on object storage, ingest batch and CDC streams, and automate incremental pipelines.": {
+    "message": "在对象存储管理 Stage，接入批量文件与 CDC 流，并在仓内自动编排增量流水线。"
+  },
+  "Fork billion-row tables in <1s, restore historical snapshots, reclaim storage, and share data.": {
+    "message": "<1s 秒级零拷贝克隆百亿行表，按历史快照无损恢复，回收存储空间并跨租户共享数据。"
+  },
+  "Zero-Copy Clone": {
+    "message": "零拷贝克隆"
+  },
+  "Time Travel": {
+    "message": "历史快照与恢复"
+  },
+  "Storage Vacuum": {
+    "message": "VACUUM 空间回收"
+  },
+  "Vector Search": {
+    "message": "向量检索"
+  },
+  "Access Control": {
+    "message": "访问控制"
+  },
+  "External Access": {
+    "message": "UDF 出站网络控制"
+  },
+  "Core Guides": {
+    "message": "核心功能指南"
+  },
+  "Connect to Databend →": {
+    "message": "连接与驱动 →"
+  },
+  "CDC & BI Integrations": {
+    "message": "CDC 与 BI 生态集成"
+  },
+  "Load Data": {
+    "message": "数据导入"
+  },
+  "Connect cloud object storage via Stages, bulk-load files with COPY INTO, and export results.": {
+    "message": "通过 Stage 接入云端对象存储，使用 COPY INTO 批量导入多格式文件并按需导出。"
+  },
+  "Data Pipelines (ETL)": {
+    "message": "数据管道"
+  },
+  "Build transactional incremental pipelines inside Databend without external orchestrators.": {
+    "message": "无需外部调度组件，直接在仓内构建基于 Stream 与 Task 的事务级增量数据管道。"
+  },
+  "BendSQL CLI": {
+    "message": "BendSQL 命令行"
+  },
+  "HTTP Query API": {
+    "message": "HTTP 查询接口"
+  },
+  "Stages": {
+    "message": "Stage 管理"
+  },
+  "COPY INTO": {
+    "message": "COPY INTO 批量导入"
+  },
+  "Schema Evolution": {
+    "message": "表结构自动演进"
+  },
+  "Streams": {
+    "message": "Stream 变更流"
+  },
+  "Tasks": {
+    "message": "Task 任务调度"
+  },
+  "Dynamic Tables": {
+    "message": "动态表"
+  },
+  "Agent Skills": {
+    "message": "Agent 运维技能"
+  },
+  "Cloud API": {
+    "message": "Cloud 管控接口"
   }
 }

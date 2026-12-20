@@ -1,6 +1,6 @@
 ---
-title: "Databend vs. Snowflake: 数据导入基准测试"
-sidebar_label: "数据导入基准测试"
+title: 数据导入性能对比：Databend vs. Snowflake
+sidebar_label: 数据导入基准
 toc_max_heading_level: 2
 benchmark_card:
   title: Databend vs. Snowflake
@@ -133,7 +133,7 @@ import SignupCard from '@site/src/components/SignupCard';
 
 ## 重现基准测试
 
-您可以按照以下步骤重现基准测试。
+你可以按照以下步骤重现基准测试。
 
 ### 基准测试环境
 
@@ -166,12 +166,12 @@ Snowflake 和 Databend Cloud 都在相似的条件下进行了测试：
 
 1. **Snowflake 数据加载**：
 
-   - 登录您的 [Snowflake 账户](https://app.snowflake.com/)。
+   - 登录你的 [Snowflake 账户](https://app.snowflake.com/)。
    - 创建与 TPC-H 模式对应的表。[SQL 脚本](https://github.com/databendlabs/benchmarks/blob/main/tpch-100/snowflake/setup.sql)。
    - 使用 `COPY INTO` 命令从 AWS S3 加载数据。[SQL 脚本](https://github.com/databendlabs/benchmarks/blob/main/tpch-100/snowflake/setup.sql)。
 
 2. **Databend Cloud 数据加载**：
-   - 登录您的 [Databend Cloud 账户](https://app.databend.com)。
+   - 登录你的 [Databend Cloud 账户](https://app.databend.com)。
    - 根据 TPC-H 模式创建必要的表。[SQL 脚本](https://github.com/databendlabs/benchmarks/blob/main/tpch-100/databend/setup.sql)。
    - 使用与 Snowflake 类似的方法从 AWS S3 加载数据。[SQL 脚本](https://github.com/databendlabs/benchmarks/blob/main/tpch-100/databend/setup.sql)。
 
@@ -182,12 +182,12 @@ Snowflake 和 Databend Cloud 都在相似的条件下进行了测试：
 
 1. **Snowflake 数据加载**：
 
-   - 登录您的 [Snowflake 账户](https://app.snowflake.com/)。
+   - 登录你的 [Snowflake 账户](https://app.snowflake.com/)。
    - 创建与 `hits` 模式对应的表。[SQL 脚本](https://gist.github.com/BohuTANG/2a23e5f829a8d180f7388c530526ab21?permalink_comment_id=4991762#file-hits-snowflake-schema)。
    - 使用 `COPY INTO` 命令从 AWS S3 加载数据。[SQL 脚本](https://gist.github.com/BohuTANG/2a23e5f829a8d180f7388c530526ab21?permalink_comment_id=4991762#gistcomment-4991762)。
 
 2. **Databend Cloud 数据加载**：
-   - 登录您的 [Databend Cloud 账户](https://app.databend.com)。
+   - 登录你的 [Databend Cloud 账户](https://app.databend.com)。
    - 根据 `hits` 模式创建必要的表。[SQL 脚本](https://gist.github.com/BohuTANG/ab45d251c533dcf0b1ccd3ea1263b8a0#file-hits-databend-schema)。
    - 使用与 Snowflake 类似的方法从 AWS S3 加载数据。[SQL 脚本](https://gist.github.com/BohuTANG/ab45d251c533dcf0b1ccd3ea1263b8a0?permalink_comment_id=4991767#gistcomment-4991767)。
 

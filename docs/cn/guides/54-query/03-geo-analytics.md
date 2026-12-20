@@ -1,13 +1,14 @@
 ---
-title: 地理分析
+title: 地理空间分析
+sidebar_label: 地理空间分析
 ---
 
 > **场景：** CityDrive 为每个标记帧记录了精确的 GPS 定位以及与交通信号灯的距离。这些地理空间数据源于行车记录仪的 GPS 模块，并已与视频关键帧的时间戳精准对齐。运营团队可以完全通过 SQL 来回答“事件发生在哪里？”这类问题。
 
-`frame_geo_points` 和 `signal_contact_points` 表与本指南其他部分一样，共用 `video_id`/`frame_id` 键。这意味着您无需复制数据，即可将分析视角从 SQL 指标切换到地图视图。
+`frame_geo_points` 和 `signal_contact_points` 表与本指南其他部分一样，共用 `video_id`/`frame_id` 键。这意味着你无需复制数据，即可将分析视角从 SQL 指标切换到地图视图。
 
 ## 1. 创建位置表
-如果您已经完成了 JSON 指南的操作，这些表可能已经存在。下方的代码展示了表结构以及几条深圳地区的示例数据。
+如果你已经完成了 JSON 指南的操作，这些表可能已经存在。下方的代码展示了表结构以及几条深圳地区的示例数据。
 
 ```sql
 CREATE OR REPLACE TABLE frame_geo_points (
@@ -215,7 +216,7 @@ frame_id  | event_tag   | labels
 FRAME-0301| hard_brake  | ["hard_brake","highway"]
 ```
 
-这种模式允许您先通过地理范围进行过滤，然后再对筛选出的帧应用 JSON 搜索。
+这种模式允许你先通过地理范围进行过滤，然后再对筛选出的帧应用 JSON 搜索。
 
 ---
 

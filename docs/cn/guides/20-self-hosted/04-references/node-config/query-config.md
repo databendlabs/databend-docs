@@ -153,7 +153,7 @@ on = true
 | on | 是否启用血缘捕获和持久化，默认为 `false`。 |
 | retention | 可选的 DML 血缘保留时长，单位为小时。省略时永久保留血缘。 |
 
-有关使用方法，请参见[数据血缘](/guides/data-management/data-lineage)。
+有关使用方法，请参见[数据血缘](/guides/data-management/data-lineage#enable-data-lineage)。
 
 ## [log] 部分
 

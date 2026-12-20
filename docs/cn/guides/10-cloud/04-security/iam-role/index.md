@@ -27,7 +27,7 @@ Databend Cloud 在访问存储时会代入您的角色。AWS STS 为该角色签
 
 | 任务 | 从这里开始 |
 |------|------------|
-| 从 Amazon S3 导入文件 | [从存储桶导入数据](/guides/load-data/load/s3)是主教程，统一介绍认证选择、Connection 和 Stage 创建、访问验证及数据导入。 |
+| 从 Amazon S3 导入文件 | [从存储桶导入数据](/guides/load-data/stages#prepare-s3-data)是主教程，统一介绍认证选择、Connection 和 Stage 创建、访问验证及数据导入。 |
 | 配置 AWS 角色权限和信任关系 | [使用 AWS IAM 角色进行认证](aws.md)负责 AWS 授权。创建角色后，请返回导入教程。 |
 | 查询 Stage 语法 | [CREATE STAGE](/sql/sql-commands/ddl/stage/ddl-create-stage)提供 SQL 语法和简短示例。 |
 

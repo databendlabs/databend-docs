@@ -9,7 +9,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 COPY INTO 允许您将表或查询中的数据卸载到一个或多个文件中，卸载位置可以是以下之一：
 
-- 用户/内部/外部 Stage：请参阅 [什么是 Stage？](/guides/load-data/stage/what-is-stage) 以了解 Databend 中的 Stage。
+- 用户/内部/外部 Stage：请参阅 [什么是 Stage？](/guides/load-data/stages) 以了解 Databend 中的 Stage。
 - 在存储服务中创建的存储桶或容器。
 
 另请参阅：[`COPY INTO <table>`](dml-copy-into-table.md)

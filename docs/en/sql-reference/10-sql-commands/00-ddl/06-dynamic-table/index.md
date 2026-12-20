@@ -34,4 +34,4 @@ Query a dynamic table by name with `SELECT`. Use `SHOW TABLES` to list tables. I
 
 The optimizer does not substitute a dynamic table for a query against its sources. Reference the dynamic table directly.
 
-For a complete example, see [Dynamic Tables](/guides/load-data/continuous-data-pipelines/dynamic-table).
+For a complete example, see [Dynamic Tables](/guides/pipelines/dynamic-tables#dynamic-tables).

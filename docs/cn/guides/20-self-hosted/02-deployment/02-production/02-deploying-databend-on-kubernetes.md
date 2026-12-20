@@ -608,5 +608,5 @@ SELECT count(*) FROM t1;
 
 部署 Databend 后，您可能需要了解以下主题：
 
-- [加载和卸载数据](https://docs.databend.cn/guides/load-data)：管理 Databend 中的数据导入/导出。
-- [可视化](https://docs.databend.cn/guides/connect/visualization)：将 Databend 与可视化工具集成以获得洞察。
+- [数据导入与导出](/guides/load-data)：管理 Databend 中的数据导入/导出。
+- [生态集成与可视化](/integrations)：将 Databend 与 BI 及可视化工具集成以获得洞察。

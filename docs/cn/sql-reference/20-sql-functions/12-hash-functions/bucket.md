@@ -2,7 +2,7 @@
 title: BUCKET
 ---
 
-将支持的数据映射到固定数量的哈希桶之一。`BUCKET()` 返回 `0` 至 `bucket_count - 1` 范围内的确定性 `UInt32` 值，主要用于 [`PARTITION BY`](/guides/performance/partition-by) 和 `CLUSTER BY` 表达式。
+将支持的数据映射到固定数量的哈希桶之一。`BUCKET()` 返回 `0` 至 `bucket_count - 1` 范围内的确定性 `UInt32` 值，主要用于 [`PARTITION BY`](/guides/query/acceleration/partition-by) 和 `CLUSTER BY` 表达式。
 
 ## 语法
 

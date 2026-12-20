@@ -27,7 +27,7 @@ Databend Cloud assumes your role when it accesses storage. AWS STS issues tempor
 
 | Task | Start here |
 |------|------------|
-| Load files from Amazon S3 | [Loading from Bucket](/guides/load-data/load/s3) is the main tutorial. Choose authentication, create a Connection and Stage, verify access, and load data there. |
+| Load files from Amazon S3 | [Loading from Bucket](/guides/load-data/stages#prepare-s3-data) is the main tutorial. Choose authentication, create a Connection and Stage, verify access, and load data there. |
 | Configure AWS role permissions and trust | [Authenticate with AWS IAM Role](aws.md) covers AWS authorization. Return to the loading tutorial after you create the role. |
 | Look up Stage syntax | [CREATE STAGE](/sql/sql-commands/ddl/stage/ddl-create-stage) provides SQL syntax and concise examples. |
 

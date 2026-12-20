@@ -29,9 +29,9 @@ This page provides a comprehensive overview of stage operations in Databend, org
 
 ## Related Topics
 
-- [Working with Stages](/guides/load-data/stage)
-- [Loading from Stage](/guides/load-data/load/stage)
-- [Querying & Transforming](/guides/load-data/transform/querying-stage)
+- [Working with Stages](/guides/load-data/stages)
+- [Loading from Stage](/guides/load-data/stages)
+- [Querying & Transforming](/guides/load-data/stages)
 - [File Format (DDL)](/sql/sql-commands/ddl/file-format) 
 
 :::note

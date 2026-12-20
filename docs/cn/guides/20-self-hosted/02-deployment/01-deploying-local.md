@@ -11,7 +11,7 @@ title: 在 Docker 上部署
 ### 开始之前
 
 - 已安装 [Docker](https://www.docker.com/)（推荐 v26 及以上版本）。
-- 已安装 [BendSQL](https://docs.databend.com/guides/connect/sql-clients/bendsql/#installing-bendsql)。
+- 已安装 [BendSQL](/guides/connect/bendsql)。
 
 ### 第一步：创建 docker-compose.yml
 
@@ -191,6 +191,6 @@ docker compose down -v
 
 ### 下一步
 
-- [使用 COPY INTO 加载数据](/guides/load-data/load/s3)
-- [通过 MySQL 客户端或 JDBC 连接](/guides/connect/)
+- [使用 COPY INTO 加载数据](/guides/load-data/stages#prepare-s3-data)
+- [通过 MySQL 客户端或 JDBC 连接](/integrations)
 - 生产环境部署请参考 [在 Kubernetes 上部署](/guides/self-hosted/deployment/production/deploying-databend-on-kubernetes)

@@ -157,8 +157,8 @@ const topSections = [
     dir: 'guides',
     title: isCN ? 'Databend 使用指南' : 'Databend Guides',
     description: isCN
-      ? '涵盖云服务配置、数据加载、查询优化、安全和管理的用户指南。'
-      : 'User guides covering Cloud setup, data loading, querying, performance tuning, security, and administration.',
+      ? '涵盖云服务与私有化部署、AI Agent 接入与安全沙箱、增量 ETL、分析与混合检索、性能诊断及安全治理的完整指南。'
+      : 'User guides covering Cloud & Self-Hosted setup, AI agents & zero-copy sandboxes, incremental ETL, analytics & hybrid search, diagnostics, and security governance.',
   },
   {
     dir: 'tutorials',

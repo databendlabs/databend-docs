@@ -1,6 +1,6 @@
 ---
-title: "TPC-H 基准测试：Databend Cloud vs. Snowflake"
-sidebar_label: "TPC-H SF100 基准测试"
+title: TPC-H SF100 性能对比：Databend Cloud vs. Snowflake
+sidebar_label: TPC-H SF100 基准
 toc_max_heading_level: 2
 benchmark_card:
   title: Databend vs. Snowflake
@@ -69,7 +69,7 @@ TPC Benchmark™ 和 TPC-H™ 是事务处理性能委员会 ([TPC](http://www.t
 :::info[Note]
 
 对于此基准测试，未应用任何特殊调整。Snowflake 和 Databend Cloud 均使用其默认设置。
-请记住，**不要只相信我们的话 - 我们鼓励您自己运行并验证这些结果。**
+请记住，**不要只相信我们的话 - 我们鼓励你自己运行并验证这些结果。**
 :::
 
 ### 数据加载基准测试
@@ -154,7 +154,7 @@ TPC Benchmark™ 和 TPC-H™ 是事务处理性能委员会 ([TPC](http://www.t
 
 ## 重现基准测试
 
-您可以按照以下步骤重现基准测试。
+你可以按照以下步骤重现基准测试。
 
 ### 基准测试环境
 
@@ -185,12 +185,12 @@ Snowflake 和 Databend Cloud 均在相似条件下进行了测试：
 
 1. **Snowflake 数据加载**:
 
-   - 登录您的 [Snowflake 账户](https://app.snowflake.com/)。
+   - 登录你的 [Snowflake 账户](https://app.snowflake.com/)。
    - 创建与 TPC-H 模式对应的表。[SQL 脚本](https://github.com/databendlabs/benchmarks/blob/main/tpch-100/snowflake/setup.sql)。
    - 使用 `COPY INTO` 命令从 AWS S3 加载数据。[SQL 脚本](https://github.com/databendlabs/benchmarks/blob/main/tpch-100/snowflake/setup.sql)。
 
 2. **Databend Cloud 数据加载**:
-   - 登录您的 [Databend Cloud 账户](https://app.databend.com)。
+   - 登录你的 [Databend Cloud 账户](https://app.databend.com)。
    - 按照 TPC-H 模式创建必要的表。[SQL 脚本](https://github.com/databendlabs/benchmarks/blob/main/tpch-100/databend/setup.sql)。
    - 使用类似于 Snowflake 的方法从 AWS S3 加载数据。[SQL 脚本](https://github.com/databendlabs/benchmarks/blob/main/tpch-100/databend/setup.sql)。
 
@@ -198,11 +198,11 @@ Snowflake 和 Databend Cloud 均在相似条件下进行了测试：
 
 1. **Snowflake 查询**:
 
-   - 登录您的 [Snowflake 账户](https://app.snowflake.com/)。
+   - 登录你的 [Snowflake 账户](https://app.snowflake.com/)。
    - 运行 TPC-H 查询。[SQL 脚本](https://github.com/databendlabs/benchmarks/blob/main/tpch-100/snowflake/queries.sql)。
 
 2. **Databend Cloud 查询**:
-   - 登录您的 [Databend Cloud 账户](https://app.databend.com)。
+   - 登录你的 [Databend Cloud 账户](https://app.databend.com)。
    - 运行 TPC-H 查询。[SQL 脚本](https://github.com/databendlabs/benchmarks/blob/main/tpch-100/databend/queries.sql)。
 
-<SignupCard title="在 Databend Cloud 上运行您的查询" />
+<SignupCard title="在 Databend Cloud 上运行你的查询" />

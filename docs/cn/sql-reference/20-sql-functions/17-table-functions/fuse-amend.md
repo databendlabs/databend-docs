@@ -15,4 +15,4 @@ CALL SYSTEM$FUSE_AMEND('<database_name>', '<table_name>');
 
 ## 示例
 
-此函数设计用于故障安全场景。详情请参阅[故障安全指南](/guides/security/fail-safe)。
+此函数设计用于故障安全场景。详情请参阅[故障安全指南](/sql/sql-functions/table-functions/fuse-amend)。

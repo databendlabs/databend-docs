@@ -38,7 +38,7 @@ userStage ::= @~[/<path>]
 
 ### PATTERN
 
-Filters staged files by regular expression. It matches the file path portion after `@<stage_name>[/<path>]`. See [Filtering Staged Files with PATTERN](/guides/load-data/stage/what-is-stage#filtering-staged-files-with-pattern).
+Filters staged files by regular expression. It matches the file path portion after `@<stage_name>[/<path>]`. See [Filtering Staged Files with PATTERN](/guides/load-data/stages#filtering-staged-files-with-pattern).
 
 
 ## Examples

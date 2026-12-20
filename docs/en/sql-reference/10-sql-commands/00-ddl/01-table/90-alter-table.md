@@ -98,7 +98,7 @@ To update the option, use the same policy and the same `USING` columns as the ex
 
 Setting `false`, repeating `SET MASKING POLICY` without `OPTIONS`, or unsetting the policy clears the option. The usual table and policy privileges still apply.
 
-See [Filter on Original Values in SELECT WHERE](/guides/security/data-protection/masking-policy#filter-on-original-values-in-select-where) for examples, alias/subquery scope, and mixed-version deployment limits.
+See [Filter on Original Values in SELECT WHERE](/guides/security/masking-policy#filter-on-original-values-in-select-where) for examples, alias/subquery scope, and mixed-version deployment limits.
 
 ### Examples
 
@@ -315,7 +315,7 @@ PARTITION BY ( <expr> [ , <expr> ... ] )
 
 - Each partition expression must be deterministic and reference exactly one source column.
 - Changes only the table definition. Existing data is not redistributed; data written afterwards is partitioned.
-- Run it on an empty table. On a table with data, `UPDATE`, `DELETE`, and `MERGE INTO` on existing rows fail until the table is rewritten. See [Adding a Partition Key to an Existing Table](/guides/performance/partition-by#add-partition-key-to-existing-table).
+- Run it on an empty table. On a table with data, `UPDATE`, `DELETE`, and `MERGE INTO` on existing rows fail until the table is rewritten. See [Adding a Partition Key to an Existing Table](/guides/query/acceleration/partition-by#add-partition-key-to-existing-table).
 - Repeating the same definition does nothing. A different definition fails; run `DROP PARTITION KEY` first.
 - Columns referenced by the partition key cannot be dropped or have their data types changed. Renaming a referenced column updates the partition expression.
 - `IF EXISTS` suppresses the error when the catalog, database, or table does not exist.
@@ -339,7 +339,7 @@ INSERT INTO events VALUES
     (1, '2026-07-08 10:00:00', PARSE_JSON('{"type":"login"}'));
 ```
 
-For key selection, hash partitioning, and query-pruning examples, see [Partitioning Fuse Tables](/guides/performance/partition-by).
+For key selection, hash partitioning, and query-pruning examples, see [Partitioning Fuse Tables](/guides/query/acceleration/partition-by).
 
 ## Removing the Partition Key
 

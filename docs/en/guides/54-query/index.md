@@ -1,17 +1,17 @@
 ---
-title: Multimodal Data Analytics
+title: Analytics & Search
 ---
 
-CityDrive Intelligence records video of every drive. Background processing tools split the video stream into keyframe images, extracting rich multimodal information from each image and storing it by `video_id`. These signals include relational metadata, JSON manifests, behavior tags, vector embeddings, and GPS traces.
+Databend runs **SQL analytics** and **hybrid search** (full-text, JSON, vector, and geospatial) in a single engine on one copy of data in object storage—with built-in clustering, partitioning, virtual columns, and inverted/vector indexes.
 
-This guide set shows how Databend keeps all those workloads in one warehouse—no copy jobs, no extra search cluster.
+## Workloads
 
-| Guide | What it covers |
-|-------|----------------|
-| [SQL Analytics](./00-sql-analytics.md) | Base tables, filters, joins, windows, materialized views |
-| [JSON & Search](./01-json-search.md) | Load `frame_metadata_catalog`, run Elasticsearch `QUERY()`, link bitmap tags |
-| [Vector Search](./02-vector-db.md) | Persist embeddings, run cosine search, join risk metrics |
-| [Geo Analytics](./03-geo-analytics.md) | Use `GEOMETRY`, distance/polygon filters, traffic-light joins |
-| [Lakehouse ETL](./04-lakehouse-etl.md) | Stage once, `COPY INTO` shared tables, add streams/tasks |
+| Guide | Workload | What It Covers |
+|-------|----------|----------------|
+| [**SQL Analytics**](./00-sql-analytics.md) | OLAP & BI | Relational tables, joins, window functions, aggregations, and materialized views |
+| [**Full-Text & JSON Search**](./01-json-search.md) | Keyword & Semi-Structured Search | `VARIANT` columns, inverted indexes, `MATCH` / `QUERY()` search, and bitmap filters |
+| [**Vector & Hybrid Search**](./02-vector-db.md) | Semantic Retrieval & RAG | `VECTOR` embeddings, HNSW vector indexes, cosine distance, and SQL + vector hybrid filtering |
+| [**Geo Analytics**](./03-geo-analytics.md) | Spatial Queries | `GEOMETRY` types, distance/polygon predicates, and spatial joins |
+| [**Indexes & Acceleration**](./05-acceleration/index.md) | Query & Search Tuning | Cluster keys, table partitioning, `VARIANT` virtual columns, full-text / Ngram indexes, and query result cache |
 
-Walk through them in order to see how the same identifiers flow from classic SQL to text search, vector, geo, and ETL—everything grounded in a single CityDrive scenario.
+For continuous ingestion and incremental pipeline orchestration, see [Streams](/guides/pipelines/streams) and [Tasks](/guides/pipelines/tasks).

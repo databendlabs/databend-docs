@@ -1,5 +1,6 @@
 ---
-title: Cloud Agent
+title: Cloud 智能助手（Cloud Agent）
+sidebar_label: Cloud 智能助手
 ---
 
 import FunctionDescription from '@site/src/components/FunctionDescription';

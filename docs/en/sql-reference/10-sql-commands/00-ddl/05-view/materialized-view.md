@@ -29,7 +29,7 @@ Unlike a logical view, a materialized view can be explicitly refreshed to persis
 
 <FunctionDescription description="Introduced or updated: v1.2.962-nightly"/>
 
-A materialized view cannot use a source table with a [row access policy](/guides/security/data-protection/row-access-policy) or [masking policy](/guides/security/data-protection/masking-policy). A masking policy blocks creation even if the view does not reference the masked column. Stored materialized-view data does not apply each reader's source-table policies.
+A materialized view cannot use a source table with a [row access policy](/guides/security/row-access-policy) or [masking policy](/guides/security/masking-policy). A masking policy blocks creation even if the view does not reference the masked column. Stored materialized-view data does not apply each reader's source-table policies.
 
 To attach either policy to a source table, first drop all dependent materialized views. Invalid materialized views also block policy attachment. Do not remove a required security policy to enable a materialized view.
 

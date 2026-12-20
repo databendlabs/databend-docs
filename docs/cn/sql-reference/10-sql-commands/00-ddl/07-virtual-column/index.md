@@ -16,4 +16,4 @@ import EEFeature from '@site/src/components/EEFeature';
 
 ## 相关主题
 
-- [虚拟列（Virtual Column）性能](/guides/performance/virtual-column)
+- [虚拟列（Virtual Column）性能](/guides/query/acceleration/virtual-column)

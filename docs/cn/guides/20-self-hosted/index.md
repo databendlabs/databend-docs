@@ -1,8 +1,7 @@
 ---
-title: Databend 私有部署
+title: 私有化部署
+sidebar_label: 私有化部署
 ---
-
-# Databend 私有部署
 
 [Databend](https://github.com/databendlabs/databend) 开源云数仓，Rust 打造，部署在您自己的环境里。
 
@@ -26,7 +25,7 @@ title: Databend 私有部署
 
 1. [**先跑起来**](self-hosted/quickstart/) — 单节点，几分钟搞定
 2. [**生产部署**](self-hosted/deployment/) — 集群部署指南
-3. [**连接使用**](/guides/connect) — BendSQL、Python、Go、Java、Node.js
+3. [**连接使用**](/integrations) — BendSQL、Python、Go、Java、Node.js
 
 :::tip[不想折腾？]
 [Databend Cloud](/guides/cloud) 帮你搞定一切，同款内核，全托管。

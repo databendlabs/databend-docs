@@ -13,7 +13,7 @@ title: 倒排索引（Inverted Index）
 
 ## 相关主题
 
-- [全文索引](/guides/performance/fulltext-index)
+- [全文索引](/guides/query/acceleration/fulltext-index)
 
 :::note
 Databend 的倒排索引为文本数据实现高效全文搜索功能，支持在大型文本列中快速执行关键词检索。

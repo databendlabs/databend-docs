@@ -39,9 +39,9 @@
     "message": "Databend 产品",
     "description": "The label of footer link with label=Products linking to /guides/"
   },
-  "link.item.label.AI": {
-    "message": "AI",
-    "description": "The label of footer link with label=AI linking to /guides/ai-functions"
+  "link.item.label.AI Agents": {
+    "message": "AI 智能体",
+    "description": "The label of footer link with label=AI Agents linking to /guides/ai-agents"
   },
   "link.item.label.Downloads": {
     "message": "下载",

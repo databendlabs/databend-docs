@@ -1,5 +1,6 @@
 ---
 title: SQL 分析
+sidebar_label: SQL 分析
 ---
 
 > **场景：** CityDrive 将所有行车记录暂存到统一的关系型表中。这些关系型数据（如视频元信息、事件标签）均由后台处理流程从原始行车视频的关键帧中提取而来。这样分析师就可以针对同一批 `video_id` / `frame_id` 数据进行过滤、关联和聚合，并供所有下游业务复用。
@@ -365,7 +366,7 @@ Airport Connector  | hard_brake     | 1           | 0.59
 Port Perimeter     | lane_merge     | 1           | 0.74
 ```
 
-存储过程可以手动触发，也可以通过 [TASKS](/guides/load-data/continuous-data-pipelines/task) 或编排工具触发。
+存储过程可以手动触发，也可以通过 [TASKS](/guides/pipelines/tasks#tasks) 或编排工具触发。
 
 ---
 

@@ -74,7 +74,7 @@ In the dialog box that appears, select the sharing scope. You can copy and share
 
 :::tip[Large result set downloads]
 
-Downloading large result sets from the worksheet can time out or fail. For large downloads, export the results to a stage or external storage, then download the files directly. See [Download Exported Files](/guides/unload-data/download-files).
+Downloading large result sets from the worksheet can time out or fail. For large downloads, export the results to a stage or external storage, then download the files directly. See [Download Exported Files](/guides/load-data/unload-data).
 
 :::
 

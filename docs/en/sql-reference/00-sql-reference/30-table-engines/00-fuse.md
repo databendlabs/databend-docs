@@ -49,13 +49,13 @@ Below are the main parameters for creating a Fuse Engine table:
 
 #### `PARTITION BY`
 - **Description:**
-  Physically separates data using one or more deterministic expressions and enables partition-level pruning. Each expression must reference exactly one source column. For strategy selection and examples, see [Partitioning Fuse Tables](/guides/performance/partition-by).
+  Physically separates data using one or more deterministic expressions and enables partition-level pruning. Each expression must reference exactly one source column. For strategy selection and examples, see [Partitioning Fuse Tables](/guides/query/acceleration/partition-by).
 
 ---
 
 #### `CLUSTER BY`
 - **Description:**
-  Specifies the sorting method for data that consists of multiple expressions. For more information, see [Cluster Key](/guides/performance/cluster-key).
+  Specifies the sorting method for data that consists of multiple expressions. For more information, see [Cluster Key](/guides/query/acceleration/cluster-key).
 
 ---
 
@@ -132,7 +132,7 @@ Below are the available Fuse Engine options, grouped by their purpose:
 - **Description:**
   Controls whether a partitioned write groups rows by the evaluated partition key before writing. The default, `none`, keeps the existing writer distribution. The `hash` mode requires `PARTITION BY` and can reduce small-block fragmentation.
 
-  Hash layout does not guarantee one writer per partition across the cluster. See [Hash-Distributed Writes](/guides/performance/partition-by#hash-distributed-writes) for supported write operations.
+  Hash layout does not guarantee one writer per partition across the cluster. See [Hash-Distributed Writes](/guides/query/acceleration/partition-by#hash-distributed-writes) for supported write operations.
 
   **Example:**
   ```sql
@@ -144,7 +144,7 @@ Below are the available Fuse Engine options, grouped by their purpose:
   WRITE_DISTRIBUTION_MODE = 'hash';
   ```
 
-  For guidance, see [Partitioning Fuse Tables](/guides/performance/partition-by#hash-distributed-writes).
+  For guidance, see [Partitioning Fuse Tables](/guides/query/acceleration/partition-by#hash-distributed-writes).
 
 ---
 
@@ -182,7 +182,7 @@ Below are the available Fuse Engine options, grouped by their purpose:
 - **Syntax:**
   `change_tracking = True / False`
 - **Description:**
-  Setting this option to `True` enables change tracking for a table. Creating a stream or materialized view automatically enables this option on supported, writable native FUSE source tables. Tracking records additional hidden metadata for data changes and adds work to mutation operations. For more information, see [Tracking and Transforming Data via Streams](/guides/load-data/continuous-data-pipelines/stream).
+  Setting this option to `True` enables change tracking for a table. Creating a stream or materialized view automatically enables this option on supported, writable native FUSE source tables. Tracking records additional hidden metadata for data changes and adds work to mutation operations. For more information, see [Tracking and Transforming Data via Streams](/guides/pipelines/streams).
 
   Dropping a stream or materialized view does not disable this option. Keep it enabled while any stream, materialized view, or `CHANGES` query needs it. After you confirm that no consumers need tracking, you can disable it manually:
 
@@ -190,7 +190,7 @@ Below are the available Fuse Engine options, grouped by their purpose:
   ALTER TABLE t SET OPTIONS(change_tracking = false);
   ```
 
-  For a stream on a shared table, the provider must enable tracking. The consumer does not change the provider's table options. See [Streams on Shared Tables](/guides/data-management/data-sharing/consumers#streams-on-shared-tables).
+  For a stream on a shared table, the provider must enable tracking. The consumer does not change the provider's table options. See [Streams on Shared Tables](/guides/data-management/data-sharing#streams-on-shared-tables).
 
 ---
 
@@ -275,7 +275,7 @@ Below are the available Fuse Engine options, grouped by their purpose:
 - **Syntax:**
   `enable_schema_evolution = True / False`
 - **Description:**
-  Controls whether the table schema can be automatically evolved during `COPY INTO` operations. When enabled (set to `True`), Databend automatically adds missing columns to the table when loading Parquet files whose schemas contain columns not present in the destination table. Missing values for existing rows are filled with `NULL`. For more information, see [Schema Evolution](/guides/load-data/transform/schema-evolution).
+  Controls whether the table schema can be automatically evolved during `COPY INTO` operations. When enabled (set to `True`), Databend automatically adds missing columns to the table when loading Parquet files whose schemas contain columns not present in the destination table. Missing values for existing rows are filled with `NULL`. For more information, see [Schema Evolution](/guides/load-data/schema-evolution#schema-evolution).
 
   **Examples:**
   ```sql

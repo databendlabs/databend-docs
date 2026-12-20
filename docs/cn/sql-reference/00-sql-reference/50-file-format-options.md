@@ -141,7 +141,7 @@ Databend CSV 符合 [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180) 标准，
 
 所有策略都会对非 NULL 的空值及等于 `NULL_DISPLAY` 的非 NULL 值加引号。`QUOTE_NON_NUMERIC` 下的数值也遵循此规则。真正的 NULL 值使用不带引号的 `NULL_DISPLAY` 标记。
 
-`QUOTE_NON_NUMERIC` 和修正后的引号规则尚未发布。升级影响和回载设置见 [CSV 输出兼容性](/guides/unload-data/unload-csv#csv-output-compatibility)。在命名文件格式中使用 `QUOTE_NON_NUMERIC` 前，请完成所有 Meta 和 Query 节点的升级。旧节点无法读取这个已保存的选项。
+`QUOTE_NON_NUMERIC` 和修正后的引号规则尚未发布。升级影响和回载设置见 [CSV 输出兼容性](/guides/load-data/unload-data#csv-output-compatibility)。在命名文件格式中使用 `QUOTE_NON_NUMERIC` 前，请完成所有 Meta 和 Query 节点的升级。旧节点无法读取这个已保存的选项。
 
 ### NAN_DISPLAY
 

@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 COPY INTO allows you to load data from files located in one of the following locations:
 
-- User / Internal / External stages: See [What is Stage?](/guides/load-data/stage/what-is-stage) to learn about stages in Databend.
+- User / Internal / External stages: See [What is Stage?](/guides/load-data/stages) to learn about stages in Databend.
 - Buckets or containers created in a storage service.
 - Remote servers from where you can access the files by their URL (starting with "https://...").
 - [IPFS](https://ipfs.tech) and Hugging Face repositories.
@@ -194,7 +194,7 @@ copyOptions ::=
 
 - **FILES**: Specifies one or more file names (separated by commas) to be loaded.
 
-- **PATTERN**: A [PCRE2](https://www.pcre.org/current/doc/html/)-based regular expression pattern string that specifies file names to match. When loading from a stage, the pattern matches the part of the file path after `@<stage_name>[/<path>]`. See [Filtering Staged Files with PATTERN](/guides/load-data/stage/what-is-stage#filtering-staged-files-with-pattern) and [Example 4: Filtering Files with Pattern](#example-4-filtering-files-with-pattern).
+- **PATTERN**: A [PCRE2](https://www.pcre.org/current/doc/html/)-based regular expression pattern string that specifies file names to match. When loading from a stage, the pattern matches the part of the file path after `@<stage_name>[/<path>]`. See [Filtering Staged Files with PATTERN](/guides/load-data/stages#filtering-staged-files-with-pattern) and [Example 4: Filtering Files with Pattern](#example-4-filtering-files-with-pattern).
 
 ## Format Type Options
 
@@ -802,4 +802,4 @@ COPY INTO events
 
 Databend samples the staged NDJSON files, appends inferred fields such as `city` and `score` as nullable columns, and then loads the data.
 
-For more details, see [Schema Evolution](/guides/load-data/transform/schema-evolution).
+For more details, see [Schema Evolution](/guides/load-data/schema-evolution#schema-evolution).

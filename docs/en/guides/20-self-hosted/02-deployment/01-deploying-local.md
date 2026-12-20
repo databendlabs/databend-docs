@@ -11,7 +11,7 @@ This setup is intended for development and local testing only. It is not suitabl
 ### Before You Start
 
 - [Docker](https://www.docker.com/) (v26 or later recommended) installed on your machine.
-- [BendSQL](https://docs.databend.com/guides/connect/sql-clients/bendsql/#installing-bendsql) installed on your machine.
+- [BendSQL](/guides/connect/bendsql) installed on your machine.
 
 ### Step 1: Create docker-compose.yml
 
@@ -185,6 +185,6 @@ To customize the configuration, you can mount your own config files instead of g
 
 ### Next Steps
 
-- [Load data with COPY INTO](/guides/load-data/load/s3)
-- [Connect with MySQL client or JDBC](/guides/connect/)
+- [Load data with COPY INTO](/guides/load-data/stages#prepare-s3-data)
+- [Connect with MySQL client or JDBC](/integrations)
 - For production deployment, see [Deploying on Kubernetes](/guides/self-hosted/deployment/production/deploying-databend-on-kubernetes)

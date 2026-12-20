@@ -2,56 +2,26 @@
 title: Connect to Databend
 ---
 
-Databend supports multiple connection methods. SQL clients, drivers, and visualization tools work with both **Databend Cloud** and **self-hosted Databend**. The Agent Skills guide applies to Databend Cloud only.
+Connect to **Databend Cloud** or **Self-Hosted Databend** from the CLI, official language drivers, the HTTP Query API, BI platforms, or AI agents.
 
-## Quick Selection
+## Connection Strings (DSN) & Endpoints
 
-| I want to... | Recommended | Link |
-|-------------|-------------|------|
-| Run SQL queries interactively | **BendSQL** (CLI) or **DBeaver** (GUI) | [SQL Clients](/guides/connect/sql-clients) |
-| Build an application | Language-specific **Driver** | [Drivers](/guides/connect/drivers) |
-| Create dashboards & reports | **BI/Visualization Tools** | [Visualization](/guides/connect/visualization) |
-| Install Databend Cloud skills for an agent | **databend-cloud skill** | [Agent Skills](/guides/connect/agent-skills) |
+| Protocol | Databend Cloud (`:443` HTTPS) | Self-Hosted (Default Ports) |
+|----------|-------------------------------|-----------------------------|
+| **Standard DSN** (`BendSQL`, Python, Go, Node.js, Rust) | `databend://<user>:<pwd>@<tenant>.gw.<region>.default.databend.com:443/<db>?warehouse=<wh>` | `databend://<user>:<pwd>@<host>:8000/<db>?sslmode=disable` |
+| **JDBC URL** (Java, BI tools) | `jdbc:databend://<tenant>.gw.<region>.default.databend.com:443/<db>?warehouse=<wh>&ssl=true` | `jdbc:databend://<host>:8000/<db>?ssl=false` |
+| **Arrow Flight SQL** | Not exposed publicly | `databend+flight://<user>:<pwd>@<host>:8900/<db>` |
+| **HTTP Query API** | `POST https://<tenant>.gw.<region>.default.databend.com/v1/query/` (`X-DATABEND-WAREHOUSE: <wh>`) | `POST http://<host>:8000/v1/query/` |
 
-## Connection Strings
+- **Databend Cloud DSN**: In the [Databend Cloud console](https://app.databend.com), click **Connect** and select your database and warehouse.
+- **SQL user authentication**: Authenticate with a Databend SQL user (`cloudapp` on Cloud, `root` on Self-Hosted, or a user created via [`CREATE USER`](/sql/sql-commands/ddl/user/user-create-user))—never your Cloud console login email. URL-encode special characters in passwords when embedding credentials in a DSN string.
 
-| Deployment | Format |
-|------------|--------|
-| **Databend Cloud** | `databend://<user>:<pass>@<tenant>.gw.<region>.default.databend.com:443/<db>?warehouse=<name>` |
-| **Self-Hosted** | `databend://<user>:<pass>@<host>:<port>/<db>` |
+## Connection Guides
 
-:::tip[Getting Your Connection String]
-- **Databend Cloud**: Log in → Click **Connect** → Copy the generated DSN
-- **Self-Hosted**: Use your server address with the configured user credentials
-:::
-
-## SQL Clients
-
-| Tool | Type | Best For |
-|------|------|----------|
-| [BendSQL](/guides/connect/sql-clients/bendsql) | CLI | Developers, Scripting, Automation |
-| [DBeaver](/guides/connect/sql-clients/jdbc) | GUI | Data Analysis, Visual Query Building |
-
-## Drivers
-
-| Language | Guide |
-|----------|-------|
-| Go | [Golang Driver](/guides/connect/drivers/golang) |
-| Python | [Python Connector](/guides/connect/drivers/python) |
-| Node.js | [Node.js Driver](/guides/connect/drivers/nodejs) |
-| Java | [JDBC Driver](/guides/connect/drivers/java) |
-| Rust | [Rust Driver](/guides/connect/drivers/rust) |
-
-## Visualization Tools
-
-| Tool | Type |
-|------|------|
-| [Grafana](/guides/connect/visualization/grafana) | Monitoring & Dashboards |
-| [Tableau](/guides/connect/visualization/tableau) | Business Intelligence |
-| [Superset](/guides/connect/visualization/superset) | Data Exploration |
-| [Metabase](/guides/connect/visualization/metabase) | Self-Service BI |
-| [Jupyter](/guides/connect/visualization/jupyter) | Data Science Notebooks |
-| [Deepnote](/guides/connect/visualization/deepnote) | Collaborative Notebooks |
-| [MindsDB](/guides/connect/visualization/mindsdb) | ML Platform |
-| [Redash](/guides/connect/visualization/redash) | SQL-Based Dashboards |
-
+| Method | Best For | Guide |
+|--------|----------|-------|
+| **BendSQL CLI** | Interactive SQL sessions, CI scripting, `PUT`/`GET` staging, and local file loads | [**BendSQL CLI**](./01-bendsql.md) |
+| **Language Drivers** | Applications in **Python**, **Go**, **Java (JDBC)**, **Node.js**, and **Rust** | [**Language Drivers**](./02-drivers.md) |
+| **HTTP Query API** | Driverless `POST /v1/query/` integration from cURL, webhooks, or custom tooling | [**HTTP Query API**](./03-http-api.md) |
+| **BI & Notebooks** | [Grafana](/integrations/bi-and-notebooks/grafana) · [Metabase](/integrations/bi-and-notebooks/metabase) · [Superset](/integrations/bi-and-notebooks/superset) · [Tableau](/integrations/bi-and-notebooks/tableau) · [Jupyter](/integrations/bi-and-notebooks/jupyter) | [**Integrations**](/integrations) |
+| **AI Agents** | [Agent Skills](/guides/ai-agents/agent-skills) · [MCP Integration](/guides/ai-agents/mcp-integration) · [Cloud API](/guides/ai-agents/cloud-api) | [**AI Agents**](/guides/ai-agents) |

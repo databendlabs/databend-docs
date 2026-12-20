@@ -8,11 +8,11 @@ toc_max_heading_level: 4
 
 Use an AWS IAM role to let Databend Cloud access Amazon S3 without storing AWS access keys in Databend. You create the role in your AWS account. You control which buckets, paths, and operations the role can access.
 
-This guide covers the **AWS authorization** part of [Loading from Bucket](/guides/load-data/load/s3). Complete the three AWS tasks below. Then return to the loading tutorial to create a Connection and Stage, verify access, and load data.
+This guide covers the **AWS authorization** part of [Loading from Bucket](/guides/load-data/stages#prepare-s3-data). Complete the three AWS tasks below. Then return to the loading tutorial to create a Connection and Stage, verify access, and load data.
 
 **Task flow:** [Get the Databend principal](#step-1-get-the-databend-cloud-principal) → [Create a read policy](#s3-permissions) → [Create a trusted role](#step-3-create-the-iam-role-and-trust-policy) → [Connect and verify](#step-4-create-a-connection-and-stage).
 
-For access key authentication instead, see [Configure Access Keys](/guides/load-data/load/s3#access-keys).
+For access key authentication instead, see [Configure Access Keys](/guides/load-data/stages#access-keys).
 
 ## How It Works
 
@@ -61,7 +61,7 @@ Databend Cloud uses AWS STS to obtain temporary credentials for the role. AWS ch
 
 Prepare a Databend Cloud organization and AWS permissions to create IAM policies and roles. Ask your AWS administrator to perform the AWS tasks if needed.
 
-This guide uses the same sample location as the loading tutorial: `s3://databend-toronto/load/` in `us-east-2`. Replace the bucket, prefix, and Region with your own values. If you have not prepared the bucket and sample file, start with [Prepare Your S3 Data](/guides/load-data/load/s3#prepare-s3-data).
+This guide uses the same sample location as the loading tutorial: `s3://databend-toronto/load/` in `us-east-2`. Replace the bucket, prefix, and Region with your own values. If you have not prepared the bucket and sample file, start with [Prepare Your S3 Data](/guides/load-data/stages#prepare-s3-data).
 
 :::note
 This guide covers SQL access through a Connection and Stage. An [Amazon SQS (S3) data source](/guides/cloud/data-integration/datasource/sqs-s3) has a separate setup. Do not reuse its platform role ARNs or external ID for your SQL connection without checking its requirements.
@@ -222,7 +222,7 @@ Account IDs are hidden in this screenshot. Copy the full ARN from your own AWS c
 
 ## Use the Role in Databend {/* #step-4-create-a-connection-and-stage */}
 
-The AWS setup is complete. Continue with [Create a Connection and Stage](/guides/load-data/load/s3#connect-to-s3) in the loading tutorial. Select its **IAM Role** tab.
+The AWS setup is complete. Continue with [Create a Connection and Stage](/guides/load-data/stages#connect-to-s3) in the loading tutorial. Select its **IAM Role** tab.
 
 Use the values from this guide:
 
@@ -239,9 +239,9 @@ Use the values from this guide:
 <span id="read-the-test-file" />
 <span id="load-the-test-file" />
 
-Follow [Verify S3 Access](/guides/load-data/load/s3#verify-s3-access) before you load data. `LIST` must show `books.parquet`. Reading the file must return the two sample records. A successful list alone does not prove object read or KMS decryption access.
+Follow [Verify S3 Access](/guides/load-data/stages#verify-s3-access) before you load data. `LIST` must show `books.parquet`. Reading the file must return the two sample records. A successful list alone does not prove object read or KMS decryption access.
 
-Then continue with [Load the Sample Data](/guides/load-data/load/s3#load-sample-data). The target table should contain two rows. Keep `PURGE = FALSE` to retain the source object.
+Then continue with [Load the Sample Data](/guides/load-data/stages#load-sample-data). The target table should contain two rows. Keep `PURGE = FALSE` to retain the source object.
 
 The loading tutorial contains the shared SQL for both authentication methods. You do not need a separate Connection, Stage, or table for each guide.
 
@@ -281,4 +281,4 @@ These ARN examples use the AWS commercial partition (`arn:aws`). A Chinese conso
 - Stages usually copy Connection parameters when you create them. Replacing a Connection does not update those stored parameters. To change the role ARN or external ID for an existing Stage, recreate the Stage with the new Connection parameters. See [CREATE CONNECTION](/sql/sql-commands/ddl/connection/create-connection).
 - To revoke AWS access, remove the applicable permissions or trust relationship. Do not assume that dropping a Connection revokes an existing Stage's access. Role assumption uses temporary credentials, so a trust-policy change alone does not invalidate credentials already issued by STS. See [Revoking IAM role temporary security credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html).
 
-For Databend test objects, follow [Clean Up](/guides/load-data/load/s3#cleanup) in the loading tutorial. Those SQL commands do not delete S3 objects or AWS IAM resources. Remove test-only AWS roles and policies separately when you no longer need them.
+For Databend test objects, follow [Clean Up](/guides/load-data/stages#cleanup) in the loading tutorial. Those SQL commands do not delete S3 objects or AWS IAM resources. Remove test-only AWS roles and policies separately when you no longer need them.

@@ -26,4 +26,4 @@ The fully-managed cloud data warehouse built on the open-source [Databend](https
 
 1. [**Sign Up**](cloud/getting-started) — Create your account in minutes
 2. [**Explore**](cloud/resources/) — Warehouses, Worksheets, Dashboards
-3. [**Connect**](/guides/connect) — BendSQL, Python, Go, Java, Node.js
+3. [**Connect**](/integrations) — BendSQL, Python, Go, Java, Node.js

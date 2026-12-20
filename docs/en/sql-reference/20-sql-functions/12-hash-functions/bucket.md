@@ -2,7 +2,7 @@
 title: BUCKET
 ---
 
-Maps a supported value to one of a fixed number of hash buckets. `BUCKET()` returns a deterministic `UInt32` value from `0` through `bucket_count - 1` and is designed for [`PARTITION BY`](/guides/performance/partition-by) and `CLUSTER BY` expressions.
+Maps a supported value to one of a fixed number of hash buckets. `BUCKET()` returns a deterministic `UInt32` value from `0` through `bucket_count - 1` and is designed for [`PARTITION BY`](/guides/query/acceleration/partition-by) and `CLUSTER BY` expressions.
 
 ## Syntax
 

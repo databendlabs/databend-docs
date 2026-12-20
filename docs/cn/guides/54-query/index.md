@@ -1,17 +1,18 @@
 ---
-title: 多模态数据分析
+title: 分析与检索
+sidebar_label: 分析与检索
 ---
 
-CityDrive Intelligence 记录每一次行车过程的视频。通过后台处理工具，系统将视频流拆解为关键帧图片，进而从每张图片中提取出丰富的多模态信息，并以 `video_id` 为核心进行存储。这些信息涵盖了关系型元数据、JSON 清单、行为标签、向量嵌入以及 GPS 轨迹。
+Databend 在同一套引擎与对象存储数据副本上融合 **SQL 分析** 与 **混合检索**（全文、JSON、向量与地理空间），并内置聚簇键、表分区、虚拟列及全文倒排/向量索引加速。
 
-本系列指南将展示 Databend 如何在一个数仓中统一处理所有这些工作负载——既无需数据搬运，也无需维护额外的搜索集群。
+## 核心工作负载
 
-| 指南 | 涵盖内容 |
-|-------|----------------|
-| [SQL 分析](./00-sql-analytics.md) | 基础表设计、过滤、连接、窗口函数及物化视图 |
-| [JSON 与搜索](./01-json-search.md) | 加载 `frame_metadata_catalog`，执行 Elasticsearch 风格的 `QUERY()`，并关联位图标签 |
-| [向量搜索](./02-vector-db.md) | 存储向量嵌入，运行余弦相似度搜索，并关联风险指标 |
-| [地理空间分析](./03-geo-analytics.md) | 利用 `GEOMETRY` 类型，进行距离/多边形过滤及红绿灯关联查询 |
-| [Lakehouse ETL](./04-lakehouse-etl.md) | 一次暂存 (Stage)，通过 `COPY INTO` 写入目标表，并添加流/任务 (Streams/Tasks) |
+| 指南 | 负载类型 | 涵盖内容 |
+|------|----------|----------|
+| [**SQL 分析**](./00-sql-analytics.md) | OLAP 与 BI 报表 | 关系表建模、多表关联、窗口函数、聚合计算与物化视图 |
+| [**全文与 JSON 检索**](./01-json-search.md) | 关键词与半结构化检索 | `VARIANT` 列、全文倒排索引、`MATCH` / `QUERY()` 检索与位图过滤 |
+| [**向量检索**](./02-vector-db.md) | 语义检索与 RAG | `VECTOR` 嵌入、HNSW 向量索引、余弦距离计算，以及 SQL + 向量混合过滤 |
+| [**地理空间分析**](./03-geo-analytics.md) | 空间位置查询 | `GEOMETRY` 类型、距离/多边形空间过滤与轨迹关联分析 |
+| [**索引与查询加速**](./05-acceleration/index.md) | 分析与检索调优 | 聚簇键、表分区、虚拟列、全文倒排索引、Ngram 索引与查询结果缓存 |
 
-建议按顺序阅读，体验同一套标识符如何贯穿经典 SQL、文本搜索、向量分析、地理空间分析和 ETL 流程——所有这一切都基于同一个 CityDrive 业务场景。
+关于实时数据导入与增量流水线编排，请参阅 [Stream 变更流](/guides/pipelines/streams) 与 [Task 任务调度](/guides/pipelines/tasks)。

@@ -185,7 +185,7 @@ SELECT * FROM staff_records;
 
 ### 示例-4：使用 Staged Files 插入
 
-通过 Databend ，您可以使用 INSERT INTO 语句从 Staged Files 将数据插入到表中。这是通过 Databend 的[查询 Staged Files](/guides/load-data/transform/querying-stage)的能力实现的，然后将查询结果合并到表中。
+通过 Databend ，您可以使用 INSERT INTO 语句从 Staged Files 将数据插入到表中。这是通过 Databend 的[查询 Staged Files](/guides/load-data/stages)的能力实现的，然后将查询结果合并到表中。
 
 1. 创建一个名为 `sample` 的表：
 

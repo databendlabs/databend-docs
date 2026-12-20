@@ -17,7 +17,7 @@ sidebar_position: 4
 LIST { userStage | internalStage | externalStage } [ PATTERN = '<regex_pattern>' ]
 ```
 
-`PATTERN` 按正则表达式过滤 Stage 文件。它匹配的是 `@<stage_name>[/<path>]` 之后的文件路径部分。参见 [使用 PATTERN 过滤 Stage 文件](/guides/load-data/stage/what-is-stage#filtering-staged-files-with-pattern)。
+`PATTERN` 按正则表达式过滤 Stage 文件。它匹配的是 `@<stage_name>[/<path>]` 之后的文件路径部分。参见 [使用 PATTERN 过滤 Stage 文件](/guides/load-data/stages#filtering-staged-files-with-pattern)。
 
 ## 示例
 
