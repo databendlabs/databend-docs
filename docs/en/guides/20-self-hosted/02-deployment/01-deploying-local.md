@@ -11,7 +11,7 @@ This setup is intended for development and local testing only. It is not suitabl
 ### Before You Start
 
 - [Docker](https://www.docker.com/) (v26 or later recommended) installed on your machine.
-- [BendSQL](https://docs.databend.com/guides/connect/bendsql) installed on your machine.
+- [BendSQL](/guides/connect/bendsql) installed on your machine.
 
 ### Step 1: Create docker-compose.yml
 

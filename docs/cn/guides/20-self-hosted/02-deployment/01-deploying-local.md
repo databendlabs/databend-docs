@@ -11,7 +11,7 @@ title: 在 Docker 上部署
 ### 开始之前
 
 - 已安装 [Docker](https://www.docker.com/)（推荐 v26 及以上版本）。
-- 已安装 [BendSQL](https://docs.databend.com/guides/connect/bendsql)。
+- 已安装 [BendSQL](/guides/connect/bendsql)。
 
 ### 第一步：创建 docker-compose.yml
 
