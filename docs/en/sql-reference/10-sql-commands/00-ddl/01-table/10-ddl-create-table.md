@@ -5,7 +5,7 @@ sidebar_position: 1
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.953"/>
+<FunctionDescription description="Introduced or updated: v1.2.979"/>
 
 import EEFeature from '@site/src/components/EEFeature';
 
@@ -274,7 +274,15 @@ CREATE TABLE employees (
 
 :::tip
 Choose **STORED** for frequently queried columns where performance matters. Choose **VIRTUAL** to save storage space when computation cost is acceptable.
+
+For dedicated `STORED` column DDL—including instant 0-IO `ADD COLUMN ... STORED`, incremental sidecar backfill, and `DROP STORED`—see [CREATE STORED COLUMN](../07-stored-column/create-stored-column.md), [ALTER STORED COLUMN](../07-stored-column/alter-stored-column.md), and [REFRESH STORED COLUMN](../07-stored-column/refresh-stored-column.md).
 :::
+
+### Transparent Expression Rewrite
+
+<FunctionDescription description="Introduced or updated: v1.2.979"/>
+
+When `enable_stored_column_rewrite = 1` (default) and a `STORED` column is materialized across all blocks of a table, Databend automatically rewrites matching deterministic expressions in `SELECT`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `JOIN`, and `COUNT(<expr>)` to read and prune via the `STORED` column (`EXPLAIN` shows `stored columns: [...]`). See [CREATE STORED COLUMN — Transparent Expression Rewrite](../07-stored-column/create-stored-column.md#transparent-expression-rewrite) for supported expression forms and examples.
 
 ## Persisted Expression Restrictions
 

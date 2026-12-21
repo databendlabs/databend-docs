@@ -1,57 +1,53 @@
 ---
 title: REFRESH VIRTUAL COLUMN
-sidebar_position: 3
+sidebar_position: 2
 ---
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
-
-<FunctionDescription description="Introduced or updated: v1.2.832"/>
-
 import EEFeature from '@site/src/components/EEFeature';
+
+<FunctionDescription description="Introduced or updated: v1.2.979"/>
 
 <EEFeature featureName='VIRTUAL COLUMN'/>
 
-The `REFRESH VIRTUAL COLUMN` command in Databend is used to explicitly trigger the creation of virtual columns for existing tables. While Databend automatically manages virtual columns for new data, there are specific scenarios where manual refreshing is necessary to take full advantage of this feature.
-
-Virtual columns are enabled by default starting from v1.2.832.
-
-## When to Use `REFRESH VIRTUAL COLUMN`
-
-- **Existing Tables Before Feature Enablement:** If you have tables containing `VARIANT` data that were created *before* the virtual column feature was enabled (or before upgrading to a version with automatic virtual column creation), you need to refresh the virtual columns to enable query acceleration. Databend will not automatically create virtual columns for data that already exists in these tables.
+Databend automatically builds virtual column sidecars (`_vb_v2`) for newly written `VARIANT` data (enabled by default since v1.2.832). Use `REFRESH VIRTUAL COLUMN` to incrementally backfill historical blocks—such as data loaded before enabling `enable_virtual_column = true`—without rewriting base Parquet files.
 
 ## Syntax
 
 ```sql
-REFRESH VIRTUAL COLUMN FOR <table>
+REFRESH VIRTUAL COLUMN
+{ ON | FOR } [ <catalog>. ][ <database>. ]<table_name>
+[ WHERE { segment_location = '<path>' | block_location = '<path>' } ]
+[ LIMIT <n> ]
+[ OVERWRITE ]
 ```
+
+## Parameters & Output
+
+| Element | Description |
+|---------|-------------|
+| `WHERE ...` | Optional equality predicate targeting a single metadata path (`segment_location = '<path>'` or `block_location = '<path>'`). |
+| `LIMIT <n>` | Optional maximum number of unmaterialized **blocks** to backfill in this run. Omit to process all remaining blocks. |
+| `OVERWRITE` | Rebuilds virtual column sidecar files even for blocks that already have them. |
+| **Output (`refreshed_blocks`)** | Returns a single `UInt64` row indicating the number of blocks refreshed. Already-refreshed blocks—including `VARIANT` blocks with zero extractable subpaths—are skipped; returns `0` once backfill is complete. |
+
+## Access Control Requirements
+
+| Privilege | Object Type | Description |
+|-----------|-------------|-------------|
+| `SUPER` | Table | Refreshes virtual columns on the table. |
 
 ## Examples
 
-This example refreshes virtual columns for a table named 'test':
-
 ```sql
-CREATE TABLE test(id int, val variant);
+CREATE TABLE events (id INT, payload VARIANT);
 
-INSERT INTO
-  test
-VALUES
-  (
-    1,
-    '{"id":1,"name":"databend"}'
-  ),
-  (
-    2,
-    '{"id":2,"name":"databricks"}'
-  );
+INSERT INTO events VALUES
+  (1, '{"id": 1, "service": "databend"}'),
+  (2, '{"id": 2, "service": "search"}');
 
-REFRESH VIRTUAL COLUMN FOR test;
+-- Backfill virtual columns (use LIMIT <n> on large tables until refreshed_blocks returns 0)
+REFRESH VIRTUAL COLUMN ON events LIMIT 1000;
 
-SHOW VIRTUAL COLUMNS WHERE table = 'test' AND database = 'default';
-╭───────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ database │  table │ source_column │ virtual_column_id │ virtual_column_name │ virtual_column_type │
-│  String  │ String │     String    │       UInt32      │        String       │        String       │
-├──────────┼────────┼───────────────┼───────────────────┼─────────────────────┼─────────────────────┤
-│ default  │ test   │ val           │        3000000000 │ ['id']              │ UInt64              │
-│ default  │ test   │ val           │        3000000001 │ ['name']            │ String              │
-╰───────────────────────────────────────────────────────────────────────────────────────────────────╯
+SHOW VIRTUAL COLUMNS WHERE table = 'events' AND database = 'default';
 ```

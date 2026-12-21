@@ -7,48 +7,51 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 <FunctionDescription description="Introduced or updated: v1.2.957"/>
 
-Builds missing vector index files for existing data using the current index definition and format.
+Databend automatically builds vector indexes for newly written data using the current index definition. Use `REFRESH VECTOR INDEX` to incrementally build missing or current-format vector index bundles on historical blocks without rewriting base Parquet files.
 
 ## Syntax
 
 ```sql
-REFRESH VECTOR INDEX <index_name> ON [<database>.]<table_name>
+REFRESH VECTOR INDEX <index_name>
+ON [ <catalog>. ][ <database>. ]<table_name>
+[ LIMIT <n> ]
 ```
 
-## When to Use REFRESH
+## Parameters & Output
 
-Run `REFRESH VECTOR INDEX` in these cases:
+| Element | Description |
+|---------|-------------|
+| `<index_name>` | Name of the vector index to refresh. |
+| `LIMIT <n>` | Optional maximum number of unindexed or legacy-format **blocks** to backfill in this run. Omit to process all remaining blocks. |
+| **Output (`refreshed_blocks`)** | Returns a single `UInt64` row indicating the number of blocks refreshed. Blocks that already match the current index definition and bundle format are skipped; returns `0` once complete. |
 
-- You create a vector index on a table that already contains data.
-- You replace an index definition, for example to enable [`refine = true`](create-vector-index.md#fp16-refinement), and need to index existing blocks with the new definition.
-- You need to build current-format index bundles for blocks that have only legacy index files. This behavior was introduced in v1.2.957.
+:::note
+Run `REFRESH VECTOR INDEX` after creating an index on existing data, replacing an index definition (for example, enabling [`refine = true`](create-vector-index.md#fp16-refinement)), or upgrading blocks that only carry pre-v1.2.957 legacy index files. Legacy index files remain readable for older snapshots and are reclaimed by `VACUUM TABLE` once unreferenced.
+:::
 
-New data writes automatically build indexes with the current definition. Refresh skips blocks that already have a matching current-version bundle. Older index files remain readable. Refresh removes a legacy file reference from the current block metadata only when no other active index needs it. `VACUUM TABLE` reclaims the file after retained snapshots no longer reference it.
+## Access Control Requirements
+
+| Privilege | Object Type | Description |
+|-----------|-------------|-------------|
+| `ALTER` | Table | Refreshes the vector index on the table (global `SUPER` is also accepted). |
 
 ## Examples
 
-### Example: Index Existing Data
-
 ```sql
--- Step 1: Create a table without an index
 CREATE TABLE products (
-    id INT,
-    name VARCHAR,
-    embedding VECTOR(4)
+  id INT,
+  name VARCHAR,
+  embedding VECTOR(4)
 ) ENGINE = FUSE;
 
--- Step 2: Insert data (without index)
 INSERT INTO products VALUES
-    (1, 'Product A', [0.1, 0.2, 0.3, 0.4]),
-    (2, 'Product B', [0.5, 0.6, 0.7, 0.8]),
-    (3, 'Product C', [0.9, 1.0, 1.1, 1.2]);
+  (1, 'Product A', [0.1, 0.2, 0.3, 0.4]),
+  (2, 'Product B', [0.5, 0.6, 0.7, 0.8]),
+  (3, 'Product C', [0.9, 1.0, 1.1, 1.2]);
 
--- Step 3: Create vector index on existing data
-CREATE VECTOR INDEX idx_embedding ON products(embedding) distance='cosine';
+-- Create vector index on existing data
+CREATE VECTOR INDEX idx_embedding ON products(embedding) distance = 'cosine';
 
--- Step 4: Refresh to build index for the 3 existing rows
-REFRESH VECTOR INDEX idx_embedding ON products;
-
--- Step 5: New insertions are automatically indexed (no refresh needed)
-INSERT INTO products VALUES (4, 'Product D', [1.3, 1.4, 1.5, 1.6]);
+-- Backfill historical blocks (use LIMIT <n> on large tables until refreshed_blocks returns 0)
+REFRESH VECTOR INDEX idx_embedding ON products LIMIT 1000;
 ```

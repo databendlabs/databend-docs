@@ -7,29 +7,41 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 <FunctionDescription description="Introduced or updated: v1.2.726"/>
 
-Databend automatically refreshes NGRAM indexes when data is ingested. Use `REFRESH NGRAM INDEX` when you need to backfill data that existed before the index was defined.
+Databend automatically builds Ngram indexes for newly written data. Use `REFRESH NGRAM INDEX` to incrementally backfill historical blocks that existed before the index was created, without rewriting base Parquet files.
 
 ## Syntax
 
 ```sql
-REFRESH NGRAM INDEX [IF EXISTS] <index_name>
-ON [<database>.]<table_name>;
+REFRESH NGRAM INDEX <index_name>
+ON [ <catalog>. ][ <database>. ]<table_name>
+[ LIMIT <n> ]
 ```
+
+## Parameters & Output
+
+| Element | Description |
+|---------|-------------|
+| `<index_name>` | Name of the Ngram index to refresh. |
+| `LIMIT <n>` | Optional maximum number of unindexed **blocks** to backfill in this run. Omit to process all remaining blocks. |
+| **Output (`refreshed_blocks`)** | Returns a single `UInt64` row indicating the number of blocks refreshed. Already-indexed blocks are skipped; returns `0` once backfill is complete. |
+
+## Access Control Requirements
+
+| Privilege | Object Type | Description |
+|-----------|-------------|-------------|
+| `ALTER` | Table | Refreshes the Ngram index on the table (global `SUPER` is also accepted). |
 
 ## Examples
 
 ```sql
--- Table already populated before the NGRAM index exists
-CREATE TABLE IF NOT EXISTS amazon_reviews_ngram(review_id INT, review STRING);
+CREATE TABLE IF NOT EXISTS amazon_reviews_ngram (review_id INT, review STRING);
 INSERT INTO amazon_reviews_ngram VALUES
   (1, 'coffee beans from Colombia'),
   (2, 'best roasting kit');
 
--- Declare the NGRAM index afterward
-CREATE NGRAM INDEX idx1 ON amazon_reviews_ngram(review) WITH (ngram_size = 3);
+-- Create the Ngram index on an existing table
+CREATE NGRAM INDEX idx_review_ngram ON amazon_reviews_ngram(review) gram_size = 3;
 
--- Refresh so the pre-existing rows are indexed
-REFRESH NGRAM INDEX idx1 ON amazon_reviews_ngram;
-
--- Subsequent inserts refresh automatically in SYNC mode
+-- Backfill historical blocks (use LIMIT <n> on large tables until refreshed_blocks returns 0)
+REFRESH NGRAM INDEX idx_review_ngram ON amazon_reviews_ngram LIMIT 1000;
 ```

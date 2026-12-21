@@ -6,7 +6,7 @@ slug: /sql-commands/ddl/table/alter-table
  
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.956"/>
+<FunctionDescription description="Introduced or updated: v1.2.979"/>
 
 import EEFeature from '@site/src/components/EEFeature';
 
@@ -29,9 +29,10 @@ ADD [ COLUMN ] <column_name> <data_type> [ NOT NULL | NULL ] [ DEFAULT <constant
 ALTER TABLE [ IF EXISTS ] [ <database_name>. ]<table_name> 
 ADD [ COLUMN ] <column_name> <data_type> [ NOT NULL | NULL ] [ DEFAULT <constant_value> ] [ FIRST | AFTER <column_name> ]
 
--- Add a virtual computed column
+-- Add a computed column (STORED or VIRTUAL)
 ALTER TABLE [ IF EXISTS ] [ <database_name>. ]<table_name> 
-ADD [ COLUMN ] <column_name> <data_type> AS (<expr>) VIRTUAL
+ADD [ COLUMN ] [ IF NOT EXISTS ] <column_name> <data_type> [ NOT NULL | NULL ]
+    [ GENERATED ALWAYS ] AS (<expr>) { STORED | VIRTUAL } [ FIRST | AFTER <column_name> ]
 
 -- Convert a stored computed column to a regular column
 ALTER TABLE [ IF EXISTS ] [ <database_name>. ]<table_name> 
@@ -69,7 +70,7 @@ DROP [ COLUMN ] <column_name>
 
 :::note
 - Only a constant value can be accepted as a default value when adding or modifying a column. If a non-constant expression is used, an error will occur.
-- Adding a stored computed column with ALTER TABLE is not supported yet.
+- Computed columns (`STORED` and `VIRTUAL`) require Databend Enterprise (`COMPUTED COLUMN`), must follow [Persisted Expression Restrictions](10-ddl-create-table.md#persisted-expression-restrictions), and cannot reference columns protected by a masking policy.
 - When you change the data type of a table's columns, there's a risk of conversion errors. For example, if you try to convert a column with text (String) to numbers (Float), it might cause problems.
 - When you set a masking policy for a column, make sure that the data type (refer to the parameter *arg_type_to_mask* in the syntax of [CREATE MASKING POLICY](../12-mask-policy/create-mask-policy.md)) defined in the policy matches the column.
 - Use the optional `USING` clause when the policy definition expects additional parameters. List the column mapped to each policy argument in order; the first argument always represents the column being masked.
@@ -83,6 +84,10 @@ DROP [ COLUMN ] <column_name>
 :::caution
 You must `ALTER TABLE ... MODIFY COLUMN <col> UNSET MASKING POLICY` before changing the column definition or dropping the column; otherwise the statement fails because the column is still protected by a security policy.
 :::
+
+### Stored Computed Columns
+
+On default Parquet Fuse tables (row-oriented segments), `ADD COLUMN ... AS (<expr>) STORED` is an **instant, metadata-only (`0`-IO)** operation: queries work immediately via read-time fallback on historical blocks, new writes persist the column directly, [`REFRESH STORED COLUMN`](../07-stored-column/refresh-stored-column.md) backfills historical blocks into sidecar files without rewriting base Parquet files, and `MODIFY COLUMN <col> DROP STORED` converts a fully materialized column into a regular writable column. See [ALTER STORED COLUMN](../07-stored-column/alter-stored-column.md) for full rules, preconditions, and examples.
 
 ### Masking Policy WHERE Option
 
