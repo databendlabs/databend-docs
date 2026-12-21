@@ -6,7 +6,7 @@ slug: /sql-commands/ddl/table/alter-table
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.956"/>
+<FunctionDescription description="Introduced or updated: v1.2.979"/>
 
 import EEFeature from '@site/src/components/EEFeature';
 
@@ -29,9 +29,10 @@ ADD [ COLUMN ] <column_name> <data_type> [ NOT NULL | NULL ] [ DEFAULT <constant
 ALTER TABLE [ IF EXISTS ] [ <database_name>. ]<table_name> 
 ADD [ COLUMN ] <column_name> <data_type> [ NOT NULL | NULL ] [ DEFAULT <constant_value> ] [ FIRST | AFTER <column_name> ]
 
--- 添加一个虚拟计算列
+-- 添加计算列（STORED 或 VIRTUAL）
 ALTER TABLE [ IF EXISTS ] [ <database_name>. ]<table_name> 
-ADD [ COLUMN ] <column_name> <data_type> AS (<expr>) VIRTUAL
+ADD [ COLUMN ] [ IF NOT EXISTS ] <column_name> <data_type> [ NOT NULL | NULL ]
+    [ GENERATED ALWAYS ] AS (<expr>) { STORED | VIRTUAL } [ FIRST | AFTER <column_name> ]
 
 -- 将存储计算列转换为常规列
 ALTER TABLE [ IF EXISTS ] [ <database_name>. ]<table_name> 
@@ -69,7 +70,7 @@ DROP [ COLUMN ] <column_name>
 
 :::note
 - 在添加或修改列时，仅接受常量值作为默认值。如果使用非常量表达式，将会报错。
-- 尚不支持使用 ALTER TABLE 添加存储计算列。
+- 计算列（`STORED` 与 `VIRTUAL`）需要企业版许可（`COMPUTED COLUMN`），必须满足[持久化表达式限制](10-ddl-create-table.md#persisted-expression-restrictions)，且不能引用已绑定动态数据脱敏策略的列。
 - 当更改表列的数据类型时，存在转换错误的风险。例如，如果尝试将文本（String）列转换为数字（Float）列，可能会引发问题。
 - 当为列设置脱敏策略时，请确保策略中定义的数据类型（请参考 [CREATE MASKING POLICY](../12-mask-policy/create-mask-policy.md) 语法中的 *arg_type_to_mask* 参数）与列的数据类型相匹配。
 - 如果策略需要额外的列，可结合 `USING` 子句使用，按照参数顺序列出对应的列；第一个参数始终代表正在脱敏的列。
@@ -83,6 +84,10 @@ DROP [ COLUMN ] <column_name>
 :::caution
 如果列已绑定脱敏策略，修改列定义或删除该列前必须先执行 `ALTER TABLE ... MODIFY COLUMN <col> UNSET MASKING POLICY`，否则操作会因安全策略仍然生效而失败。
 :::
+
+### 存储计算列（STORED） {/* #stored-computed-columns */}
+
+在默认的 Parquet Fuse 表（行导向 Segment）上，`ADD COLUMN ... AS (<expr>) STORED` 是**纯元数据秒级（`0`-IO）**操作：未回填的历史块在读取时自动按需计算，后续新写入直接落盘该列，[`REFRESH STORED COLUMN`](../07-stored-column/refresh-stored-column.md) 将历史块增量物化为旁路列组文件（不重写原始基线 Parquet 文件），全部物化后还可通过 `MODIFY COLUMN <col> DROP STORED` 原地转为普通可写列。完整前置条件与示例请参阅 [ALTER STORED COLUMN](../07-stored-column/alter-stored-column.md)。
 
 ### 脱敏策略 WHERE 选项
 

@@ -1,162 +1,62 @@
 ---
 title: 虚拟列（Virtual Column）
 sidebar_label: 虚拟列
+sidebar_position: 3
 ---
 
 import EEFeature from '@site/src/components/EEFeature';
 
 <EEFeature featureName='VIRTUAL COLUMN'/>
 
-虚拟列自动加速存储在 [VARIANT](/sql/sql-reference/data-types/variant) 列中的半结构化数据查询，为 JSON 数据访问提供**零配置性能优化**。
+虚拟列（`enable_virtual_column = true`，自 v1.2.832 起默认开启）会在写入时自动把 [`VARIANT`](/sql/sql-reference/data-types/variant) JSON 文档中的子路径提取为强类型列式旁路文件（`_vb_v2`），零 DDL 即可让半结构化 JSON 查询获得列存扫描速度。
 
-## 解决了什么问题？
+## 适用场景
 
-查询 JSON 数据时，传统数据库每次访问嵌套字段都需解析整个 JSON 结构，导致性能瓶颈：
+- **字段动态变化、难以预先固定表结构的 JSON 数据**：Webhook、埋点日志、CDC 变更载荷或第三方 API 事件直接写入 `VARIANT` 列，新增嵌套字段无需改表。
+- **宽 JSON 文档上的即席探索分析**：从包含数十上百个字段的 JSON 中按需查询少量嵌套属性（如 `payload['service']`、`payload['tags'][0]`），只读取对应路径的列式旁路文件。
+- **存量 `VARIANT` 历史表零改造提速**：对开启前已写入的数据，通过 [`REFRESH VIRTUAL COLUMN`](/sql/sql-commands/ddl/virtual-column/refresh-virtual-column) 在线补建旁路文件，无需重写原始 Parquet 文件。
 
-| 问题 | 影响 | 虚拟列解决方案 |
-|---------|--------|------------------------|
-| **查询延迟** | 复杂 JSON 查询耗时数秒 | 亚秒级响应时间 |
-| **数据读取过多** | 即使只需单个字段也读取整个文档 | 仅读取所需字段 |
-| **JSON 解析缓慢** | 每次查询都重新解析完整文档 | 预物化字段实现即时访问 |
-| **CPU 使用率高** | JSON 遍历消耗大量算力 | 像常规数据直接读取 |
-| **内存开销大** | 加载完整 JSON 结构到内存 | 仅加载必要字段 |
-
-**示例场景**：电商分析表存储 JSON 格式产品数据。无虚拟列时，查询数百万行的 `product_data['category']` 需解析每个 JSON 文档；使用虚拟列后变为直接列查找。
-
-## 工作原理
-
-1. **数据摄取** → Databend 分析 VARIANT 列中的 JSON 结构
-2. **智能检测** → 识别高频访问的嵌套字段  
-3. **后台优化** → 自动创建虚拟列
-4. **查询加速** → 自动使用优化路径
-
-![虚拟列工作流程](/img/sql/virtual-column.png)
-
-## 配置
-
-虚拟列自 v1.2.832 起默认启用，无需额外配置。
-
-## 完整示例
-
-演示自动虚拟列创建与性能优势：
+## 快速上手
 
 ```sql
--- 创建表 'test'，含整型 id 列和 Variant 类型 val 列
-CREATE TABLE test(id int, val variant);
+-- 1. 直接将 JSON 写入 VARIANT 列（写入时自动生成虚拟列旁路文件）
+CREATE TABLE app_events (
+  id      BIGINT,
+  payload VARIANT
+);
 
--- 插入含 Variant 数据的示例记录
-INSERT INTO
-  test
-VALUES
-  (
-    1,
-    '{"id":1,"name":"databend","tags":["powerful","fast"],"pricings":[{"type":"Standard","price":"Pay as you go"},{"type":"Enterprise","price":"Custom"}]}'
-  ),
-  (
-    2,
-    '{"id":2,"name":"databricks","tags":["scalable","flexible"],"pricings":[{"type":"Free","price":"Trial"},{"type":"Premium","price":"Subscription"}]}'
-  ),
-  (
-    3,
-    '{"id":3,"name":"snowflake","tags":["cloud-native","secure"],"pricings":[{"type":"Basic","price":"Pay per second"},{"type":"Enterprise","price":"Annual"}]}'
-  ),
-  (
-    4,
-    '{"id":4,"name":"redshift","tags":["reliable","scalable"],"pricings":[{"type":"On-Demand","price":"Pay per usage"},{"type":"Reserved","price":"1 year contract"}]}'
-  ),
-  (
-    5,
-    '{"id":5,"name":"bigquery","tags":["innovative","cost-efficient"],"pricings":[{"type":"Flat Rate","price":"Monthly"},{"type":"Flex","price":"Per query"}]}'
-  );
+INSERT INTO app_events VALUES
+  (1, '{"service": "checkout", "latency_ms": 42, "tags": ["prod", "us-east"]}'),
+  (2, '{"service": "search",   "latency_ms": 15, "tags": ["prod", "eu-west"]}');
 
-INSERT INTO test SELECT * FROM test;
-INSERT INTO test SELECT * FROM test;
-INSERT INTO test SELECT * FROM test;
-INSERT INTO test SELECT * FROM test;
-INSERT INTO test SELECT * FROM test;
+-- 可选：为历史存量数据块分批补建虚拟列
+-- REFRESH VIRTUAL COLUMN ON app_events LIMIT 1000;
 
--- 解释查询特定字段的执行计划
+-- 2. 查看自动发现的路径与推断列类型
+SHOW VIRTUAL COLUMNS WHERE table = 'app_events' AND database = 'default';
+
+-- 3. 通过 EXPLAIN 确认命中虚拟列（`virtual columns: [payload['service'], ...]`）
 EXPLAIN
-SELECT
-  val ['name'],
-  val ['tags'] [0],
-  val ['pricings'] [0] ['type']
-FROM
-  test;
-
--[ EXPLAIN ]-----------------------------------
-Exchange
-├── output columns: [test.val['name'] (#3), test.val['pricings'][0]['type'] (#5), test.val['tags'][0] (#8)]
-├── exchange type: Merge
-└── TableScan
-    ├── table: default.default.test
-    ├── output columns: [val['name'] (#3), val['pricings'][0]['type'] (#5), val['tags'][0] (#8)]
-    ├── read rows: 160
-    ├── read size: 1.69 KiB
-    ├── partitions total: 6
-    ├── partitions scanned: 6
-    ├── pruning stats: [segments: <range pruning: 6 to 6>, blocks: <range pruning: 6 to 6>]
-    ├── push downs: [filters: [], limit: NONE]
-    ├── virtual columns: [val['name'], val['pricings'][0]['type'], val['tags'][0]]
-    └── estimated rows: 160.00
-
--- 解释仅查询 name 字段的执行计划
-EXPLAIN
-SELECT
-  val ['name']
-FROM
-  test;
-
--[ EXPLAIN ]-----------------------------------
-Exchange
-├── output columns: [test.val['name'] (#2)]
-├── exchange type: Merge
-└── TableScan
-    ├── table: default.book_db.test
-    ├── output columns: [val['name'] (#2)]
-    ├── read rows: 160
-    ├── read size: < 1 KiB
-    ├── partitions total: 16
-    ├── partitions scanned: 16
-    ├── pruning stats: [segments: <range pruning: 6 to 6>, blocks: <range pruning: 16 to 16>]
-    ├── push downs: [filters: [], limit: NONE]
-    ├── virtual columns: [val['name']]
-    └── estimated rows: 160.00
-
--- 显示所有自动生成的虚拟列
-SHOW VIRTUAL COLUMNS WHERE table='test';
-
-╭────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ database │  table │ source_column │ virtual_column_id │    virtual_column_name   │ virtual_column_type │
-│  String  │ String │     String    │       UInt32      │          String          │        String       │
-├──────────┼────────┼───────────────┼───────────────────┼──────────────────────────┼─────────────────────┤
-│ default  │ test   │ val           │        3000000000 │ ['id']                   │ UInt64              │
-│ default  │ test   │ val           │        3000000001 │ ['name']                 │ String              │
-│ default  │ test   │ val           │        3000000002 │ ['pricings'][0]['price'] │ String              │
-│ default  │ test   │ val           │        3000000003 │ ['pricings'][0]['type']  │ String              │
-│ default  │ test   │ val           │        3000000004 │ ['pricings'][1]['price'] │ String              │
-│ default  │ test   │ val           │        3000000005 │ ['pricings'][1]['type']  │ String              │
-│ default  │ test   │ val           │        3000000006 │ ['tags'][0]              │ String              │
-│ default  │ test   │ val           │        3000000007 │ ['tags'][1]              │ String              │
-╰────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+SELECT payload['service'], payload['latency_ms'], payload['tags'][0]
+FROM app_events;
 ```
 
-## 监控命令
+## 自动虚拟列与 STORED 计算列如何选择 {/* #virtual-column-vs-stored-computed-column */}
+
+两者均用于加速半结构化查询，且可在同一张表上并存（当原始 `VARIANT` 读取超过扫描字节 `50%` 时，`EXPLAIN ANALYZE` 会主动给出优化提示）：
+
+| 维度 | 自动虚拟列（Virtual Column） | [`STORED` 存储计算列](02-stored-column.md) |
+|------|------------------------------|--------------------------------------------|
+| **最佳适用场景** | 字段动态演进、即席探索路径多的半结构化 JSON | 稳定的高频过滤/关联/聚合核心键与派生业务指标 |
+| **定义方式** | 零 DDL，写入时自动识别并提取 JSON 路径 | 显式强类型列，通过 [`CREATE STORED COLUMN`](/sql/sql-commands/ddl/stored-column/create-stored-column) 或 `0`-IO [`ALTER STORED COLUMN`](/sql/sql-commands/ddl/stored-column/alter-stored-column) 定义 |
+| **支持表达式** | `VARIANT` 对象字段与数组下标路径 | 任意确定性标量表达式（`VARIANT` 路径、算术/字符串函数、`ARRAY` Lambda 等） |
+| **索引与改写能力** | 列式旁路投影与裁剪 | 独立 Zone Map 与 Bloom 裁剪、`CLUSTER BY` / `PARTITION BY`、二级索引，以及免改 SQL 的[透明表达式改写](/sql/sql-commands/ddl/stored-column/create-stored-column#transparent-expression-rewrite) |
+
+## 相关命令
 
 | 命令 | 用途 |
-|---------|---------|
-| [`SHOW VIRTUAL COLUMNS`](/sql/sql-commands/ddl/virtual-column/show-virtual-columns) | 查看自动创建的虚拟列 |
-| [`REFRESH VIRTUAL COLUMN`](/sql/sql-commands/ddl/virtual-column/refresh-virtual-column) | 手动刷新虚拟列 |
-| [`FUSE_VIRTUAL_COLUMN`](/sql/sql-functions/system-functions/fuse_virtual_column) | 查看虚拟列元数据 |
-
-## 性能结果
-
-虚拟列提供：
-- **5-10 倍** JSON 字段访问加速
-- **自动优化**，无需修改查询
-- **降低查询处理资源消耗**
-- **对现有应用透明加速**
-
----
-
-*虚拟列在后台自动工作——只需启用功能，Databend 将优化你的 JSON 查询。*
+|------|------|
+| [`REFRESH VIRTUAL COLUMN`](/sql/sql-commands/ddl/virtual-column/refresh-virtual-column) | 为历史数据块增量构建 `_vb_v2` 旁路文件（支持 `LIMIT` 与 `OVERWRITE`） |
+| [`SHOW VIRTUAL COLUMNS`](/sql/sql-commands/ddl/virtual-column/show-virtual-columns) | 查看已提取的虚拟列路径及推断类型 |
+| [`VACUUM VIRTUAL COLUMN`](/sql/sql-commands/administration-cmds/vacuum-virtual-column) | 清理已废弃的虚拟列旁路文件 |
+| [`FUSE_VIRTUAL_COLUMN()`](/sql/sql-functions/system-functions/fuse_virtual_column) | 查看块级虚拟列元数据详情 |

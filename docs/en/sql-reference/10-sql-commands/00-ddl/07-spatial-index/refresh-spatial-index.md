@@ -3,22 +3,33 @@ title: REFRESH SPATIAL INDEX
 sidebar_position: 2
 ---
 
-Databend automatically refreshes spatial indexes in `SYNC` mode whenever new data is written. Use `REFRESH SPATIAL INDEX` primarily to backfill rows that existed before the index was declared.
+Databend automatically builds spatial indexes in `SYNC` mode for newly written data. Use `REFRESH SPATIAL INDEX` to incrementally backfill historical blocks that existed before the index was created, without rewriting base Parquet files.
 
 ## Syntax
 
 ```sql
-REFRESH SPATIAL INDEX <index> ON [<database>.]<table> [LIMIT <limit>]
+REFRESH SPATIAL INDEX <index_name>
+ON [ <catalog>. ][ <database>. ]<table_name>
+[ LIMIT <n> ]
 ```
 
-| Parameter | Description |
-|-----------|-------------|
-| `<limit>` | Specifies the maximum number of rows to process during index refresh. If not specified, all rows in the table will be processed. |
+## Parameters & Output
+
+| Element | Description |
+|---------|-------------|
+| `<index_name>` | Name of the spatial index to refresh. |
+| `LIMIT <n>` | Optional maximum number of unindexed **blocks** to backfill in this run. Omit to process all remaining blocks. |
+| **Output (`refreshed_blocks`)** | Returns a single `UInt64` row indicating the number of blocks refreshed. Already-indexed blocks are skipped; returns `0` once backfill is complete. |
+
+## Access Control Requirements
+
+| Privilege | Object Type | Description |
+|-----------|-------------|-------------|
+| `ALTER` | Table | Refreshes the spatial index on the table (global `SUPER` is also accepted). |
 
 ## Examples
 
 ```sql
--- Existing table with data loaded before the index was declared
 CREATE TABLE IF NOT EXISTS stores (
   store_id INT,
   location GEOMETRY
@@ -28,11 +39,9 @@ INSERT INTO stores VALUES
   (1, TO_GEOMETRY('POINT(10 10)')),
   (2, TO_GEOMETRY('POINT(20 20)'));
 
--- Create the spatial index afterward
+-- Create the spatial index on an existing table
 CREATE SPATIAL INDEX stores_location_idx ON stores(location);
 
--- Backfill historical rows so the index covers earlier inserts
-REFRESH SPATIAL INDEX stores_location_idx ON stores;
-
--- Future inserts refresh automatically in SYNC mode
+-- Backfill historical blocks (use LIMIT <n> on large tables until refreshed_blocks returns 0)
+REFRESH SPATIAL INDEX stores_location_idx ON stores LIMIT 1000;
 ```

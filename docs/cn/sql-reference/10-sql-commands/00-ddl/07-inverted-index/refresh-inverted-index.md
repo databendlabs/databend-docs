@@ -7,32 +7,41 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 <FunctionDescription description="Introduced or updated: v1.2.405"/>
 
-倒排索引在默认的 `SYNC` 模式下会随着新数据写入自动刷新。仅在创建索引前表中已有数据、需要回填历史行时才需要执行 `REFRESH INVERTED INDEX`。
+Databend 在默认 `SYNC` 模式下会随新数据写入自动构建倒排索引。对于创建索引前已存在的历史数据块，使用 `REFRESH INVERTED INDEX` 增量补建索引文件，无需重写原始基线 Parquet 文件。
 
 ## 语法
 
 ```sql
-REFRESH INVERTED INDEX <index> ON [<database>.]<table> [LIMIT <limit>]
+REFRESH INVERTED INDEX <index_name>
+ON [ <catalog>. ][ <database>. ]<table_name>
+[ LIMIT <n> ]
 ```
 
-| 参数      | 描述                                                                                                                             |
-|-----------|----------------------------------------------------------------------------------------------------------------------------------|
-| `<limit>` | 指定索引刷新期间要处理的最大行数。如果未指定，将处理表中的所有行。                                                                                                 |
+## 参数与返回值
+
+| 项 | 说明 |
+|----|------|
+| `<index_name>` | 要刷新的倒排索引名称。 |
+| `LIMIT <n>` | 可选，限制单次运行最多回填的未建索引**数据块（Block）**数量；省略时处理全部剩余块。 |
+| **返回值（`refreshed_blocks`）** | 返回单行 `UInt64`，表示本次刷新的数据块数。已建索引的块会自动跳过；全部回填完成后返回 `0`。 |
+
+## 权限要求
+
+| 权限 | 对象类型 | 说明 |
+|------|----------|------|
+| `ALTER` | Table | 刷新目标表上的倒排索引（全局 `SUPER` 权限同样可用）。 |
 
 ## 示例
 
 ```sql
--- 表中已有在创建索引之前写入的数据
-CREATE TABLE IF NOT EXISTS customer_feedback(id INT, body STRING);
+CREATE TABLE IF NOT EXISTS customer_feedback (id INT, body STRING);
 INSERT INTO customer_feedback VALUES
   (1, 'Great coffee beans'),
   (2, 'Needs fresh roasting');
 
--- 之后才创建倒排索引
+-- 在已有数据的表上创建倒排索引
 CREATE INVERTED INDEX customer_feedback_idx ON customer_feedback(body);
 
--- 通过 REFRESH 回填历史数据
-REFRESH INVERTED INDEX customer_feedback_idx ON customer_feedback;
-
--- 之后的新写入会在 SYNC 模式下自动刷新
+-- 回填历史数据块（大表可配合 LIMIT <n> 分批执行，直至 refreshed_blocks 返回 0）
+REFRESH INVERTED INDEX customer_feedback_idx ON customer_feedback LIMIT 1000;
 ```

@@ -5,7 +5,7 @@ sidebar_position: 1
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.953"/>
+<FunctionDescription description="Introduced or updated: v1.2.979"/>
 
 import EEFeature from '@site/src/components/EEFeature';
 
@@ -219,6 +219,8 @@ INSERT INTO users (username) VALUES ('alice'), ('bob'), ('charlie');
 SELECT * FROM users;
 ```
 
+<a id="computed-columns"></a>
+
 ## 计算列
 
 计算列通过标量表达式由其他列生成，支持两种类型：
@@ -254,8 +256,16 @@ CREATE TABLE employees (
 ```
 
 :::tip
-频繁查询且对性能敏感时选 **STORED**；计算成本可接受且需节省空间时选 **VIRTUAL**。  
+频繁查询且对性能敏感时选 **STORED**；计算成本可接受且需节省空间时选 **VIRTUAL**。
+
+有关 `STORED` 存储计算列的完整 DDL（包括 0-IO 秒级新增、增量旁路回填与原地 `DROP STORED`），请参阅 [CREATE STORED COLUMN](../07-stored-column/create-stored-column.md)、[ALTER STORED COLUMN](../07-stored-column/alter-stored-column.md) 与 [REFRESH STORED COLUMN](../07-stored-column/refresh-stored-column.md)。
 :::
+
+### 透明表达式改写 {/* #transparent-expression-rewrite */}
+
+<FunctionDescription description="Introduced or updated: v1.2.979"/>
+
+当 `enable_stored_column_rewrite = 1`（默认开启）且表上的 `STORED` 列已完成全块物化时，Databend 会自动将 `SELECT`、`WHERE`、`GROUP BY`、`HAVING`、`ORDER BY`、`JOIN` 及 `COUNT(<expr>)` 中匹配的确定性表达式透明改写为直接读取并裁剪该 `STORED` 列（`EXPLAIN` 显示 `stored columns: [...]`）。支持的表达式形式与示例详见 [CREATE STORED COLUMN — 透明表达式改写](../07-stored-column/create-stored-column.md#transparent-expression-rewrite)。
 
 <a id="persisted-expression-restrictions"></a>
 
