@@ -25,4 +25,4 @@ Databend 在内核层直接提供数据隔离、最小权限控制与全量 SQL 
 | **动态数据脱敏与行级隔离** | 动态数据脱敏与行级访问控制对所有查询强制生效，并在克隆表上自动继承，防止敏感字段暴露给大模型上下文 | [动态数据脱敏](/guides/security/masking-policy) · [行级访问控制](/guides/security/row-access-policy) |
 | **最小权限与出站网络管控** | 细粒度角色授权（`RBAC`）、IP 访问控制（`Network Policy`），以及通过 SQL 严格限定 Python / 外部 UDF 允许访问的出站主机与端口 | [访问控制](/guides/security/access-control) · [网络访问控制](/guides/security/network-policy) · [UDF 出站网络控制](/guides/security/external-access-integration) |
 | **全量 SQL 审计与数据血缘** | 用 SQL 实时追溯每条查询、读写列明细（`access_history`）、算子执行耗时（`profile_history`）与列级上下游血缘（`GET_LINEAGE`） | [SQL 审计日志](/guides/security/audit-trail) · [数据血缘](/guides/data-management/data-lineage) |
-| **控制台助手与 `llms.txt`** | 控制台内置 [**Cloud 智能助手**](/guides/cloud/cloud-agent)，并提供面向大模型优化的全站文档索引 **`/llms.txt`** | [Cloud 智能助手](/guides/cloud/cloud-agent) · [`llms.txt`](https://docs.databend.cn/llms.txt) |
+| **控制台助手与 `llms.txt`** | 控制台内置 [**Cloud 智能助手**](/guides/cloud/cloud-agent)，并提供面向大模型优化的全站文档索引 **`/llms.txt`** | [Cloud 智能助手](/guides/cloud/cloud-agent) |
