@@ -34,7 +34,7 @@ const siteRedirects = [
   },
   {
     from: '/guides/connect/cloud-api/query-api',
-    to: '/guides/ai-agents/cloud-api#query-api'
+    to: '/guides/ai-agents/cloud-api/query-api'
   },
   {
     from: '/guides/load-data/load-db/airflow',
@@ -42,63 +42,63 @@ const siteRedirects = [
   },
   {
     from: '/guides/connect/cloud-api/query-results',
-    to: '/guides/ai-agents/cloud-api#console-endpoints'
+    to: '/guides/ai-agents/cloud-api/query-results'
   },
   {
     from: '/guides/connect/cloud-api/query-history',
-    to: '/guides/ai-agents/cloud-api#console-endpoints'
+    to: '/guides/ai-agents/cloud-api/query-history'
   },
   {
     from: '/guides/connect/cloud-api/warehouses',
-    to: '/guides/ai-agents/cloud-api#console-endpoints'
+    to: '/guides/ai-agents/cloud-api/warehouses'
   },
   {
     from: '/guides/connect/cloud-api/organization-and-metrics',
-    to: '/guides/ai-agents/cloud-api#console-endpoints'
+    to: '/guides/ai-agents/cloud-api/organization-and-metrics'
   },
   {
     from: '/guides/connect/cloud-api/catalog',
-    to: '/guides/ai-agents/cloud-api#console-endpoints'
+    to: '/guides/ai-agents/cloud-api/catalog'
   },
   {
     from: '/guides/connect/cloud-api/sql-tasks',
-    to: '/guides/ai-agents/cloud-api#console-endpoints'
+    to: '/guides/ai-agents/cloud-api/sql-tasks'
   },
   {
     from: '/guides/connect/cloud-api/account',
-    to: '/guides/ai-agents/cloud-api#console-endpoints'
+    to: '/guides/ai-agents/cloud-api/account'
   },
   {
     from: '/guides/connect/cloud-api/organization',
-    to: '/guides/ai-agents/cloud-api#console-endpoints'
+    to: '/guides/ai-agents/cloud-api/organization'
   },
   {
     from: '/guides/connect/cloud-api/billing',
-    to: '/guides/ai-agents/cloud-api#console-endpoints'
+    to: '/guides/ai-agents/cloud-api/billing'
   },
   {
     from: '/guides/connect/cloud-api/support-tickets',
-    to: '/guides/ai-agents/cloud-api#console-endpoints'
+    to: '/guides/ai-agents/cloud-api/support-tickets'
   },
   {
     from: '/guides/connect/cloud-api/task-flows',
-    to: '/guides/ai-agents/cloud-api#console-endpoints'
+    to: '/guides/ai-agents/cloud-api/task-flows'
   },
   {
     from: '/guides/connect/cloud-api/data-sources',
-    to: '/guides/ai-agents/cloud-api#data-integration'
+    to: '/guides/ai-agents/cloud-api/data-sources'
   },
   {
     from: '/guides/connect/cloud-api/data-integration-tasks',
-    to: '/guides/ai-agents/cloud-api#data-integration'
+    to: '/guides/ai-agents/cloud-api/data-integration-tasks'
   },
   {
     from: '/guides/connect/cloud-api/example-mysql-sync',
-    to: '/guides/ai-agents/cloud-api#data-integration'
+    to: '/guides/ai-agents/cloud-api/example-mysql-sync'
   },
   {
     from: '/guides/connect/cloud-api/changelog',
-    to: '/guides/ai-agents/cloud-api#security'
+    to: '/guides/ai-agents/cloud-api/changelog'
   },
   {
     from: '/guides/connect/sql-clients',
