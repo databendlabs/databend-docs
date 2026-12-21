@@ -104,7 +104,7 @@ Databend 提供多种权限，实现对数据库对象的细粒度控制，可�
 | SELECT            | Database, Table               | 从表选择行；显示或使用数据库。                                                                                                                     |
 | UPDATE            | Table                         | 更新表中的行。                                                                                                                                     |
 | GRANT             | Global                        | 向角色授予/撤销权限。                                                                                                                               |
-| SUPER             | Global, Table                 | 终止查询；设置全局配置；优化表；分析表；操作 Stage（列出、创建、删除 Stage）、Catalog 或 Share。 |
+| SUPER             | Global, Table                 | 终止查询；设置全局配置；优化表；分析表；创建或删除 Stage 和 Catalog。 |
 | USAGE             | Global                        | “无权限”的同义词。                                                                                                                                 |
 | CREATE ROLE       | Global                        | 创建角色。                                                                                                                                         |
 | DROP ROLE         | Global                        | 删除角色。                                                                                                                                         |
@@ -139,7 +139,7 @@ Databend 提供多种权限，实现对数据库对象的细粒度控制，可�
 | DROPUSER          | 删除用户。                                                                                                 |
 | CREATEUSER        | 创建用户。                                                                                                 |
 | DROPROLE          | 删除角色。                                                                                                 |
-| SUPER             | 终止查询；设置或取消设置；操作 Stage、Catalog 或 Share；调用函数；COPY INTO Stage。 |
+| SUPER             | 终止查询；设置或取消设置；创建或删除 Stage 和 Catalog；调用函数；COPY INTO Stage。 |
 | USAGE             | 仅连接到 Databend 查询。                                                                                   |
 | CREATE            | 创建表。                                                                                                 |
 | DROP              | 删除 UDF。                                                                                                 |
@@ -232,6 +232,10 @@ Operator 限制与策略行为见[UDF 出站网络控制](/guides/security/exter
 >
 > 1. 若 UDF 已被常量折叠，则不检查 UDF 认证。
 > 2. 若 UDF 是 INSERT 中的值，则不检查 UDF 认证。
+
+### 共享权限 {/* #share-privileges */}
+
+`CREATE SHARE`、`ALTER SHARE` 和 `DROP SHARE` 需要全局 `GRANT` 权限。向 Share 授予权限或撤销其权限也需要全局 `GRANT` 权限。仅有 `SUPER` 权限无法执行这些操作。
 
 ### 目录权限
 

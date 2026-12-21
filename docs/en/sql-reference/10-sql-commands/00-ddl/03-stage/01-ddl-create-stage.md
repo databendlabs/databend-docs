@@ -62,7 +62,7 @@ See [Input & Output File Formats](../../../00-sql-reference/50-file-format-optio
 
 | Privilege | Object Type   | Description                                                               |
 | :-------- | :------------ | :------------------------------------------------------------------------ |
-| SUPER     | Global, Table | Operates a stage(Lists stages. Creates, Drops a stage), catalog or share. |
+| SUPER     | Global | Creates a stage. |
 
 To create a stage, the user performing the operation or the [current_role](/guides/security/access-control/roles) must have the SUPER [privilege](/guides/security/access-control/privileges).
 
