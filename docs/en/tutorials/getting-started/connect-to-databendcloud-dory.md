@@ -74,4 +74,25 @@ This example shows the same query on a local Databend instance with the `default
 ![Dory SQL Console with the result default and 45](@site/static/img/connect/dory-sql.png)
 
 </StepContent>
+<StepContent number="5">
+
+### Preview files and compare snapshots (optional)
+
+This example uses six orders from a CSV file on a local Databend instance.
+
+In **Stage**, select a CSV file to preview the rows. If the first row contains column names, select **First row contains names**. Click **Configure table** to review the column mapping before import.
+
+![Dory Stage preview of six orders in dory_orders.csv](@site/static/img/connect/dory-stage.png)
+
+After an import and an update, open **Time Travel**. Select the FUSE table and the latest snapshot to preview the updated rows.
+
+![Dory Time Travel with the snapshot list and a preview of the selected version](@site/static/img/connect/dory-time-travel.png)
+
+Click **Compare versions**. Set **Baseline** to the snapshot before the update. Under **Match by**, choose a key that is unique and non-null in both snapshots.
+
+In this example, matching by `order_id` shows that orders `1001`, `1003`, and `1006` changed from `Packed` to `Shipped`.
+
+![Dory Time Travel showing three modified orders and their previous and current status](@site/static/img/connect/dory-row-changes.png)
+
+</StepContent>
 </StepsWrap>

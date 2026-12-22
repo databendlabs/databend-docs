@@ -83,6 +83,27 @@ FROM numbers(10);
 
 ![Dory SQL 控制台返回 default 和 45](@site/static/img/connect/dory-sql.png)
 
+</StepContent>
+<StepContent number="5">
+
+### 预览 Stage 文件并对比快照（可选）
+
+下面以本地 Databend 实例中的 6 条订单数据为例。
+
+打开 **Stage 文件**，选择 CSV 文件预览数据。如果首行是列名，勾选**首行为列名**。点击**配置目标表**，在导入前核对字段映射。
+
+![Dory 的 Stage 文件预览显示 dory_orders.csv 中的 6 条订单](@site/static/img/connect/dory-stage.png)
+
+导入并更新数据后，打开**时间旅行**（Time Travel）。选择 FUSE 表和最新快照，预览更新后的数据。
+
+![Dory 的快照列表和所选版本的数据预览](@site/static/img/connect/dory-time-travel.png)
+
+点击**对比版本**，将**基准版本**设为更新前的快照。在**匹配字段**中选择在两个快照中都唯一且非空的键。
+
+本例按 `order_id` 匹配，可以看到订单 `1001`、`1003` 和 `1006` 的状态从 `Packed` 变为 `Shipped`。
+
+![Dory 显示 3 条订单更新前后的状态](@site/static/img/connect/dory-row-changes.png)
+
 如果你启动了临时容器，操作完成后可运行 `docker stop databend-dory`。Docker 会删除该容器及其中的数据。
 
 </StepContent>
