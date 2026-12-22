@@ -36,17 +36,13 @@ title: 管理命令
 | **[SHOW USER FUNCTIONS](05-show-user-functions.md)** | 列出用户定义函数 |
 | **[SHOW TABLE FUNCTIONS](06-show-table-functions.md)** | 列出表值函数（Table-Valued Function） |
 
-## 存储维护
+## 元数据与维护
 
 | 命令 | 说明 |
 |---------|-------------|
-| **[VACUUM TABLE](09-vacuum-table.md)** | 回收表的存储空间 |
-| **[VACUUM DROPPED OBJECTS](09-vacuum-dropped-objects.md)** | 清理符合条件的已删除对象及其存储和元数据 |
-| **[VACUUM TABLES](09-vacuum-tables.md)** | 批量清理指定数据库或当前 Catalog 中的表历史数据 |
-| **[VACUUM ALL](09-vacuum-all.md)** | 清理表历史数据、已删除对象和临时文件 |
-| **[VACUUM TEMPORARY FILES](09-vacuum-temp-files.md)** | 移除临时文件 |
-| **[VACUUM VIRTUAL COLUMN](10-vacuum-virtual-column.md)** | 删除过期的虚拟列文件 |
 | **[SHOW INDEXES](show-indexes.md)** | 显示表索引（Index） |
+
+有关表物理布局合并、重聚簇与对象存储空间回收（`OPTIMIZE TABLE` 与 `VACUUM`），请参见[维护命令](../45-maintenance/index.md)。
 
 ## 动态执行
 

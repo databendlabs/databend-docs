@@ -2,7 +2,7 @@
 title: FUSE_SNAPSHOT
 ---
 
-Returns the snapshot information of a table. For more information about what is snapshot in Databend, see [What are Snapshot, Segment, and Block?](../../10-sql-commands/00-ddl/01-table/60-optimize-table.md#what-are-snapshot-segment-and-block).
+Returns the snapshot information of a table. For more information about what is snapshot in Databend, see [OPTIMIZE TABLE](../../10-sql-commands/45-maintenance/01-optimize-table.md).
 
 See Also:
 

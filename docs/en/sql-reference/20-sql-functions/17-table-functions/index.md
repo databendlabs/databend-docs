@@ -52,7 +52,6 @@ This page provides reference information for the table functions in Databend. Ta
 
 | Function | Description | Example |
 |----------|-------------|--------|
-| [FUSE_VACUUM_TEMPORARY_TABLE](./fuse-vacuum-temporary-table.md) | Cleans up temporary tables | `SELECT * FROM FUSE_VACUUM_TEMPORARY_TABLE()` |
 | [FUSE_AMEND](./fuse-amend.md) | Manages data amendments | `SELECT * FROM FUSE_AMEND()` |
 
 ## Iceberg Integration

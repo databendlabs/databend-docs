@@ -13,7 +13,7 @@ import EEFeature from '@site/src/components/EEFeature';
 |------|------|
 | [REFRESH VIRTUAL COLUMN](refresh-virtual-column.md) | 为历史数据块增量构建虚拟列旁路文件 |
 | [SHOW VIRTUAL COLUMNS](show-virtual-columns.md) | 查看表上已生成的虚拟列信息 |
-| [VACUUM VIRTUAL COLUMN](../../50-administration-cmds/10-vacuum-virtual-column.md) | 清理已废弃的虚拟列旁路文件 |
+| [VACUUM ALL](../../45-maintenance/02-vacuum-all.md) | 清理过期快照与不再被引用的虚拟列侧车文件 |
 
 ## 相关主题
 

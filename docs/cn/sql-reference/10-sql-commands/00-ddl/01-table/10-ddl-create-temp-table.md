@@ -9,7 +9,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 创建一个临时表，该表在会话结束时自动删除。
 
 - 临时表仅在创建它的会话中可见，并且在会话结束时自动删除，所有数据都会被清理。
-       - 如果临时表的自动清理失败（例如，由于查询节点崩溃），您可以使用 [FUSE_VACUUM_TEMPORARY_TABLE](../../../20-sql-functions/17-table-functions/fuse-vacuum-temporary-table.md) 函数手动清理临时表的剩余文件。
+       - 如果节点异常崩溃导致临时表自动清理失败，可执行 [`VACUUM ALL`](../../45-maintenance/02-vacuum-all.md) 回收非活跃临时表会话的残留文件。
 - 要显示会话中现有的临时表，请查询 [system.temporary_tables](../../../00-sql-reference/31-system-tables/system-temp-tables.md) 系统表。请参见 [Example-1](#example-1)。
 - 与普通表同名的临时表优先，隐藏普通表直到被删除。请参见 [Example-2](#example-2)。
 - 创建或操作临时表不需要任何权限。

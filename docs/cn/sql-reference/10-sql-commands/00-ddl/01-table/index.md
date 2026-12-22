@@ -41,16 +41,13 @@ title: 表
 |---------|-------------|----------------|
 | [TRUNCATE TABLE](40-ddl-truncate-table.md) | 清空表数据，保留表结构 | [FLASHBACK TABLE](70-flashback-table.md) |
 | [DROP TABLE](20-ddl-drop-table.md) | 删除表 | [UNDROP TABLE](21-ddl-undrop-table.md) |
-| [VACUUM TABLE](../../50-administration-cmds/09-vacuum-table.md) | 永久删除表的历史数据文件（企业版） | 不可恢复 |
-| [VACUUM DROPPED OBJECTS](../../50-administration-cmds/09-vacuum-dropped-objects.md) | 永久清理符合条件的已删除对象及其存储和元数据（企业版） | 不可恢复 |
-| [VACUUM TABLES](../../50-administration-cmds/09-vacuum-tables.md) | 批量清理指定数据库或当前 Catalog 中表的符合条件的历史数据（企业版） | 不可恢复 |
-| [VACUUM ALL](../../50-administration-cmds/09-vacuum-all.md) | 清理表历史数据、已删除对象和临时文件（企业版） | 不可恢复 |
+| [VACUUM ALL](../../45-maintenance/02-vacuum-all.md) | 永久回收表过期历史、已删除对象与临时文件的存储空间（企业版） | 不可恢复 |
 
 ## 优化表
 
 | 命令 | 描述 |
 |---------|-------------|
-| [OPTIMIZE TABLE](60-optimize-table.md) | 合并 Segment 和 Block，提升查询性能 |
+| [OPTIMIZE TABLE](../../45-maintenance/01-optimize-table.md) | 合并 Segment 和 Block 或按 Cluster Key 重聚簇，提升查询性能 |
 | [SET CLUSTER KEY](../06-clusterkey/dml-set-cluster-key.md) | 配置 Cluster Key 以提升大表查询性能 |
 
 :::note

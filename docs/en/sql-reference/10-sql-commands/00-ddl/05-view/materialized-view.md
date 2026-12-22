@@ -101,12 +101,11 @@ The first refresh materializes the source data. Later refreshes process append-o
 
 ## Change physical layout
 
-Use dedicated `ALTER MATERIALIZED VIEW` syntax for supported maintenance operations:
+Use `ALTER MATERIALIZED VIEW` to update clustering definitions, Fuse options, or comments:
 
 ```sql
 ALTER MATERIALIZED VIEW <view_name> CLUSTER BY ( <expr>, ... );
 ALTER MATERIALIZED VIEW <view_name> DROP CLUSTER KEY;
-ALTER MATERIALIZED VIEW <view_name> RECLUSTER [ FINAL ] [ LIMIT <n> ];
 ALTER MATERIALIZED VIEW <view_name> SET OPTIONS ( <option> = <value>, ... );
 ALTER MATERIALIZED VIEW <view_name> UNSET OPTIONS ( <option>, ... );
 ALTER MATERIALIZED VIEW <view_name> COMMENT = '<comment>';
@@ -119,21 +118,17 @@ ALTER MATERIALIZED VIEW paid_orders_by_customer SET OPTIONS (row_per_block = 2);
 REFRESH MATERIALIZED VIEW paid_orders_by_customer;
 ```
 
-`RECLUSTER WHERE` is not supported for materialized views. To change the definition, use `CREATE OR REPLACE MATERIALIZED VIEW`; `ALTER VIEW` does not apply.
+To change the query definition itself, use `CREATE OR REPLACE MATERIALIZED VIEW`; `ALTER VIEW` does not apply.
 
 <h3 id="optimize-mv-recluster">Re-cluster with OPTIMIZE TABLE</h3>
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
-
-Use `OPTIMIZE TABLE` to re-cluster a materialized view with a cluster key. This operation still requires an Enterprise license. `WHERE` is not supported.
+Use [`OPTIMIZE TABLE`](../../45-maintenance/01-optimize-table.md#recluster-syntax) to re-cluster a materialized view that defines a cluster key (`WHERE` is not supported on materialized views):
 
 ```sql
-OPTIMIZE TABLE [catalog.][database.]view_name RECLUSTER [FINAL] [LIMIT <n>];
+OPTIMIZE TABLE [ <catalog>. ][ <database>. ]<view_name> RECLUSTER [ FINAL ] [ LIMIT <n> ];
 ```
 
-The `ALTER MATERIALIZED VIEW ... RECLUSTER` syntax above remains a compatibility alias. `ALTER TABLE ... RECLUSTER` also resolves materialized-view targets. This does not enable other ordinary `ALTER TABLE` operations on materialized views. Keep using `ALTER MATERIALIZED VIEW` for the other layout changes above.
-
-Re-clustering reorganizes physical storage. It does not replace `REFRESH MATERIALIZED VIEW`. See [RECLUSTER TABLE](../06-clusterkey/dml-recluster-table.md#optimize-recluster) for execution precautions and [OPTIMIZE TABLE](../01-table/60-optimize-table.md#recluster-syntax) for the unified syntax.
+Re-clustering reorganizes physical storage blocks and does not replace `REFRESH MATERIALIZED VIEW`.
 
 ## View and remove definitions
 

@@ -38,7 +38,7 @@ ALTER TABLE [<database_name>.]<table_name> CREATE TAG <tag_name>
 |------|------|
 | tag_name | 标签名称，在表内必须唯一。 |
 | AT | 指定标签引用的快照。如果省略，标签引用当前（最新）快照。支持与 [AT](../../20-query-syntax/03-query-at.md) 子句相同的选项，另外支持 `TAG` 从已有标签复制。 |
-| RETAIN | 设置自动过期时间。超过指定时间后，标签将在下次 [VACUUM](/sql/sql-commands/administration-cmds/vacuum-table) 操作时被移除。不带 `RETAIN` 的标签会一直存在直到显式删除。 |
+| RETAIN | 设置自动过期时间。超过指定时间后，标签将在下次 [VACUUM](/sql/sql-commands/maintenance/vacuum-all) 操作时被移除。不带 `RETAIN` 的标签会一直存在直到显式删除。 |
 
 ## 示例
 

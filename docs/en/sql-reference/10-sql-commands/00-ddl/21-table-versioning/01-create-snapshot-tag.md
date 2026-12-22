@@ -38,7 +38,7 @@ ALTER TABLE [<database_name>.]<table_name> CREATE TAG <tag_name>
 |-----------|-------------|
 | tag_name  | The name of the tag. Must be unique within the table. |
 | AT        | Specifies which snapshot the tag references. If omitted, the tag references the current (latest) snapshot. Supports the same options as the [AT](../../20-query-syntax/03-query-at.md) clause, plus `TAG` to copy from an existing tag. |
-| RETAIN    | Sets an automatic expiration period. After the specified duration, the tag is removed during the next [VACUUM](/sql/sql-commands/administration-cmds/vacuum-table) operation. Without `RETAIN`, the tag persists until explicitly dropped. |
+| RETAIN    | Sets an automatic expiration period. After the specified duration, the tag is removed during the next [VACUUM](/sql/sql-commands/maintenance/vacuum-all) operation. Without `RETAIN`, the tag persists until explicitly dropped. |
 
 ## Examples
 
