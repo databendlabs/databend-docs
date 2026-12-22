@@ -5,71 +5,58 @@ sidebar_position: 2
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced: v1.2.25"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
-对表进行重新聚类。有关为什么以及何时重新聚类表，请参阅 [重新聚类表](index.md#re-clustering-table)。
+按表的 Cluster Key 重新组织存储数据块，降低数据块键域重叠度（Overlap Depth）以提升查询裁剪效率。关于何时定义与维护 Cluster Key，请参见 [Cluster Key 指南](/guides/query/acceleration/cluster-key)与 [Cluster Key DDL](index.md#re-clustering-table)。
 
-<h3 id="optimize-recluster">统一重聚簇语法</h3>
+## 语法 {/* #optimize-recluster */}
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
-
-新脚本可以使用规范的 `OPTIMIZE TABLE` 形式：
+推荐使用统一的 [`OPTIMIZE TABLE`](../01-table/60-optimize-table.md#recluster-syntax) 语法（原有的 `ALTER TABLE ... RECLUSTER` 继续作为兼容别名保留）：
 
 ```sql
-OPTIMIZE TABLE [catalog.][database.]table_name RECLUSTER [FINAL] [WHERE condition] [LIMIT <segment_count>];
+OPTIMIZE TABLE [ <catalog>. ][ <database>. ]<table_name>
+  RECLUSTER [ FINAL ] [ WHERE <condition> ] [ LIMIT <segment_count> ]
+
+-- 兼容别名
+ALTER TABLE [ IF EXISTS ] [ <database>. ]<table_name>
+  RECLUSTER [ FINAL ] [ WHERE <condition> ] [ LIMIT <segment_count> ]
 ```
 
-下文的 `ALTER TABLE` 语法及示例仍作为兼容别名保留。两种形式执行相同的重聚簇操作。此操作接受旧语法中的 `IF EXISTS` 子句，但该子句不会跳过不存在的目标。执行维护前，请检查目标是否存在。
+| 选项 | 说明 |
+|------|------|
+| `FINAL` | 持续执行多轮重聚簇直至目标数据完全聚簇收敛，而非只执行单轮整理。 |
+| `WHERE <condition>` | 仅对满足条件的数据块执行重聚簇（仅支持普通表，物化视图不支持 `WHERE`）。 |
+| `LIMIT <segment_count>` | 限制单轮纳入整理的最新 Segment 数量（默认值为 `max_threads * 4`）。 |
 
-对物化视图，可使用不带 `WHERE` 的同一 `OPTIMIZE TABLE` 形式。请参阅[物化视图](../05-view/materialized-view.md#optimize-mv-recluster)。有关使用 catalog 限定名称的合并操作，请参阅 [OPTIMIZE TABLE](../01-table/60-optimize-table.md#recluster-syntax)。
+## 使用说明
 
-### 分布式执行
+- **分布式执行**：在集群模式下，Databend 会自动跨 Query 节点并行调度重聚簇，并在合并数据块时复用兼容的倒排索引。
+- **避免并发 DML**：执行 `RECLUSTER`（尤其是耗时长、计算密集的 `RECLUSTER FINAL`）期间，请勿对同一张表并发执行 `INSERT`、`UPDATE`、`DELETE` 或 `MERGE`。
+- **物化视图**：使用不带 `WHERE` 的 `OPTIMIZE TABLE <mv_name> RECLUSTER [FINAL]`，详见[物化视图](../05-view/materialized-view.md#optimize-mv-recluster)。
+- **`IF EXISTS` 兼容子句**：在 `ALTER TABLE IF EXISTS ... RECLUSTER` 中保留语法兼容，但执行维护前仍请先确认目标表存在。
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
-
-在集群中，Databend 会自动跨节点调度重聚簇。`enable_distributed_recluster` 已弃用且不再生效。将其设为 `0` 不会强制本地执行。升级时，请移除对该开关的依赖。
-
-有关写入后 `auto_compaction_segments_limit` 的支持范围，请参阅[分布式执行与升级兼容性](../01-table/60-optimize-table.md#分布式执行与升级兼容性)。该设置不控制下文的 `LIMIT` 子句。
-
-### 语法
-
-```sql
-ALTER TABLE [ IF EXISTS ] <table_name> RECLUSTER [ FINAL ] [ WHERE condition ] [ LIMIT <segment_count> ]
-```
-
-该命令对可以处理的 segment 数量有限制，默认值为“max_thread * 4”。您可以使用 **LIMIT** 选项修改此限制。或者，您有两个选项可以进一步聚类表中的数据：
-
-- 对表多次运行该命令。
-- 使用 **FINAL** 选项持续优化表，直到完全聚类。
-
-:::note
-
-重新聚类表会消耗时间（如果包含 **FINAL** 选项，则时间会更长）和 credits（当您在 Databend Cloud 中时）。在优化过程中，请勿对表执行 DML 操作。
-:::
-
-该命令不会从头开始聚类表。相反，它使用聚类算法从最新的 **LIMIT** segments 中选择和重组最混乱的现有存储块。
-
-### 示例
+## 示例
 
 ```sql
--- create table
-create table t(a int, b int) cluster by(a+1);
+CREATE TABLE t (a INT, b INT) CLUSTER BY (a + 1);
 
--- insert some data to t
-insert into t values(1,1),(3,3);
-insert into t values(2,2),(5,5);
-insert into t values(4,4);
+INSERT INTO t VALUES (1, 1), (3, 3);
+INSERT INTO t VALUES (2, 2), (5, 5);
+INSERT INTO t VALUES (4, 4);
 
-select cluster_key, type, info from clustering_information('default','t')\G
+-- 查看重聚簇前的数据块重叠深度
+SELECT cluster_key, type, info
+FROM clustering_information('default', 't')\G
 *************************** 1. row ***************************
 cluster_key: (a + 1)
        type: linear
        info: {"average_depth":2.0,"average_overlaps":1.3333,"block_depth_histogram":{"00002":3},"constant_block_count":1,"max_depth":2,"p95_depth":2,"p99_depth":2,"total_block_count":3}
 
--- alter table recluster
-ALTER TABLE t RECLUSTER FINAL WHERE a != 4;
+-- 对满足条件的数据块持续重聚簇直至收敛
+OPTIMIZE TABLE t RECLUSTER FINAL WHERE a != 4;
 
-select cluster_key, type, info from clustering_information('default','t')\G
+SELECT cluster_key, type, info
+FROM clustering_information('default', 't')\G
 *************************** 1. row ***************************
 cluster_key: (a + 1)
        type: linear

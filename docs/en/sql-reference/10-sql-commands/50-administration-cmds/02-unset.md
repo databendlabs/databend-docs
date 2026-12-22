@@ -3,129 +3,86 @@ title: UNSET
 ---
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.605"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
-Reverts one or more system settings to their global or default levels and values. For more information about the setting levels, see [Setting Levels](03-show-settings.md#setting-levels). To show all the current settings, use [SHOW SETTINGS](03-show-settings.md).
+Removes session-level or global-level overrides for one or more system settings, falling back to the next active [Setting Level](03-show-settings.md#setting-levels) (`SESSION` -> `LOCAL` -> `GLOBAL` -> `DEFAULT`).
 
-See also: [SET](02-set-global.md)
+See also: [`SET`](02-set-global.md), [`SHOW SETTINGS`](03-show-settings.md)
 
 ## Syntax
 
 ```sql
--- Unset one setting
-UNSET [ SESSION | GLOBAL ] <setting_name> 
+-- Unset one setting (defaults to SESSION)
+UNSET [ SESSION | GLOBAL ] <setting_name>
 
 -- Unset multiple settings
-UNSET [ SESSION | GLOBAL ] ( <setting_name>, <setting_name> ... )
+UNSET [ SESSION | GLOBAL ] ( <setting_name>, <setting_name> [, ...] )
 ```
 
-| Parameter | Description                                                                                                                                                                                         |
-|-----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| SESSION   | If the setting has a global-level value, it removes the session-level override and reverts to the global setting. If the setting only has a session-level value, it reverts to the default setting. |
-| GLOBAL    | Removes the global-level setting and reverts it to the default-level value.                                                                                                                         |
+| Scope | Description |
+|-------|-------------|
+| `SESSION` (default) | Removes only the session-level override in the current session, restoring any node-level (`LOCAL`), tenant-level (`GLOBAL`), or built-in (`DEFAULT`) value. |
+| `GLOBAL` | Removes only the tenant-level override from Meta service; any active `SESSION` or `LOCAL` override remains in effect. |
 
-
-:::warning[CAUTION]
-
-| Databend-Query Version | Description                                                                    |
-|------------------------|--------------------------------------------------------------------------------|
-| [-∞, v1.2.605)         | In default, `UNSET <setting_name>` is equal to `UNSET GLOBAL <setting_name>`.  |
-| [v1.2.605, +∞]         | In default, `UNSET <setting_name>` is equal to `UNSET SESSION <setting_name>`. |
-
+:::note
+Since v1.2.605, `UNSET <setting_name>` defaults to `UNSET SESSION <setting_name>`. Use `UNSET GLOBAL <setting_name>` to remove a tenant-wide setting configured with `SET GLOBAL`.
 :::
 
 ## Examples
 
-This example uses `UNSET GLOBAL` to remove the global-level setting for timezone, reverting it back to its default value and level:
+### Remove a Global Override
 
 ```sql
-SHOW SETTINGS LIKE 'timezone';
-
-┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│   name   │  value │ default │                                range                                │  level  │     description    │  type  │
-├──────────┼────────┼─────────┼─────────────────────────────────────────────────────────────────────┼─────────┼────────────────────┼────────┤
-│ timezone │ UTC    │ UTC     │ ["Africa/Abidjan", "Africa/Accra", "Africa/Addis_Ababa", "Africa... │ DEFAULT │ Sets the timezone. │ String │
-└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-
--- Sets timezone to 'Asia/Shanghai' at global level
 SET GLOBAL timezone = 'Asia/Shanghai';
 SHOW SETTINGS LIKE 'timezone';
 
-┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│   name   │     value     │ default │                                range                                │  level │     description    │  type  │
-├──────────┼───────────────┼─────────┼─────────────────────────────────────────────────────────────────────┼────────┼────────────────────┼────────┤
-│ timezone │ Asia/Shanghai │ UTC     │ ["Africa/Abidjan", "Africa/Accra", "Africa/Addis_Ababa", "Africa... │ GLOBAL │ Sets the timezone. │ String │
-└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌──────────┬───────────────┬─────────┬───────────────────────────────────────────────────┬────────┬────────────────────┬────────┐
+│   name   │     value     │ default │                       range                       │ level  │    description     │  type  │
+├──────────┼───────────────┼─────────┼───────────────────────────────────────────────────┼────────┼────────────────────┼────────┤
+│ timezone │ Asia/Shanghai │ UTC     │ ["Africa/Abidjan", "Africa/Accra", "Africa/Add... │ GLOBAL │ Sets the timezone. │ String │
+└──────────┴───────────────┴─────────┴───────────────────────────────────────────────────┴────────┴────────────────────┴────────┘
 
--- Removes the global-level setting for timezone
 UNSET GLOBAL timezone;
 SHOW SETTINGS LIKE 'timezone';
 
-┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│   name   │  value │ default │                                range                                │  level  │     description    │  type  │
-├──────────┼────────┼─────────┼─────────────────────────────────────────────────────────────────────┼─────────┼────────────────────┼────────┤
-│ timezone │ UTC    │ UTC     │ ["Africa/Abidjan", "Africa/Accra", "Africa/Addis_Ababa", "Africa... │ DEFAULT │ Sets the timezone. │ String │
-└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌──────────┬───────┬─────────┬───────────────────────────────────────────────────┬─────────┬────────────────────┬────────┐
+│   name   │ value │ default │                       range                       │  level  │    description     │  type  │
+├──────────┼───────┼─────────┼───────────────────────────────────────────────────┼─────────┼────────────────────┼────────┤
+│ timezone │ UTC   │ UTC     │ ["Africa/Abidjan", "Africa/Accra", "Africa/Add... │ DEFAULT │ Sets the timezone. │ String │
+└──────────┴───────┴─────────┴───────────────────────────────────────────────────┴─────────┴────────────────────┴────────┘
 ```
 
-This example uses UNSET SESSION to remove the session-level setting for timezone, reverting it back to the global-level setting:
+### Fall Back from Session to Global
+
+`UNSET` (or `UNSET SESSION`) removes only the session override and preserves any `GLOBAL` setting:
 
 ```sql
-SHOW SETTINGS LIKE 'timezone';
-
-┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│   name   │  value │ default │                                range                                │  level  │     description    │  type  │
-├──────────┼────────┼─────────┼─────────────────────────────────────────────────────────────────────┼─────────┼────────────────────┼────────┤
-│ timezone │ UTC    │ UTC     │ ["Africa/Abidjan", "Africa/Accra", "Africa/Addis_Ababa", "Africa... │ DEFAULT │ Sets the timezone. │ String │
-└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-
--- Sets timezone to 'Asia/Shanghai' at global level
 SET GLOBAL timezone = 'Asia/Shanghai';
-SHOW SETTINGS LIKE 'timezone';
-┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│   name   │     value     │ default │                                range                                │  level │     description    │  type  │
-├──────────┼───────────────┼─────────┼─────────────────────────────────────────────────────────────────────┼────────┼────────────────────┼────────┤
-│ timezone │ Asia/Shanghai │ UTC     │ ["Africa/Abidjan", "Africa/Accra", "Africa/Addis_Ababa", "Africa... │ GLOBAL │ Sets the timezone. │ String │
-└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-
--- Set timezone to 'America/Santiago' in current session
 SET timezone = 'America/Santiago';
 SHOW SETTINGS LIKE 'timezone';
-┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│   name   │       value      │ default │                                range                                │  level  │     description    │  type  │
-├──────────┼──────────────────┼─────────┼─────────────────────────────────────────────────────────────────────┼─────────┼────────────────────┼────────┤
-│ timezone │ America/Santiago │ UTC     │ ["Africa/Abidjan", "Africa/Accra", "Africa/Addis_Ababa", "Africa... │ SESSION │ Sets the timezone. │ String │
-└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 
-UNSET SESSION timezone;
+┌──────────┬──────────────────┬─────────┬───────────────────────────────────────────────────┬─────────┬────────────────────┬────────┐
+│   name   │      value       │ default │                       range                       │  level  │    description     │  type  │
+├──────────┼──────────────────┼─────────┼───────────────────────────────────────────────────┼─────────┼────────────────────┼────────┤
+│ timezone │ America/Santiago │ UTC     │ ["Africa/Abidjan", "Africa/Accra", "Africa/Add... │ SESSION │ Sets the timezone. │ String │
+└──────────┴──────────────────┴─────────┴───────────────────────────────────────────────────┴─────────┴────────────────────┴────────┘
+
+-- Removes the SESSION override; GLOBAL ('Asia/Shanghai') becomes active again
+UNSET timezone;
 SHOW SETTINGS LIKE 'timezone';
 
-┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│   name   │     value     │ default │                                range                                │  level │     description    │  type  │
-├──────────┼───────────────┼─────────┼─────────────────────────────────────────────────────────────────────┼────────┼────────────────────┼────────┤
-│ timezone │ Asia/Shanghai │ UTC     │ ["Africa/Abidjan", "Africa/Accra", "Africa/Addis_Ababa", "Africa... │ GLOBAL │ Sets the timezone. │ String │
-└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌──────────┬───────────────┬─────────┬───────────────────────────────────────────────────┬────────┬────────────────────┬────────┐
+│   name   │     value     │ default │                       range                       │ level  │    description     │  type  │
+├──────────┼───────────────┼─────────┼───────────────────────────────────────────────────┼────────┼────────────────────┼────────┤
+│ timezone │ Asia/Shanghai │ UTC     │ ["Africa/Abidjan", "Africa/Accra", "Africa/Add... │ GLOBAL │ Sets the timezone. │ String │
+└──────────┴───────────────┴─────────┴───────────────────────────────────────────────────┴────────┴────────────────────┴────────┘
 ```
 
-This example uses UNSET SESSION to remove the session-level setting for timezone, reverting it back to the session-level setting:
+### Unset Multiple Settings at Once
 
 ```sql
-SHOW SETTINGS LIKE 'timezone';
+SET timezone = 'America/Los_Angeles';
+SET max_threads = 4;
 
-┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│   name   │     value     │ default │                                range                                │  level │     description    │  type  │
-├──────────┼───────────────┼─────────┼─────────────────────────────────────────────────────────────────────┼────────┼────────────────────┼────────┤
-│ timezone │ Asia/Shanghai │ UTC     │ ["Africa/Abidjan", "Africa/Accra", "Africa/Addis_Ababa", "Africa... │ GLOBAL │ Sets the timezone. │ String │
-└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-
-UNSET timezone;
-
-SHOW SETTINGS LIKE 'timezone';
-
-┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│   name   │  value │ default │                                range                                │  level  │     description    │  type  │
-├──────────┼────────┼─────────┼─────────────────────────────────────────────────────────────────────┼─────────┼────────────────────┼────────┤
-│ timezone │ UTC    │ UTC     │ ["Africa/Abidjan", "Africa/Accra", "Africa/Addis_Ababa", "Africa... │ DEFAULT │ Sets the timezone. │ String │
-└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-
+UNSET (timezone, max_threads);
 ```

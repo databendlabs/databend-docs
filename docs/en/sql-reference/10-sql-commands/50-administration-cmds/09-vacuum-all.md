@@ -5,13 +5,13 @@ title: VACUUM ALL
 import FunctionDescription from '@site/src/components/FunctionDescription';
 import EEFeature from '@site/src/components/EEFeature';
 
-<FunctionDescription description="Introduced or updated: v1.2.940"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 <EEFeature featureName='VACUUM ALL'/>
 
 Runs the following cleanup operations in order:
 
-1. [VACUUM TABLES](09-vacuum-tables.md): Cleans eligible history from writable FUSE tables across non-system databases in the current catalog.
+1. [VACUUM TABLES](09-vacuum-tables.md): Cleans eligible snapshots, blocks, virtual column sidecars, secondary indexes (including dropped and spatial indexes), and table statistics from writable FUSE tables across non-system databases in the current catalog.
 2. [VACUUM DROPPED OBJECTS](09-vacuum-dropped-objects.md): Cleans eligible dropped objects across databases in the current catalog, including dropped databases.
 3. [VACUUM TEMPORARY FILES](09-vacuum-temp-files.md): Cleans the tenant's temporary spill files and inactive temporary-table sessions using the default retention and no explicit limit.
 

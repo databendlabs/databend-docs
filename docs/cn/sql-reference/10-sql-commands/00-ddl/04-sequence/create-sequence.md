@@ -33,16 +33,6 @@ CREATE [ OR REPLACE ] SEQUENCE [ IF NOT EXISTS ] <sequence>
 
 要创建序列，执行操作的用户或 [current_role](/guides/security/access-control/roles) 必须拥有 CREATE SEQUENCE [权限](/guides/security/access-control/privileges)。
 
-:::note
-
-`enable_experimental_sequence_rbac_check` 设置控制序列级别的访问控制，默认禁用。  
-此时创建序列仅需用户拥有超级用户权限，绕过详细的 RBAC 检查。  
-启用后，将在创建序列时执行细粒度权限验证。  
-
-该功能为实验性质，未来可能默认开启。
-
-:::
-
 ## 示例
 
 ### 基本序列

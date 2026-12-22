@@ -6,7 +6,7 @@ sidebar_label: VACUUM 空间回收
 import FunctionDescription from '@site/src/components/FunctionDescription';
 import EEFeature from '@site/src/components/EEFeature';
 
-<FunctionDescription description="Introduced or updated: v1.2.940"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 <EEFeature featureName='Storage Vacuum'/>
 
@@ -16,9 +16,9 @@ import EEFeature from '@site/src/components/EEFeature';
 
 | 命令 | 清理范围 | 所需权限 |
 |------|----------|----------|
-| [`VACUUM TABLE <db.tbl>`](/sql/sql-commands/ddl/table/vacuum-table) | 单个可写 Fuse 表的过期历史快照 | 表级 `SUPER` |
+| [`VACUUM TABLE <db.tbl>`](/sql/sql-commands/administration-cmds/vacuum-table) | 单个可写 Fuse 表的过期快照、数据块、Virtual Column、索引与统计信息文件 | 表级 `SUPER` |
 | [`VACUUM TABLES [FROM <db>]`](/sql/sql-commands/administration-cmds/vacuum-tables) | 指定数据库（或当前目录全部非系统库）中表的过期历史 | 库级 `SUPER`（不带 `FROM` 需全局 `SUPER`） |
-| [`VACUUM DROPPED OBJECTS [FROM <db>]`](/sql/sql-commands/ddl/table/vacuum-dropped-objects) | 过期的已删除表与数据库（清理后不可再 `UNDROP`） | 库级 `SUPER`（不带 `FROM` 需全局 `SUPER`） |
+| [`VACUUM DROPPED OBJECTS [FROM <db>]`](/sql/sql-commands/administration-cmds/vacuum-dropped-objects) | 过期的已删除表与数据库（清理后不可再 `UNDROP`） | 库级 `SUPER`（不带 `FROM` 需全局 `SUPER`） |
 | [`VACUUM TEMPORARY FILES [RETAIN <n> DAYS]`](/sql/sql-commands/administration-cmds/vacuum-temp-files) | 租户临时落盘文件（默认保留 3 天）与非活跃临时表会话 | 全局 `SUPER` |
 | [`VACUUM ALL`](/sql/sql-commands/administration-cmds/vacuum-all) | 依次执行表历史、已删除对象和临时文件清理 | 全局 `SUPER` |
 

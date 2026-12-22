@@ -11,6 +11,10 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 `FUSE_VACUUM_TEMPORARY_TABLE()` 手动删除这些剩余文件以回收存储空间。
 
+:::tip
+日常集群运维建议优先使用 [`VACUUM TEMPORARY FILES`](../../10-sql-commands/50-administration-cmds/09-vacuum-temp-files.md) 或 [`VACUUM ALL`](../../10-sql-commands/50-administration-cmds/09-vacuum-all.md)，可统一清理临时落盘（Spill）文件与非活跃的临时表会话。
+:::
+
 **何时使用此函数：**
 - 在已知的系统故障或会话异常终止之后。
 - 如果您怀疑孤立的临时数据正在消耗存储空间。

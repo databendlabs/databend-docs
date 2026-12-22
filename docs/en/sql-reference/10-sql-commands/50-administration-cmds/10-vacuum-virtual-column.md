@@ -5,7 +5,8 @@ title: VACUUM VIRTUAL COLUMN
 Removes obsolete virtual column files for a table.
 
 :::note
-This command requires the virtual column enterprise feature.
+- Requires the virtual column enterprise feature.
+- [`VACUUM TABLE`](09-vacuum-table.md), [`VACUUM TABLES`](09-vacuum-tables.md), and [`VACUUM ALL`](09-vacuum-all.md) automatically clean unreferenced virtual column files alongside table snapshots, so standard maintenance does not require running `VACUUM VIRTUAL COLUMN` separately.
 :::
 
 ## Syntax

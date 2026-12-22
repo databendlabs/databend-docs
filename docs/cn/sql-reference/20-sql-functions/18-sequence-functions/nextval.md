@@ -25,16 +25,6 @@ NEXTVAL(<sequence_name>)
 
 要访问序列，执行操作的用户或其角色必须拥有 ACCESS SEQUENCE [权限](/guides/security/access-control/privileges)。
 
-:::note
-
-`enable_experimental_sequence_rbac_check` 设置控制序列级访问控制，默认禁用。
-创建序列仅需超级用户权限，跳过详细 RBAC 检查。
-启用后，在创建序列时将强制执行细粒度权限验证。
-
-此为实验性功能，未来可能默认启用。
-
-:::
-
 ## 示例
 
 以下示例展示 NEXTVAL 函数与序列的配合使用：

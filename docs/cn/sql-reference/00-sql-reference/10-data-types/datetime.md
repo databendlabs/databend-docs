@@ -144,11 +144,9 @@ SELECT log_id, TO_STRING(log_time) AS log_time FROM system_logs;
 
 ## 夏令时调整
 
-启用 `enable_dst_hour_fix` 后，当夏令时导致某些时间段缺失（跳过）时，Databend 会自动将缺失的时间向后推移。
+当时间戳落在夏令时拨快时钟所跳过的时间窗口（缺失小时）内时，Databend 会自动将该时间戳顺延调整：
 
 ```sql
-SET enable_dst_hour_fix = 1;
-
 SETTINGS (timezone = 'America/Toronto')
 SELECT to_datetime('2024-03-10 02:01:00');
 ```
@@ -161,8 +159,6 @@ SELECT to_datetime('2024-03-10 02:01:00');
 │ 2024-03-10T03:01:00                │
 └────────────────────────────────────┘
 ```
-
-如果希望对缺失的时间报错而不是自动调整，可以使用 `SET enable_dst_hour_fix = 0` 恢复默认行为。
 
 ## 无效值处理
 

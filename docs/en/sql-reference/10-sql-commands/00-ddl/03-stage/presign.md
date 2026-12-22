@@ -29,7 +29,11 @@ Where：
 
 `[ { DOWNLOAD | UPLOAD }]`: Specifies that the pre-signed URL is used for download or upload. The default value is `DOWNLOAD`.
 
-`[ EXPIRE = <expire_in_seconds> ]`: Specifies the length of time (in seconds) after which the pre-signed URL expires. The default value is 3,600 seconds.
+`[ EXPIRE = <expire_in_seconds> ]`: Specifies the length of time (in seconds) after which the pre-signed URL expires. Defaults to `3600` seconds unless overridden by the Query node configuration.
+
+:::note
+Self-hosted operators can disable `PRESIGN UPLOAD` or `PRESIGN DOWNLOAD` independently, or enforce a default and maximum URL lifetime (`max_expire_secs`), via [`[query.presign_upload]` and `[query.presign_download]`](/guides/self-hosted/references/node-config/query-config#querypresign_upload-and-querypresign_download-sections) in `databend-query.toml`.
+:::
 
 ## Examples
 

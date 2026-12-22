@@ -44,10 +44,10 @@ make setup -d
 export PATH=$PATH:~/.cargo/bin
 ```
 
-3. Build Databend with `cargo-pgo`. Due to a [known issue](https://github.com/PyO3/pyo3/issues/1084) with PyO3, we need to skip `bendpy` during the build.
+3. Build Databend with `cargo-pgo`.
 
 ```shell
-cargo pgo build -- --workspace --exclude bendpy
+cargo pgo build -- --workspace
 ```
 
 4. Import the dataset and run a typical query workload.
@@ -56,7 +56,7 @@ cargo pgo build -- --workspace --exclude bendpy
 # Run Databend in standalone mode, or you can try running it in cluster mode.
 BUILD_PROFILE=<target-tuple>/release ./scripts/ci/deploy/databend-query-standalone.sh
 # Here Databend's SQL logic tests is used as a demonstration, but you need to adjust it for the target workload
-ulimit -n 10000;ulimit -s 16384; cargo run -p databend-qllogictest --release -- --enable_sandbox --parallel 16 --no-fail-fast
+ulimit -n 10000; ulimit -s 16384; cargo run -p databend-sqllogictests --release -- --parallel 16 --no-fail-fast
 # Stop the running databend instance to dump profile data.
 killall databend-query
 killall databend-meta
@@ -71,5 +71,5 @@ killall databend-meta
 5. Build an optimized Databend
 
 ```shell
-cargo pgo optimize -- --workspace --exclude bendpy
+cargo pgo optimize -- --workspace
 ```

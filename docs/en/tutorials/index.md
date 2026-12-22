@@ -21,7 +21,6 @@ Pick a task to get started:
 - [Kafka to Databend via Bend Ingest](/tutorials/ingest-and-stream/kafka-bend-ingest-kafka)
 - [Kafka Connect Sink](/tutorials/ingest-and-stream/kafka-databend-kafka-connect)
 - [Vector log ingestion to Databend Cloud](/tutorials/ingest-and-stream/automating-json-log-loading-with-vector)
-- [MySQL/Redis dictionaries](/tutorials/ingest-and-stream/access-mysql-and-redis)
 - [Query system metadata](/tutorials/ingest-and-stream/query-metadata)
 
 ## Migrate Databases

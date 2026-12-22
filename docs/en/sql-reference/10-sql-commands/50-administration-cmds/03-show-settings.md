@@ -3,47 +3,44 @@ title: SHOW SETTINGS
 ---
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.314"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
-Databend provides a variety of system settings that enable you to control how Databend works. This command displays the current and default values, as well as the [Setting Levels](#setting-levels), of available system settings. To update a setting, use the [SET](02-set-global.md) or [UNSET](02-unset.md) command.
+Displays the effective values, built-in defaults, valid ranges, and active [Setting Levels](#setting-levels) of system settings in the current session.
 
-- Some Databend behaviors cannot be changed through the system settings; you must take them into consideration while working with Databend. For example,
-    - Databend encodes strings to the UTF-8 charset.
-    - Databend uses a 1-based numbering convention for arrays.
-- Databend stores the system settings in the system table [system.settings](../../00-sql-reference/31-system-tables/system-settings.md).
+- Query [`system.settings`](../../00-sql-reference/31-system-tables/system-settings.md) when you need SQL filtering, sorting, or joins over setting metadata.
+- Update settings with [`SET`](02-set-global.md) or reset overrides with [`UNSET`](02-unset.md).
 
 ## Syntax
 
 ```sql
-SHOW SETTINGS [LIKE '<pattern>' | WHERE <expr>] | [LIMIT <limit>]
+SHOW SETTINGS [ LIKE '<pattern>' | WHERE <expr> ] [ LIMIT <limit> ]
 ```
 
 ## Setting Levels
 
-Each Databend setting comes with a level that can be Global, Default, or Session. This table illustrates the distinctions between each level:
+Databend resolves every setting strictly from highest to lowest precedence:
 
-|   Level    |   Description                                                                                                                                                                                                                                                              |
-|------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|   Global   |   Settings with this level are written to the meta service and affect all clusters in the same tenant. Changes at this level have a global impact and apply to the entire database environment shared by multiple clusters.                                                |
-|   Default  |   Settings with this level are configured through the `databend-query.toml` configuration file. Changes at this level only affect a single query instance and are specific to the configuration file. This level provides a default setting for individual query instances.  |
-|   Session  |   Settings with this level are restricted to a single request or session. They have the narrowest scope and apply only to the specific session or request in progress, providing a way to customize settings on a per-session basis.                                       |
+**`Query` > `Session` (`SESSION`) > `Node Config` (`LOCAL`) > `Global` (`GLOBAL`) > `Built-in Default` (`DEFAULT`)**
+
+| Precedence | `level` Column | How It Is Configured | Scope |
+|------------|----------------|----------------------|-------|
+| 1 (Highest) | `SESSION` | [`SETTINGS (...)`](../20-query-syntax/settings.md) clause or [`SET_VAR`](03-set-var.md) hint | Single SQL statement only. |
+| 2 | `SESSION` | `SET <name> = <value>` | Current client session only. |
+| 3 | `LOCAL` | `[query.settings]` in `databend-query.toml` or `QUERY_SETTINGS_<NAME>` environment variable | Single `databend-query` node. Overrides `GLOBAL` (except `enterprise_license`, where `GLOBAL` takes precedence). |
+| 4 | `GLOBAL` | `SET GLOBAL <name> = <value>` | Persisted in Meta service across all clusters in the tenant. |
+| 5 (Lowest) | `DEFAULT` | Built into Databend | Fallback value when no override is active. |
 
 ## Examples
 
-:::note
-As Databend updates the system settings every now and then, this example may not show the most recent results. To view the latest system settings in Databend, please execute `SHOW SETTINGS;` within your Databend instance.
-:::
-
 ```sql
-SHOW SETTINGS LIMIT 5;
+SHOW SETTINGS LIKE 'max_%' LIMIT 4;
 
-┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                     name                    │  value │ default │   range  │  level  │                                                                     description                                                                    │  type  │
-├─────────────────────────────────────────────┼────────┼─────────┼──────────┼─────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┼────────┤
-│ acquire_lock_timeout                        │ 15     │ 15      │ None     │ DEFAULT │ Sets the maximum timeout in seconds for acquire a lock.                                                                                            │ UInt64 │
-│ aggregate_spilling_bytes_threshold_per_proc │ 0      │ 0       │ None     │ DEFAULT │ Sets the maximum amount of memory in bytes that an aggregator can use before spilling data to storage during query execution.                      │ UInt64 │
-│ aggregate_spilling_memory_ratio             │ 0      │ 0       │ [0, 100] │ DEFAULT │ Sets the maximum memory ratio in bytes that an aggregator can use before spilling data to storage during query execution.                          │ UInt64 │
-│ auto_compaction_imperfect_blocks_threshold  │ 50     │ 50      │ None     │ DEFAULT │ Threshold for triggering auto compaction. This occurs when the number of imperfect blocks in a snapshot exceeds this value after write operations. │ UInt64 │
-│ collation                                   │ utf8   │ utf8    │ ["utf8"] │ DEFAULT │ Sets the character collation. Available values include "utf8".                                                                                     │ String │
-└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│            name             │ value │ default │          range          │  level  │                                     description                                     │  type  │
+├─────────────────────────────┼───────┼─────────┼─────────────────────────┼─────────┼─────────────────────────────────────────────────────────────────────────────────────┼────────┤
+│ max_execute_time_in_seconds │ 0     │ 0       │ [0, 1844674407370955... │ DEFAULT │ Sets the maximum query execution time in seconds. Setting it to 0 means no limit.   │ UInt64 │
+│ max_result_rows             │ 0     │ 0       │ [0, 1844674407370955... │ DEFAULT │ Sets the maximum number of rows that can be returned in a query result.             │ UInt64 │
+│ max_storage_io_requests     │ 64    │ 64      │ [4, 10000]              │ DEFAULT │ Sets the maximum number of concurrent storage I/O requests.                         │ UInt64 │
+│ max_threads                 │ 8     │ 8       │ [1, 1024]               │ DEFAULT │ Sets the maximum number of threads to execute a request.                            │ UInt64 │
+└───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```

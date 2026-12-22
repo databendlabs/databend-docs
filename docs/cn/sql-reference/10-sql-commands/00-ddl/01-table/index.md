@@ -41,8 +41,8 @@ title: 表
 |---------|-------------|----------------|
 | [TRUNCATE TABLE](40-ddl-truncate-table.md) | 清空表数据，保留表结构 | [FLASHBACK TABLE](70-flashback-table.md) |
 | [DROP TABLE](20-ddl-drop-table.md) | 删除表 | [UNDROP TABLE](21-ddl-undrop-table.md) |
-| [VACUUM TABLE](91-vacuum-table.md) | 永久删除表的历史数据文件（企业版） | 不可恢复 |
-| [VACUUM DROPPED OBJECTS](91-vacuum-dropped-objects.md) | 永久清理符合条件的已删除对象及其存储和元数据（企业版） | 不可恢复 |
+| [VACUUM TABLE](../../50-administration-cmds/09-vacuum-table.md) | 永久删除表的历史数据文件（企业版） | 不可恢复 |
+| [VACUUM DROPPED OBJECTS](../../50-administration-cmds/09-vacuum-dropped-objects.md) | 永久清理符合条件的已删除对象及其存储和元数据（企业版） | 不可恢复 |
 | [VACUUM TABLES](../../50-administration-cmds/09-vacuum-tables.md) | 批量清理指定数据库或当前 Catalog 中表的符合条件的历史数据（企业版） | 不可恢复 |
 | [VACUUM ALL](../../50-administration-cmds/09-vacuum-all.md) | 清理表历史数据、已删除对象和临时文件（企业版） | 不可恢复 |
 

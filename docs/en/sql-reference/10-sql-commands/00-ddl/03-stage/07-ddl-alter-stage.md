@@ -53,7 +53,7 @@ set_option ::=
 
 ## Access Control Requirements
 
-When `enable_experimental_rbac_check` is enabled, you must have both `READ` and `WRITE` privileges on the stage, or ownership of the stage. When this setting is disabled, the operation requires the global `SUPER` privilege.
+You must own the stage or hold both `READ` and `WRITE` privileges on the stage.
 
 For more information, see [Privileges](/guides/security/access-control/privileges).
 

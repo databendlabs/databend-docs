@@ -26,7 +26,7 @@ CONVERT_TIMEZONE(<target_timezone>, <timestamp_expr>)
 
 - 源时区始终等于当前会话时区（默认 `UTC`）。如果存储的数据使用其他时区，请先在会话或连接层面做好设置。
 - 无效的时区名称会报错；任一参数为 `NULL` 时返回 `NULL`。
-- 夏令时缺口可能导致部分时间戳无效，可在会话或租户级别开启 `enable_dst_hour_fix = 1` 让 Databend 自动调整。
+- 落在夏令时拨快缺口内的本地时间戳会在转换前自动顺延调整。
 
 ## 示例
 
@@ -72,7 +72,7 @@ ORDER BY user_tz NULLS LAST;
 
 ### 处理落在夏令时缺口内的时间戳
 
-本示例的会话已配置为 Asia/Shanghai 并开启 `enable_dst_hour_fix = 1`。由于 1947 年 4 月 15 日 00:00:00 在该时区并不存在（时钟向前跳一小时），Databend 会先调整后再返回其对应的 UTC 时间。
+当会话时区为 `Asia/Shanghai` 时，本地时间 `1947-04-15 00:00:00` 处于夏令时时钟向前拨快一小时的缺口内，Databend 会先自动顺延后再转换为对应的 `UTC` 时间：
 
 ```sql
 SELECT CONVERT_TIMEZONE('UTC', '1947-04-15 00:00:00');

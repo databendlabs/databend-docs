@@ -29,7 +29,11 @@ PRESIGN [ { DOWNLOAD | UPLOAD }] @<stage_name>/.../<file_name> [ EXPIRE = <expir
 
 `[ { DOWNLOAD | UPLOAD }]`: 指定预签名 URL 用于下载还是上传。默认值为 `DOWNLOAD`。
 
-`[ EXPIRE = <expire_in_seconds> ]`: 指定预签名 URL 过期的时间长度（以秒为单位）。默认值为 3,600 秒。
+`[ EXPIRE = <expire_in_seconds> ]`: 指定预签名 URL 的有效秒数。除非被 Query 节点配置覆盖，否则默认值为 `3600` 秒。
+
+:::note
+私有化部署管理员可通过 `databend-query.toml` 中的 [`[query.presign_upload]` 与 `[query.presign_download]`](/guides/self-hosted/references/node-config/query-config#querypresign_upload-与-querypresign_download-部分) 独立启用/禁用上传或下载预签名，或设置默认及最大 URL 有效期上限（`max_expire_secs`）。
+:::
 
 ## 示例
 

@@ -2,135 +2,61 @@
 title: system.configs
 ---
 
-包含有关 Databend 服务器配置的信息。
+import FunctionDescription from '@site/src/components/FunctionDescription';
+
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
+
+`system.configs` 展示当前连接的 `databend-query` 节点实际生效的服务端配置（敏感凭证已脱敏）。
 
 :::note
-你可以使用配置选项 `disable_system_table_load` 禁用对 `configs` 表的访问。
-
-例如，DatabendCloud 的用户将无法查看此表。
+可在 `databend-query.toml` 的 `[query]` 段落中设置 `disable_system_table_load = true` 来禁止访问 `system.configs`（例如 Databend Cloud 环境默认关闭访问）。
 :::
 
 ```sql
-mysql> SELECT * FROM system.configs;
-+---------+----------------------------------------+--------------------------------+-------------+
-| group   | name                                   | value                          | description |
-+---------+----------------------------------------+--------------------------------+-------------+
-| query   | tenant_id                              | admin                          |             |
-| query   | cluster_id                             |                                |             |
-| query   | num_cpus                               | 0                              |             |
-| query   | mysql_handler_host                     | 127.0.0.1                      |             |
-| query   | mysql_handler_port                     | 3307                           |             |
-| query   | max_active_sessions                    | 256                            |             |
-| query   | max_server_memory_usage                | 0                              |             |
-| query   | max_memory_limit_enabled               | false                          |             |
-| query   | clickhouse_handler_host                | 127.0.0.1                      |             |
-| query   | clickhouse_handler_port                | 9000                           |             |
-| query   | clickhouse_http_handler_host           | 127.0.0.1                      |             |
-| query   | clickhouse_http_handler_port           | 8124                           |             |
-| query   | http_handler_host                      | 127.0.0.1                      |             |
-| query   | http_handler_port                      | 8000                           |             |
-| query   | http_handler_result_timeout_secs       | 60                             |             |
-| query   | flight_api_address                     | 127.0.0.1:9090                 |             |
-| query   | admin_api_address                      | 127.0.0.1:8080                 |             |
-| query   | metric_api_address                     | 127.0.0.1:7070                 |             |
-| query   | http_handler_tls_server_cert           |                                |             |
-| query   | http_handler_tls_server_key            |                                |             |
-| query   | http_handler_tls_server_root_ca_cert   |                                |             |
-| query   | api_tls_server_cert                    |                                |             |
-| query   | api_tls_server_key                     |                                |             |
-| query   | api_tls_server_root_ca_cert            |                                |             |
-| query   | rpc_tls_server_cert                    |                                |             |
-| query   | rpc_tls_server_key                     |                                |             |
-| query   | rpc_tls_query_server_root_ca_cert      |                                |             |
-| query   | rpc_tls_query_service_domain_name      | localhost                      |             |
-| query   | table_engine_memory_enabled            | true                           |             |
-| query   | wait_timeout_mills                     | 5000                           |             |
-| query   | max_query_log_size                     | 10000                          |             |
-| query   | management_mode                        | false                          |             |
-| query   | jwt_key_file                           |                                |             |
-| query   | jwt_key_files                          |                                |             |
-| query   | users                                  |                                |             |
-| query   | share_endpoint_address                 |                                |             |
-| query   | share_endpoint_auth_token_file         |                                |             |
-| query   | quota                                  | null                           |             |
-| query   | internal_enable_sandbox_tenant         | false                          |             |
-| log     | level                                  | INFO                           |             |
-| log     | dir                                    | ./.databend/logs               |             |
-| log     | query_enabled                          | false                          |             |
-| log     | file.on                                | true                           |             |
-| log     | file.level                             | INFO                           |             |
-| log     | file.dir                               | ./.databend/logs               |             |
-| log     | file.format                            | json                           |             |
-| log     | stderr.on                              | false                          |             |
-| log     | stderr.level                           | INFO                           |             |
-| log     | stderr.format                          | text                           |             |
-| meta    | embedded_dir                           | .databend/meta                 |             |
-| meta    | endpoints                              |                                |             |
-| meta    | username                               | root                           |             |
-| meta    | password                               |                                |             |
-| meta    | client_timeout_in_second               | 10                             |             |
-| meta    | auto_sync_interval                     | 0                              |             |
-| meta    | rpc_tls_meta_server_root_ca_cert       |                                |             |
-| meta    | rpc_tls_meta_service_domain_name       | localhost                      |             |
-| meta    | unhealth_endpoint_evict_time           | 120                            |             |
-| cache   | enable_table_meta_cache                | true                           |             |
-| cache   | table_meta_snapshot_count              | 256                            |             |
-| cache   | table_meta_segment_count               | 10240                          |             |
-| cache   | table_meta_statistic_count             | 256                            |             |
-| cache   | enable_table_index_bloom               | true                           |             |
-| cache   | table_bloom_index_meta_count           | 3000                           |             |
-| cache   | table_bloom_index_filter_count         | 1048576                        |             |
-| cache   | data_cache_storage                     | none                           |             |
-| cache   | table_data_cache_population_queue_size | 65536                          |             |
-| cache   | disk.max_bytes                         | 21474836480                    |             |
-| cache   | disk.path                              | ./.databend/_cache             |             |
-| cache   | table_data_deserialized_data_bytes     | 0                              |             |
-| storage | type                                   | fs                             |             |
-| storage | num_cpus                               | 0                              |             |
-| storage | allow_insecure                         | false                          |             |
-| storage | fs.data_path                           | _data                          |             |
-| storage | gcs.endpoint_url                       | https://storage.googleapis.com |             |
-| storage | gcs.bucket                             |                                |             |
-| storage | gcs.root                               |                                |             |
-| storage | gcs.credential                         |                                |             |
-| storage | s3.region                              |                                |             |
-| storage | s3.endpoint_url                        | https://s3.amazonaws.com       |             |
-| storage | s3.access_key_id                       |                                |             |
-| storage | s3.secret_access_key                   |                                |             |
-| storage | s3.security_token                      |                                |             |
-| storage | s3.bucket                              |                                |             |
-| storage | s3.root                                |                                |             |
-| storage | s3.master_key                          |                                |             |
-| storage | s3.enable_virtual_host_style           | false                          |             |
-| storage | s3.role_arn                            |                                |             |
-| storage | s3.external_id                         |                                |             |
-| storage | azblob.account_name                    |                                |             |
-| storage | azblob.account_key                     |                                |             |
-| storage | azblob.container                       |                                |             |
-| storage | azblob.endpoint_url                    |                                |             |
-| storage | azblob.root                            |                                |             |
-| storage | obs.access_key_id                      |                                |             |
-| storage | obs.secret_access_key                  |                                |             |
-| storage | obs.bucket                             |                                |             |
-| storage | obs.endpoint_url                       |                                |             |
-| storage | obs.root                               |                                |             |
-| storage | oss.access_key_id                      |                                |             |
-| storage | oss.access_key_secret                  |                                |             |
-| storage | oss.bucket                             |                                |             |
-| storage | oss.endpoint_url                       |                                |             |
-| storage | oss.presign_endpoint_url               |                                |             |
-| storage | oss.root                               |                                |             |
-| storage | cache.type                             | none                           |             |
-| storage | cache.num_cpus                         | 0                              |             |
-| storage | cache.fs.data_path                     | _data                          |             |
-| storage | cache.moka.max_capacity                | 1073741824                     |             |
-| storage | cache.moka.time_to_live                | 3600                           |             |
-| storage | cache.moka.time_to_idle                | 600                            |             |
-| storage | cache.redis.endpoint_url               |                                |             |
-| storage | cache.redis.username                   |                                |             |
-| storage | cache.redis.password                   |                                |             |
-| storage | cache.redis.root                       |                                |             |
-| storage | cache.redis.db                         | 0                              |             |
-| storage | cache.redis.default_ttl                | 0                              |             |
-+---------+----------------------------------------+--------------------------------+-------------+
+SELECT "group", name, value
+FROM system.configs
+WHERE "group" IN ('query', 'cache', 'meta', 'storage')
+LIMIT 35;
+```
+
+```text
++---------+-----------------------------------+-----------------------------------+
+| group   | name                              | value                             |
++---------+-----------------------------------+-----------------------------------+
+| query   | admin_api_address                 | 127.0.0.1:8080                    |
+| query   | cluster_id                        | default                           |
+| query   | data_retention_time_in_days_max   | 90                                |
+| query   | enable_python_udf_external_access | false                             |
+| query   | enable_udf_python_script          | true                              |
+| query   | enable_udf_server                 | false                             |
+| query   | flight_api_address                | 127.0.0.1:9090                    |
+| query   | http_handler_host                 | 127.0.0.1                         |
+| query   | http_handler_port                 | 8000                              |
+| query   | http_handler_result_timeout_secs  | 60                                |
+| query   | max_active_sessions               | 256                               |
+| query   | max_memory_limit_enabled          | true                              |
+| query   | max_query_log_size                | 10000                             |
+| query   | max_running_queries               | 8                                 |
+| query   | max_server_memory_usage           | 0                                 |
+| query   | metric_api_address                | 127.0.0.1:7070                    |
+| query   | mysql_handler_host                | 127.0.0.1                         |
+| query   | mysql_handler_port                | 3307                              |
+| query   | presign_download.enabled          | true                              |
+| query   | presign_download.max_expire_secs  | 0                                 |
+| query   | presign_upload.enabled            | true                              |
+| query   | presign_upload.max_expire_secs    | 0                                 |
+| query   | shutdown_wait_timeout_ms          | 5000                              |
+| query   | tenant_id                         | default                           |
+| cache   | data_cache_key_reload_policy      | reset                             |
+| cache   | data_cache_storage                | none                              |
+| cache   | disk.data_max_ratio               | 70                                |
+| cache   | disk.index_max_ratio              | 20                                |
+| cache   | disk.max_bytes                    | null                              |
+| cache   | disk.meta_max_ratio               | 10                                |
+| cache   | disk.path                         | ./.databend/_cache                |
+| cache   | meta_service_caches               | "user","setting","cluster_node"   |
+| cache   | shared_memory_enabled             | true                              |
+| meta    | client_timeout_in_second          | 4                                 |
+| storage | type                              | fs                                |
++---------+-----------------------------------+-----------------------------------+
 ```

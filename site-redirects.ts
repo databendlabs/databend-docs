@@ -473,14 +473,51 @@ const siteRedirects = [
     from: '/guides/performance/aggregating-index',
     to: '/sql/sql-commands/ddl/view/materialized-view'
   },
-  // Renamed dropped-object cleanup command
+  // Renamed and consolidated VACUUM commands under administration-cmds
+  {
+    from: '/sql/sql-commands/ddl/table/vacuum-table',
+    to: '/sql/sql-commands/administration-cmds/vacuum-table'
+  },
+  {
+    from: '/sql/sql-commands/ddl/table/vacuum-dropped-objects',
+    to: '/sql/sql-commands/administration-cmds/vacuum-dropped-objects'
+  },
   {
     from: '/sql/sql-commands/ddl/table/vacuum-drop-table',
-    to: '/sql/sql-commands/ddl/table/vacuum-dropped-objects'
+    to: '/sql/sql-commands/administration-cmds/vacuum-dropped-objects'
   },
   {
     from: '/sql/sql-commands/administration-cmds/vacuum-drop-table',
     to: '/sql/sql-commands/administration-cmds/vacuum-dropped-objects'
+  },
+  // Removed External Dictionary DDL and tutorial
+  {
+    from: '/sql/sql-commands/ddl/dictionary',
+    to: '/sql/sql-commands/ddl/'
+  },
+  {
+    from: '/sql/sql-commands/ddl/dictionary/create-dictionary',
+    to: '/sql/sql-commands/ddl/'
+  },
+  {
+    from: '/sql/sql-commands/ddl/dictionary/drop-dictionary',
+    to: '/sql/sql-commands/ddl/'
+  },
+  {
+    from: '/sql/sql-commands/ddl/dictionary/rename-dictionary',
+    to: '/sql/sql-commands/ddl/'
+  },
+  {
+    from: '/sql/sql-commands/ddl/dictionary/show-create-dictionary',
+    to: '/sql/sql-commands/ddl/'
+  },
+  {
+    from: '/sql/sql-commands/ddl/dictionary/show-dictionaries',
+    to: '/sql/sql-commands/ddl/'
+  },
+  {
+    from: '/tutorials/ingest-and-stream/access-mysql-and-redis',
+    to: '/tutorials/'
   },
   // Security data protection guide reorg
   {

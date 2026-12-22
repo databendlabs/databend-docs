@@ -53,14 +53,14 @@ CREATE [OR REPLACE] TABLE <table_name> (
 
 | 设置 | 默认值 | 说明 |
 |---------|---------|-------------|
-| `vector_refine_factor` | `2` | 接受 `0` 到 `16` 的整数。对于符合条件的 TopN 搜索，使用 `LIMIT * factor` 作为 FP16 重新评分的候选预算。`0` 禁用精排。`1` 对原候选预算内的行重新评分。未设置 `refine = true` 的索引忽略此设置。 |
-| `vector_search_ef` | `0` | 控制 HNSW 搜索候选列表的大小。`0` 表示使用候选数的四倍。非零值会提升到不小于候选数。 |
+| `vector_refine_factor` | `2` | 控制符合条件的 TopN 搜索进行 FP16 重新评分时的候选预算倍数（`LIMIT * factor`，向上取整）。`0` 禁用精排；非零值须在 `[1, 16]` 范围内，在会话或单条查询级别支持小数倍数（例如 `1.5`）。未设置 `refine = true` 的索引忽略此设置。 |
+| `vector_search_ef` | `0` | 控制 HNSW 搜索候选列表的大小。`0` 表示自动使用候选数的 `2` 倍（且至少为 `800`）；非零值会提升到不小于候选数。 |
 
-这两个设置均于 v1.2.957 引入。使用 `SET` 可以为会话设置，使用 `SETTINGS` 可以为单条查询设置。修改这些设置不需要重建索引。
+使用 `SET` 可在会话级配置，使用 `SETTINGS` 可在单条查询级配置。修改这些设置无需重建索引。
 
 ```sql
-SET vector_refine_factor = 4;
-SET vector_search_ef = 400;
+SET vector_refine_factor = 1.5;
+SET vector_search_ef = 800;
 ```
 
 符合条件的 TopN 搜索仅读取包含候选行的 FP16 页。需要对每一行评分的查询，例如距离投影或包含普通列谓词的搜索，在启用精排时会对所有待评分行使用 FP16 分数。这些查询不会通过 TopN 候选预算限制评分行数。
