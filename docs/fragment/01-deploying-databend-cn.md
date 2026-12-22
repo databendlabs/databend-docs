@@ -207,7 +207,7 @@ curl -I  http://127.0.0.1:28002/v1/health
 1. 在文件夹 `/usr/local/databend/configs` 中找到文件 `databend-query.toml`。
 2. 在文件 `databend-query.toml` 中，设置 [storage] 块中的参数 _type_，并配置用于连接到对象存储的访问凭据和端点 URL。
 
-要配置存储设置，请通过在每行开头添加 `#` 来注释掉 [storage.fs] 部分。然后，通过删除 `#` 符号来取消注释对象存储提供商的相关部分，并填写您的值。
+取消注释对象存储提供商对应的配置段（删除行首的 `#`），并填写实际参数：
 
 <Tabs groupId="operating-systems">
 

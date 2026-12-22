@@ -117,6 +117,7 @@ docker network create iceberg_net
 docker run -d \
   --name databend \
   --network iceberg_net \
+  -e MINIO_ENABLED=true \
   -p 3307:3307 \
   -p 8000:8000 \
   -p 8124:8124 \

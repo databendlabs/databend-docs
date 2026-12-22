@@ -79,7 +79,7 @@ Below are the available Fuse Engine options, grouped by their purpose:
 - **Syntax:**
   `compression = '<compression>'`
 - **Description:**
-  Specifies the compression method for the engine. Compression options include lz4, zstd, snappy, or none. The compression method defaults to zstd in object storage and lz4 in file system (fs) storage.
+  Specifies the compression method for the engine. Valid values: `lz4`, `zstd`, `snappy`, or `none`. Default: `zstd`.
 
 ---
 

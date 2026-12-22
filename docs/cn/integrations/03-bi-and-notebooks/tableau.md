@@ -15,7 +15,7 @@ Databend 目前提供两种与 Tableau 的集成方式。第一种方法通过 T
 
 ### 步骤 1. 部署 Databend
 
-1. 参照[本地与 Docker 部署](/guides/self-hosted/deployment/deploying-local)指南部署本地 Databend。
+1. 参照[在 Docker 上部署](/guides/self-hosted/deployment/deploying-local)指南使用 Docker 部署 Databend。
 2. 在 Databend 中创建 SQL 用户，该账户将用于在 Tableau Desktop 中连接 Databend。
 
 ```sql
@@ -63,7 +63,7 @@ GRANT ROLE tableau_role TO tableau;
 
 ### 步骤 1. 部署 Databend
 
-1. 参照[本地与 Docker 部署](/guides/self-hosted/deployment/deploying-local)指南部署本地 Databend。
+1. 参照[在 Docker 上部署](/guides/self-hosted/deployment/deploying-local)指南使用 Docker 部署 Databend。
 2. 在 Databend 中创建 SQL 用户，该账户将用于在 Tableau Desktop 中连接 Databend。
 
 ```sql

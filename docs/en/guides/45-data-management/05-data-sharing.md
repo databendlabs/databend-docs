@@ -29,7 +29,7 @@ Each tenant uses its **tenant ID** (`SELECT CURRENT_TENANT_ID()`), not a SQL use
 -- Check provider tenant ID to share with the consumer
 SELECT CURRENT_TENANT_ID();
 
--- 1. Create a storage connection (S3, Azure Blob, GCS, or self-hosted fs)
+-- 1. Create an object-storage connection (S3, Azure Blob, or GCS)
 CREATE CONNECTION share_conn
     STORAGE_TYPE = 's3'
     ACCESS_KEY_ID = '<your-access-key-id>'
@@ -82,7 +82,7 @@ SELECT id, region, amount FROM shared_orders.orders ORDER BY id;
 
 When a table is granted to a Share, Databend records only the table's storage URI—never the credentials. Consumer reads authenticate at query time through the Share's active `CONNECTION`, without exposing credentials to the consumer.
 
-- The Share connection must match the storage type of the granted tables (`s3`, `azblob`, `gcs`, or parameterless `fs` on self-hosted clusters with shared filesystem access) and have read permission on the bucket.
+- The Share connection must match the storage type of the granted tables (`s3`, `azblob`, or `gcs`) and have read permission on the bucket.
 - In production, bind a dedicated **read-only** connection to the Share even if the provider writes with a read-write connection.
 
 ### Rotate Share Credentials {/* #change-the-connection */}

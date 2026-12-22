@@ -85,7 +85,7 @@ CREATE TABLE <table_name> (
 - **语法：**
   `compression = '<compression>'`
 - **描述：**
-  指定引擎的压缩方法。压缩选项包括 lz4、zstd、snappy 或 none。压缩方法在对象存储中默认为 zstd，在文件系统 (fs) 存储中默认为 lz4。
+  指定引擎的压缩算法，可选值：`lz4`、`zstd`、`snappy` 或 `none`，默认值为 `zstd`。
 
 ---
 

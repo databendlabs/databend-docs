@@ -156,7 +156,7 @@ Follow the instructions below to deploy a Query node:
 1. Locate the file `databend-query.toml` in the folder `/usr/local/databend/configs`.
 2. In the file `databend-query.toml`, set the parameter *type* in the [storage] block and configure the access credentials and endpoint URL for connecting to your object storage.
 
-To configure your storage settings, comment out the [storage.fs] section by adding `#` at the beginning of each line. Then, uncomment the relevant section for your object storage provider by removing the `#` symbol and fill in your values.
+Uncomment the section for your object storage provider by removing the `#` symbol and fill in your values:
 
 <Tabs groupId="operating-systems">
 

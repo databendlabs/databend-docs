@@ -25,6 +25,7 @@ import StepContent from '@site/src/components/Steps/step-content';
 
 ```bash
 docker run -d --name databend \
+  -e MINIO_ENABLED=true \
   -e QUERY_DEFAULT_USER=eric \
   -e QUERY_DEFAULT_PASSWORD=abc123 \
   -p 3307:3307 -p 8000:8000 -p 8124:8124 -p 8900:8900 \

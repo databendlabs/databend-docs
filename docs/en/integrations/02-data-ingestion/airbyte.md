@@ -26,7 +26,7 @@ PRESIGN UPLOAD @airbyte_stage/test.csv;
 ```
 
 If you got an error like `Code: 501, Text = Presign is not supported`, then you could not use the integration.
-Please read [this](/guides/self-hosted/deployment/deploying-local) for how to use S3 as a storage backend.
+Please see [Deploying on Docker](/guides/self-hosted/deployment/deploying-local) for how to deploy Databend with an S3-compatible storage backend.
 
 ## Create a Databend User
 

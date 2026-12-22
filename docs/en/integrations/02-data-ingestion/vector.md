@@ -61,7 +61,7 @@ password = "abc123" #Databend password
 
 #### 1.1 Install Databend
 
-Follow the [Docker and Local Deployments](/guides/self-hosted/deployment/deploying-local) guide to deploy a local Databend, or deploy a warehouse in the Databend Cloud.
+Follow the [Deploying on Docker](/guides/self-hosted/deployment/deploying-local) guide to deploy Databend on Docker, or deploy a warehouse in Databend Cloud.
 
 #### 1.2 Create a Database and a Table
 

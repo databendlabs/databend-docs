@@ -157,7 +157,7 @@ To switch an existing table to a new connection, use [`ALTER TABLE ... CONNECTIO
 A [Share](/sql/sql-commands/ddl/share) uses a connection of the provider tenant. When a consumer reads a shared table, Databend uses the credentials of this connection. The consumer does not get the credentials.
 
 - The storage type of the connection must be the same as the storage type of the granted tables.
-- S3, Azure Blob, and GCS connections can supply credentials. An `fs` connection without parameters uses the file system configuration of the provider.
+- S3, Azure Blob, and GCS connections supply the credentials used for consumer reads.
 - To change the credentials for consumer reads, create a new connection. Then use `ALTER SHARE ... SET CONNECTION`. This does not change the connection of a provider table with an external location.
 - Do not drop a connection that a Share uses. If Databend cannot find the connection, reads fail.
 

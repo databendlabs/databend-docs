@@ -57,6 +57,6 @@ LIMIT 35;
 | cache   | meta_service_caches               | "user","setting","cluster_node"   |
 | cache   | shared_memory_enabled             | true                              |
 | meta    | client_timeout_in_second          | 4                                 |
-| storage | type                              | fs                                |
+| storage | type                              | s3                                |
 +---------+-----------------------------------+-----------------------------------+
 ```

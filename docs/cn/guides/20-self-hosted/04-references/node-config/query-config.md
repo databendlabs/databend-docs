@@ -258,7 +258,7 @@ on = true
 
 | 参数 | 描述 |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| type | 存储类型，可选值：fs、s3、azblob、gcs、oss、obs、cos、webhdfs、hdfs。使用 hdfs 时，需要在编译 Databend 时启用 `storage-hdfs` 特性。默认为 `fs`。 |
+| type | 对象存储或分布式存储类型，可选值：`s3`、`azblob`、`gcs`、`oss`、`obs`、`cos`、`webhdfs`、`hdfs`。使用 `hdfs` 时，需要在编译 Databend 时启用 `storage-hdfs` 特性。 |
 | num_cpus | 查询运行时的最少工作线程数。Databend 取该值、CPU 核数的一半和 2 三者中的最大值。默认为 `0`。 |
 | allow_insecure | 允许 SQL 语句访问不安全的外部存储。默认为 `false`。参见[外部存储访问控制](#external-storage-access-control)。 |
 | endpoint_url_policy | 设置 Databend 如何校验 SQL 语句中外部存储的 endpoint URL。可选值：`permissive`、`strict`、`allowlist`。默认为 `permissive`。参见[外部存储访问控制](#external-storage-access-control)。 |
@@ -293,7 +293,7 @@ Databend 认为以下位置不安全：
 
 - 不以 `https://` 开头的 endpoint URL。
 - 不以 `ftps://` 开头的 FTP endpoint。
-- `fs`、`hdfs` 或 `memory` 类型的存储位置。
+- `hdfs` 类型的存储位置。
 
 `allow_insecure` 为 `false` 时，Databend 会在连接 endpoint 之前拒绝不安全的位置，报错信息为：
 
@@ -301,7 +301,7 @@ Databend 认为以下位置不安全：
 insecure storage s3 is not allowed, set storage.allow_insecure to enable it
 ```
 
-只有在用户必须访问不使用 HTTPS 的外部存储时，才把 `allow_insecure` 设为 `true`，例如没有启用 TLS 的 MinIO。`allow_insecure` 为 `true` 时，用户也可以通过 `fs://` 位置读取 Query 节点上的本地文件。请以最小的文件系统权限运行 Query 节点。
+只有在用户必须访问不使用 HTTPS 的外部存储时，才把 `allow_insecure` 设为 `true`，例如没有启用 TLS 的 MinIO。
 
 #### endpoint_url_policy
 
@@ -331,14 +331,6 @@ endpoint_url_allowed_hosts = ["minio.internal"]
 ```sql
 SELECT * FROM system.configs WHERE "group" = 'storage';
 ```
-
-### [storage.fs] 部分
-
-[storage.fs] 部分可用参数如下：
-
-| 参数 | 描述 |
-| --------- | -------------------------------------- |
-| data_path | 数据存储路径，默认为 `_data`。 |
 
 ### [storage.s3] 部分
 
@@ -541,7 +533,7 @@ spill_local_disk_max_bytes = 53687091200
 
 | 参数   | 描述                                                                                      |
 | ---- | --------------------------------------------------------------------------------------- |
-| type | 存储类型。可选值：`fs`、`s3`、`azblob`、`gcs`、`oss`、`cos` 等（与 `[storage]` 部分一致）。 |
+| type | 存储类型。可选值：`s3`、`azblob`、`gcs`、`oss`、`obs`、`cos` 等（与 `[storage]` 部分一致）。 |
 
 ### [spill.storage.s3] 部分（S3 远程存储）
 

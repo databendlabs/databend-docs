@@ -61,7 +61,7 @@ password = "abc123" # Databend 密码
 
 #### 1.1 安装 Databend
 
-按照 [Docker 和本地部署](/guides/self-hosted/deployment/deploying-local) 指南部署本地 Databend，或在 Databend Cloud 中部署一个计算集群（Warehouse）。
+按照[在 Docker 上部署](/guides/self-hosted/deployment/deploying-local)指南使用 Docker 部署 Databend，或在 Databend Cloud 中部署一个计算集群（Warehouse）。
 
 #### 1.2 创建数据库和表
 
