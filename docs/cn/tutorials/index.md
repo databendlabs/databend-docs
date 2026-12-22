@@ -12,8 +12,10 @@ description: 查找覆盖连接、摄取、迁移、开发与运维 Databend 的
 ## 客户端连接
 - [使用 BendSQL 连接自建 Databend](/tutorials/getting-started/connect-to-databend-bendsql)
 - [使用 DBeaver 连接自建 Databend](/tutorials/getting-started/connect-to-databend-dbeaver)
+- [使用 Dory 连接私有化部署的 Databend](/tutorials/getting-started/connect-to-databend-dory)
 - [使用 BendSQL 连接 Databend Cloud](/tutorials/getting-started/connect-to-databendcloud-bendsql)
 - [使用 DBeaver 连接 Databend Cloud](/tutorials/getting-started/connect-to-databendcloud-dbeaver)
+- [使用 Dory 连接 Databend Cloud](/tutorials/getting-started/connect-to-databendcloud-dory)
 
 ## 数据接入
 - [使用 Bend Ingest 导入 Kafka 数据](/tutorials/ingest-and-stream/kafka-bend-ingest-kafka)

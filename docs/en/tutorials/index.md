@@ -13,8 +13,10 @@ Pick a task to get started:
 
 - [BendSQL (Self-hosted)](/tutorials/getting-started/connect-to-databend-bendsql)
 - [DBeaver (Self-hosted)](/tutorials/getting-started/connect-to-databend-dbeaver)
+- [Dory (Self-hosted)](/tutorials/getting-started/connect-to-databend-dory)
 - [BendSQL (Databend Cloud)](/tutorials/getting-started/connect-to-databendcloud-bendsql)
 - [DBeaver (Databend Cloud)](/tutorials/getting-started/connect-to-databendcloud-dbeaver)
+- [Dory (Databend Cloud)](/tutorials/getting-started/connect-to-databendcloud-dory)
 
 ## Ingest & Stream Data
 

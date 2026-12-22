@@ -1,0 +1,68 @@
+---
+title: "Connect to Databend Cloud with Dory"
+sidebar_label: "Databend Cloud with Dory"
+---
+
+import StepsWrap from '@site/src/components/StepsWrap';
+import StepContent from '@site/src/components/Steps/step-content';
+
+Connect Dory Desktop to a Databend Cloud warehouse and check which database your queries use.
+
+<StepsWrap>
+<StepContent number="1">
+
+### Install Databend Studio
+
+1. Install [Dory Desktop](https://github.com/dorylab/dory/releases/latest) 0.42.2 or later on a Mac with Apple silicon.
+2. In Dory, open **App Center**.
+3. Find [Databend Studio](https://github.com/dorylab/databend-driver/tree/main/studio) and click the **Install** icon.
+
+</StepContent>
+<StepContent number="2">
+
+### Get the warehouse connection details
+
+1. Sign in to [Databend Cloud](https://app.databend.com/).
+2. On the **Home** page, click **Connect**.
+3. Select your database and warehouse. Keep the [connection details](/guides/cloud/resources/warehouses) open for the next step.
+
+</StepContent>
+<StepContent number="3">
+
+### Add the data source
+
+1. In Dory, open **Data Sources** and click **Add data source**.
+2. Select **Databend** as the **Type**.
+3. Enter the values from **Connect** in separate fields.
+
+| Field | Value |
+| --- | --- |
+| Data source name | `Databend Cloud` |
+| Endpoint URL | `https://<host>:443`. Replace `<host>` with the tenant hostname. |
+| Username | SQL username |
+| Password | SQL password |
+| Database | Selected database name |
+| Warehouse | Selected warehouse name |
+
+If you copied a `databend://` connection string, use only its hostname and port to build the HTTPS URL. Keep credentials out of the URL.
+
+![Example Databend Cloud settings in Dory](@site/static/img/connect/dory-cloud.png)
+
+Click **Test**. When the test succeeds, click **Create**. Dory opens **Overview**.
+
+</StepContent>
+<StepContent number="4">
+
+### Run a query
+
+In **Overview**, open **SQL Console**. Enter this query and click **Run**.
+
+```sql
+SELECT current_database() AS db, sum(number) AS total
+FROM numbers(10);
+```
+
+The result has one row. The `db` column shows your database. The `total` column shows `45`, the sum of the numbers 0 through 9.
+
+</StepContent>
+</StepsWrap>
