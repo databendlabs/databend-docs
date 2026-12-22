@@ -206,7 +206,7 @@ Below are the available Fuse Engine options, grouped by their purpose:
 - **Syntax:**
   `data_retention_num_snapshots_to_keep = <n>`
 - **Description:**
-  Specifies how many recent snapshots [`VACUUM TABLE`](../../10-sql-commands/50-administration-cmds/09-vacuum-table.md) or [`VACUUM ALL`](../../10-sql-commands/50-administration-cmds/09-vacuum-all.md) retains. You can set this option globally or per table; a table-level option overrides the session or global setting. When nonzero, this option overrides `data_retention_time_in_days`. Set to `0` (default) to use time-based retention instead.
+  Specifies how many recent snapshots [`VACUUM ALL`](../../10-sql-commands/45-maintenance/02-vacuum-all.md) retains. You can set this option globally or per table; a table-level option overrides the session or global setting. When nonzero, this option overrides `data_retention_time_in_days`. Set to `0` (default) to use time-based retention instead.
 
   **Examples:**
   ```sql

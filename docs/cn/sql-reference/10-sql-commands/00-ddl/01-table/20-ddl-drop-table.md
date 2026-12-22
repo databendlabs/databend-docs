@@ -22,7 +22,7 @@ DROP TABLE [ IF EXISTS ] [ <database_name>. ]<table_name>
 
 此命令仅将表模式标记为在元数据服务中已删除，从而确保实际数据保持完整。如果需要恢复已删除的表模式，可以使用 [UNDROP TABLE](./21-ddl-undrop-table.md) 命令。
 
-要完全删除表及其数据文件，请考虑使用 [VACUUM DROPPED OBJECTS](../../50-administration-cmds/09-vacuum-dropped-objects.md) 命令。
+要永久回收已过期删除表占用的存储空间，请执行 [VACUUM ALL](../../45-maintenance/02-vacuum-all.md)。
 
 ## 示例
 

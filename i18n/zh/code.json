@@ -1369,8 +1369,8 @@
   "Time Travel": {
     "message": "历史快照与恢复"
   },
-  "Storage Vacuum": {
-    "message": "VACUUM 空间回收"
+  "Maintenance": {
+    "message": "存储维护"
   },
   "Vector Search": {
     "message": "向量检索"

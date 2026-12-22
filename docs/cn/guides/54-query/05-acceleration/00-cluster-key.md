@@ -57,5 +57,5 @@ OPTIMIZE TABLE orders RECLUSTER WHERE order_date >= '2026-01-01' LIMIT 500;
 |------|------|
 | [`CREATE TABLE ... CLUSTER BY`](/sql/sql-commands/ddl/clusterkey/dml-set-cluster-key) | 建表时定义线性或 `HILBERT` 聚簇键 |
 | [`ALTER TABLE ... CLUSTER BY`](/sql/sql-commands/ddl/clusterkey/dml-alter-cluster-key) | 为已有表添加或修改聚簇键 |
-| [`OPTIMIZE TABLE ... RECLUSTER`](/sql/sql-commands/ddl/table/optimize-table) | 在线重整重叠数据块（支持 `FINAL`、`WHERE` 与 `LIMIT`） |
+| [`OPTIMIZE TABLE ... RECLUSTER`](/sql/sql-commands/maintenance/optimize-table#recluster-syntax) | 在线重整重叠数据块（支持 `FINAL`、`WHERE` 与 `LIMIT`） |
 | [`ALTER TABLE ... DROP CLUSTER KEY`](/sql/sql-commands/ddl/clusterkey/dml-drop-cluster-key) | 移除聚簇键定义 |

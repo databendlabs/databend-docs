@@ -362,7 +362,11 @@ const siteRedirects = [
   },
   {
     from: '/guides/data-management/data-recycle',
-    to: '/guides/data-management/vacuum'
+    to: '/guides/data-management/maintenance'
+  },
+  {
+    from: '/guides/data-management/vacuum',
+    to: '/guides/data-management/maintenance'
   },
   {
     from: '/guides/security/recovery-from-operational-errors',
@@ -473,22 +477,74 @@ const siteRedirects = [
     from: '/guides/performance/aggregating-index',
     to: '/sql/sql-commands/ddl/view/materialized-view'
   },
-  // Renamed and consolidated VACUUM commands under administration-cmds
+  // Unified Maintenance Commands redirects
+  {
+    from: '/sql/sql-commands/ddl/table/optimize-table',
+    to: '/sql/sql-commands/maintenance/optimize-table'
+  },
+  {
+    from: '/sql/sql-commands/ddl/clusterkey/dml-recluster-table',
+    to: '/sql/sql-commands/maintenance/optimize-table#recluster-syntax'
+  },
   {
     from: '/sql/sql-commands/ddl/table/vacuum-table',
-    to: '/sql/sql-commands/administration-cmds/vacuum-table'
+    to: '/sql/sql-commands/maintenance/vacuum-all'
+  },
+  {
+    from: '/sql/sql-commands/administration-cmds/vacuum-table',
+    to: '/sql/sql-commands/maintenance/vacuum-all'
+  },
+  {
+    from: '/sql/sql-commands/maintenance/vacuum-table',
+    to: '/sql/sql-commands/maintenance/vacuum-all'
+  },
+  {
+    from: '/sql/sql-commands/administration-cmds/vacuum-tables',
+    to: '/sql/sql-commands/maintenance/vacuum-all'
+  },
+  {
+    from: '/sql/sql-commands/maintenance/vacuum-tables',
+    to: '/sql/sql-commands/maintenance/vacuum-all'
   },
   {
     from: '/sql/sql-commands/ddl/table/vacuum-dropped-objects',
-    to: '/sql/sql-commands/administration-cmds/vacuum-dropped-objects'
+    to: '/sql/sql-commands/maintenance/vacuum-all'
+  },
+  {
+    from: '/sql/sql-commands/administration-cmds/vacuum-dropped-objects',
+    to: '/sql/sql-commands/maintenance/vacuum-all'
+  },
+  {
+    from: '/sql/sql-commands/maintenance/vacuum-dropped-objects',
+    to: '/sql/sql-commands/maintenance/vacuum-all'
   },
   {
     from: '/sql/sql-commands/ddl/table/vacuum-drop-table',
-    to: '/sql/sql-commands/administration-cmds/vacuum-dropped-objects'
+    to: '/sql/sql-commands/maintenance/vacuum-all'
   },
   {
     from: '/sql/sql-commands/administration-cmds/vacuum-drop-table',
-    to: '/sql/sql-commands/administration-cmds/vacuum-dropped-objects'
+    to: '/sql/sql-commands/maintenance/vacuum-all'
+  },
+  {
+    from: '/sql/sql-commands/administration-cmds/vacuum-temp-files',
+    to: '/sql/sql-commands/maintenance/vacuum-all'
+  },
+  {
+    from: '/sql/sql-commands/maintenance/vacuum-temp-files',
+    to: '/sql/sql-commands/maintenance/vacuum-all'
+  },
+  {
+    from: '/sql/sql-commands/administration-cmds/vacuum-all',
+    to: '/sql/sql-commands/maintenance/vacuum-all'
+  },
+  {
+    from: '/sql/sql-commands/administration-cmds/vacuum-virtual-column',
+    to: '/sql/sql-commands/maintenance/vacuum-all'
+  },
+  {
+    from: '/sql/sql-functions/table-functions/fuse-vacuum-temporary-table',
+    to: '/sql/sql-commands/maintenance/vacuum-all'
   },
   // Removed External Dictionary DDL and tutorial
   {

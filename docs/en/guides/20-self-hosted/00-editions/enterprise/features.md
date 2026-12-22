@@ -22,9 +22,7 @@ This page provides an updated list of available enterprise features. To access t
 | [Python UDF](/sql/sql-commands/ddl/udf/ddl-create-function#python)              | Advanced Analytics    | Execute Python code within SQL queries using built-in handler.                                                                         |
 | [ATTACH TABLE](/sql/sql-commands/ddl/table/attach-table)                        | Data Sharing          | Create read-only links to existing table data with zero-copy access across environments.                                               |
 | [Stream](/sql/sql-commands/ddl/stream)                                          | Change Data Capture   | Track and capture table changes for incremental data processing.                                                                       |
-| [Vacuum Temp Files](/sql/sql-commands/administration-cmds/vacuum-temp-files)    | Storage Management    | Clean up temporary files (join, aggregate, sort spills) to free storage space.                                                         |
-| [VACUUM DROPPED OBJECTS](/sql/sql-commands/administration-cmds/vacuum-dropped-objects) | Storage Management | Permanently clean up eligible dropped objects and their storage and metadata. Cleaned objects cannot be recovered. |
-| [Vacuum Historical Data](/sql/sql-commands/administration-cmds/vacuum-table) | Storage Management | Remove orphan segment and block files to deep clean storage space. |
+| [VACUUM ALL](/sql/sql-commands/maintenance/vacuum-all) | Storage Management | Permanently reclaim storage from expired table snapshots, dropped objects, and temporary spill files. |
 
 ## Databend Community vs. Enterprise
 

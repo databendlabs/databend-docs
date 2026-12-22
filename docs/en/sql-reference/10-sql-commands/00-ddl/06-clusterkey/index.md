@@ -11,7 +11,7 @@ This page provides a comprehensive overview of cluster key operations in Databen
 | [SET CLUSTER KEY](dml-set-cluster-key.md) | Creates or replaces a cluster key for a table |
 | [ALTER CLUSTER KEY](dml-alter-cluster-key.md) | Modifies an existing cluster key |
 | [DROP CLUSTER KEY](dml-drop-cluster-key.md) | Removes a cluster key from a table |
-| [RECLUSTER TABLE](dml-recluster-table.md) | Reorganizes table data based on the cluster key |
+| [OPTIMIZE TABLE ... RECLUSTER](../../45-maintenance/01-optimize-table.md#recluster-syntax) | Reorganizes table blocks according to the cluster key |
 
 ## Related Topics
 

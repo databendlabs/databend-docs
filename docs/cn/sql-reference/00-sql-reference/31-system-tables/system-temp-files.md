@@ -6,7 +6,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 <FunctionDescription description="引入或更新于：v1.2.348"/>
 
-包含 Databend 创建的临时文件的信息，例如溢出文件（Spill File）。要删除临时文件，请使用 [VACUUM TEMPORARY FILES](/sql/sql-commands/administration-cmds/vacuum-temp-files) 命令。
+包含 Databend 创建的临时文件的信息，例如溢出文件（Spill File）。要清理过期临时文件，请执行 [`VACUUM ALL`](/sql/sql-commands/maintenance/vacuum-all)。
 
 ```sql
 SELECT * FROM system.temp_files;

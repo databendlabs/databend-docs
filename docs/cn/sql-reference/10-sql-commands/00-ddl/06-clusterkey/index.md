@@ -11,7 +11,7 @@ title: 聚簇键（Cluster Key）
 | [SET CLUSTER KEY](dml-set-cluster-key.md) | 为表创建或替换聚簇键 |
 | [ALTER CLUSTER KEY](dml-alter-cluster-key.md) | 修改现有聚簇键 |
 | [DROP CLUSTER KEY](dml-drop-cluster-key.md) | 从表中移除聚簇键 |
-| [RECLUSTER TABLE](dml-recluster-table.md) | 基于聚簇键重新组织表数据 |
+| [OPTIMIZE TABLE ... RECLUSTER](../../45-maintenance/01-optimize-table.md#recluster-syntax) | 按聚簇键重新组织表数据块 |
 
 ## 相关主题
 

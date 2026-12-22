@@ -57,5 +57,5 @@ OPTIMIZE TABLE orders RECLUSTER WHERE order_date >= '2026-01-01' LIMIT 500;
 |---------|---------|
 | [`CREATE TABLE ... CLUSTER BY`](/sql/sql-commands/ddl/clusterkey/dml-set-cluster-key) | Define a linear or `HILBERT` cluster key on a new table |
 | [`ALTER TABLE ... CLUSTER BY`](/sql/sql-commands/ddl/clusterkey/dml-alter-cluster-key) | Add or change the cluster key on an existing table |
-| [`OPTIMIZE TABLE ... RECLUSTER`](/sql/sql-commands/ddl/table/optimize-table) | Reorganize overlapping blocks online (`FINAL`, `WHERE`, and `LIMIT` supported) |
+| [`OPTIMIZE TABLE ... RECLUSTER`](/sql/sql-commands/maintenance/optimize-table#recluster-syntax) | Reorganize overlapping blocks online (`FINAL`, `WHERE`, and `LIMIT` supported) |
 | [`ALTER TABLE ... DROP CLUSTER KEY`](/sql/sql-commands/ddl/clusterkey/dml-drop-cluster-key) | Remove a cluster key definition |

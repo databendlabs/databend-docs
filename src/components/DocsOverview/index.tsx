@@ -89,7 +89,7 @@ const DocsOverview: FC = (): ReactElement => {
           to: "/guides/data-management/zero-copy-clone",
         },
         { text: $t("Time Travel"), to: "/guides/data-management/time-travel" },
-        { text: $t("Storage Vacuum"), to: "/guides/data-management/vacuum" },
+        { text: $t("Maintenance"), to: "/guides/data-management/maintenance" },
         {
           text: $t("Data Sharing"),
           to: "/guides/data-management/data-sharing",

@@ -222,7 +222,7 @@ CREATE TABLE <table_name> (
 - **语法：**
   `data_retention_num_snapshots_to_keep = <n>`
 - **描述：**
-  指定执行 [`VACUUM TABLE`](../../10-sql-commands/50-administration-cmds/09-vacuum-table.md) 或 [`VACUUM ALL`](../../10-sql-commands/50-administration-cmds/09-vacuum-all.md) 时保留的最新快照数量。支持全局或表级配置，表级选项优先于同名会话或全局设置。设为非零值时优先于 `data_retention_time_in_days`；设为 `0`（默认值）时按保留时长清理。
+  指定执行 [`VACUUM ALL`](../../10-sql-commands/45-maintenance/02-vacuum-all.md) 时保留的最新快照数量。支持全局或表级配置，表级选项优先于同名会话或全局设置。设为非零值时优先于 `data_retention_time_in_days`；设为 `0`（默认值）时按保留时长清理。
 
   **示例：**
 
