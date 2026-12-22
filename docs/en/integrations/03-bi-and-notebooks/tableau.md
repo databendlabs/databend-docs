@@ -15,7 +15,7 @@ In this tutorial, you'll deploy and integrate a local Databend with [Tableau Des
 
 ### Step 1. Deploy Databend
 
-1. Follow the [Local and Docker Deployments](/guides/self-hosted/deployment/deploying-local) guide to deploy a local Databend.
+1. Follow the [Deploying on Docker](/guides/self-hosted/deployment/deploying-local) guide to deploy Databend on Docker.
 2. Create a SQL user in Databend. You will use this account to connect to Databend in Tableau Desktop.
 
 ```sql
@@ -63,7 +63,7 @@ In this tutorial, you'll deploy and integrate a local Databend with [Tableau Des
 
 ### Step 1. Deploy Databend
 
-1. Follow the [Local and Docker Deployments](/guides/self-hosted/deployment/deploying-local) guide to deploy a local Databend.
+1. Follow the [Deploying on Docker](/guides/self-hosted/deployment/deploying-local) guide to deploy Databend on Docker.
 2. Create a SQL user in Databend. You will use this account to connect to Databend in Tableau Desktop.
 
 ```sql

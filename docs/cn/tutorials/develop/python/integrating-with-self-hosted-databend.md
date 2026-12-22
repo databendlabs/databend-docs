@@ -7,7 +7,7 @@ sidebar_label: "Python Driver 开发 (自建)"
 
 ## 开始之前
 
-请确认已成功安装本地 Databend，详见 [本地与 Docker 部署](/guides/self-hosted/deployment/deploying-local)。
+请确认已成功部署自建 Databend 实例，详见[在 Docker 上部署](/guides/self-hosted/deployment/deploying-local)。
 
 ## 步骤 1：准备 SQL 账号
 

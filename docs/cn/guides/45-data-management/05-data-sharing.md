@@ -29,7 +29,7 @@ import EEFeature from '@site/src/components/EEFeature';
 -- 查询提供方租户 ID 并告知消费方
 SELECT CURRENT_TENANT_ID();
 
--- 1. 创建存储连接（支持 S3、Azure Blob、GCS 或私有化共享文件系统的 fs）
+-- 1. 创建对象存储连接（支持 S3、Azure Blob 或 GCS）
 CREATE CONNECTION share_conn
     STORAGE_TYPE = 's3'
     ACCESS_KEY_ID = '<your-access-key-id>'
@@ -82,7 +82,7 @@ SELECT id, region, amount FROM shared_orders.orders ORDER BY id;
 
 向 Share 授予表权限时，Databend 仅记录表的存储路径，不记录凭证。消费方查询时，Databend 动态使用 Share 当前绑定的 `CONNECTION` 读取数据，消费方无法获取底层存储密钥。
 
-- Share 连接的存储类型必须与共享表一致（`s3`、`azblob`、`gcs`，或私有化共享文件系统的无参 `fs`），且具备读取该存储桶的权限。
+- Share 连接的存储类型必须与共享表一致（`s3`、`azblob` 或 `gcs`），且具备读取该存储桶的权限。
 - 生产环境中，建议为 Share 单独绑定**只读**存储连接。
 
 ### 轮换存储凭证 {/* #change-the-connection */}

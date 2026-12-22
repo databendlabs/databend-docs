@@ -155,7 +155,7 @@ CREATE CONNECTION <connection_name>
 [Share](/sql/sql-commands/ddl/share) 使用提供方租户的连接。消费方读取共享表时，Databend 使用该连接的凭证。消费方无法获得这些凭证。
 
 - 连接的存储类型必须与已授权表的存储类型相同。
-- S3、Azure Blob 和 GCS 连接可以提供凭证。不带参数的 `fs` 连接使用提供方的文件系统配置。
+- S3、Azure Blob 和 GCS 连接提供消费方读取时所需的存储凭证。
 - 更换消费方读取使用的凭证时，创建新连接，然后使用 `ALTER SHARE ... SET CONNECTION`。此操作不改变提供方外部位置表的连接。
 - 不要删除 Share 正在使用的连接。如果 Databend 找不到连接，读取会失败。
 

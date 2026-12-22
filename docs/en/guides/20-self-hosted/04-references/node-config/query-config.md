@@ -254,7 +254,7 @@ The following is a list of the parameters available within the [storage] section
 
 | Parameter                            | Description                                                                                                                                                                                                                            |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| type                                 | The type of storage used. It can be one of the following: fs, s3, azblob, gcs, oss, obs, cos, webhdfs, hdfs. To use hdfs, build Databend with the `storage-hdfs` feature. Default: `fs`.                                               |
+| type                                 | The type of object or distributed storage used. Valid values: `s3`, `azblob`, `gcs`, `oss`, `obs`, `cos`, `webhdfs`, `hdfs`. To use `hdfs`, build Databend with the `storage-hdfs` feature.                                                               |
 | num_cpus                             | The minimum number of worker threads for the query runtime. Databend uses the largest of this value, half of the CPU cores, and 2. Default: `0`.                                                                                       |
 | allow_insecure                       | Allows SQL statements to use insecure external storage. Default: `false`. See [External Storage Access Control](#external-storage-access-control).                                                                                     |
 | endpoint_url_policy                  | Sets how Databend validates the endpoint URL of external storage in SQL statements. Valid values: `permissive`, `strict`, `allowlist`. Default: `permissive`. See [External Storage Access Control](#external-storage-access-control). |
@@ -289,7 +289,7 @@ Databend considers these locations insecure:
 
 - An endpoint URL that does not start with `https://`.
 - An FTP endpoint that does not start with `ftps://`.
-- A location of the `fs`, `hdfs`, or `memory` storage type.
+- A location of the `hdfs` storage type.
 
 If `allow_insecure` is `false`, Databend rejects an insecure location before it connects to the endpoint. The error message is:
 
@@ -297,7 +297,7 @@ If `allow_insecure` is `false`, Databend rejects an insecure location before it 
 insecure storage s3 is not allowed, set storage.allow_insecure to enable it
 ```
 
-Set `allow_insecure` to `true` only if users must access external storage that does not use HTTPS, for example a MinIO server without TLS. When `allow_insecure` is `true`, users can also read local files on the Query node with `fs://` locations. Run the Query node with the minimum file system permissions.
+Set `allow_insecure` to `true` only if users must access external storage that does not use HTTPS, for example a MinIO server without TLS.
 
 #### endpoint_url_policy
 
@@ -327,14 +327,6 @@ Restart the Query node after you change these parameters. To see the current val
 ```sql
 SELECT * FROM system.configs WHERE "group" = 'storage';
 ```
-
-### [storage.fs] Section
-
-The following is a list of the parameters available within the [storage.fs] section:
-
-| Parameter | Description                                              |
-| --------- | -------------------------------------------------------- |
-| data_path | The path to the data storage location. Default: `_data`. |
 
 ### [storage.s3] Section
 
@@ -537,7 +529,7 @@ spill_local_disk_max_bytes = 53687091200
 
 | Parameter | Description                                                                                                               |
 | --------- | ------------------------------------------------------------------------------------------------------------------------- |
-| type      | Specifies the storage type. Available options: `fs`, `s3`, `azblob`, `gcs`, `oss`, `cos`, etc. (same as the [storage] section). |
+| type      | Specifies the storage type. Available options: `s3`, `azblob`, `gcs`, `oss`, `obs`, `cos`, etc. (same as the [storage] section). |
 
 ### [spill.storage.s3] Section (S3 Remote Storage)
 
