@@ -2,6 +2,10 @@
 title: Meta Configurations
 ---
 
+import FunctionDescription from '@site/src/components/FunctionDescription';
+
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
+
 This page describes the Meta node configurations available in the [databend-meta.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-meta.toml) configuration file.
 
 ```toml title='databend-meta.toml'
@@ -10,101 +14,129 @@ This page describes the Meta node configurations available in the [databend-meta
 
 admin_api_address       = "0.0.0.0:28002"
 grpc_api_address        = "0.0.0.0:9191"
-# databend-query fetch this address to update its databend-meta endpoints list,
-# in case databend-meta cluster changes.
-grpc_api_advertise_host = "127.0.0.1"
+# Set this to the IP or hostname reachable from databend-query nodes.
+grpc_api_advertise_host = "localhost"
+
+[log.file]
+level  = "WARN"
+format = "text"
+dir    = "/var/log/databend"
 
 [raft_config]
-id            = 1
-raft_dir      = "/var/lib/databend/raft"
-raft_api_port = 28004
-
-# Assign raft_{listen|advertise}_host in test config.
-# This allows you to catch a bug in unit tests when something goes wrong in raft meta nodes communication.
-raft_listen_host = "127.0.0.1"
+id                  = 0
+raft_dir            = "/var/lib/databend/raft"
+raft_api_port       = 28004
+raft_listen_host    = "0.0.0.0"
 raft_advertise_host = "localhost"
-
-# Start up mode: single node cluster
-single        = true
+single              = true
 ```
 
-- Some parameters listed in the table below may not be present in [databend-meta.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-meta.toml). If you require these parameters, you can manually add them to the file.
-
-- You can find [sample configuration files](https://github.com/databendlabs/databend/tree/main/scripts/ci/deploy/config) on GitHub that set up Databend for various deployment environments. These files were created for internal testing ONLY. Please do NOT modify them for your own purposes. But if you have a similar deployment, it is a good idea to reference them when editing your own configuration files.
+- Parameters omitted from `databend-meta.toml` use their built-in defaults; add them manually when you need custom values.
+- Sample deployment topologies are available under [`scripts/ci/deploy/config`](https://github.com/databendlabs/databend/tree/main/scripts/ci/deploy/config) for reference.
 
 ## General Parameters
 
-The following is a list of general parameters available in the [databend-meta.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-meta.toml) configuration file. These parameters should not be included under any specific section.
+Place these top-level parameters before any `[section]` header in `databend-meta.toml`:
 
-| Parameter               | Description                                                                               |
-| ----------------------- | ----------------------------------------------------------------------------------------- |
-| admin_api_address       | IP address and port for the admin API of Databend.                                        |
-| admin_tls_server_cert   | Path to the admin TLS server certificate file.                                            |
-| admin_tls_server_key    | Path to the admin TLS server key file.                                                    |
-| grpc_api_address        | IP address and port for the gRPC API of Databend.                                         |
-| grpc_api_advertise_host | IP address used for advertising the gRPC API (used for updating Databend-meta endpoints). |
-| grpc_tls_server_cert    | Path to the gRPC TLS server certificate file.                                             |
-| grpc_tls_server_key     | Path to the gRPC TLS server key file.                                                     |
+| Parameter                   | Description                                                                                                      |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `admin_api_address`         | Listen IP address and port for the Admin HTTP API. Default: `"127.0.0.1:28002"`.                                 |
+| `admin_tls_server_cert`     | Path to the PEM certificate file for serving the Admin HTTP API over HTTPS.                                      |
+| `admin_tls_server_key`      | Path to the private key file for the Admin HTTP API TLS certificate.                                             |
+| `grpc_api_address`          | Listen IP address and port for the Meta gRPC service. Default: `"127.0.0.1:9191"`.                               |
+| `grpc_api_advertise_host`   | Hostname or IP published to `databend-query` clients when syncing Meta cluster endpoints.                        |
+| `grpc_api_max_message_size` | Maximum MetaService gRPC message size in bytes. Default: `33554432` (`32 MiB`).                                  |
+| `grpc_tls_server_cert`      | Path to the gRPC TLS server certificate file.                                                                    |
+| `grpc_tls_server_key`       | Path to the gRPC TLS server key file.                                                                            |
+
+:::tip
+When `admin_tls_server_cert` and `admin_tls_server_key` are configured, connect `databend-metactl` over HTTPS by passing `--admin-tls-ca-cert <ca.pem>` and `--admin-tls-domain-name <server-name>`.
+:::
+
+## [admin_auth] Section
+
+Authenticates every Admin HTTP API endpoint except `/v1/health` using `Authorization: Bearer <token>`. Configure this section in `databend-meta.toml` only (tokens cannot be passed via CLI flags, preventing exposure in process listings).
+
+```toml
+[admin_auth]
+strict = false
+
+[[admin_auth.tokens]]
+name  = "ops"
+token = "<at least 32 visible ASCII characters>"
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `strict` | When `false`, logs unauthenticated requests during rollout without rejecting them. When `true`, rejects requests without a valid bearer token with `401 Unauthorized`. |
+| `[[admin_auth.tokens]]` | List of accepted tokens. Each entry defines `name` (label recorded in logs and metrics instead of the secret) and `token` (at least `32` visible ASCII characters, such as `openssl rand -hex 32`; must not match any gRPC password or Raft secret). |
+
+## [grpc_auth] Section
+
+Configures username/password authentication for Meta gRPC client handshakes (`[meta]` `username` and `password` on Query nodes):
+
+```toml
+[grpc_auth]
+strict = true
+
+[[grpc_auth.credentials]]
+username = "root"
+password = "<strong-password>"
+```
+
+| Parameter | Description |
+|-----------|-------------|
+| `strict` | When `true`, rejects gRPC connections that omit or fail password authentication. |
+| `[[grpc_auth.credentials]]` | Accepted `username` and `password` pairs. |
 
 ## [log] Section
 
-This section can include two subsections: [log.file] and [log.stderr].
-
 ### [log.file] Section
 
-The following is a list of the parameters available within the [log.file] section:
-
-| Parameter | Description                                                                |
-| --------- | -------------------------------------------------------------------------- |
-| on        | Enable file-based logging (true or false). Default: true                   |
-| level     | Log level for file-based logging (e.g., "DEBUG", "INFO"). Default: "DEBUG" |
-| dir       | Directory where log files will be stored. Default: "./.databend/logs"      |
-| format    | Log format for file-based logging (e.g., "json", "text"). Default: "json"  |
-| limit     | Determines the maximum number of log files to be retained. Defaults to 48  |
+| Parameter | Description |
+|-----------|-------------|
+| `on` | Enables file logging. Default: `true`. |
+| `level` | Log filter level. Built-in default: `"WARN,databend=DEBUG,openraft=DEBUG"` (`"WARN"` in `databend-meta.toml`). |
+| `dir` | Directory where log files are written. Default: `"./.databend/logs"`. |
+| `format` | Log output format (`"text"` or `"json"`). Default: `"text"`. |
+| `limit` | Maximum number of rotated log files retained. Default: `48`. |
 
 ### [log.stderr] Section
 
-The following is a list of the parameters available within the [log.stderr] section:
-
-| Parameter | Description                                                            |
-| --------- | ---------------------------------------------------------------------- |
-| on        | Enable stderr logging (true or false). Default: true                   |
-| level     | Log level for stderr logging (e.g., "DEBUG", "INFO"). Default: "DEBUG" |
-| format    | Log format for stderr logging (e.g., "text", "json"). Default: "text"  |
+| Parameter | Description |
+|-----------|-------------|
+| `on` | Enables stderr logging. Default: `true`. |
+| `level` | Log filter level. Default: `"WARN"`. |
+| `format` | Log output format (`"text"` or `"json"`). Default: `"text"`. |
 
 ## [raft_config] Section
 
-The following is a list of the parameters available within the [raft_config] section:
-
-Here is the translated `databend-meta` startup configuration table in English:
-
-| Parameter                       | Description                                                                                                                  |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| id                              | Unique identifier for the Raft configuration.                                                                                |
-| raft_dir                        | Directory to store Raft data.                                                                                                |
-| raft_api_port                   | Port for the Databend Raft API.                                                                                              |
-| raft_listen_host                | IP address for Raft to listen on.                                                                                            |
-| raft_advertise_host             | IP address for advertising the Raft API.                                                                                     |
-| cluster_name                    | Node name. If the user specifies a name, the provided name is used; otherwise, the default name is used.                     |
-| wait_leader_timeout             | Timeout for waiting for the leader, in milliseconds. Default: 180000.                                                        |
-| -- **Management** --            |                                                                                                                              |
-| single                          | Boolean indicating whether Databend should run in single-node cluster mode (`true` or `false`).                              |
-| join                            | List of addresses of existing cluster nodes (`<raft_advertise_host>:<raft_api_port>`), new node will join this cluster.      |
-| leave_via                       | Do not run `databend-meta`, but remove a node from the cluster via the provided endpoints. The node will be removed by `id`. |
-| leave_id                        | ID of the node to leave the cluster.                                                                                         |
-| -- **RPC** --                   |                                                                                                                              |
-| heartbeat_interval              | Heartbeat interval in milliseconds. Default: 500.                                                                            |
-| install_snapshot_timeout        | Timeout for installing snapshots, in milliseconds. Default: 4000.                                                            |
-| -- **Raft Log Storage** --      |                                                                                                                              |
-| log_cache_max_items             | Maximum number of log entries cached in Raft logs. Default: 1,000,000.                                                       |
-| log_cache_capacity              | Maximum memory (bytes) for log caching in Raft logs. Default: 1G.                                                            |
-| log_wal_chunk_max_records       | Maximum number of records per file chunk in Raft log WAL. Default: 100,000.                                                  |
-| log_wal_chunk_max_size          | Maximum size (bytes) for a file chunk in Raft log WAL. Default: 256M.                                                        |
-| -- **Raft Snapshot Storage** -- |                                                                                                                              |
-| snapshot_chunk_size             | Chunk size for transmitting snapshots, in bytes. Default: 4MB.                                                               |
-| snapshot_logs_since_last        | Maximum number of logs since the last snapshot. If exceeded, a new snapshot is created. Default: 1024.                       |
-| snapshot_db_debug_check         | Whether to check if the keys in the input snapshot are sorted. For debugging only; Default: `true`.                          |
-| snapshot_db_block_keys          | Maximum number of keys allowed per block in the snapshot database. Default: 8000.                                            |
-| snapshot_db_block_cache_item    | Total number of blocks to cache. Default: 1024.                                                                              |
-| snapshot_db_block_cache_size    | Total cache size for snapshot blocks. Default: 1GB.                                                                          |
-| max_applied_log_to_keep         | Maximum number of applied logs to keep in the snapshot. Default: 1000.                                                       |
+| Parameter | Description |
+|-----------|-------------|
+| `id` | Unique numeric node identifier in the Raft cluster. |
+| `raft_dir` | Local directory storing Raft WAL and state machine snapshots. |
+| `raft_api_port` | Port for internal Raft peer communication. |
+| `raft_listen_host` | Local IP address for Raft peer traffic to listen on. |
+| `raft_advertise_host` | Hostname or IP advertised to other `databend-meta` peers. |
+| `cluster_name` | Logical cluster identifier verified across Raft peers. |
+| `wait_leader_timeout` | Leader election wait timeout in milliseconds. Default: `180000`. |
+| **Cluster Membership** | |
+| `single` | Bootstraps a single-node Raft cluster on first startup (`true` or `false`). |
+| `join` | Peer `<raft_advertise_host>:<raft_api_port>` addresses used when joining an existing cluster. |
+| `leave_via` | Removes node `leave_id` from the cluster via the specified endpoints and exits without starting the server. |
+| `leave_id` | Node ID to remove when running with `leave_via`. |
+| **RPC** | |
+| `heartbeat_interval` | Leader heartbeat interval in milliseconds. Default: `500`. |
+| `install_snapshot_timeout` | Snapshot transfer timeout in milliseconds. Default: `4000`. |
+| **Raft Log Storage** | |
+| `log_cache_max_items` | Maximum Raft log entries cached in memory. Default: `1000000`. |
+| `log_cache_capacity` | Maximum memory in bytes for the Raft log cache. Default: `1 GiB`. |
+| `log_wal_chunk_max_records` | Maximum records per Raft WAL chunk file. Default: `100000`. |
+| `log_wal_chunk_max_size` | Maximum size in bytes of a Raft WAL chunk file. Default: `256 MiB`. |
+| **Raft Snapshot Storage** | |
+| `snapshot_chunk_size` | Chunk size in bytes when streaming snapshots. Default: `4 MiB`. |
+| `snapshot_logs_since_last` | Log entries committed before triggering a new Raft snapshot. Default: `1024`. |
+| `snapshot_db_block_keys` | Maximum keys per block in the snapshot database. Default: `8000`. |
+| `snapshot_db_block_cache_item` | Number of snapshot blocks cached. Default: `1024`. |
+| `snapshot_db_block_cache_size` | Total memory budget for cached snapshot blocks. Default: `1 GiB`. |
+| `max_applied_log_to_keep` | Applied log entries retained after a snapshot is built. Default: `1000`. |

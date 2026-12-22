@@ -3,10 +3,9 @@ title: 查询配置
 ---
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
-import LanguageDocs from '@site/src/components/LanguageDocs';
 import DetailsWrap from '@site/src/components/DetailsWrap';
 
-<FunctionDescription description="Introduced or updated: v1.2.969"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 本页介绍 [databend-query.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-query.toml) 配置文件中可用的 Query 节点配置。
 
@@ -20,24 +19,22 @@ import DetailsWrap from '@site/src/components/DetailsWrap';
 
 | 参数 | 描述 |
 | ------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| max_active_sessions | 最大活跃会话数。 |
-| shutdown_wait_timeout_ms | 等待超时时间（毫秒）。 |
-| flight_api_address | 监听 Databend-Query 集群 shuffle 数据的 IP 地址与端口。 |
-| admin_api_address | Admin REST API 地址。 |
-| metric_api_address | Metrics REST API 地址。 |
+| max_active_sessions | 最大活跃会话数，默认为 `256`。 |
+| shutdown_wait_timeout_ms | 优雅停机等待超时时间（毫秒），默认为 `5000`。 |
+| flight_api_address | 集群内部 Shuffle RPC 与 Arrow Flight SQL 监听的 IP 地址与端口，默认为 `127.0.0.1:9090`。 |
+| admin_api_address | Admin REST API 地址，默认为 `127.0.0.1:8080`。 |
+| metric_api_address | Metrics REST API 地址，默认为 `127.0.0.1:7070`。 |
 | mysql_handler_host | MySQL 查询处理器主机名。 |
-| mysql_handler_port | MySQL 查询处理器端口。 |
-| clickhouse_http_handler_host | ClickHouse HTTP 查询处理器主机名。 |
-| clickhouse_http_handler_port | ClickHouse HTTP 查询处理器端口。 |
+| mysql_handler_port | MySQL 查询处理器端口，默认为 `3307`。 |
 | http_handler_host | HTTP API 查询处理器主机名。 |
-| http_handler_port | HTTP API 查询处理器端口。 |
-| flight_sql_handler_host | 实验性 Arrow Flight SQL API 查询处理器主机名。 |
-| flight_sql_handler_port | 实验性 Arrow Flight SQL API 查询处理器端口。 |
+| http_handler_port | HTTP API 查询处理器端口，默认为 `8000`。 |
 | tenant_id | 默认租户 ID。 |
 | cluster_id | 默认集群 ID。 |
-| table_engine_memory_enabled | 是否启用 Memory 表引擎（Memory Table Engine）。 |
-| max_running_queries | 可同时执行的最大查询数，默认为 8，0 表示无限制。 |
-| data_retention_time_in_days_max | 设置 `data_retention_time_in_days` 的上限，默认为 90 天。 |
+| max_memory_limit_enabled | 是否启用节点级内存上限保护，默认为 `true`。 |
+| max_server_memory_usage | 节点最大可用内存（字节）。`0`（默认）表示自动按机器或 cgroup 可用内存的 `80%` 计算。 |
+| table_engine_memory_enabled | 是否启用 Memory 表引擎，默认为 `true`。 |
+| max_running_queries | 可同时执行的最大查询数，默认为 `8`，`0` 表示无限制。 |
+| data_retention_time_in_days_max | 设置 `data_retention_time_in_days` 的上限，默认为 `90` 天。 |
 
 <a id="remote-udf-servers"></a>
 
@@ -86,8 +83,6 @@ Python 请求超时不是整个 SQL 的超时。普通查询超时仍控制总�
 
 ### 本地 Python UDF 外部访问
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
-
 | 参数 | 说明 |
 |---|---|
 | enable_python_udf_external_access | 允许本地 Python UDF 通过 integration 发起 HTTP(S) 请求。默认为 `false`。请在每个执行节点的 `[query]` 中设置。它不启用原生 socket，也不改变 UDF 执行路由。 |
@@ -106,14 +101,35 @@ Python 请求超时不是整个 SQL 的超时。普通查询超时仍控制总�
 | auth_type | 认证类型（如 no_password、double_sha1_password、sha256_password）。 |
 | auth_string | 认证字符串（如密码的 SHA-1 或 SHA-256 哈希）。 |
 
+### [query.presign_upload] 与 [query.presign_download] 部分
+
+在 Query 节点上独立控制所有 Stage 的 SQL [`PRESIGN`](/sql/sql-commands/ddl/stage/presign) 上传与下载预签名策略。该策略仅作用于新生成的 SQL `PRESIGN` URL（不带动作的 `PRESIGN` 默认为 `DOWNLOAD`），不影响已签发的 URL 或内部 UDF 导入。
+
+```toml
+[query.presign_upload]
+enabled = true
+max_expire_secs = 0
+
+[query.presign_download]
+enabled = true
+max_expire_secs = 0
+```
+
+| 参数 | 默认值 | 说明 |
+|------|--------|------|
+| `enabled` | `true` | 是否允许在该节点执行 SQL `PRESIGN UPLOAD` 或 `PRESIGN DOWNLOAD`；设为 `false` 将拒绝对应方向的预签名请求。 |
+| `max_expire_secs` | `0` | 设为正整数时，同时作为省略 `EXPIRE` 时的默认有效期以及 `EXPIRE = <seconds>` 允许的最大有效期上限；`0` 保持 `3600` 秒默认有效期且不设服务端上限。 |
+
 ### [query.settings] 部分
 
-[query.settings] 部分可用参数如下：
+用于配置节点级（`LOCAL`）的 [SQL 系统设置](/sql/sql-reference/system-tables/system-settings)覆盖值。节点级设置优先级高于 `SET GLOBAL`（仅 `enterprise_license` 例外），低于会话 `SET` 与单查询 `SETTINGS (...)`。
+
+任何字符串或数值型设置也可通过 `QUERY_SETTINGS_<SETTING_NAME>` 环境变量传入（例如 `QUERY_SETTINGS_MAX_THREADS=16`）。
 
 | 参数 | 描述 |
 | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| aggregate_spilling_memory_ratio | 聚合操作触发磁盘溢出的内存阈值百分比。当内存使用超过总可用内存的该百分比时，数据将溢出到对象存储以避免内存耗尽。例如设为 60，则内存使用超过 60% 时触发溢出。 |
-| join_spilling_memory_ratio | Join 操作触发磁盘溢出的内存阈值百分比。当内存使用超过总可用内存的该百分比时，数据将溢出到对象存储以避免内存耗尽。例如设为 60，则内存使用超过 60% 时触发溢出。 |
+| aggregate_spilling_memory_ratio | 聚合操作触发落盘（Spill）的内存阈值百分比。当内存使用超过总可用内存的该百分比时，数据将溢出到 Spill 存储以避免内存耗尽。例如设为 60，则内存使用超过 60% 时触发溢出。 |
+| join_spilling_memory_ratio | Join 操作触发落盘（Spill）的内存阈值百分比。当内存使用超过总可用内存的该百分比时，数据将溢出到 Spill 存储以避免内存耗尽。例如设为 60，则内存使用超过 60% 时触发溢出。 |
 
 ## [task] 部分
 
@@ -167,8 +183,8 @@ on = true
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | on | 是否启用文件日志，默认为 `true`。 |
 | dir | 日志文件存储路径。 |
-| level | 日志级别，遵循 [env_logger](https://docs.rs/env_logger/latest/env_logger/) 语法：`error`、`warn`、`info`、`debug`、`trace`、`off`。默认为 `warn,databend_=info,openraft=info`。 |
-| format | 日志格式：`json` 或 `text`，默认为 `json`。 |
+| level | 日志级别，遵循 [env_logger](https://docs.rs/env_logger/latest/env_logger/) 语法：`error`、`warn`、`info`、`debug`、`trace`、`off`。内置默认为 `WARN,databend=DEBUG,openraft=DEBUG`（示例 `databend-query.toml` 中为 `WARN`）。 |
+| format | 日志格式：`text` 或 `json`，默认为 `text`。 |
 | limit | 保留的最大日志文件数，默认为 `48`。 |
 
 ### [log.stderr] 部分
@@ -177,9 +193,9 @@ on = true
 
 | 参数 | 描述 |
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| on | 是否启用 stderr 日志，默认为 `false`。 |
-| level | 日志级别，遵循 [env_logger](https://docs.rs/env_logger/latest/env_logger/) 语法：`error`、`warn`、`info`、`debug`、`trace`、`off`。默认为 `warn,databend_=info,openraft=info`。 |
-| format | 日志格式：`json` 或 `text`，默认为 `json`。 |
+| on | 是否启用 stderr 日志，默认为 `true`。 |
+| level | 日志级别，遵循 [env_logger](https://docs.rs/env_logger/latest/env_logger/) 语法：`error`、`warn`、`info`、`debug`、`trace`、`off`。默认为 `WARN`。 |
+| format | 日志格式：`text` 或 `json`，默认为 `text`。 |
 
 ### [log.query] 部分
 
@@ -187,7 +203,7 @@ on = true
 
 | 参数 | 描述 |
 | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| on | 是否将查询执行详情记录到日志目录的 query-details 文件夹，默认为启用。存储空间有限时可考虑关闭。 |
+| on | 是否将查询执行详情记录到日志目录的 `query-details` 文件夹，默认为 `false`。 |
 
 ### [log.tracing] 部分
 
@@ -232,8 +248,8 @@ on = true
 | username | 连接 Meta 服务的用户名，默认为 "root"。 |
 | password | 连接 Meta 服务的密码。建议使用环境变量 META_PASSWORD 提供，默认为 "root"。 |
 | endpoints | 查询服务器可连接的 meta 服务器端点列表。为提升连接可靠性，建议列出集群内多个 meta 服务器作为备份。示例：["192.168.0.1:9191", "192.168.0.2:9191"]，默认为 ["0.0.0.0:9191"]。 |
-| client_timeout_in_second | 连接 meta 服务器的超时时间（秒），默认为 60。 |
-| auto_sync_interval | 查询服务器自动从集群 meta 服务器同步端点列表的间隔（秒）。启用后，Databend-query 会定期联系 Databend-meta 获取 grpc_api_advertise_host:grpc-api-port 列表。设为 0 禁用同步，默认为 60。 |
+| client_timeout_in_second | 连接 Meta 服务器的超时时间（秒）。内置默认值为 `4`（示例 `databend-query.toml` 中为 `10`）。 |
+| auto_sync_interval | 查询节点自动从 Meta 集群同步 `grpc_api_advertise_host:grpc-api-port` 端点列表的间隔（秒）。设为 `0` 禁用定期同步；内置默认值为 `0`（示例 `databend-query.toml` 中为 `60`）。 |
 | unhealth_endpoint_evict_time | 内部不再向不健康 meta 节点端点查询的时间（秒），默认为 120。 |
 
 ## [storage] 部分
@@ -390,23 +406,17 @@ base64 -i -o ~/Desktop/base64-encoded-key.txt
 | server_side_encryption_key_id | 阿里云 OSS 服务端加密使用的 KMS 密钥 ID。 |
 | root | 指定桶内 Databend 操作的目录。示例：若桶根目录有 `myroot` 文件夹，则 `root = "myroot/"`。 |
 
-<LanguageDocs
-cn=
-'
-
 ### [storage.obs] 部分
 
-以下是 [storage.obs] 部分中可用的参数列表：
+[storage.obs] 部分可用参数如下：
 
 | 参数              | 描述                                          |
 | ----------------- | --------------------------------------------- |
-| bucket            | 您的华为云 OBS 桶名称。                    |
+| bucket            | 华为云 OBS 桶名称。                           |
 | endpoint_url      | 华为云 OBS 的 URL 端点。                      |
-| access_key_id     | 用于华为云 OBS 认证的 Access Key ID。  |
-| secret_access_key | 用于华为云 OBS 认证的 Secret Access Key。 |
-| root | 指定桶内 Databend 操作的目录。示例：若桶根目录有 `myroot` 文件夹，则 `root = "myroot/"`。 |
-
-'/>
+| access_key_id     | 用于华为云 OBS 认证的 Access Key ID。         |
+| secret_access_key | 用于华为云 OBS 认证的 Secret Access Key。     |
+| root              | 指定桶内 Databend 操作的目录。示例：若桶根目录有 `myroot` 文件夹，则 `root = "myroot/"`。 |
 
 ### [storage.cos] 部分
 
@@ -446,24 +456,26 @@ cn=
 [cache] 部分可用参数如下：
 
 | 参数 | 描述 |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| data_cache_storage | 表数据缓存的存储类型。可选："none"（禁用表数据缓存）、"disk"（启用磁盘缓存），默认为 "none"。 |
-| iceberg_table_meta_count | 缓存的 Iceberg 表元数据条目数量，设为 `0` 禁用元数据缓存。 |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| data_cache_storage | 统一磁盘缓存后端：`"none"`（默认禁用）或 `"disk"`（启用磁盘缓存）。 |
+| data_cache_key_reload_policy | 重启时的磁盘缓存加载策略：`"reset"`（默认，重启时清空旧缓存）或 `"fuzzy"`（在配置容量范围内重新加载已有缓存项）。 |
+| shared_memory_enabled | 是否启用跨元数据、索引与解码列缓冲池的共享内存缓存，默认为 `true`。 |
+| meta_service_caches | Query 节点在本地订阅并缓存的 Meta 对象类型，默认为 `["user", "setting", "cluster_node"]`（按需支持 `"ownership"`）。 |
+| iceberg_table_meta_count | 缓存的 Iceberg 表元数据条目数量，设为 `0` 禁用，默认为 `1024`。 |
 
 ### [cache.disk] 部分
 
 [cache.disk] 部分可用参数如下：
 
 | 参数 | 描述 |
-| --------- | -------------------------------------------------------------------------------------------------------- |
-| path | 磁盘缓存的存储路径。 |
-| max_bytes | 磁盘缓存的最大数据量（字节），默认为 21474836480 字节（20 GB）。 |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| path | 磁盘缓存文件存储路径，默认为 `./.databend/_cache`（示例 `databend-query.toml` 中为 `/var/lib/databend/cache`）。 |
+| max_bytes | 磁盘缓存总字节预算。未显式设置时，节点启动会自动按 `<path>/<tenant>` 所在文件系统的可用空间定容（保留在 `watermark_ratio` 下方 `5%`，上限 `1 TiB`）。多个节点共享同一文件系统时请显式指定固定值。 |
+| watermark_ratio | 触发后台淘汰的磁盘块与 inode 使用率水位百分比（默认 `90`；自动定容模式下上限为 `95`）。 |
 
 <h3 id="unified-disk-cache">统一磁盘缓存</h3>
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
-
-磁盘缓存使用一个字节预算存放元数据、索引和数据。两种内存缓存后端均可使用。启用条件为 Enterprise Edition 构建、`data_cache_storage = "disk"`，且 `max_bytes` 大于 1024。默认的 `data_cache_storage = "none"` 保持禁用。
+磁盘缓存使用统一的字节预算管理元数据、索引和数据缓存，需使用企业版构建并配置 `data_cache_storage = "disk"`（默认的 `data_cache_storage = "none"` 保持禁用）。
 
 ```toml
 [cache]
@@ -471,13 +483,14 @@ data_cache_storage = "disk"
 
 [cache.disk]
 path = "/data/cache"
+# 可选：省略 max_bytes 时将根据 path 所在磁盘容量自动定容
 max_bytes = 107374182400
 meta_max_ratio = 10
 index_max_ratio = 20
 data_max_ratio = 70
 ```
 
-此示例为节点设置 100 GiB 预算。下列比例用于分配该预算。它们与 `[cache]` 中的内存池比例相互独立。
+此示例显式配置了 `100 GiB` 预算，并按下列权重分配各缓存池（与 `[cache]` 中的内存池比例相互独立）：
 
 | `[cache.disk]` 中的参数 | 默认值 | 用途 |
 |------------------------|--------|------|
@@ -485,15 +498,7 @@ data_max_ratio = 70
 | index_max_ratio | 20 | 索引数据，包括 Bloom Filter、倒排索引、向量索引和空间索引数据。 |
 | data_max_ratio | 70 | 原始列数据及其他启用缓存的 Parquet 读取。 |
 
-比例是权重，总和不必为 100。比例为零会禁用对应池。至少一个比例必须非零。解码后的列和 HNSW 索引仍仅缓存在内存中。Stage 表和 `COPY` 绕过此磁盘缓存。
-
-**升级注意事项：**
-
-- 使用总预算和池比例替代各类 `disk_cache_*_size` 容量限制。旧限制仍可解析，但不再生效。
-- `data_cache_in_memory_bytes` 和 `table_data_cache_population_queue_size` 仍可解析，但不再生效。读取器不再将原始列字节缓存在内存中。
-- 首次启动会删除旧缓存布局中的文件。新缓存填充期间会出现缓存未命中。此操作删除缓存副本，不删除存储中的表对象。
-- `data_cache_key_reload_policy = "reset"` 仍为默认值。节点重启后从空缓存开始。`"fuzzy"` 会在配置容量内重新加载新布局中的条目，不保留旧布局条目。
-- 使用 `shared_memory_enabled = true` 时，`memory_cache_segment_block_metas` 现在与旧后端一样默认禁用。如需启用，请在 `[cache.kind_max_bytes]` 中为此类型设置正的字节上限。它仍受共享元数据池预算限制。
+比例为相对权重，总和不必为 `100`；比例为 `0` 会禁用对应池，至少一个比例须非零。解码后的列和 HNSW 索引仍仅缓存在内存中。Stage 表和 `COPY` 绕过此磁盘缓存。
 
 运行时池容量和磁盘缓存类型开关见 [SYSTEM$SET_CACHE_CAPACITY](/sql/sql-functions/table-functions/set-cache-capacity#disk-cache-controls)。监控方式见 [system.caches](/sql/sql-reference/system-tables/system-caches#disk-cache-statistics)。
 

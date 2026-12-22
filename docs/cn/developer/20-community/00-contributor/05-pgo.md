@@ -44,10 +44,10 @@ make setup -d
 export PATH=$PATH:~/.cargo/bin
 ```
 
-3. 使用 `cargo-pgo` 构建 Databend。由于 PyO3 存在一个[已知问题](https://github.com/PyO3/pyo3/issues/1084)，我们需要在构建过程中跳过 `bendpy`。
+3. 使用 `cargo-pgo` 构建 Databend。
 
 ```shell
-cargo pgo build -- --workspace --exclude bendpy
+cargo pgo build -- --workspace
 ```
 
 4. 导入数据集并运行典型查询工作负载。
@@ -56,7 +56,7 @@ cargo pgo build -- --workspace --exclude bendpy
 # 在单机模式下运行 Databend，或者您可以尝试在集群模式下运行它。
 BUILD_PROFILE=<target-tuple>/release ./scripts/ci/deploy/databend-query-standalone.sh
 # 这里 Databend 的 SQL 逻辑测试用作演示，但您需要针对目标工作负载进行调整
-ulimit -n 10000;ulimit -s 16384; cargo run -p databend-qllogictest --release -- --enable_sandbox --parallel 16 --no-fail-fast
+ulimit -n 10000; ulimit -s 16384; cargo run -p databend-sqllogictests --release -- --parallel 16 --no-fail-fast
 # 停止正在运行的 databend 实例以转储配置文件数据。
 killall databend-query
 killall databend-meta
@@ -71,5 +71,5 @@ killall databend-meta
 5. 构建优化的 Databend
 
 ```shell
-cargo pgo optimize -- --workspace --exclude bendpy
+cargo pgo optimize -- --workspace
 ```

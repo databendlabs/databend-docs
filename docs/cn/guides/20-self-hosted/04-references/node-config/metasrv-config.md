@@ -1,108 +1,142 @@
 ---
-title: Meta 服务配置
+title: Meta 配置
 ---
 
-本页面介绍在 [databend-meta.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-meta.toml) 配置文件中可用的 Meta 节点配置。
+import FunctionDescription from '@site/src/components/FunctionDescription';
+
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
+
+本页介绍 [databend-meta.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-meta.toml) 配置文件中可用的 Meta 节点配置项。
 
 ```toml title='databend-meta.toml'
-# 用法:
+# Usage:
 # databend-meta -c databend-meta.toml
 
 admin_api_address       = "0.0.0.0:28002"
 grpc_api_address        = "0.0.0.0:9191"
-# databend-query 会获取此地址来更新其 databend-meta 端点列表，
-# 以防 databend-meta 集群发生变化。
-grpc_api_advertise_host = "127.0.0.1"
+# 请修改为 databend-query 节点可访问的 IP 或主机名
+grpc_api_advertise_host = "localhost"
+
+[log.file]
+level  = "WARN"
+format = "text"
+dir    = "/var/log/databend"
 
 [raft_config]
-id            = 1
-raft_dir      = "/var/lib/databend/raft"
-raft_api_port = 28004
-
-# 在测试配置中分配 raft_{listen|advertise}_host。
-# 这可以让你在单元测试中，当 Raft meta 节点通信出错时捕获到错误。
-raft_listen_host = "127.0.0.1"
+id                  = 0
+raft_dir            = "/var/lib/databend/raft"
+raft_api_port       = 28004
+raft_listen_host    = "0.0.0.0"
 raft_advertise_host = "localhost"
-
-# 启动模式：单节点集群
-single        = true
+single              = true
 ```
 
-- 下表中列出的某些参数可能并未在 [databend-meta.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-meta.toml) 文件中提供。如果需要使用这些参数，可以手动将它们添加到文件中。
-
-- 你可以在 GitHub 上找到[示例配置文件](https://github.com/databendlabs/databend/tree/main/scripts/ci/deploy/config)，这些文件为不同部署环境下的 Databend 提供了配置。这些文件仅用于内部测试，请不要为了个人目的修改它们。但如果你有类似的部署环境，在编辑自己的配置文件时参考它们会是一个好主意。
+- 未在 `databend-meta.toml` 中显式列出的参数将使用内置默认值；如需自定义，可手动添加到配置文件中。
+- 更多部署拓扑示例可参考 [`scripts/ci/deploy/config`](https://github.com/databendlabs/databend/tree/main/scripts/ci/deploy/config)。
 
 ## 通用参数
 
-以下是在 [databend-meta.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-meta.toml) 配置文件中可用的通用参数列表。这些参数不应包含在任何特定配置节下。
+以下顶层参数需放在 `databend-meta.toml` 中任何 `[section]` 段落之前：
 
-| 参数                     | 说明                                                                                         |
-| ------------------------ | -------------------------------------------------------------------------------------------- |
-| admin_api_address       | Databend 管理 API 的 IP 地址和端口。                                                         |
-| admin_tls_server_cert   | 管理 TLS 服务器证书文件的路径。                                                              |
-| admin_tls_server_key    | 管理 TLS 服务器密钥文件的路径。                                                              |
-| grpc_api_address        | Databend gRPC API 的 IP 地址和端口。                                                         |
-| grpc_api_advertise_host | 用于广播 gRPC API 的 IP 地址（用于更新 Databend-meta 端点）。                                |
-| grpc_tls_server_cert    | gRPC TLS 服务器证书文件的路径。                                                              |
-| grpc_tls_server_key     | gRPC TLS 服务器密钥文件的路径。                                                              |
+| 参数 | 说明 |
+|------|------|
+| `admin_api_address` | Admin HTTP API 监听的 IP 地址与端口。默认值：`"127.0.0.1:28002"`。 |
+| `admin_tls_server_cert` | 为 Admin HTTP API 启用 HTTPS 时的 PEM 服务端证书路径。 |
+| `admin_tls_server_key` | Admin HTTP API TLS 证书对应的私钥文件路径。 |
+| `grpc_api_address` | Meta gRPC 服务监听的 IP 地址与端口。默认值：`"127.0.0.1:9191"`。 |
+| `grpc_api_advertise_host` | 向 `databend-query` 客户端广播的主机名或 IP（用于同步 Meta 集群节点列表）。 |
+| `grpc_api_max_message_size` | MetaService gRPC 单条消息最大字节数。默认值：`33554432`（`32 MiB`）。 |
+| `grpc_tls_server_cert` | gRPC TLS 服务端证书文件路径。 |
+| `grpc_tls_server_key` | gRPC TLS 服务端私钥文件路径。 |
 
-## [log] 配置节
+:::tip
+启用 `admin_tls_server_cert` 与 `admin_tls_server_key` 后，使用 `databend-metactl` 访问 Admin API 时请同时传入 `--admin-tls-ca-cert <ca.pem>` 与 `--admin-tls-domain-name <server-name>` 以通过 HTTPS 连接。
+:::
 
-该配置节可以包含两个子配置节：[log.file] 和 [log.stderr]。
+## [admin_auth] 部分
 
-### [log.file] 配置节
+使用 `Authorization: Bearer <token>` 对除 `/v1/health` 以外的所有 Admin HTTP API 路径进行鉴权。该段落仅支持在 `databend-meta.toml` 文件中配置（不提供命令行参数，避免 Token 出现在进程参数列表中）。
 
-以下是 [log.file] 配置节中可用的参数列表：
+```toml
+[admin_auth]
+strict = false
 
-| 参数   | 说明                                                                 |
-| ------ | -------------------------------------------------------------------- |
-| on     | 启用基于文件的日志记录（true 或 false）。默认值：true                |
-| level  | 基于文件的日志记录的日志级别（例如 "DEBUG"、"INFO"）。默认值："DEBUG" |
-| dir    | 存储日志文件的目录。默认值："./.databend/logs"                       |
-| format | 基于文件的日志记录的日志格式（例如 "json"、"text"）。默认值："json"   |
-| limit  | 决定要保留的日志文件的最大数量。默认值：48                           |
+[[admin_auth.tokens]]
+name  = "ops"
+token = "<至少 32 个可见 ASCII 字符>"
+```
 
-### [log.stderr] 配置节
+| 参数 | 说明 |
+|------|------|
+| `strict` | 设为 `false` 时仅在灰度上线阶段记录未携带有效 Token 的请求而不拒绝；设为 `true` 时对缺少合法 Bearer Token 的请求返回 `401 Unauthorized`。 |
+| `[[admin_auth.tokens]]` | 允许的 Token 列表。每项包含 `name`（在日志和监控指标中展示的标识名，替代明文密钥）和 `token`（长度至少 `32` 个可见 ASCII 字符，例如通过 `openssl rand -hex 32` 生成；不得与 gRPC 密码或 Raft 密钥相同）。 |
 
-以下是 [log.stderr] 配置节中可用的参数列表：
+## [grpc_auth] 部分
 
-| 参数   | 说明                                                               |
-| ------ | ------------------------------------------------------------------ |
-| on     | 启用 stderr 日志记录（true 或 false）。默认值：true                |
-| level  | stderr 日志记录的日志级别（例如 "DEBUG"、"INFO"）。默认值："DEBUG" |
-| format | stderr 日志记录的日志格式（例如 "text"、"json"）。默认值："text"   |
+配置 Meta gRPC 客户端握手认证（对应 Query 节点 `[meta]` 中的 `username` 与 `password`）：
 
-## [raft_config] 配置节
+```toml
+[grpc_auth]
+strict = true
 
-以下是 [raft_config] 配置节中可用的参数列表：
+[[grpc_auth.credentials]]
+username = "root"
+password = "<strong-password>"
+```
 
-| 参数                         | 说明                                                                                                                      |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| id                           | Raft 配置的唯一标识符。                                                                                                   |
-| raft_dir                     | 存储 Raft 数据的目录。                                                                                                    |
-| raft_api_port                | Databend Raft API 的端口。                                                                                                |
-| raft_listen_host             | Raft 监听的 IP 地址。                                                                                                     |
-| raft_advertise_host          | 用于广播 Raft API 的 IP 地址。                                                                                            |
-| cluster_name                 | 节点名称。如果用户指定了名称，则使用提供的名称；否则使用默认名称。                                                        |
-| wait_leader_timeout          | 等待 leader 的超时时间（毫秒）。默认值：180000                                                                            |
-| -- **管理** --               |                                                                                                                           |
-| single                       | 布尔值，表示 Databend 是否以单节点集群模式运行（`true` 或 `false`）。                                                     |
-| join                         | 现有集群节点的地址列表（`<raft_advertise_host>:<raft_api_port>`），新节点将加入此集群。                                    |
-| leave_via                    | 不运行 `databend-meta`，而是通过提供的端点从集群中移除节点。该节点将通过 `id` 被移除。                                    |
-| leave_id                     | 要离开集群的节点 ID。                                                                                                     |
-| -- **RPC** --                |                                                                                                                           |
-| heartbeat_interval           | 心跳间隔（毫秒）。默认值：500                                                                                             |
-| install_snapshot_timeout     | 安装快照的超时时间（毫秒）。默认值：4000                                                                                  |
-| -- **Raft 日志存储** --      |                                                                                                                           |
-| log_cache_max_items          | Raft 日志中缓存的日志条目最大数量。默认值：1,000,000                                                                      |
-| log_cache_capacity           | Raft 日志中用于日志缓存的最大内存（字节）。默认值：1G                                                                     |
-| log_wal_chunk_max_records    | Raft 日志 WAL 中每个文件块的最大记录数。默认值：100,000                                                                  |
-| log_wal_chunk_max_size       | Raft 日志 WAL 中文件块的最大大小（字节）。默认值：256M                                                                    |
-| -- **Raft 快照存储** --      |                                                                                                                           |
-| snapshot_chunk_size          | 传输快照的块大小（字节）。默认值：4MB                                                                                     |
-| snapshot_logs_since_last     | 自上次快照以来的最大日志数。超过此值将创建新快照。默认值：1024                                                            |
-| snapshot_db_debug_check      | 是否检查输入快照中的键是否已排序（仅用于调试）。默认值：`true`                                                            |
-| snapshot_db_block_keys       | 快照数据库中每个块允许的最大键数。默认值：8000                                                                            |
-| snapshot_db_block_cache_item | 要缓存的总块数。默认值：1024                                                                                              |
-| snapshot_db_block_cache_size | 快照块的总缓存大小。默认值：1GB                                                                                           |
-| max_applied_log_to_keep      | 快照中要保留的最大已应用日志数。默认值：1000                                                                              |
+| 参数 | 说明 |
+|------|------|
+| `strict` | 设为 `true` 时拒绝未提供密码或密码校验失败的 gRPC 连接。 |
+| `[[grpc_auth.credentials]]` | 允许的 `username` 与 `password` 凭证对列表。 |
+
+## [log] 部分
+
+### [log.file] 部分
+
+| 参数 | 说明 |
+|------|------|
+| `on` | 是否启用文件日志。默认值：`true`。 |
+| `level` | 日志过滤级别。内置默认值：`"WARN,databend=DEBUG,openraft=DEBUG"`（示例 `databend-meta.toml` 中为 `"WARN"`）。 |
+| `dir` | 日志文件输出目录。默认值：`"./.databend/logs"`。 |
+| `format` | 日志输出格式（`"text"` 或 `"json"`）。默认值：`"text"`。 |
+| `limit` | 保留的滚动日志文件最大数量。默认值：`48`。 |
+
+### [log.stderr] 部分
+
+| 参数 | 说明 |
+|------|------|
+| `on` | 是否启用标准错误流（stderr）日志。默认值：`true`。 |
+| `level` | 日志过滤级别。默认值：`"WARN"`。 |
+| `format` | 日志输出格式（`"text"` 或 `"json"`）。默认值：`"text"`。 |
+
+## [raft_config] 部分
+
+| 参数 | 说明 |
+|------|------|
+| `id` | Raft 集群内唯一的节点数值 ID。 |
+| `raft_dir` | 本地存放 Raft WAL 与状态机快照的目录。 |
+| `raft_api_port` | Raft 节点间内部通信端口。 |
+| `raft_listen_host` | Raft 内部通信监听的本地 IP 地址。 |
+| `raft_advertise_host` | 向其他 `databend-meta` 节点广播的主机名或 IP。 |
+| `cluster_name` | Raft 节点间校验的逻辑集群名称。 |
+| `wait_leader_timeout` | 等待选出 Leader 的超时时间（毫秒）。默认值：`180000`。 |
+| **集群成员管理** | |
+| `single` | 首次启动时是否以单节点模式引导 Raft 集群（`true` 或 `false`）。 |
+| `join` | 新节点加入现有集群时填写的对端 `<raft_advertise_host>:<raft_api_port>` 地址列表。 |
+| `leave_via` | 不启动服务，而是通过指定节点列表将 `leave_id` 对应节点移出集群后退出。 |
+| `leave_id` | 配合 `leave_via` 使用，指定要移出集群的节点 ID。 |
+| **RPC** | |
+| `heartbeat_interval` | Leader 心跳间隔（毫秒）。默认值：`500`。 |
+| `install_snapshot_timeout` | 安装快照的传输超时时间（毫秒）。默认值：`4000`。 |
+| **Raft 日志存储** | |
+| `log_cache_max_items` | 内存中缓存的最大 Raft 日志条数。默认值：`1000000`。 |
+| `log_cache_capacity` | Raft 日志缓存的最大内存占用。默认值：`1 GiB`。 |
+| `log_wal_chunk_max_records` | 单个 Raft WAL 分块文件的最大记录数。默认值：`100000`。 |
+| `log_wal_chunk_max_size` | 单个 Raft WAL 分块文件的最大大小。默认值：`256 MiB`。 |
+| **Raft 快照存储** | |
+| `snapshot_chunk_size` | 流式传输快照时的分块大小。默认值：`4 MiB`。 |
+| `snapshot_logs_since_last` | 触发构建新快照前允许累积的已提交日志条数。默认值：`1024`。 |
+| `snapshot_db_block_keys` | 快照数据库每个数据块允许的最大键数。默认值：`8000`。 |
+| `snapshot_db_block_cache_item` | 快照数据块缓存条目上限。默认值：`1024`。 |
+| `snapshot_db_block_cache_size` | 快照数据块缓存总内存预算。默认值：`1 GiB`。 |
+| `max_applied_log_to_keep` | 快照生成后保留的已应用日志条数。默认值：`1000`。 |

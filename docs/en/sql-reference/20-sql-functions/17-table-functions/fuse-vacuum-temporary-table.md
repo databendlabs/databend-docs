@@ -11,6 +11,10 @@ Temporary tables are typically cleaned up automatically at session end (details 
 
 `FUSE_VACUUM_TEMPORARY_TABLE()` manually removes these leftover files to reclaim storage.
 
+:::tip
+For routine cluster maintenance, prefer [`VACUUM TEMPORARY FILES`](../../10-sql-commands/50-administration-cmds/09-vacuum-temp-files.md) or [`VACUUM ALL`](../../10-sql-commands/50-administration-cmds/09-vacuum-all.md), which clean both temporary spill files and inactive temporary-table sessions.
+:::
+
 **When to use this function:**
 - After known system failures or abnormal session terminations.
 - If you suspect orphaned temporary data is consuming storage.

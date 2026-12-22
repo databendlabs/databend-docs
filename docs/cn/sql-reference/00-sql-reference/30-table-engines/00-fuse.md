@@ -217,75 +217,22 @@ CREATE TABLE <table_name> (
 
 ---
 
-### `enable_auto_vacuum`
-
-- **语法：**
-  `enable_auto_vacuum = 0 / 1`
-- **描述：**
-  控制表是否在 mutations 期间自动触发 vacuum 操作。这可以全局设置为所有表的设置，也可以在表级别进行配置。表级别选项的优先级高于同名的会话/全局设置。启用后（设置为 1），在 INSERT 或 ALTER TABLE 等 mutations 之后将自动触发 vacuum 操作，根据配置的保留策略清理表数据。
-
-  **示例：**
-
-  ```sql
-  -- 全局设置 enable_auto_vacuum，适用于所有会话中的所有表
-  SET GLOBAL enable_auto_vacuum = 1;
-
-  -- 创建一个禁用自动 vacuum 的表（覆盖全局设置）
-  CREATE OR REPLACE TABLE t1 (id INT) ENABLE_AUTO_VACUUM = 0;
-  INSERT INTO t1 VALUES(1); -- 即使有全局设置也不会触发 vacuum
-
-  -- 创建另一个继承全局设置的表
-  CREATE OR REPLACE TABLE t2 (id INT);
-  INSERT INTO t2 VALUES(1); -- 由于全局设置，将触发 vacuum
-
-  -- 为现有表启用自动 vacuum
-  ALTER TABLE t1 SET OPTIONS(ENABLE_AUTO_VACUUM = 1);
-  INSERT INTO t1 VALUES(2); -- 现在将触发 vacuum
-
-  -- 表选项优先于全局设置
-  SET GLOBAL enable_auto_vacuum = 0; -- 全局关闭
-  -- t1 仍然会 vacuum，因为表设置覆盖了全局设置
-  INSERT INTO t1 VALUES(3); -- 仍然会触发 vacuum
-  INSERT INTO t2 VALUES(2); -- 不再触发 vacuum
-  ```
-
----
-
 ### `data_retention_num_snapshots_to_keep`
 
 - **语法：**
   `data_retention_num_snapshots_to_keep = <n>`
 - **描述：**
-  指定在 vacuum 操作期间要保留的快照数。这可以全局设置为所有表的设置，也可以在表级别进行配置。表级别选项的优先级高于同名的会话/全局设置。设置后，在 vacuum 操作后只会保留指定数量的最新快照。覆盖 `data_retention_time_in_days` 设置。如果设置为 0，则将忽略此设置。此选项与 `enable_auto_vacuum` 设置结合使用，以提供对快照保留策略的精细控制。
+  指定执行 [`VACUUM TABLE`](../../10-sql-commands/50-administration-cmds/09-vacuum-table.md) 或 [`VACUUM ALL`](../../10-sql-commands/50-administration-cmds/09-vacuum-all.md) 时保留的最新快照数量。支持全局或表级配置，表级选项优先于同名会话或全局设置。设为非零值时优先于 `data_retention_time_in_days`；设为 `0`（默认值）时按保留时长清理。
 
   **示例：**
 
   ```sql
-  -- 将全局保留设置为所有会话中所有表的 10 个快照
-  SET GLOBAL data_retention_num_snapshots_to_keep = 10;
+  -- 建表时设置执行 VACUUM 保留最新 10 个快照
+  CREATE OR REPLACE TABLE events (id INT)
+    data_retention_num_snapshots_to_keep = 10;
 
-  -- 创建一个具有自定义快照保留的表（覆盖全局设置）
-  CREATE OR REPLACE TABLE t1 (id INT)
-    enable_auto_vacuum = 1
-    data_retention_num_snapshots_to_keep = 5;
-
-  -- 创建另一个继承全局设置的表
-  CREATE OR REPLACE TABLE t2 (id INT) enable_auto_vacuum = 1;
-
-  -- 当触发 vacuum 时：
-  -- t1 将保留 5 个快照（表设置）
-  -- t2 将保留 10 个快照（全局设置）
-
-  -- 更改全局设置
-  SET GLOBAL data_retention_num_snapshots_to_keep = 20;
-
-  -- 表选项仍然优先：
-  -- t1 仍然只会保留 5 个快照
-  -- t2 现在将保留 20 个快照
-
-  -- 修改现有表的快照保留
-  ALTER TABLE t1 SET OPTIONS(data_retention_num_snapshots_to_keep = 3);
-  -- 现在，当触发 vacuum 时，t1 将保留 3 个快照
+  -- 修改现有表的快照保留数量
+  ALTER TABLE events SET OPTIONS(data_retention_num_snapshots_to_keep = 5);
   ```
 
 ---

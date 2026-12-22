@@ -50,7 +50,6 @@ These topics provide reference information for the DDL (Data Definition Language
 | **[Connection](13-connection/index.md)** | Configure external data source connections |
 | **[Share](22-share/index.md)** | Give authorized tenants read-only access to selected tables without copying data |
 | **[File Format](13-file-format/index.md)** | Define formats for data import/export |
-| **[Dictionary](17-dictionary/index.md)** | Define dictionaries backed by external sources |
 
 ## Functions & Procedures
 

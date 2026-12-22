@@ -144,11 +144,9 @@ The offset is part of the stored value, so the display never changes.
 
 ## Daylight Saving Time Adjustments
 
-Enable `enable_dst_hour_fix` to make Databend automatically roll missing hours forward when daylight saving time skips part of the day.
+When a timestamp falls into a missing hour skipped by a daylight-saving spring-forward transition, Databend rolls the timestamp forward automatically:
 
 ```sql
-SET enable_dst_hour_fix = 1;
-
 SETTINGS (timezone = 'America/Toronto')
 SELECT to_datetime('2024-03-10 02:01:00');
 ```
@@ -161,8 +159,6 @@ Result:
 │ 2024-03-10T03:01:00                │
 └────────────────────────────────────┘
 ```
-
-Use `SET enable_dst_hour_fix = 0` to return to the default behavior if you would rather raise errors for missing hours.
 
 ## Handling Invalid Values
 

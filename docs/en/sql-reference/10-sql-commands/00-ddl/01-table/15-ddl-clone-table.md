@@ -121,4 +121,4 @@ Clone-aware `VACUUM`, purge operations, and dropped-table cleanup protect shared
 
 </DetailsWrap>
 
-See also: [VACUUM TABLE](91-vacuum-table.md) · [FLASHBACK TABLE](70-flashback-table.md) · [Swap Tables](90-alter-table.md#swap-tables) · [FUSE_SNAPSHOT](../../../20-sql-functions/16-system-functions/fuse_snapshot.md) · [AT Clause](../../20-query-syntax/03-query-at.md)
+See also: [VACUUM TABLE](../../50-administration-cmds/09-vacuum-table.md) · [FLASHBACK TABLE](70-flashback-table.md) · [Swap Tables](90-alter-table.md#swap-tables) · [FUSE_SNAPSHOT](../../../20-sql-functions/16-system-functions/fuse_snapshot.md) · [AT Clause](../../20-query-syntax/03-query-at.md)

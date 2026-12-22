@@ -22,7 +22,7 @@ DROP TABLE [ IF EXISTS ] [ <database_name>. ]<table_name>
 
 This command only marks the table schema as deleted in the metadata service, ensuring that the actual data remains intact. If you need to recover the deleted table schema, you can use the [UNDROP TABLE](./21-ddl-undrop-table.md) command.
 
-For completely removing a table along with its data files, consider using the [VACUUM DROPPED OBJECTS](91-vacuum-dropped-objects.md) command.
+For completely removing a table along with its data files, consider using the [VACUUM DROPPED OBJECTS](../../50-administration-cmds/09-vacuum-dropped-objects.md) command.
 
 
 ## Examples

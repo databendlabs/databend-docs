@@ -53,7 +53,7 @@ set_option ::=
 
 ## 访问控制要求
 
-启用 `enable_experimental_rbac_check` 时，您必须同时具有该 Stage 的 `READ` 和 `WRITE` 权限，或拥有该 Stage 的所有权。禁用此设置时，该操作需要全局 `SUPER` 权限。
+执行该操作需要拥有该 Stage 的所有权（Ownership），或同时具备该 Stage 的 `READ` 和 `WRITE` 权限。
 
 更多信息请参阅[权限](/guides/security/access-control/privileges)。
 

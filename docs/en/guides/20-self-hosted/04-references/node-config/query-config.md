@@ -3,10 +3,9 @@ title: Query Configurations
 ---
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
-import LanguageDocs from '@site/src/components/LanguageDocs';
 import DetailsWrap from '@site/src/components/DetailsWrap';
 
-<FunctionDescription description="Introduced or updated: v1.2.969"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 This page describes the Query node configurations available in the [databend-query.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-query.toml) configuration file.
 
@@ -20,24 +19,22 @@ The following is a list of the parameters available within the [query] section:
 
 | Parameter                       | Description                                                                                                 |
 | ------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| max_active_sessions             | Maximum number of active sessions.                                                                          |
-| shutdown_wait_timeout_ms        | Timeout in milliseconds for waiting.                                                                        |
-| flight_api_address              | IP address and port for listening to Databend-Query cluster shuffle data.                                   |
-| admin_api_address               | Address for the Admin REST API.                                                                             |
-| metric_api_address              | Address for the Metrics REST API.                                                                           |
+| max_active_sessions             | Maximum number of active sessions. Defaults to `256`.                                                       |
+| shutdown_wait_timeout_ms        | Graceful shutdown timeout in milliseconds. Defaults to `5000`.                                              |
+| flight_api_address              | IP address and port for cluster shuffle RPC and Arrow Flight SQL connections. Defaults to `127.0.0.1:9090`. |
+| admin_api_address               | Address for the Admin REST API. Defaults to `127.0.0.1:8080`.                                               |
+| metric_api_address              | Address for the Metrics REST API. Defaults to `127.0.0.1:7070`.                                             |
 | mysql_handler_host              | Hostname for the MySQL query handler.                                                                       |
-| mysql_handler_port              | Port for the MySQL query handler.                                                                           |
-| clickhouse_http_handler_host    | Hostname for the ClickHouse HTTP query handler.                                                             |
-| clickhouse_http_handler_port    | Port for the ClickHouse HTTP query handler.                                                                 |
+| mysql_handler_port              | Port for the MySQL query handler. Defaults to `3307`.                                                       |
 | http_handler_host               | Hostname for the HTTP API query handler.                                                                    |
-| http_handler_port               | Port for the HTTP API query handler.                                                                        |
-| flight_sql_handler_host         | Hostname for the Experimental Arrow Flight SQL API query handler.                                           |
-| flight_sql_handler_port         | Port for the Experimental Arrow Flight SQL API query handler.                                               |
+| http_handler_port               | Port for the HTTP API query handler. Defaults to `8000`.                                                    |
 | tenant_id                       | Default tenant ID.                                                                                          |
 | cluster_id                      | Default cluster ID.                                                                                         |
-| table_engine_memory_enabled     | Flag to enable the Memory table engine.                                                                     |
-| max_running_queries             | Maximum number of queries that can be executed simultaneously, defaulting to 8, with 0 indicating no limit. |
-| data_retention_time_in_days_max | Sets the upper limit for the `data_retention_time_in_days` setting, with a default value of 90 days.        |
+| max_memory_limit_enabled        | Enforces the node-level memory limit. Defaults to `true`.                                                   |
+| max_server_memory_usage         | Node memory limit in bytes. `0` (default) automatically uses `80%` of machine or cgroup memory.             |
+| table_engine_memory_enabled     | Flag to enable the Memory table engine. Defaults to `true`.                                                 |
+| max_running_queries             | Maximum number of queries that can execute simultaneously. Defaults to `8` (`0` means unlimited).           |
+| data_retention_time_in_days_max | Upper limit for the `data_retention_time_in_days` setting. Defaults to `90` days.                           |
 
 ### Remote UDF Servers
 
@@ -82,8 +79,6 @@ Process counts and request timeouts do not provide OS-enforced Python memory or 
 
 ### Local Python UDF External Access
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
-
 | Parameter | Description |
 |---|---|
 | enable_python_udf_external_access | Allows integration-bound HTTP(S) from local Python UDFs. Defaults to `false`. Set it in `[query]` on every executing node. It does not enable native sockets or change UDF execution routing. |
@@ -102,14 +97,35 @@ The following is a list of the parameters available within the [[query.users]] s
 | auth_type   | Authentication type (e.g., no_password, double_sha1_password, sha256_password). |
 | auth_string | Authentication string (e.g., SHA-1 or SHA-256 hash of the password).            |
 
+### [query.presign_upload] and [query.presign_download] Sections
+
+Control SQL [`PRESIGN`](/sql/sql-commands/ddl/stage/presign) uploads and downloads independently across all stages on the Query node. These policies apply to new SQL `PRESIGN` URLs (`PRESIGN` without an action defaults to `DOWNLOAD`), not to existing URLs or internal UDF imports.
+
+```toml
+[query.presign_upload]
+enabled = true
+max_expire_secs = 0
+
+[query.presign_download]
+enabled = true
+max_expire_secs = 0
+```
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `enabled` | `true` | Allows SQL `PRESIGN UPLOAD` or `PRESIGN DOWNLOAD` statements on this node. Set to `false` to reject that direction. |
+| `max_expire_secs` | `0` | Positive values set both the default expiration (when `EXPIRE` is omitted) and the maximum lifetime allowed in `EXPIRE = <seconds>`. `0` keeps the `3600`-second default with no server cap. |
+
 ### [query.settings] Section
 
-The following is a list of the parameters available within the [query.settings] section.
+Configure node-level (`LOCAL`) overrides for [SQL system settings](/sql/sql-reference/system-tables/system-settings). Node-level settings take precedence over `SET GLOBAL` (except `enterprise_license`), while session `SET` and per-query `SETTINGS (...)` override them.
+
+You can also pass any string or numeric setting through a `QUERY_SETTINGS_<SETTING_NAME>` environment variable (for example, `QUERY_SETTINGS_MAX_THREADS=16`).
 
 | Parameter                       | Description                                                                                                                                                                                                                                                                                           |
 | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| aggregate_spilling_memory_ratio | Controls the threshold for spilling data to disk during aggregation operations. When memory usage exceeds this percentage of the total available memory, data will be spilled to the object storage to avoid memory exhaustion. Example: if set to 60, spilling occurs when memory usage exceeds 60%. |
-| join_spilling_memory_ratio      | Controls the threshold for spilling data to disk during join operations. When memory usage exceeds this percentage of the total available memory, data will be spilled to the object storage to avoid memory exhaustion. Example: if set to 60, spilling occurs when memory usage exceeds 60%.        |
+| aggregate_spilling_memory_ratio | Controls the threshold for spilling data to disk during aggregation operations. When memory usage exceeds this percentage of the total available memory, data will be spilled to the spill storage to avoid memory exhaustion. Example: if set to 60, spilling occurs when memory usage exceeds 60%. |
+| join_spilling_memory_ratio      | Controls the threshold for spilling data to disk during join operations. When memory usage exceeds this percentage of the total available memory, data will be spilled to the spill storage to avoid memory exhaustion. Example: if set to 60, spilling occurs when memory usage exceeds 60%.        |
 
 ## [task] Section
 
@@ -163,27 +179,27 @@ The following is a list of the parameters available within the [log.file] sectio
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | on        | Enables or disables file logging. Defaults to `true`.                                                                                                                                       |
 | dir       | Path to store log files.                                                                                                                                                                    |
-| level     | Log level, following [env_logger](https://docs.rs/env_logger/latest/env_logger/) syntax: `error`, `warn`, `info`, `debug`, `trace`, `off`. Defaults to `warn,databend_=info,openraft=info`. |
-| format    | Log format: `json` or `text`. Defaults to `json`.                                                                                                                                           |
-| limit     | Determines the maximum number of log files to be retained. Defaults to `48`.                                                                                                                |
+| level     | Log level, following [env_logger](https://docs.rs/env_logger/latest/env_logger/) syntax: `error`, `warn`, `info`, `debug`, `trace`, `off`. Defaults to `WARN,databend=DEBUG,openraft=DEBUG` (`WARN` in `databend-query.toml`). |
+| format    | Log format: `text` or `json`. Defaults to `text`.                                                                                                                                                                               |
+| limit     | Determines the maximum number of log files to be retained. Defaults to `48`.                                                                                                                                                    |
 
 ### [log.stderr] Section
 
 The following is a list of the parameters available within the [log.stderr] section:
 
-| Parameter | Description                                                                                                                                                                                 |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| on        | Enables or disables stderr logging. Defaults to `false`.                                                                                                                                    |
-| level     | Log level, following [env_logger](https://docs.rs/env_logger/latest/env_logger/) syntax: `error`, `warn`, `info`, `debug`, `trace`, `off`. Defaults to `warn,databend_=info,openraft=info`. |
-| format    | Log format: `json` or `text`. Defaults to `json`.                                                                                                                                           |
+| Parameter | Description                                                                                                                                                  |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| on        | Enables or disables stderr logging. Defaults to `true`.                                                                                                      |
+| level     | Log level, following [env_logger](https://docs.rs/env_logger/latest/env_logger/) syntax: `error`, `warn`, `info`, `debug`, `trace`, `off`. Defaults to `WARN`. |
+| format    | Log format: `text` or `json`. Defaults to `text`.                                                                                                            |
 
 ### [log.query] Section
 
 The following is a list of the parameters available within the [log.query] section:
 
-| Parameter | Description                                                                                                                                                 |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| on        | Enables logging query execution details to the query-details folder in the log directory. Defaults to on. Consider disabling when storage space is limited. |
+| Parameter | Description                                                                                                                          |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| on        | Enables logging query execution details to the `query-details` folder in the log directory. Defaults to `false`.                     |
 
 ### [log.tracing] Section
 
@@ -228,8 +244,8 @@ The following is a list of the parameters available within the [meta] section:
 | username                     | The username used to connect to the Meta service. Default: "root".                                                                                                                                                                                                                                                    |
 | password                     | The password used to connect to the Meta service. Databend recommends using the environment variable META_PASSWORD to provide the password. Default: "root".                                                                                                                                                          |
 | endpoints                    | Sets one or more meta server endpoints that this query server can connect to. For robust connection to Meta, include multiple meta servers within the cluster as backups if possible. Example: ["192.168.0.1:9191", "192.168.0.2:9191"]. Default: ["0.0.0.0:9191"].                                                   |
-| client_timeout_in_second     | Sets the wait time (in seconds) before terminating the attempt to connect to a meta server. Default: 60.                                                                                                                                                                                                              |
-| auto_sync_interval           | Sets how often (in seconds) this query server should automatically sync up endpoints from the meta servers within the cluster. When enabled, Databend-query contacts a Databend-meta server periodically to obtain a list of grpc_api_advertise_host:grpc-api-port. To disable the sync up, set it to 0. Default: 60. |
+| client_timeout_in_second     | Sets the wait time (in seconds) before terminating an attempt to connect to a meta server. Built-in default: `4` (`10` in the sample `databend-query.toml`).                                                                                                                                                         |
+| auto_sync_interval           | Sets how often (in seconds) this query server syncs endpoints from the meta cluster (`grpc_api_advertise_host:grpc-api-port`). Set to `0` to disable periodic sync. Built-in default: `0` (`60` in the sample `databend-query.toml`).                                                                                |
 | unhealth_endpoint_evict_time | Internal time (in seconds) for not querying an unhealthy meta node endpoint. Default: 120.                                                                                                                                                                                                                            |
 
 ## [storage] Section
@@ -386,23 +402,17 @@ The following is a list of the parameters available within the [storage.oss] sec
 | server_side_encryption_key_id | The KMS key ID for server-side encryption with Alibaba Cloud OSS.                                                                                                      |
 | root                          | Specifies a directory within the bucket from which Databend will operate. Example: if a bucket's root directory has a folder called `myroot`, then `root = "myroot/"`. |
 
-<LanguageDocs
-cn=
-'
-
 ### [storage.obs] Section
 
-以下是 [storage.obs] 部分中可用的参数列表：
+The following is a list of the parameters available within the [storage.obs] section:
 
-| 参数              | 描述                                                                                                   |
-| ----------------- | ------------------------------------------------------------------------------------------------------ |
-| bucket            | 您的华为云 OBS 桶的 名称。                                                                             |
-| endpoint_url      | 华为云 OBS 的 URL 端点。                                                                               |
-| access_key_id     | 用于与华为云 OBS 进行身份验证的访问密钥 ID。                                                           |
-| secret_access_key | 用于与华为云 OBS 进行身份验证的访问密钥秘密。                                                          |
-| root              | Databend 在桶中使用的目录。例如：桶的根目录下有一个名为 `myroot` 的文件夹，则设置 `root = "myroot/"`。 |
-
-'/>
+| Parameter         | Description                                                                                                                                                            |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| bucket            | The name of your Huawei Cloud OBS bucket.                                                                                                                              |
+| endpoint_url      | The URL endpoint for Huawei Cloud OBS.                                                                                                                                 |
+| access_key_id     | The access key ID for authenticating with Huawei Cloud OBS.                                                                                                            |
+| secret_access_key | The secret access key for authenticating with Huawei Cloud OBS.                                                                                                        |
+| root              | Specifies a directory within the bucket from which Databend will operate. Example: if a bucket's root directory has a folder called `myroot`, then `root = "myroot/"`. |
 
 ### [storage.cos] Section
 
@@ -441,25 +451,27 @@ To use this section, build Databend with the `storage-hdfs` feature. The followi
 
 The following is a list of the parameters available within the [cache] section:
 
-| Parameter                | Description                                                                                                                                            |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| data_cache_storage       | The type of storage used for table data cache. Available options: "none" (disables table data cache), "disk" (enables disk cache). Defaults to "none". |
-| iceberg_table_meta_count | Controls the number of Iceberg table metadata entries to cache. Set to `0` to disable metadata caching.                                                |
+| Parameter                  | Description                                                                                                                                                               |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| data_cache_storage         | Storage backend for the unified disk cache: `"none"` (disabled, default) or `"disk"`.                                                                                     |
+| data_cache_key_reload_policy | Disk cache startup policy: `"reset"` (clears cached entries on restart, default) or `"fuzzy"` (reloads cached entries within configured capacities).                    |
+| shared_memory_enabled      | Enables the shared in-memory cache across metadata, indexes, and decoded data pools. Defaults to `true`.                                                                  |
+| meta_service_caches        | Meta-service objects watched and cached locally on the Query node. Defaults to `["user", "setting", "cluster_node"]` (supports `"ownership"` when ownership cache is needed). |
+| iceberg_table_meta_count   | Number of Iceberg table metadata entries to cache. Set to `0` to disable. Defaults to `1024`.                                                                             |
 
 ### [cache.disk] Section
 
 The following is a list of the parameters available within the [cache.disk] section:
 
-| Parameter | Description                                                                                              |
-| --------- | -------------------------------------------------------------------------------------------------------- |
-| path      | The path where the cache is stored when using disk cache.                                                |
-| max_bytes | The maximum amount of cached data in bytes when using disk cache. Defaults to 21474836480 bytes (20 GB). |
+| Parameter       | Description                                                                                                                                                                                                                              |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| path            | Directory where disk cache files are stored. Defaults to `./.databend/_cache` (`/var/lib/databend/cache` in `databend-query.toml`).                                                                                                      |
+| max_bytes       | Maximum disk cache budget in bytes. When unset, Databend sizes the budget automatically at startup from available space on the filesystem under `<path>/<tenant>` (`5%` below `watermark_ratio`, capped at `1 TiB`). Set an explicit value when multiple nodes share a filesystem. |
+| watermark_ratio | Disk block and inode usage watermark percentage (`90` by default; capped at `95` when `max_bytes` is auto-sized) above which background eviction triggers.                                                                               |
 
 <h3 id="unified-disk-cache">Unified Disk Cache</h3>
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
-
-The disk cache uses one byte budget for metadata, indexes, and data. It works with either memory cache backend. It requires an Enterprise Edition build, `data_cache_storage = "disk"`, and `max_bytes` greater than 1024. The default `data_cache_storage = "none"` keeps it disabled.
+The disk cache uses a single byte budget for metadata, indexes, and data. It requires an Enterprise Edition build and `data_cache_storage = "disk"`. The default `data_cache_storage = "none"` keeps it disabled.
 
 ```toml
 [cache]
@@ -467,13 +479,14 @@ data_cache_storage = "disk"
 
 [cache.disk]
 path = "/data/cache"
+# Optional: omit max_bytes to auto-size from the filesystem under path
 max_bytes = 107374182400
 meta_max_ratio = 10
 index_max_ratio = 20
 data_max_ratio = 70
 ```
 
-The example gives the node a 100 GiB budget. The ratios below divide that budget. They are separate from the memory pool ratios under `[cache]`.
+The example sets an explicit `100 GiB` budget and divides it using pool weights (separate from memory cache pool ratios under `[cache]`):
 
 | Parameter in `[cache.disk]` | Default | Purpose |
 |----------------------------|---------|---------|
@@ -481,15 +494,7 @@ The example gives the node a 100 GiB budget. The ratios below divide that budget
 | index_max_ratio | 20 | Index data, including Bloom filters and inverted, vector, and spatial index data. |
 | data_max_ratio | 70 | Raw column data and other cache-enabled Parquet reads. |
 
-Ratios are weights. Their sum need not be 100. A zero ratio disables that pool. At least one ratio must be nonzero. Decoded columns and decoded HNSW indexes remain memory-only. Stage tables and `COPY` bypass this disk cache.
-
-**Upgrade notes:**
-
-- Replace per-kind `disk_cache_*_size` limits with the total budget and pool ratios. These old limits are still accepted but ignored.
-- `data_cache_in_memory_bytes` and `table_data_cache_population_queue_size` are also accepted but ignored. Readers no longer cache raw column bytes in memory.
-- The first start removes files in the old cache layout. Expect cache misses while the new cache fills. This removes cached copies, not table objects in storage.
-- `data_cache_key_reload_policy = "reset"` remains the default. It starts with an empty cache after a restart. `"fuzzy"` reloads entries in the new layout within the configured capacities. It does not preserve old-layout entries.
-- With `shared_memory_enabled = true`, `memory_cache_segment_block_metas` now starts disabled, as in the legacy backend. To opt in, set a positive byte limit for this kind in `[cache.kind_max_bytes]`. It remains subject to the shared metadata pool budget.
+Ratios are weights whose sum need not equal `100`. A zero ratio disables that pool; at least one ratio must be nonzero. Decoded columns and decoded HNSW indexes remain memory-only. Stage tables and `COPY` bypass this disk cache.
 
 Use [SYSTEM$SET_CACHE_CAPACITY](/sql/sql-functions/table-functions/set-cache-capacity#disk-cache-controls) for runtime pool limits and disk-kind switches. See [system.caches](/sql/sql-reference/system-tables/system-caches#disk-cache-statistics) for monitoring.
 

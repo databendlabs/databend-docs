@@ -374,7 +374,6 @@ ALTER TABLE [ <database_name>. ]<table_name> UNSET OPTIONS (<options>)
 - `data_retention_period_in_hours`
 - `data_retention_num_snapshots_to_keep`
 - `enable_schema_evolution`
-- `row_avg_depth_threshold`
 - `row_per_block`
 - `row_per_page`
 - `s3_storage_class`
@@ -390,15 +389,6 @@ SHOW CREATE TABLE fuse_table;
 
 ALTER TABLE fuse_table SET OPTIONS (block_per_segment = 500, data_retention_period_in_hours = 240);
 SHOW CREATE TABLE fuse_table;
-```
-
-```sql
-CREATE OR REPLACE TABLE t(c INT);
-ALTER TABLE t SET OPTIONS(data_retention_num_snapshots_to_keep = 1);
-SET enable_auto_vacuum = 1;
-INSERT INTO t VALUES(1);
-INSERT INTO t VALUES(2);
-INSERT INTO t VALUES(3);
 
 ALTER TABLE fuse_table UNSET OPTIONS (block_per_segment, data_retention_period_in_hours);
 ```

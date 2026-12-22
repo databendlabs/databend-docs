@@ -121,4 +121,4 @@ WHERE NOT EXISTS (SELECT 1 FROM prod.orders p WHERE p.order_id = h.order_id);
 
 </DetailsWrap>
 
-另请参阅：[VACUUM TABLE](91-vacuum-table.md) · [FLASHBACK TABLE](70-flashback-table.md) · [交换表](90-alter-table.md#交换表) · [FUSE_SNAPSHOT](../../../20-sql-functions/16-system-functions/fuse_snapshot.md) · [AT 子句](../../20-query-syntax/03-query-at.md)
+另请参阅：[VACUUM TABLE](../../50-administration-cmds/09-vacuum-table.md) · [FLASHBACK TABLE](70-flashback-table.md) · [交换表](90-alter-table.md#交换表) · [FUSE_SNAPSHOT](../../../20-sql-functions/16-system-functions/fuse_snapshot.md) · [AT 子句](../../20-query-syntax/03-query-at.md)

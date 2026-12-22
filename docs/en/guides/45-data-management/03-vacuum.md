@@ -6,7 +6,7 @@ sidebar_label: Storage Vacuum
 import FunctionDescription from '@site/src/components/FunctionDescription';
 import EEFeature from '@site/src/components/EEFeature';
 
-<FunctionDescription description="Introduced or updated: v1.2.940"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 <EEFeature featureName='Storage Vacuum'/>
 
@@ -16,9 +16,9 @@ Deleting rows or dropping tables retains underlying Parquet files on object stor
 
 | Command | Cleanup Scope | Required Privilege |
 |---------|---------------|--------------------|
-| [`VACUUM TABLE <db.tbl>`](/sql/sql-commands/ddl/table/vacuum-table) | Expired history of one writable Fuse table | `SUPER` on table |
+| [`VACUUM TABLE <db.tbl>`](/sql/sql-commands/administration-cmds/vacuum-table) | Expired snapshots, blocks, virtual columns, indexes, and statistics of one writable Fuse table | `SUPER` on table |
 | [`VACUUM TABLES [FROM <db>]`](/sql/sql-commands/administration-cmds/vacuum-tables) | Expired history across one database or all non-system databases | `SUPER` on database (or global `SUPER` without `FROM`) |
-| [`VACUUM DROPPED OBJECTS [FROM <db>]`](/sql/sql-commands/ddl/table/vacuum-dropped-objects) | Expired dropped tables and databases (cannot be `UNDROP`ped afterward) | `SUPER` on database (or global `SUPER` without `FROM`) |
+| [`VACUUM DROPPED OBJECTS [FROM <db>]`](/sql/sql-commands/administration-cmds/vacuum-dropped-objects) | Expired dropped tables and databases (cannot be `UNDROP`ped afterward) | `SUPER` on database (or global `SUPER` without `FROM`) |
 | [`VACUUM TEMPORARY FILES [RETAIN <n> DAYS]`](/sql/sql-commands/administration-cmds/vacuum-temp-files) | Tenant spill files (default 3-day retention) and inactive temp sessions | Global `SUPER` |
 | [`VACUUM ALL`](/sql/sql-commands/administration-cmds/vacuum-all) | Runs table history, dropped objects, and temporary file cleanup in order | Global `SUPER` |
 

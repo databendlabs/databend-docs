@@ -5,7 +5,7 @@ sidebar_position: 1
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.957"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 Creates a Vector index on a [VECTOR](/sql/sql-reference/data-types/vector) column for a table to enable efficient similarity search using the HNSW (Hierarchical Navigable Small World) algorithm.
 
@@ -53,14 +53,14 @@ Without refinement, vector index queries use SQ8-quantized scores. An index with
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `vector_refine_factor` | `2` | Accepts integers from `0` to `16`. For an eligible TopN search, uses `LIMIT * factor` as the candidate budget for FP16 rescoring. `0` disables refinement. `1` rescores the original candidate budget. Indexes without `refine = true` ignore this setting. |
-| `vector_search_ef` | `0` | Controls the HNSW search candidate list. `0` uses four times the candidate count. A nonzero value is raised to at least the candidate count. |
+| `vector_refine_factor` | `2` | Controls the candidate multiplier (`LIMIT * factor`, rounded up) for FP16 rescoring on eligible TopN searches. `0` disables refinement; nonzero values must be within `[1, 16]`. Fractional factors (such as `1.5`) are supported at session or query level. Indexes without `refine = true` ignore this setting. |
+| `vector_search_ef` | `0` | Controls the HNSW search candidate list size. `0` automatically uses twice (`2x`) the candidate count, with a minimum of `800`. A nonzero value is raised to at least the candidate count. |
 
-Both settings were introduced in v1.2.957. Set them for the session with `SET`, or for one query with `SETTINGS`. Changing these settings does not require an index rebuild.
+Set these parameters for the session with `SET`, or for a single query with `SETTINGS`. Changing them does not require an index rebuild.
 
 ```sql
-SET vector_refine_factor = 4;
-SET vector_search_ef = 400;
+SET vector_refine_factor = 1.5;
+SET vector_search_ef = 800;
 ```
 
 Eligible TopN searches read only FP16 pages that contain candidates. Queries that score every row, such as a distance projection or a search with ordinary column predicates, use FP16 scores for every scored row when refinement is enabled. Those queries do not use the TopN candidate budget to limit scoring.
