@@ -104,6 +104,8 @@ CALL PROCEDURE sp_demo_variables();
 
 在存储过程的任何位置引用未初始化的变量都会触发错误 3129。
 
+这个例子中的变量都出现在脚本表达式中，所以不加冒号。在 SQL 语句中引用变量时要加冒号，见[在 SQL 语句中引用变量](#referencing-variables-in-sql-statements)。
+
 ### 变量作用域
 
 变量的作用域限定在封闭块内。内部块可以遮蔽外部绑定，当块退出时恢复外部值。

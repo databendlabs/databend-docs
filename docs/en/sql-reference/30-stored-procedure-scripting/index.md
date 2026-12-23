@@ -104,6 +104,8 @@ CALL PROCEDURE sp_demo_variables();
 
 Referencing an uninitialized variable anywhere in a procedure raises error 3129.
 
+All variables in this example are in script expressions, so they have no colon. To reference a variable in a SQL statement, put a colon before it. See [Referencing Variables in SQL Statements](#referencing-variables-in-sql-statements).
+
 ### Variable Scope
 
 Variables are scoped to the enclosing block. Inner blocks can shadow outer bindings, and the outer value is restored when the block exits.
