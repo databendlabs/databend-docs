@@ -5,76 +5,132 @@ sidebar_position: 4
 ---
 
 import EEFeature from '@site/src/components/EEFeature';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
 <EEFeature featureName='COMPUTED COLUMN'/>
 
-`STORED` 存储计算列可将高频访问的 `VARIANT` 字段或确定性标量表达式持久化为强类型列存数据——支持在线大表毫秒级 `0`-IO 加列、旁路增量回填、二级索引挂载以及免改业务 SQL 的透明查询加速。
+`STORED` 存储计算列在写入时将高频 `VARIANT` 字段或确定性标量表达式物化为强类型列存——降低扫描 I/O、支持挂载二级索引，并免改业务 SQL 透明加速查询。
 
 ## 适用场景
 
-- **`EXPLAIN ANALYZE` 提示重度 `VARIANT` 扫描的慢查询**：查询只用到宽 JSON 中的少数核心字段，导致 `TableScan` 输出 `variant bytes read: ... (>= 50% of scan read; consider VIRTUAL or STORED columns)`。
-- **不改现有 BI 报表与应用代码直接提速**：保留原有的 `payload['user_tier']::VARCHAR = 'enterprise'` 或 `price * qty` 查询写法，通过透明表达式改写自动路由至 `STORED` 列并跳过原始 `VARIANT` 列。
-- **为派生字段构建二级索引或聚簇键**：需要对提取出的 JSON 属性或计算表达式（如 `LOWER(email)`、金额指标、`ARRAY` Lambda）配置强类型约束、Bloom/Zone Map 裁剪、`CLUSTER BY` 或全文/Ngram 索引。
+- **重度 `VARIANT` 扫描**：`EXPLAIN ANALYZE` 提示 `variant bytes read >= 50%`，查询只读宽 JSON 中的少数热点字段。
+- **免改 SQL 透明提速**：自动将现有表达式（`payload['user_tier']::VARCHAR`、`price * qty`）路由至强类型列并跳过原始 `VARIANT` 列。
+- **定向 JSON 全文检索**：仅把需检索的文本字段提取为 `STRING` 类型的 `STORED` 列并挂载 `INVERTED INDEX`，避免对整列宽 `VARIANT` 建索引。
 
-## 快速上手
+## 1. 加速 `VARIANT` 与表达式查询
 
 ```sql
 -- 1. 用 EXPLAIN ANALYZE 定位宽 VARIANT 扫描慢查询
+-- TableScan 提示：variant bytes read: 17.95 GiB (97.6% of scan read; consider VIRTUAL or STORED columns)
 EXPLAIN ANALYZE
 SELECT
-  TRY_CAST(payload['region']::VARCHAR AS VARCHAR) AS region,
-  count(*) AS orders,
-  sum(TRY_CAST(payload['price']::VARCHAR AS DECIMAL(18, 2)) * TRY_CAST(payload['qty']::VARCHAR AS BIGINT)) AS revenue
+  payload['region']::VARCHAR AS region,
+  SUM(TRY_CAST(payload['amount']::VARCHAR AS DECIMAL(18, 2))) AS revenue
 FROM events
 WHERE event_date >= '2026-01-01'
-  AND TRY_CAST(payload['user_tier']::VARCHAR AS VARCHAR) = 'enterprise'
+  AND payload['user_tier']::VARCHAR = 'enterprise'
 GROUP BY region;
--- TableScan 提示：
--- variant bytes read: 17.95 GiB (97.6% of scan read; consider VIRTUAL or STORED columns)
 
--- 2. 在线秒级添加强类型 STORED 计算列（0-IO 纯元数据操作）
-ALTER TABLE events ADD COLUMN region VARCHAR
-  AS (TRY_CAST(payload['region']::VARCHAR AS VARCHAR)) STORED;
-ALTER TABLE events ADD COLUMN user_tier VARCHAR
-  AS (TRY_CAST(payload['user_tier']::VARCHAR AS VARCHAR)) STORED;
-ALTER TABLE events ADD COLUMN line_amount DECIMAL(18, 2)
-  AS (TRY_CAST(payload['price']::VARCHAR AS DECIMAL(18, 2)) * TRY_CAST(payload['qty']::VARCHAR AS BIGINT)) STORED;
+-- 2. 在线添加 STORED 列（0-IO 纯元数据操作；新写入自动同步物化）
+ALTER TABLE events ADD COLUMN event_region VARCHAR        AS (payload['region']::VARCHAR) STORED;
+ALTER TABLE events ADD COLUMN user_tier    VARCHAR        AS (payload['user_tier']::VARCHAR) STORED;
+ALTER TABLE events ADD COLUMN amount       DECIMAL(18, 2) AS (TRY_CAST(payload['amount']::VARCHAR AS DECIMAL(18, 2))) STORED;
 
--- 3. 优先回填近期热分区，再按批次限流回填历史块直至返回 0
-REFRESH STORED COLUMNS region, user_tier, line_amount ON events WHERE event_date >= '2026-01-01';
-REFRESH STORED COLUMNS region, user_tier, line_amount ON events LIMIT 1000;
+-- 3. 一次性回填历史数据块（热分区优先，再分批执行直至返回 0）
+REFRESH STORED COLUMNS event_region, user_tier, amount ON events WHERE event_date >= '2026-01-01';
+REFRESH STORED COLUMNS event_region, user_tier, amount ON events LIMIT 1000;
 
--- 4. 原封不动重跑第 1 步业务 SQL，自动改写至 STORED 列并跳过 `payload` 读取
+-- 4. 原 SQL 一字不改重跑——EXPLAIN 命中 `stored columns` 并跳过 `payload` 读取
 EXPLAIN
 SELECT
-  TRY_CAST(payload['region']::VARCHAR AS VARCHAR) AS region,
-  count(*) AS orders,
-  sum(TRY_CAST(payload['price']::VARCHAR AS DECIMAL(18, 2)) * TRY_CAST(payload['qty']::VARCHAR AS BIGINT)) AS revenue
+  payload['region']::VARCHAR AS region,
+  SUM(TRY_CAST(payload['amount']::VARCHAR AS DECIMAL(18, 2))) AS revenue
 FROM events
 WHERE event_date >= '2026-01-01'
-  AND TRY_CAST(payload['user_tier']::VARCHAR AS VARCHAR) = 'enterprise'
+  AND payload['user_tier']::VARCHAR = 'enterprise'
 GROUP BY region;
 ```
 
 ```text
 └── TableScan
-    ├── table: default.default.events
-    ├── output columns: [event_date (#1), region (#3), line_amount (#5)]
+    ├── output columns: [event_region (#2), amount (#4)]
     ├── pruning stats: [segments: <range pruning: 48 to 6>, blocks: <range pruning: 620 to 74, bloom pruning: 74 to 9>]
-    ├── push downs: [filters: [events.event_date (#1) >= '2026-01-01', events.user_tier (#4) = 'enterprise'], limit: NONE]
-    └── stored columns: [line_amount, region, user_tier]
+    ├── push downs: [filters: [events.event_date (#0) >= '2026-01-01' and events.user_tier (#3) = 'enterprise']]
+    └── stored columns: [amount, event_region, user_tier]
 ```
 
-## 二级索引与列演进
+## 2. 基于 `STORED` 列构建全文索引
 
-- **`STORED` 列与自动虚拟列选型**：上游 JSON 结构频繁变动、即席探索路径多时使用零 DDL 的[虚拟列](./01-virtual-column.md#virtual-column-vs-stored-computed-column)；固定的高频过滤/关联/聚合键、复合计算表达式及二级索引场景使用 `STORED` 列。
-- **构建二级索引**：历史块回填完成后，可直接在 `STORED` 列上创建[全文倒排索引](./03-fulltext-index.md)或 [Ngram 索引](./ngram-index.md)（如 `CREATE INVERTED INDEX idx_tier ON events(user_tier)`）。
-- **原地转为普通可写列**：未开启 `CHANGE_TRACKING = true` 时，执行 `ALTER TABLE events MODIFY COLUMN user_tier DROP STORED` 可将已全量物化的 `STORED` 列原地转为常规可写列。
+从宽 `VARIANT` 列中仅提取待检索的文本字段作为 `STRING` 类型的 `STORED` 列，并单独为其创建[全文倒排索引（`INVERTED INDEX`）](./03-fulltext-index.md)。
+
+<Tabs>
+<TabItem value="new-table" label="新建表" default>
+
+```sql
+-- 1. 建表定义 STORED 文本列，并挂载全文索引
+CREATE TABLE products (
+  id      BIGINT  NOT NULL,
+  payload VARIANT NOT NULL,
+  title   STRING  AS (payload['title']::STRING) STORED
+);
+
+CREATE INVERTED INDEX idx_products_title ON products(title);
+
+-- 2. 新写入自动同步物化 `title` 并构建索引（无需 REFRESH）
+INSERT INTO products (id, payload) VALUES
+  (1001, PARSE_JSON('{"title": "Wireless Noise Cancelling Headphones", "brand": "Acme"}')),
+  (1002, PARSE_JSON('{"title": "USB-C Mechanical Keyboard", "brand": "Acme"}')),
+  (1003, PARSE_JSON('{"title": "Noise Cancelling Earbuds Pro", "brand": "Beta"}'));
+
+-- 3. 直接对 STORED 列执行 MATCH / QUERY 与 BM25 SCORE() 排序
+SELECT id, title, SCORE() AS score
+FROM products
+WHERE MATCH(title, 'Noise Cancelling')
+ORDER BY score DESC;
+
+SELECT id, title
+FROM products
+WHERE QUERY('title:(+Noise -Earbuds)');
+```
+
+</TabItem>
+<TabItem value="existing-table" label="存量表在线补建">
+
+```sql
+-- 1. 0-IO 在线新增 STORED 列并创建全文索引
+ALTER TABLE products ADD COLUMN title STRING AS (payload['title']::STRING) STORED;
+CREATE INVERTED INDEX idx_products_title ON products(title);
+
+-- 2. 一次性回填历史块（必须先刷新 STORED 列，再刷新全文索引）
+REFRESH STORED COLUMN title ON products;
+REFRESH INVERTED INDEX idx_products_title ON products;
+
+-- 3. 后续新写入自动同步物化与建索引；直接对 STORED 列检索
+SELECT id, title, SCORE() AS score
+FROM products
+WHERE MATCH(title, 'Noise Cancelling')
+ORDER BY score DESC;
+```
+
+</TabItem>
+</Tabs>
+
+:::tip
+全文检索时请在 `MATCH(title, ...)` 和 `QUERY('title:...')` 中直接传入 `STORED` 列名。存量表历史回填必须先执行 `REFRESH STORED COLUMN`，再执行 `REFRESH INVERTED INDEX`。
+:::
+
+## 注意事项
+
+- **新写入无需定时刷新**：`INSERT`、`COPY INTO`、`MERGE`、`UPDATE` 写入时自动物化 `STORED` 列并同步更新索引；仅存量表 `ALTER TABLE ADD COLUMN` 后需一次性 `REFRESH`。
+- **与虚拟列选型**：动态 JSON 即席探索用[虚拟列](./01-virtual-column.md#virtual-column-vs-stored-computed-column)；固定热点字段、复合表达式及二级索引（[全文索引](./03-fulltext-index.md)、[Ngram 索引](./ngram-index.md)）用 `STORED` 列。
+- **原地转为普通列**：全量回填且 `CHANGE_TRACKING = false` 时，可执行 `ALTER TABLE <table> MODIFY COLUMN <col> DROP STORED` 原地转为常规可写列。
 
 ## 相关命令
 
 | 命令 | 用途 |
 |------|------|
-| [`CREATE STORED COLUMN`](/sql/sql-commands/ddl/stored-column/create-stored-column) | 建表时定义 `STORED` 存储计算列，并启用透明表达式改写 |
-| [`ALTER STORED COLUMN`](/sql/sql-commands/ddl/stored-column/alter-stored-column) | 以 `0`-IO 纯元数据方式新增、原地转换（`DROP STORED`）或删除 `STORED` 列 |
-| [`REFRESH STORED COLUMN`](/sql/sql-commands/ddl/stored-column/refresh-stored-column) | 在线增量回填历史数据块（支持 `WHERE` 热数据优先与 `LIMIT` 分批） |
+| [`CREATE STORED COLUMN`](/sql/sql-commands/ddl/stored-column/create-stored-column) | 建表时定义 `STORED` 存储计算列 |
+| [`ALTER STORED COLUMN`](/sql/sql-commands/ddl/stored-column/alter-stored-column) | 在线新增（`0`-IO）、原地转换（`DROP STORED`）或删除 `STORED` 列 |
+| [`REFRESH STORED COLUMN`](/sql/sql-commands/ddl/stored-column/refresh-stored-column) | 在线回填历史数据块（支持 `WHERE` 与 `LIMIT`） |
+| [`CREATE INVERTED INDEX`](/sql/sql-commands/ddl/inverted-index/create-inverted-index) | 在 `STRING` / `VARIANT` 类型的 `STORED` 列上创建全文索引 |
