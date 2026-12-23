@@ -3,7 +3,7 @@ title: MATCH
 ---
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.619"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 `MATCH` 用于在指定列中搜索包含所提供关键字的行。该函数只能出现在 `WHERE` 子句中。
 
@@ -14,10 +14,12 @@ Databend 的 MATCH 函数灵感来源于 Elasticsearch 的 [MATCH](https://www.e
 ## 语法
 
 ```sql
+MATCH(<column_or_expr>, '<keywords>'[, '<options>'])
 MATCH('<columns>', '<keywords>'[, '<options>'])
 ```
 
-- `<columns>`：要搜索的列，以逗号分隔。可附加 `^<boost>` 为某列赋予更高权重。
+- `<column_or_expr>`：不加引号的已建倒排索引列（如 `summary`），或与已建倒排索引的 [`STORED` 存储计算列](/guides/query/acceleration/stored-column)匹配的确定性表达式（如 `payload['title']::STRING`，会自动透明路由至该 `STORED` 列的倒排索引并跳过扫描 `payload`）。
+- `'<columns>'`：以逗号分隔的一个或多个已建索引列名字符串。可附加 `^<boost>` 为某列赋予更高权重（如 `'summary^2, tags'`）。
 - `<keywords>`：要搜索的词条。可附加 `*` 进行后缀匹配，例如 `rust*`。
 - `<options>`：可选的、以分号分隔的 `key=value` 对列表，用于微调搜索。
 

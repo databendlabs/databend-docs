@@ -83,10 +83,11 @@ INSERT INTO products (id, payload) VALUES
   (1002, PARSE_JSON('{"title": "USB-C Mechanical Keyboard", "brand": "Acme"}')),
   (1003, PARSE_JSON('{"title": "Noise Cancelling Earbuds Pro", "brand": "Beta"}'));
 
--- 3. 直接对 STORED 列执行 MATCH / QUERY 与 BM25 SCORE() 排序
-SELECT id, title, SCORE() AS score
+-- 3. 直接用原始 JSON 表达式或 STORED 列执行 MATCH / QUERY 与 BM25 SCORE() 排序
+-- MATCH(payload['title']::STRING, ...) 自动透明改写命中 `idx_products_title` 并跳过 `payload` 扫描
+SELECT id, SCORE() AS score
 FROM products
-WHERE MATCH(title, 'Noise Cancelling')
+WHERE MATCH(payload['title']::STRING, 'Noise Cancelling')
 ORDER BY score DESC;
 
 SELECT id, title
@@ -106,10 +107,10 @@ CREATE INVERTED INDEX idx_products_title ON products(title);
 REFRESH STORED COLUMN title ON products;
 REFRESH INVERTED INDEX idx_products_title ON products;
 
--- 3. 后续新写入自动同步物化与建索引；直接对 STORED 列检索
-SELECT id, title, SCORE() AS score
+-- 3. 后续新写入自动同步物化与建索引；原 MATCH(<expr>, ...) 业务 SQL 无需修改即可命中索引
+SELECT id, SCORE() AS score
 FROM products
-WHERE MATCH(title, 'Noise Cancelling')
+WHERE MATCH(payload['title']::STRING, 'Noise Cancelling')
 ORDER BY score DESC;
 ```
 
@@ -117,13 +118,14 @@ ORDER BY score DESC;
 </Tabs>
 
 :::tip
-全文检索时请在 `MATCH(title, ...)` 和 `QUERY('title:...')` 中直接传入 `STORED` 列名。存量表历史回填必须先执行 `REFRESH STORED COLUMN`，再执行 `REFRESH INVERTED INDEX`。
+`MATCH(payload['title']::STRING, ...)` 会自动透明改写至已建索引的 `STORED` 列 `title` 并跳过读取 `payload`（直接传列名 `MATCH(title, ...)` 效果一致）。`QUERY('title:...')` 解析的是查询语法字符串，请在 `QUERY` 中使用 `STORED` 列名 `title`。存量表历史回填必须先执行 `REFRESH STORED COLUMN`，再执行 `REFRESH INVERTED INDEX`。
 :::
 
 ## 注意事项
 
 - **新写入无需定时刷新**：`INSERT`、`COPY INTO`、`MERGE`、`UPDATE` 写入时自动物化 `STORED` 列并同步更新索引；仅存量表 `ALTER TABLE ADD COLUMN` 后需一次性 `REFRESH`。
 - **与虚拟列选型**：动态 JSON 即席探索用[虚拟列](./01-virtual-column.md#virtual-column-vs-stored-computed-column)；固定热点字段、复合表达式及二级索引（[全文索引](./03-fulltext-index.md)、[Ngram 索引](./ngram-index.md)）用 `STORED` 列。
+- **从自动虚拟列平滑迁移**：执行 `ALTER TABLE <table> SET OPTIONS (enable_virtual_column = false)` 关闭自动虚拟列并回填 `STORED` 列后，可执行 [`VACUUM VIRTUAL COLUMN FROM <table>`](/sql/sql-commands/maintenance/vacuum-all) 在元数据层卸载历史 `_vb_v2` 旁路文件，无需重写基础 Parquet 数据块。
 - **原地转为普通列**：全量回填且 `CHANGE_TRACKING = false` 时，可执行 `ALTER TABLE <table> MODIFY COLUMN <col> DROP STORED` 原地转为常规可写列。
 
 ## 相关命令

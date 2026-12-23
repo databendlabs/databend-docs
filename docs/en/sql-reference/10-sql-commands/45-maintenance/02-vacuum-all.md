@@ -58,6 +58,7 @@ Use `VACUUM ALL` for routine cluster maintenance. Use the scoped forms below onl
 | Scoped Command | Scope | Required Privilege |
 |----------------|-------|--------------------|
 | `VACUUM TABLE [<db>.]<table>` | Expired snapshots and sidecar files of one writable Fuse table | `SUPER` on `<table>` |
+| `VACUUM VIRTUAL COLUMN FROM [<db>.]<table>` | Detaches `_vb_v2` virtual column sidecars in metadata when `enable_virtual_column = false` (`0` base-block rewrites) and removes expired unreferenced virtual column files | `SUPER` on `<table>` |
 | `VACUUM TABLES [FROM <db>]` | Expired history of all writable Fuse tables in `<db>` (or current catalog) | `SUPER` on `<db>` (or global `SUPER`) |
 | `VACUUM DROPPED OBJECTS [FROM <db>]` | Expired dropped tables/views in `<db>` (or dropped databases across catalog) | `SUPER` on `<db>` (or global `SUPER`) |
 | `VACUUM TEMPORARY FILES [RETAIN <n> {DAYS \| SECONDS}] [LIMIT <n>]` | Tenant query spill files and inactive temp-table sessions only | Global `SUPER` |

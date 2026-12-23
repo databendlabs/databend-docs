@@ -13,7 +13,8 @@ Virtual columns automatically extract frequently accessed `VARIANT` JSON paths i
 |---------|-------------|
 | [REFRESH VIRTUAL COLUMN](refresh-virtual-column.md) | Incrementally builds virtual column sidecars on historical blocks |
 | [SHOW VIRTUAL COLUMNS](show-virtual-columns.md) | Lists virtual columns created for a table |
-| [VACUUM ALL](../../45-maintenance/02-vacuum-all.md) | Reclaims expired snapshots and unreferenced virtual column sidecar files |
+| [VACUUM VIRTUAL COLUMN](../../45-maintenance/02-vacuum-all.md) | Detaches `_vb_v2` sidecars in metadata when `enable_virtual_column = false` and purges expired unreferenced virtual column files |
+| [VACUUM ALL](../../45-maintenance/02-vacuum-all.md) | Reclaims expired snapshots and unreferenced virtual column sidecar files across the tenant |
 
 ## Related Topics
 

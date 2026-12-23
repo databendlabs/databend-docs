@@ -3,7 +3,7 @@ title: MATCH
 ---
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.619"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 `MATCH` searches for rows that contain the supplied keywords within the listed columns. The function can only appear in a `WHERE` clause.
 
@@ -14,10 +14,12 @@ Databend's MATCH function is inspired by Elasticsearch's [MATCH](https://www.ela
 ## Syntax
 
 ```sql
+MATCH(<column_or_expr>, '<keywords>'[, '<options>'])
 MATCH('<columns>', '<keywords>'[, '<options>'])
 ```
 
-- `<columns>`: A comma-separated list of columns to search. Append `^<boost>` to weight a column higher than the others.
+- `<column_or_expr>`: An unquoted indexed column (such as `summary`) or a deterministic expression matching an `INVERTED INDEX`-backed [`STORED` computed column](/guides/query/acceleration/stored-column) (such as `payload['title']::STRING`, which transparently routes to the `STORED` column's inverted index and skips scanning `payload`).
+- `'<columns>'`: A string literal listing one or more indexed columns separated by commas. Append `^<boost>` to weight a column higher than the others (for example `'summary^2, tags'`).
 - `<keywords>`: The terms to search for. Append `*` for suffix matching, for example `rust*`.
 - `<options>`: An optional semicolon-separated list of `key=value` pairs fine-tuning the search.
 

@@ -58,5 +58,6 @@ Both capabilities accelerate `VARIANT` analytics and can coexist on the same tab
 |---------|---------|
 | [`REFRESH VIRTUAL COLUMN`](/sql/sql-commands/ddl/virtual-column/refresh-virtual-column) | Incrementally build `_vb_v2` sidecars on historical blocks (`LIMIT` and `OVERWRITE` supported) |
 | [`SHOW VIRTUAL COLUMNS`](/sql/sql-commands/ddl/virtual-column/show-virtual-columns) | List auto-extracted virtual column paths and inferred data types |
-| [`VACUUM ALL`](/sql/sql-commands/maintenance/vacuum-all) | Reclaim expired snapshots and unreferenced virtual column sidecar files |
+| [`VACUUM VIRTUAL COLUMN FROM <table>`](/sql/sql-commands/maintenance/vacuum-all) | Detach `_vb_v2` sidecars in metadata after `enable_virtual_column = false` (`0` base-block rewrites) and purge expired unreferenced sidecars |
+| [`VACUUM ALL`](/sql/sql-commands/maintenance/vacuum-all) | Reclaim expired snapshots and unreferenced virtual column sidecar files across the tenant |
 | [`FUSE_VIRTUAL_COLUMN()`](/sql/sql-functions/system-functions/fuse_virtual_column) | Inspect block-level virtual column metadata |

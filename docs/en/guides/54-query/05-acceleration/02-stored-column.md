@@ -83,10 +83,11 @@ INSERT INTO products (id, payload) VALUES
   (1002, PARSE_JSON('{"title": "USB-C Mechanical Keyboard", "brand": "Acme"}')),
   (1003, PARSE_JSON('{"title": "Noise Cancelling Earbuds Pro", "brand": "Beta"}'));
 
--- 3. Search the STORED column directly with MATCH / QUERY and BM25 SCORE()
-SELECT id, title, SCORE() AS score
+-- 3. Search via the original JSON expression or the STORED column with BM25 SCORE()
+-- MATCH(payload['title']::STRING, ...) routes to `idx_products_title` and skips scanning `payload`
+SELECT id, SCORE() AS score
 FROM products
-WHERE MATCH(title, 'Noise Cancelling')
+WHERE MATCH(payload['title']::STRING, 'Noise Cancelling')
 ORDER BY score DESC;
 
 SELECT id, title
@@ -106,10 +107,10 @@ CREATE INVERTED INDEX idx_products_title ON products(title);
 REFRESH STORED COLUMN title ON products;
 REFRESH INVERTED INDEX idx_products_title ON products;
 
--- 3. Future writes materialize and index automatically; query the STORED column directly
-SELECT id, title, SCORE() AS score
+-- 3. Future writes materialize and index automatically; existing MATCH(<expr>, ...) SQL needs no change
+SELECT id, SCORE() AS score
 FROM products
-WHERE MATCH(title, 'Noise Cancelling')
+WHERE MATCH(payload['title']::STRING, 'Noise Cancelling')
 ORDER BY score DESC;
 ```
 
@@ -117,13 +118,14 @@ ORDER BY score DESC;
 </Tabs>
 
 :::tip
-Reference the `STORED` column name directly in `MATCH(title, ...)` and `QUERY('title:...')`. On existing tables, always run `REFRESH STORED COLUMN` before `REFRESH INVERTED INDEX`.
+`MATCH(payload['title']::STRING, ...)` transparently rewrites to the indexed `STORED` column (`title`) and skips reading `payload` (calling `MATCH(title, ...)` directly works identically). `QUERY('title:...')` parses a query-syntax string, so reference the `STORED` column name `title` inside `QUERY`. On existing tables, always run `REFRESH STORED COLUMN` before `REFRESH INVERTED INDEX`.
 :::
 
 ## Key Notes
 
 - **No recurring refresh**: `INSERT`, `COPY INTO`, `MERGE`, and `UPDATE` materialize `STORED` columns and sync indexes on write; `REFRESH` is only needed once for historical blocks after `ALTER TABLE ADD COLUMN`.
 - **Stored vs. Virtual**: Use [Virtual Columns](./01-virtual-column.md#virtual-column-vs-stored-computed-column) for evolving ad-hoc JSON schemas; use `STORED` columns for stable hot filters, expressions, and secondary indexes ([Full-Text](./03-fulltext-index.md), [Ngram](./ngram-index.md)).
+- **Migrate from Virtual Columns**: After disabling automatic virtual columns (`ALTER TABLE <table> SET OPTIONS (enable_virtual_column = false)`) and backfilling `STORED` columns, run [`VACUUM VIRTUAL COLUMN FROM <table>`](/sql/sql-commands/maintenance/vacuum-all) to detach historical `_vb_v2` sidecars in metadata without rewriting base Parquet files.
 - **Convert to writable**: Run `ALTER TABLE <table> MODIFY COLUMN <col> DROP STORED` (after full refresh, when `CHANGE_TRACKING = false`) to convert a `STORED` column into a standard writable column in place.
 
 ## Related Commands

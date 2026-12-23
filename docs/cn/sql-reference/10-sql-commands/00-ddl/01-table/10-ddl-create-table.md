@@ -263,9 +263,9 @@ CREATE TABLE employees (
 
 ### 透明表达式改写 {/* #transparent-expression-rewrite */}
 
-<FunctionDescription description="Introduced or updated: v1.2.979"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
-当 `enable_stored_column_rewrite = 1`（默认开启）且表上的 `STORED` 列已完成全块物化时，Databend 会自动将 `SELECT`、`WHERE`、`GROUP BY`、`HAVING`、`ORDER BY`、`JOIN` 及 `COUNT(<expr>)` 中匹配的确定性表达式透明改写为直接读取并裁剪该 `STORED` 列（`EXPLAIN` 显示 `stored columns: [...]`）。支持的表达式形式与示例详见 [CREATE STORED COLUMN — 透明表达式改写](../07-stored-column/create-stored-column.md#transparent-expression-rewrite)。
+当 `enable_stored_column_rewrite = 1`（默认开启）且表上的 `STORED` 列已完成全块物化时，Databend 会自动将 `SELECT`、`WHERE`、`GROUP BY`、`HAVING`、`ORDER BY`、`JOIN`、`COUNT(<expr>)` 及 `MATCH(<expr>, ...)` 中匹配的确定性表达式透明改写为直接读取并裁剪该 `STORED` 列（`EXPLAIN` 显示 `stored columns: [...]`）。支持的表达式形式与示例详见 [CREATE STORED COLUMN — 透明表达式改写](../07-stored-column/create-stored-column.md#transparent-expression-rewrite)。
 
 <a id="persisted-expression-restrictions"></a>
 

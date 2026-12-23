@@ -6,7 +6,7 @@ sidebar_position: 2
 import FunctionDescription from '@site/src/components/FunctionDescription';
 import EEFeature from '@site/src/components/EEFeature';
 
-<FunctionDescription description="Introduced or updated: v1.2.979"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 <EEFeature featureName='COMPUTED COLUMN'/>
 
@@ -19,7 +19,7 @@ import EEFeature from '@site/src/components/EEFeature';
 ```sql
 -- 新增 STORED 计算列（Parquet Fuse 表上为 0-IO 纯元数据操作）
 ALTER TABLE [ IF EXISTS ] [ <database>. ]<table_name>
-  ADD [ COLUMN ] <col_name> <data_type> AS ( <expr> ) STORED [ FIRST | AFTER <existing_col> ]
+  ADD [ COLUMN ] <col_name> <data_type> [ NOT NULL | NULL ] AS ( <expr> ) STORED [ FIRST | AFTER <existing_col> ]
 
 -- 将已全量物化的 STORED 列原地转为普通可写列
 ALTER TABLE [ IF EXISTS ] [ <database>. ]<table_name>

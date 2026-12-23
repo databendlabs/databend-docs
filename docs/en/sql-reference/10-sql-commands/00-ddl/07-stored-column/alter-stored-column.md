@@ -6,7 +6,7 @@ sidebar_position: 2
 import FunctionDescription from '@site/src/components/FunctionDescription';
 import EEFeature from '@site/src/components/EEFeature';
 
-<FunctionDescription description="Introduced or updated: v1.2.979"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 <EEFeature featureName='COMPUTED COLUMN'/>
 
@@ -19,7 +19,7 @@ On default Parquet Fuse tables (row-oriented segments), adding a `STORED` column
 ```sql
 -- Add a STORED computed column (0-IO metadata DDL on Parquet Fuse tables)
 ALTER TABLE [ IF EXISTS ] [ <database>. ]<table_name>
-  ADD [ COLUMN ] <col_name> <data_type> AS ( <expr> ) STORED [ FIRST | AFTER <existing_col> ]
+  ADD [ COLUMN ] <col_name> <data_type> [ NOT NULL | NULL ] AS ( <expr> ) STORED [ FIRST | AFTER <existing_col> ]
 
 -- Convert a fully materialized STORED column into a regular writable column
 ALTER TABLE [ IF EXISTS ] [ <database>. ]<table_name>

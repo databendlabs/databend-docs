@@ -58,6 +58,7 @@ ALTER TASK daily_vacuum RESUME;
 | 局部命令 | 清理范围 | 所需权限 |
 |----------|----------|----------|
 | `VACUUM TABLE [<db>.]<table>` | 单张可写 Fuse 表的过期快照与索引/虚拟列侧车文件 | 表级 `SUPER` |
+| `VACUUM VIRTUAL COLUMN FROM [<db>.]<table>` | 在 `enable_virtual_column = false` 时于元数据层卸载 `_vb_v2` 虚拟列旁路文件（`0` 基础块重写），并清理该表已过保留期的未引用虚拟列文件 | 表级 `SUPER` |
 | `VACUUM TABLES [FROM <db>]` | 指定库（或当前 Catalog）内所有可写 Fuse 表的过期历史 | 库级 `SUPER`（省略 `FROM` 需全局 `SUPER`） |
 | `VACUUM DROPPED OBJECTS [FROM <db>]` | 指定库（或当前 Catalog）内已过保留期的删除库表 | 库级 `SUPER`（省略 `FROM` 需全局 `SUPER`） |
 | `VACUUM TEMPORARY FILES [RETAIN <n> {DAYS \| SECONDS}] [LIMIT <n>]` | 仅清理查询落盘文件与非活跃临时表会话 | 全局 `SUPER` |

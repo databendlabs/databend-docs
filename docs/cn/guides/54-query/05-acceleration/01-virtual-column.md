@@ -58,5 +58,6 @@ FROM app_events;
 |------|------|
 | [`REFRESH VIRTUAL COLUMN`](/sql/sql-commands/ddl/virtual-column/refresh-virtual-column) | 为历史数据块增量构建 `_vb_v2` 旁路文件（支持 `LIMIT` 与 `OVERWRITE`） |
 | [`SHOW VIRTUAL COLUMNS`](/sql/sql-commands/ddl/virtual-column/show-virtual-columns) | 查看已提取的虚拟列路径及推断类型 |
-| [`VACUUM ALL`](/sql/sql-commands/maintenance/vacuum-all) | 清理过期快照与不再被引用的虚拟列侧车文件 |
+| [`VACUUM VIRTUAL COLUMN FROM <table>`](/sql/sql-commands/maintenance/vacuum-all) | 在关闭 `enable_virtual_column = false` 后于元数据层卸载 `_vb_v2` 旁路文件（`0` 基础块重写）并清理过期侧车文件 |
+| [`VACUUM ALL`](/sql/sql-commands/maintenance/vacuum-all) | 一键清理全租户过期快照与不再被引用的虚拟列侧车文件 |
 | [`FUSE_VIRTUAL_COLUMN()`](/sql/sql-functions/system-functions/fuse_virtual_column) | 查看块级虚拟列元数据详情 |
