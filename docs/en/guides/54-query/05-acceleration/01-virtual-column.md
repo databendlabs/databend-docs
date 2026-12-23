@@ -8,13 +8,13 @@ import EEFeature from '@site/src/components/EEFeature';
 
 <EEFeature featureName='VIRTUAL COLUMN'/>
 
-Virtual columns (`enable_virtual_column = true`, enabled by default since v1.2.832) automatically extract subpaths from [`VARIANT`](/sql/sql-reference/data-types/variant) JSON documents into typed columnar sidecar files (`_vb_v2`)—giving semi-structured JSON queries columnar scan speed with zero schema DDL.
+Virtual columns automatically extract frequently queried paths from [`VARIANT`](/sql/sql-reference/data-types/variant) JSON data into columnar storage—giving semi-structured JSON queries columnar scan speed with zero DDL or configuration.
 
 ## When to Use
 
-- **Dynamic or evolving JSON schemas**: Ingest webhooks, application telemetry, CDC payloads, or third-party API events straight into a `VARIANT` column when upstream fields change frequently and cannot be fixed upfront.
-- **Ad-hoc exploration over wide JSON payloads**: Query a handful of nested fields (`payload['service']`, `payload['tags'][0]`) across millions of wide JSON rows while reading only those paths' columnar sidecars.
-- **Zero-DDL acceleration on historical `VARIANT` tables**: Backfill `_vb_v2` sidecars online for existing tables via [`REFRESH VIRTUAL COLUMN`](/sql/sql-commands/ddl/virtual-column/refresh-virtual-column) without rewriting base Parquet files.
+- **Dynamic or evolving JSON schemas**: Ingest webhooks, application logs, CDC payloads, or third-party events directly into a `VARIANT` column when fields change frequently.
+- **Ad-hoc queries on wide JSON**: Read a few nested fields (`payload['service']`, `payload['tags'][0]`) across millions of rows without scanning the full JSON document.
+- **Zero-DDL acceleration on existing tables**: Backfill virtual columns online for historical data with [`REFRESH VIRTUAL COLUMN`](/sql/sql-commands/ddl/virtual-column/refresh-virtual-column) without rewriting table data.
 
 ## Quick Start
 
@@ -29,13 +29,13 @@ INSERT INTO app_events VALUES
   (1, '{"service": "checkout", "latency_ms": 42, "tags": ["prod", "us-east"]}'),
   (2, '{"service": "search",   "latency_ms": 15, "tags": ["prod", "eu-west"]}');
 
--- Optional: backfill tables loaded before enabling virtual columns
+-- Optional: backfill historical data written before enabling virtual columns
 -- REFRESH VIRTUAL COLUMN ON app_events LIMIT 1000;
 
--- 2. View auto-discovered paths and inferred columnar types
+-- 2. View extracted paths and inferred types
 SHOW VIRTUAL COLUMNS WHERE table = 'app_events' AND database = 'default';
 
--- 3. Confirm sidecar usage in EXPLAIN (`virtual columns: [payload['service'], ...]`)
+-- 3. Confirm virtual column usage in EXPLAIN (`virtual columns: [payload['service'], ...]`)
 EXPLAIN
 SELECT payload['service'], payload['latency_ms'], payload['tags'][0]
 FROM app_events;
@@ -43,20 +43,21 @@ FROM app_events;
 
 ## Virtual Column vs. Stored Column {/* #virtual-column-vs-stored-computed-column */}
 
-Both capabilities accelerate `VARIANT` analytics and can coexist on the same table (`EXPLAIN ANALYZE` suggests them whenever raw `VARIANT` exceeds `50%` of scan bytes):
+Both features speed up `VARIANT` queries and can be used on the same table:
 
 | Dimension | Virtual Column | [`STORED` Column](02-stored-column.md) |
 |-----------|----------------|----------------------------------------|
-| **Best scenario** | Dynamic, evolving JSON schemas with many ad-hoc paths | Stable hot filter/join/aggregation keys and derived metrics |
-| **Schema setup** | Zero DDL—auto-discovers `VARIANT` paths on write | Explicit typed column via [`CREATE STORED COLUMN`](/sql/sql-commands/ddl/stored-column/create-stored-column) or `0`-IO [`ALTER STORED COLUMN`](/sql/sql-commands/ddl/stored-column/alter-stored-column) |
-| **Expressions** | `VARIANT` object and array paths | Any deterministic scalar expression (`VARIANT` paths, arithmetic, string functions, `ARRAY` lambdas) |
-| **Indexes & pruning** | Columnar sidecar projection & pruning | Dedicated Zone Map & Bloom pruning, `CLUSTER BY` / `PARTITION BY`, secondary indexes, and [transparent expression rewrite](/sql/sql-commands/ddl/stored-column/create-stored-column#transparent-expression-rewrite) |
+| **Best fit** | Evolving JSON schemas and ad-hoc path queries | Stable hot filter/join/aggregation keys and calculated metrics |
+| **Schema setup** | Automatic on write, no DDL required | Defined explicitly via [`CREATE STORED COLUMN`](/sql/sql-commands/ddl/stored-column/create-stored-column) or [`ALTER STORED COLUMN`](/sql/sql-commands/ddl/stored-column/alter-stored-column) |
+| **Expressions** | `VARIANT` object and array paths | Any deterministic expression (`VARIANT` paths, math/string functions, date parsing, `ARRAY` lambdas) |
+| **Indexes & pruning** | Columnar projection and range pruning | Zone Map & Bloom pruning, `CLUSTER BY` / `PARTITION BY`, secondary indexes, and [transparent expression rewrite](/sql/sql-commands/ddl/stored-column/create-stored-column#transparent-expression-rewrite) |
 
 ## Related Commands
 
 | Command | Purpose |
 |---------|---------|
-| [`REFRESH VIRTUAL COLUMN`](/sql/sql-commands/ddl/virtual-column/refresh-virtual-column) | Incrementally build `_vb_v2` sidecars on historical blocks (`LIMIT` and `OVERWRITE` supported) |
-| [`SHOW VIRTUAL COLUMNS`](/sql/sql-commands/ddl/virtual-column/show-virtual-columns) | List auto-extracted virtual column paths and inferred data types |
-| [`VACUUM ALL`](/sql/sql-commands/maintenance/vacuum-all) | Reclaim expired snapshots and unreferenced virtual column sidecar files |
-| [`FUSE_VIRTUAL_COLUMN()`](/sql/sql-functions/system-functions/fuse_virtual_column) | Inspect block-level virtual column metadata |
+| [`REFRESH VIRTUAL COLUMN`](/sql/sql-commands/ddl/virtual-column/refresh-virtual-column) | Backfill virtual columns on historical data (`LIMIT` and `OVERWRITE` supported) |
+| [`SHOW VIRTUAL COLUMNS`](/sql/sql-commands/ddl/virtual-column/show-virtual-columns) | List extracted virtual column paths and inferred data types |
+| [`VACUUM VIRTUAL COLUMN FROM <table>`](/sql/sql-commands/maintenance/vacuum-all) | Reclaim unused virtual column storage on a table |
+| [`VACUUM ALL`](/sql/sql-commands/maintenance/vacuum-all) | Reclaim expired snapshots and unused storage across the tenant |
+| [`FUSE_VIRTUAL_COLUMN()`](/sql/sql-functions/system-functions/fuse_virtual_column) | Inspect virtual column metadata |

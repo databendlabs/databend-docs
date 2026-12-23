@@ -13,7 +13,7 @@ import DetailsWrap from '@site/src/components/DetailsWrap';
 
 用一条命令完成全租户对象存储空间回收，依次清理：
 
-1. **过期的表历史版本**：当前 Catalog 所有非系统数据库内可写 Fuse 表中不再被引用的历史快照、Parquet 数据块、Virtual Column 侧车文件、二级索引及表统计信息。
+1. **过期的表历史版本**：当前 Catalog 所有非系统数据库内可写 Fuse 表中不再被引用的历史快照、Parquet 数据块、虚拟列文件、二级索引及表统计信息。
 2. **过期的已删除对象**：已超过保留期的删除表、视图与数据库。
 3. **过期的临时文件**：查询落盘（Spill）文件（默认保留 `3` 天）与非活跃临时表会话残留。
 
@@ -57,7 +57,8 @@ ALTER TASK daily_vacuum RESUME;
 
 | 局部命令 | 清理范围 | 所需权限 |
 |----------|----------|----------|
-| `VACUUM TABLE [<db>.]<table>` | 单张可写 Fuse 表的过期快照与索引/虚拟列侧车文件 | 表级 `SUPER` |
+| `VACUUM TABLE [<db>.]<table>` | 单张可写 Fuse 表的过期快照及索引、虚拟列文件 | 表级 `SUPER` |
+| `VACUUM VIRTUAL COLUMN FROM [<db>.]<table>` | 回收指定表上不再使用的虚拟列空间 | 表级 `SUPER` |
 | `VACUUM TABLES [FROM <db>]` | 指定库（或当前 Catalog）内所有可写 Fuse 表的过期历史 | 库级 `SUPER`（省略 `FROM` 需全局 `SUPER`） |
 | `VACUUM DROPPED OBJECTS [FROM <db>]` | 指定库（或当前 Catalog）内已过保留期的删除库表 | 库级 `SUPER`（省略 `FROM` 需全局 `SUPER`） |
 | `VACUUM TEMPORARY FILES [RETAIN <n> {DAYS \| SECONDS}] [LIMIT <n>]` | 仅清理查询落盘文件与非活跃临时表会话 | 全局 `SUPER` |

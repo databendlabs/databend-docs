@@ -3,37 +3,39 @@ title: MATCH
 ---
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.619"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
-`MATCH` 用于在指定列中搜索包含所提供关键字的行。该函数只能出现在 `WHERE` 子句中。
+`MATCH`用于全文检索包含指定关键词的行，仅在 `WHERE` 子句中使用。
 
 :::info
-Databend 的 MATCH 函数灵感来源于 Elasticsearch 的 [MATCH](https://www.elastic.co/guide/en/elasticsearch/reference/current/sql-functions-search.html#sql-functions-search-match)。
+Databend 的 `MATCH` 函数参考了 Elasticsearch 的 [MATCH](https://www.elastic.co/guide/en/elasticsearch/reference/current/sql-functions-search.html#sql-functions-search-match) 设计。
 :::
 
 ## 语法
 
 ```sql
+MATCH(<column_or_expr>, '<keywords>'[, '<options>'])
 MATCH('<columns>', '<keywords>'[, '<options>'])
 ```
 
-- `<columns>`：要搜索的列，以逗号分隔。可附加 `^<boost>` 为某列赋予更高权重。
-- `<keywords>`：要搜索的词条。可附加 `*` 进行后缀匹配，例如 `rust*`。
-- `<options>`：可选的、以分号分隔的 `key=value` 对列表，用于微调搜索。
+- `<column_or_expr>`：已建倒排索引的列名（如 `summary`），或与索引 [`STORED` 列](/guides/query/acceleration/stored-column)一致的表达式（如 `payload['title']::STRING`）。
+- `'<columns>'`：多个索引列组成的字符串，以逗号分隔；可在列名后加 `^<boost>` 提高权重（如 `'summary^2, tags'`）。
+- `<keywords>`：待检索的关键词；词尾可加 `*` 进行前缀匹配（如 `rust*`）。
+- `<options>`：可选检索参数，多个 `key=value` 以分号分隔。
 
 ## 选项
 
-| 选项 | 值 | 描述 | 示例 |
-|--------|--------|-------------|---------|
-| `fuzziness` | `1` 或 `2` | 匹配在指定 Levenshtein distance（莱文斯坦距离）内的关键字。 | `MATCH('summary, tags', 'pedestrain', 'fuzziness=1')` 匹配包含正确拼写 `pedestrian` 的行。 |
-| `operator` | `OR`（默认）或 `AND` | 在未指定布尔操作符时，控制多个关键字的组合方式。 | `MATCH('summary, tags', 'traffic light red', 'operator=AND')` 要求同时包含这两个词。 |
-| `lenient` | `true` 或 `false` | 为 `true` 时，抑制解析错误并返回空结果集。 | `MATCH('summary, tags', '()', 'lenient=true')` 返回空行而非报错。 |
+| 选项 | 可选值 | 说明 | 示例 |
+|------|--------|------|------|
+| `fuzziness` | `1` 或 `2` | 允许关键词存在拼写误差（编辑距离 1 或 2），用于模糊纠错。 | `MATCH('summary, tags', 'pedestrain', 'fuzziness=1')` 可匹配包含 `pedestrian` 的记录。 |
+| `operator` | `OR`（默认）或 `AND` | 多个关键词之间的默认组合关系。 | `MATCH('summary, tags', 'traffic light red', 'operator=AND')` 要求同时包含所有词。 |
+| `lenient` | `true` 或 `false` | 设为 `true` 时忽略查询语法错误并返回空结果。 | `MATCH('summary, tags', '()', 'lenient=true')` 返回空结果而不报错。 |
 
 ## 示例
 
-在许多 AI Pipeline（流水线）中，你可能会在 `VARIANT` 列中捕获结构化元数据，同时为人类可读摘要建立索引以便搜索。以下示例存储了从 JSON 负载中提取的行车记录仪帧摘要和标签。
+以下示例为行车记录仪的画面摘要与标签建立全文索引，并进行关键词与模糊检索。
 
-### 示例：构建可搜索的摘要
+### 建表并写入测试数据
 
 ```sql
 CREATE OR REPLACE TABLE frame_notes (
@@ -56,7 +58,7 @@ INSERT INTO frame_notes VALUES
       'school-zone caution pedestrian');
 ```
 
-### 示例：布尔 AND
+### 多词同时命中（AND）
 
 ```sql
 SELECT id, summary
@@ -65,7 +67,7 @@ WHERE MATCH('summary, tags', 'traffic light red', 'operator=AND');
 -- 返回 id 2
 ```
 
-### 示例：模糊匹配
+### 权重加权与模糊纠错
 
 ```sql
 SELECT id, summary

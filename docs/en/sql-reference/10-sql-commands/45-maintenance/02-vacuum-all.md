@@ -13,7 +13,7 @@ import DetailsWrap from '@site/src/components/DetailsWrap';
 
 Reclaims object-storage space across the tenant in a single command by cleaning:
 
-1. **Expired table history**: Unreferenced snapshots, Parquet blocks, virtual column sidecars, secondary indexes, and table statistics across all non-system databases in the current catalog.
+1. **Expired table history**: Unreferenced snapshots, Parquet blocks, virtual column files, secondary indexes, and table statistics across all non-system databases in the current catalog.
 2. **Expired dropped objects**: Dropped tables, views, and databases past the retention window.
 3. **Expired temporary files**: Query spill files (`3`-day default retention) and inactive temporary-table sessions.
 
@@ -57,7 +57,8 @@ Use `VACUUM ALL` for routine cluster maintenance. Use the scoped forms below onl
 
 | Scoped Command | Scope | Required Privilege |
 |----------------|-------|--------------------|
-| `VACUUM TABLE [<db>.]<table>` | Expired snapshots and sidecar files of one writable Fuse table | `SUPER` on `<table>` |
+| `VACUUM TABLE [<db>.]<table>` | Expired snapshots, indexes, and virtual column files of one writable Fuse table | `SUPER` on `<table>` |
+| `VACUUM VIRTUAL COLUMN FROM [<db>.]<table>` | Reclaims unused virtual column storage on `<table>` | `SUPER` on `<table>` |
 | `VACUUM TABLES [FROM <db>]` | Expired history of all writable Fuse tables in `<db>` (or current catalog) | `SUPER` on `<db>` (or global `SUPER`) |
 | `VACUUM DROPPED OBJECTS [FROM <db>]` | Expired dropped tables/views in `<db>` (or dropped databases across catalog) | `SUPER` on `<db>` (or global `SUPER`) |
 | `VACUUM TEMPORARY FILES [RETAIN <n> {DAYS \| SECONDS}] [LIMIT <n>]` | Tenant query spill files and inactive temp-table sessions only | Global `SUPER` |

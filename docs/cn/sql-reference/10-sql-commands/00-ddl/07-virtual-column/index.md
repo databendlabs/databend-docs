@@ -5,15 +5,16 @@ import EEFeature from '@site/src/components/EEFeature';
 
 <EEFeature featureName='VIRTUAL COLUMN'/>
 
-虚拟列会自动将 `VARIANT` 半结构化列中高频访问的 JSON 路径提取为列式旁路文件（`_vb_v2`），无需修改表结构即可加速半结构化查询。
+虚拟列会自动提取 `VARIANT` 半结构化列中的高频 JSON 路径并按列存储，无需修改表结构即可加速半结构化查询。
 
 ## 虚拟列管理
 
 | 命令 | 描述 |
 |------|------|
-| [REFRESH VIRTUAL COLUMN](refresh-virtual-column.md) | 为历史数据块增量构建虚拟列旁路文件 |
-| [SHOW VIRTUAL COLUMNS](show-virtual-columns.md) | 查看表上已生成的虚拟列信息 |
-| [VACUUM ALL](../../45-maintenance/02-vacuum-all.md) | 清理过期快照与不再被引用的虚拟列侧车文件 |
+| [REFRESH VIRTUAL COLUMN](refresh-virtual-column.md) | 为历史数据增量补建虚拟列 |
+| [SHOW VIRTUAL COLUMNS](show-virtual-columns.md) | 查看表上已提取的虚拟列信息 |
+| [VACUUM VIRTUAL COLUMN](../../45-maintenance/02-vacuum-all.md) | 回收指定表上不再使用的虚拟列空间 |
+| [VACUUM ALL](../../45-maintenance/02-vacuum-all.md) | 一键回收全租户过期快照与未使用的存储空间 |
 
 ## 相关主题
 
