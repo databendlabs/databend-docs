@@ -36,7 +36,7 @@ SELECT * FROM sales WHERE amount > getvariable('threshold');
 
 ### 使用 `IDENTIFIER` 访问对象
 
-`IDENTIFIER` 关键字允许你引用名称存储在变量中的数据库对象，从而实现灵活的查询构建。（注意：BendSQL 尚不支持 `IDENTIFIER`。）
+`IDENTIFIER` 关键字允许你引用名称存储在变量中的数据库对象，从而实现灵活的查询构建。
 
 ```sql title='示例：'
 -- 创建一个包含销售数据的表
@@ -55,3 +55,18 @@ SELECT region, IDENTIFIER($column_name)
 FROM IDENTIFIER($table_name)
 WHERE IDENTIFIER($column_name) > 4000;
 ```
+
+## 使用说明 {/* #usage-notes */}
+
+- 引用未定义的变量时，`$name` 返回 `NULL`，不会报错。请注意检查变量名的拼写。
+- 会话变量只在当前会话中有效。如果直接调用 HTTP API，请在下一个请求中带上上一个响应返回的 `session` 对象，否则下一个请求读不到该变量。
+- `IDENTIFIER()` 的参数只能是变量。`IDENTIFIER('sales_data')` 和 `IDENTIFIER($db || '.' || $t)` 都会返回语法错误。
+- 每个变量只存一个名字。Databend 会把 `'mydb.sales_data'` 这样的值当作一个表名。请把库名和表名分别存进两个变量：
+
+  ```sql
+  SET VARIABLE db = 'mydb';
+  SET VARIABLE t = 'sales_data';
+  SELECT * FROM IDENTIFIER($db).IDENTIFIER($t);
+  ```
+
+在存储过程和脚本中使用变量，请参阅[存储过程与 SQL 脚本](/sql/stored-procedure-scripting#referencing-variables-in-sql-statements)。
