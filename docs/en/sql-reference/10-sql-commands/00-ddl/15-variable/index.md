@@ -59,7 +59,6 @@ WHERE IDENTIFIER($column_name) > 4000;
 ## Usage Notes
 
 - If a variable is not defined, `$name` returns `NULL`. Databend does not return an error, so check the spelling of variable names.
-- A session variable exists only in the current session. If you call the HTTP API directly, send the `session` object from the previous response with the next request. Otherwise, the next request cannot read the variable.
 - `IDENTIFIER()` accepts only a variable. `IDENTIFIER('sales_data')` and `IDENTIFIER($db || '.' || $t)` return syntax errors.
 - Put one name in each variable. Databend reads a value such as `'mydb.sales_data'` as one table name. Store the database name and the table name in two variables:
 
