@@ -130,6 +130,61 @@ $$;
 CALL PROCEDURE sp_demo_scope();
 ```
 
+### Referencing Variables in SQL Statements
+
+In a SQL statement, put a colon before the variable name: `:name`. In other script code, such as `IF` conditions, `LET` assignments, and `RETURN`, write the name without a colon.
+
+```sql
+EXECUTE IMMEDIATE $$
+BEGIN
+    LET n := 5;
+    IF n > 0 THEN                     -- Script code: n
+        RETURN TABLE(SELECT :n AS v); -- SQL statement: :n
+    END IF;
+END;
+$$;
+```
+
+A subquery is also a SQL statement. Use `:name` in it:
+
+```sql
+EXECUTE IMMEDIATE $$
+BEGIN
+    LET n := 5;
+    LET cnt := (SELECT count(*) FROM numbers(10) WHERE number < :n);
+    RETURN cnt; -- 5
+END;
+$$;
+```
+
+The colon tells Databend that the name is a variable, not a column. If you forget the colon in a SQL statement, Databend reads the name as a column and returns an error such as `column n doesn't exist`.
+
+If the variable has the same name as a column, Databend can use the column without an error. The result can be wrong. In the next example, `number` is a column of `numbers(5)` and also a variable. Use `:number` to read the variable:
+
+```sql
+EXECUTE IMMEDIATE $$
+BEGIN
+    LET number := 2;
+    RETURN TABLE(SELECT count(*) AS c FROM numbers(5) WHERE number < :number); -- c = 2
+    -- Without the colon, `WHERE number < number` compares the column with itself: c = 0, no error
+END;
+$$;
+```
+
+### Session Variables in Scripts
+
+[Session variables](/sql/sql-commands/ddl/variable) (`SET VARIABLE`, `$name`) are different from script variables. To read a session variable in a script, use `$name`. Do not add a colon.
+
+```sql
+EXECUTE IMMEDIATE $$
+BEGIN
+    SET VARIABLE x = 10;
+    LET n := $x + 1;
+    RETURN n; -- 11
+END;
+$$;
+```
+
 ### Comments
 
 Procedures support single-line (`-- text`) and multi-line (`/* text */`) comments.
@@ -593,6 +648,19 @@ CALL PROCEDURE sp_return_cached();
 
 ### Executing Statements
 
+To run a SQL statement that you build at runtime, put the statement text in a variable. Then use `EXECUTE IMMEDIATE :<variable>`. In a script expression, use the variable name without a colon to build the text:
+
+```sql
+EXECUTE IMMEDIATE $$
+BEGIN
+    LET n := 5;
+    LET q := 'SELECT ' || TO_STRING(n) || ' AS v';
+    LET rs RESULTSET := EXECUTE IMMEDIATE :q;
+    RETURN TABLE(rs); -- v = 5
+END;
+$$;
+```
+
 ### Dynamic Blocks with Variables
 
 The dynamic block returns its result to the caller of `EXECUTE IMMEDIATE`. Use `RETURN TABLE` inside the block to produce a result set.
@@ -626,6 +694,8 @@ CALL PROCEDURE sp_dynamic_resultset();
 - Returned values surface as strings at the client, even if a numeric type is declared.
 - There is no `TRY ... CATCH` construct; validate inputs and anticipate error conditions explicitly.
 - Validate identifiers before concatenating them into dynamic SQL text to avoid executing unintended statements.
+- A script runs a standalone `SELECT` statement, but does not return its result. To see a value while you debug a script, use `RETURN TABLE(SELECT ...)`.
+- `CALL system$<function>(...)` is not supported in scripts. Databend returns the error `CALL in script is not supported yet` (1002). In a script, use the `SELECT * FROM <function>(...)` form instead. For an example, see [Sending Notifications from SQL](/guides/cloud/administration/notifications).
 - Scripts are limited by the `script_max_steps` setting (default 10,000). Increase it before running long loops:
 
   ```sql
