@@ -18,5 +18,6 @@ flowchart LR
 | [**Streams**](./01-streams.md) | Transactional row-delta cursor (`WITH CONSUME` or DML) | Yes (including multi-stream `JOIN`) | Capturing `INSERT` / `UPDATE` / `DELETE` changes without duplicating storage |
 | [**Tasks**](./02-tasks.md) | Interval, CRON, `AFTER parent_task`, or `WHEN STREAM_STATUS(...)` | Full SQL (`MERGE`, `INSERT`, procedures) | Automating Bronze → Silver deduplication, upserts, and AI embedding pipelines |
 | [**Dynamic Tables**](./03-dynamic-tables.md) | Explicit `REFRESH DYNAMIC TABLE` (atomic full rebuild) | Yes | Serving precomputed multi-table joins and aggregations |
+| [**SQL Scripting & Variables**](./04-sql-scripting.md) | Runs when called: `EXECUTE IMMEDIATE`, `CALL PROCEDURE`, or a task | Full SQL with variables, `IF`, loops, and dynamic SQL | Parameterized queries, scheduled data checks, and reusable stored procedures |
 | [**Materialized Views**](/sql/sql-commands/ddl/view/materialized-view) | Automatic incremental maintenance on write | Single base table | Real-time single-table pre-aggregations |
 | [**dbt-databend**](/integrations/data-ingestion/dbt) | `dbt run` / CI | Modular SQL DAGs & data tests | Git-managed analytics engineering projects |
