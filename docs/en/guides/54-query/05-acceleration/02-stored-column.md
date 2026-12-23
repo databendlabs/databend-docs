@@ -5,76 +5,132 @@ sidebar_position: 4
 ---
 
 import EEFeature from '@site/src/components/EEFeature';
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
 <EEFeature featureName='COMPUTED COLUMN'/>
 
-`STORED` computed columns materialize hot `VARIANT` fields or deterministic scalar expressions into typed columnar storage—enabling millisecond `0`-IO column addition on live tables, online sidecar backfill, secondary indexing, and transparent speedup for existing SQL queries.
+`STORED` computed columns materialize hot `VARIANT` fields or deterministic scalar expressions into typed columns on write—cutting scan I/O, enabling targeted secondary indexes, and accelerating existing SQL transparently.
 
 ## When to Use
 
-- **Heavy `VARIANT` scans flagged in `EXPLAIN ANALYZE`**: Queries where `TableScan` reports high `variant bytes read` (`>= 50% of scan read; consider VIRTUAL or STORED columns`) because a few hot JSON fields are read repeatedly from wide `VARIANT` payloads.
-- **Accelerate existing BI and application queries without changing SQL**: Dashboards or services running expressions like `payload['user_tier']::VARCHAR = 'enterprise'` or `price * qty` that you want to accelerate transparently via expression rewrite.
-- **Index or cluster on derived values**: Extracted JSON attributes or scalar expressions (`LOWER(email)`, arithmetic metrics, `ARRAY` lambdas) that need strict types, Bloom/Zone Map pruning, `CLUSTER BY`, or secondary indexes (`INVERTED`, `NGRAM`).
+- **Heavy `VARIANT` scans**: `EXPLAIN ANALYZE` flags `variant bytes read >= 50%` on queries reading a few hot JSON paths.
+- **Zero-change SQL speedup**: Route existing expressions (`payload['user_tier']::VARCHAR`, `price * qty`) to typed columns automatically.
+- **Full-text search on a JSON field**: Extract only the searchable text field into a `STRING` `STORED` column and attach an `INVERTED INDEX`, instead of indexing the entire wide `VARIANT` column.
 
-## Quick Start
+## 1. Accelerate `VARIANT` & Expression Queries
 
 ```sql
--- 1. Diagnose a slow VARIANT query with EXPLAIN ANALYZE
+-- 1. Diagnose a slow VARIANT scan
+-- EXPLAIN ANALYZE reports: variant bytes read: 17.95 GiB (97.6% of scan read; consider VIRTUAL or STORED columns)
 EXPLAIN ANALYZE
 SELECT
-  TRY_CAST(payload['region']::VARCHAR AS VARCHAR) AS region,
-  count(*) AS orders,
-  sum(TRY_CAST(payload['price']::VARCHAR AS DECIMAL(18, 2)) * TRY_CAST(payload['qty']::VARCHAR AS BIGINT)) AS revenue
+  payload['region']::VARCHAR AS region,
+  SUM(TRY_CAST(payload['amount']::VARCHAR AS DECIMAL(18, 2))) AS revenue
 FROM events
 WHERE event_date >= '2026-01-01'
-  AND TRY_CAST(payload['user_tier']::VARCHAR AS VARCHAR) = 'enterprise'
+  AND payload['user_tier']::VARCHAR = 'enterprise'
 GROUP BY region;
--- TableScan reports:
--- variant bytes read: 17.95 GiB (97.6% of scan read; consider VIRTUAL or STORED columns)
 
--- 2. Add typed STORED columns online in milliseconds (0-IO metadata DDL)
-ALTER TABLE events ADD COLUMN region VARCHAR
-  AS (TRY_CAST(payload['region']::VARCHAR AS VARCHAR)) STORED;
-ALTER TABLE events ADD COLUMN user_tier VARCHAR
-  AS (TRY_CAST(payload['user_tier']::VARCHAR AS VARCHAR)) STORED;
-ALTER TABLE events ADD COLUMN line_amount DECIMAL(18, 2)
-  AS (TRY_CAST(payload['price']::VARCHAR AS DECIMAL(18, 2)) * TRY_CAST(payload['qty']::VARCHAR AS BIGINT)) STORED;
+-- 2. Add STORED columns online (0-IO metadata DDL; new writes materialize automatically)
+ALTER TABLE events ADD COLUMN event_region VARCHAR        AS (payload['region']::VARCHAR) STORED;
+ALTER TABLE events ADD COLUMN user_tier    VARCHAR        AS (payload['user_tier']::VARCHAR) STORED;
+ALTER TABLE events ADD COLUMN amount       DECIMAL(18, 2) AS (TRY_CAST(payload['amount']::VARCHAR AS DECIMAL(18, 2))) STORED;
 
--- 3. Backfill recent hot partitions first, then older blocks in batches until 0
-REFRESH STORED COLUMNS region, user_tier, line_amount ON events WHERE event_date >= '2026-01-01';
-REFRESH STORED COLUMNS region, user_tier, line_amount ON events LIMIT 1000;
+-- 3. Backfill historical blocks once (hot partitions first, then batch until 0)
+REFRESH STORED COLUMNS event_region, user_tier, amount ON events WHERE event_date >= '2026-01-01';
+REFRESH STORED COLUMNS event_region, user_tier, amount ON events LIMIT 1000;
 
--- 4. Run the original SQL unchanged—expressions route to STORED columns and skip `payload`
+-- 4. Re-run the original SQL unchanged—EXPLAIN shows `stored columns` and skips `payload`
 EXPLAIN
 SELECT
-  TRY_CAST(payload['region']::VARCHAR AS VARCHAR) AS region,
-  count(*) AS orders,
-  sum(TRY_CAST(payload['price']::VARCHAR AS DECIMAL(18, 2)) * TRY_CAST(payload['qty']::VARCHAR AS BIGINT)) AS revenue
+  payload['region']::VARCHAR AS region,
+  SUM(TRY_CAST(payload['amount']::VARCHAR AS DECIMAL(18, 2))) AS revenue
 FROM events
 WHERE event_date >= '2026-01-01'
-  AND TRY_CAST(payload['user_tier']::VARCHAR AS VARCHAR) = 'enterprise'
+  AND payload['user_tier']::VARCHAR = 'enterprise'
 GROUP BY region;
 ```
 
 ```text
 └── TableScan
-    ├── table: default.default.events
-    ├── output columns: [event_date (#1), region (#3), line_amount (#5)]
+    ├── output columns: [event_region (#2), amount (#4)]
     ├── pruning stats: [segments: <range pruning: 48 to 6>, blocks: <range pruning: 620 to 74, bloom pruning: 74 to 9>]
-    ├── push downs: [filters: [events.event_date (#1) >= '2026-01-01', events.user_tier (#4) = 'enterprise'], limit: NONE]
-    └── stored columns: [line_amount, region, user_tier]
+    ├── push downs: [filters: [events.event_date (#0) >= '2026-01-01' and events.user_tier (#3) = 'enterprise']]
+    └── stored columns: [amount, event_region, user_tier]
 ```
 
-## Indexing & Column Lifecycle
+## 2. Full-Text Index on a `STORED` Column
 
-- **Stored Column vs. Virtual Column**: Use zero-DDL [Virtual Columns](./01-virtual-column.md#virtual-column-vs-stored-computed-column) for ad-hoc exploration over rapidly evolving JSON schemas; use `STORED` columns for stable hot filter/join/aggregation keys, composite expressions, and secondary indexing.
-- **Build secondary indexes**: Once historical blocks are refreshed, attach [Full-Text](./03-fulltext-index.md) or [Ngram](./ngram-index.md) indexes directly to a `STORED` column (for example, `CREATE INVERTED INDEX idx_tier ON events(user_tier)`).
-- **Promote to a writable column**: Run `ALTER TABLE events MODIFY COLUMN user_tier DROP STORED` (when `CHANGE_TRACKING = false`) to convert a fully materialized `STORED` column into a standard writable column in place.
+Extract a single text field from a wide `VARIANT` column into a `STRING` `STORED` column, then attach an [`INVERTED INDEX`](./03-fulltext-index.md) to that column only.
+
+<Tabs>
+<TabItem value="new-table" label="New Table" default>
+
+```sql
+-- 1. Create a table with a STORED text column and a full-text index
+CREATE TABLE products (
+  id      BIGINT  NOT NULL,
+  payload VARIANT NOT NULL,
+  title   STRING  AS (payload['title']::STRING) STORED
+);
+
+CREATE INVERTED INDEX idx_products_title ON products(title);
+
+-- 2. New writes materialize `title` and build the index automatically (no REFRESH needed)
+INSERT INTO products (id, payload) VALUES
+  (1001, PARSE_JSON('{"title": "Wireless Noise Cancelling Headphones", "brand": "Acme"}')),
+  (1002, PARSE_JSON('{"title": "USB-C Mechanical Keyboard", "brand": "Acme"}')),
+  (1003, PARSE_JSON('{"title": "Noise Cancelling Earbuds Pro", "brand": "Beta"}'));
+
+-- 3. Search the STORED column directly with MATCH / QUERY and BM25 SCORE()
+SELECT id, title, SCORE() AS score
+FROM products
+WHERE MATCH(title, 'Noise Cancelling')
+ORDER BY score DESC;
+
+SELECT id, title
+FROM products
+WHERE QUERY('title:(+Noise -Earbuds)');
+```
+
+</TabItem>
+<TabItem value="existing-table" label="Existing Table">
+
+```sql
+-- 1. Add the STORED column (0-IO metadata DDL) and create the full-text index
+ALTER TABLE products ADD COLUMN title STRING AS (payload['title']::STRING) STORED;
+CREATE INVERTED INDEX idx_products_title ON products(title);
+
+-- 2. Backfill historical blocks once (refresh STORED column first, then the index)
+REFRESH STORED COLUMN title ON products;
+REFRESH INVERTED INDEX idx_products_title ON products;
+
+-- 3. Future writes materialize and index automatically; query the STORED column directly
+SELECT id, title, SCORE() AS score
+FROM products
+WHERE MATCH(title, 'Noise Cancelling')
+ORDER BY score DESC;
+```
+
+</TabItem>
+</Tabs>
+
+:::tip
+Reference the `STORED` column name directly in `MATCH(title, ...)` and `QUERY('title:...')`. On existing tables, always run `REFRESH STORED COLUMN` before `REFRESH INVERTED INDEX`.
+:::
+
+## Key Notes
+
+- **No recurring refresh**: `INSERT`, `COPY INTO`, `MERGE`, and `UPDATE` materialize `STORED` columns and sync indexes on write; `REFRESH` is only needed once for historical blocks after `ALTER TABLE ADD COLUMN`.
+- **Stored vs. Virtual**: Use [Virtual Columns](./01-virtual-column.md#virtual-column-vs-stored-computed-column) for evolving ad-hoc JSON schemas; use `STORED` columns for stable hot filters, expressions, and secondary indexes ([Full-Text](./03-fulltext-index.md), [Ngram](./ngram-index.md)).
+- **Convert to writable**: Run `ALTER TABLE <table> MODIFY COLUMN <col> DROP STORED` (after full refresh, when `CHANGE_TRACKING = false`) to convert a `STORED` column into a standard writable column in place.
 
 ## Related Commands
 
 | Command | Purpose |
 |---------|---------|
-| [`CREATE STORED COLUMN`](/sql/sql-commands/ddl/stored-column/create-stored-column) | Define `STORED` columns on a new table and enable transparent expression rewrite |
-| [`ALTER STORED COLUMN`](/sql/sql-commands/ddl/stored-column/alter-stored-column) | Add (`0`-IO metadata DDL), convert (`DROP STORED`), or drop a `STORED` column |
-| [`REFRESH STORED COLUMN`](/sql/sql-commands/ddl/stored-column/refresh-stored-column) | Backfill historical blocks online (`WHERE` hot-first and `LIMIT` batching supported) |
+| [`CREATE STORED COLUMN`](/sql/sql-commands/ddl/stored-column/create-stored-column) | Define `STORED` columns on a new table |
+| [`ALTER STORED COLUMN`](/sql/sql-commands/ddl/stored-column/alter-stored-column) | Add (`0`-IO), convert (`DROP STORED`), or drop a `STORED` column |
+| [`REFRESH STORED COLUMN`](/sql/sql-commands/ddl/stored-column/refresh-stored-column) | Backfill historical blocks online (`WHERE` and `LIMIT` supported) |
+| [`CREATE INVERTED INDEX`](/sql/sql-commands/ddl/inverted-index/create-inverted-index) | Create a full-text index on a `STRING` or `VARIANT` `STORED` column |
