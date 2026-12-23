@@ -36,7 +36,7 @@ SELECT * FROM sales WHERE amount > getvariable('threshold');
 
 ### Accessing Objects with `IDENTIFIER`
 
-The `IDENTIFIER` keyword lets you reference database objects whose names are stored in variables, enabling flexible query construction. (Note: BendSQL does not yet support `IDENTIFIER`.)
+The `IDENTIFIER` keyword lets you reference database objects whose names are stored in variables, enabling flexible query construction.
 
 ```sql title='Example:'
 -- Create a table with sales data
@@ -55,3 +55,17 @@ SELECT region, IDENTIFIER($column_name)
 FROM IDENTIFIER($table_name)
 WHERE IDENTIFIER($column_name) > 4000;
 ```
+
+## Usage Notes
+
+- If a variable is not defined, `$name` returns `NULL`. Databend does not return an error, so check the spelling of variable names.
+- `IDENTIFIER()` accepts only a variable. `IDENTIFIER('sales_data')` and `IDENTIFIER($db || '.' || $t)` return syntax errors.
+- Put one name in each variable. Databend reads a value such as `'mydb.sales_data'` as one table name. Store the database name and the table name in two variables:
+
+  ```sql
+  SET VARIABLE db = 'mydb';
+  SET VARIABLE t = 'sales_data';
+  SELECT * FROM IDENTIFIER($db).IDENTIFIER($t);
+  ```
+
+To use variables in stored procedures and scripts, see [Stored Procedure & SQL Scripting](/sql/stored-procedure-scripting#referencing-variables-in-sql-statements).

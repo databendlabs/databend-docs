@@ -130,6 +130,61 @@ $$;
 CALL PROCEDURE sp_demo_scope();
 ```
 
+### 在 SQL 语句中引用变量 {/* #referencing-variables-in-sql-statements */}
+
+在 SQL 语句中引用变量时，在变量名前加冒号：`:name`。在其他脚本代码中，例如 `IF` 条件、`LET` 赋值和 `RETURN`，直接写变量名，不加冒号。
+
+```sql
+EXECUTE IMMEDIATE $$
+BEGIN
+    LET n := 5;
+    IF n > 0 THEN                     -- 脚本代码：n
+        RETURN TABLE(SELECT :n AS v); -- SQL 语句：:n
+    END IF;
+END;
+$$;
+```
+
+子查询也是 SQL 语句，其中的变量同样要加冒号：
+
+```sql
+EXECUTE IMMEDIATE $$
+BEGIN
+    LET n := 5;
+    LET cnt := (SELECT count(*) FROM numbers(10) WHERE number < :n);
+    RETURN cnt; -- 5
+END;
+$$;
+```
+
+冒号用来告诉 Databend 这个名字是变量，不是列。如果在 SQL 语句中漏写冒号，Databend 会把它当作列名，并返回 `column n doesn't exist` 之类的错误。
+
+如果变量和列同名，Databend 可能直接使用列的值，不报错，结果可能不正确。下面的例子中，`number` 既是 `numbers(5)` 的列，也是变量。要读取变量，必须写 `:number`：
+
+```sql
+EXECUTE IMMEDIATE $$
+BEGIN
+    LET number := 2;
+    RETURN TABLE(SELECT count(*) AS c FROM numbers(5) WHERE number < :number); -- c = 2
+    -- 漏写冒号时，`WHERE number < number` 是列和自己比较：c = 0，不报错
+END;
+$$;
+```
+
+### 在脚本中使用会话变量 {/* #session-variables-in-scripts */}
+
+[会话变量](/sql/sql-commands/ddl/variable)（`SET VARIABLE`、`$name`）和脚本变量是两种不同的变量。在脚本中读取会话变量，使用 `$name`，不加冒号。
+
+```sql
+EXECUTE IMMEDIATE $$
+BEGIN
+    SET VARIABLE x = 10;
+    LET n := $x + 1;
+    RETURN n; -- 11
+END;
+$$;
+```
+
 ### 注释
 
 存储过程支持单行注释（`-- 文本`）和多行注释（`/* 文本 */`）。
@@ -593,6 +648,19 @@ CALL PROCEDURE sp_return_cached();
 
 ### 执行语句
 
+要执行运行时拼出来的 SQL，先把语句文本存进变量，再用 `EXECUTE IMMEDIATE :<变量名>` 执行。拼接文本属于脚本表达式，变量名不加冒号：
+
+```sql
+EXECUTE IMMEDIATE $$
+BEGIN
+    LET n := 5;
+    LET q := 'SELECT ' || TO_STRING(n) || ' AS v';
+    LET rs RESULTSET := EXECUTE IMMEDIATE :q;
+    RETURN TABLE(rs); -- v = 5
+END;
+$$;
+```
+
 ### 带变量的动态块
 
 动态块将其结果返回给 `EXECUTE IMMEDIATE` 的调用者。在块内使用 `RETURN TABLE` 生成结果集。
@@ -626,6 +694,8 @@ CALL PROCEDURE sp_dynamic_resultset();
 - 返回值在客户端显示为字符串，即使声明了数字类型。
 - 没有 `TRY ... CATCH` 结构；显式验证输入并预测错误条件。
 - 在将标识符连接到动态 SQL 文本之前验证它们，以避免执行意外语句。
+- 脚本中单独的 `SELECT` 语句会执行，但不返回结果。调试脚本时，如需查看变量的值，请使用 `RETURN TABLE(SELECT ...)`。
+- 脚本中不支持 `CALL system$<function>(...)`，Databend 会返回错误 `CALL in script is not supported yet`（1002）。在脚本中请改用 `SELECT * FROM <function>(...)` 形式。示例见[通过 SQL 发送通知](/guides/cloud/administration/notifications)。
 - 脚本受 `script_max_steps` 设置限制（默认 10,000）。在运行长循环之前增加它:
 
   ```sql
