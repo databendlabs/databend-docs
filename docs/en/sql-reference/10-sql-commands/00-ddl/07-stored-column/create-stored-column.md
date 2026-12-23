@@ -6,11 +6,11 @@ sidebar_position: 1
 import FunctionDescription from '@site/src/components/FunctionDescription';
 import EEFeature from '@site/src/components/EEFeature';
 
-<FunctionDescription description="Introduced or updated: v1.2.979"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 <EEFeature featureName='COMPUTED COLUMN'/>
 
-Defines one or more `STORED` computed columns when creating a table. Values are evaluated automatically from other columns in the same row during writes and persisted physically in Parquet blocks with dedicated Zone Map and optional Bloom index statistics.
+Defines one or more `STORED` computed columns when creating a table. Values are computed automatically from other columns in the same row during writes and stored as physical columns with Zone Map and optional Bloom statistics.
 
 To add a `STORED` column to an existing table without rewriting data, see [`ALTER STORED COLUMN`](alter-stored-column.md).
 
@@ -20,23 +20,24 @@ To add a `STORED` column to an existing table without rewriting data, see [`ALTE
 CREATE TABLE [ IF NOT EXISTS ] [ <database>. ]<table_name> (
   <base_col> <data_type>,
   ...,
-  <stored_col> <data_type> AS ( <expr> ) STORED
-  -- Or: <stored_col> <data_type> GENERATED ALWAYS AS ( <expr> ) STORED
+  <stored_col> <data_type> [ NOT NULL | NULL ] AS ( <expr> ) STORED
+  -- Or: <stored_col> <data_type> [ NOT NULL | NULL ] GENERATED ALWAYS AS ( <expr> ) STORED
 )
 ```
 
 ## Expression Rules
 
-- `<expr>` must be a deterministic built-in scalar expression referencing base columns in the same table (no subqueries, aggregate/window functions, UDFs, or session-context functions such as `current_database()` or `timezone()`; `array_sort()` must specify explicit null ordering such as `array_sort(a, 'asc', 'nulls last')`). See [Persisted Expression Restrictions](../01-table/10-ddl-create-table.md#persisted-expression-restrictions).
-- Direct `INSERT` or `UPDATE` assignments to a `STORED` column are rejected; Databend computes and updates the column automatically whenever referenced base columns change.
-- A `STORED` column can be used in `CLUSTER BY`, `PARTITION BY`, `BLOOM_INDEX_COLUMNS`, and secondary indexes (`INVERTED`, `NGRAM`, `VECTOR`, `SPATIAL`).
+- `<expr>` must be a deterministic built-in scalar expression referencing base columns in the same table (no subqueries, aggregate/window functions, UDFs, or session-context functions such as `current_database()` or `timezone()`; `array_sort()` requires explicit null ordering such as `array_sort(a, 'asc', 'nulls last')`). See [Persisted Expression Restrictions](../01-table/10-ddl-create-table.md#persisted-expression-restrictions).
+- Computed columns are nullable unless declared `NOT NULL`, regardless of the expression return type (for example, `BOOLEAN AS (payload['id'] IS NOT NULL) STORED`).
+- Direct `INSERT` or `UPDATE` assignments to a `STORED` column are rejected; Databend updates the column automatically whenever referenced base columns change.
+- A `STORED` column can be used in `CLUSTER BY`, `PARTITION BY`, `BLOOM_INDEX_COLUMNS`, and secondary indexes (`INVERTED`, `NGRAM`, `VECTOR`, `SPATIAL`); `VIRTUAL` computed columns do not support indexes.
 
-## Transparent Expression Rewrite
+## Transparent Expression Rewrite {/* #transparent-expression-rewrite */}
 
-When `enable_stored_column_rewrite = 1` (default) and a `STORED` column is materialized across all blocks of the table, Databend transparently rewrites matching deterministic expressions in `SELECT`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `JOIN`, and `COUNT(<expr>)` to read the `STORED` column directly—no SQL changes required:
+Once a `STORED` column is backfilled across the table, Databend automatically rewrites matching expressions in `SELECT`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `JOIN`, `COUNT(<expr>)`, and `MATCH(<expr>, ...)` to read the `STORED` column directly—no SQL changes required:
 
-- **Matched expressions**: Arithmetic and string expressions (`price * quantity`, `concat(a, b)`), `VARIANT` path casts (`payload['user']['tier']::VARCHAR`, `get_path(payload, 'user.tier')::VARCHAR`), deeper `VARIANT` prefix paths (`item['nested']['a']` routed through a `STORED` `item['nested']` column), and `ARRAY` lambda filters.
-- **Pruning & observability**: Rewritten scans skip reading unused source or raw `VARIANT` columns and apply Zone Map, Bloom index, and Prewhere pruning. `EXPLAIN` lists routed columns under `stored columns: [...]` on `TableScan`; `EXPLAIN ANALYZE` emits an `Optimization hint` when raw `VARIANT` accounts for `>= 50%` of scan read bytes.
+- **Supported expressions**: Arithmetic, boolean, and string operations (`price * quantity`, `LOWER(sku)`, `payload['id'] IS NOT NULL`), `VARIANT` path and prefix extractions (`payload['user']['tier']::VARCHAR`, `item['nested']['a']`), fixed-format date and timezone-qualified timestamp parsing (`TRY_TO_DATE(col, '%Y-%m-%d')`, `TRY_TO_TIMESTAMP(col, '%Y-%m-%dT%H:%M:%S%z')`), `ARRAY` lambda filters, and full-text [`MATCH(<expr>, '...')`](/sql/sql-functions/search-functions/match) predicates.
+- **Pruning & plan inspection**: Rewritten queries skip unused source or `VARIANT` columns and use Zone Map, Bloom, and full-text index pruning. `EXPLAIN` lists matched columns under `stored columns: [...]`.
 
 ## Access Control Requirements
 
@@ -59,7 +60,7 @@ CREATE TABLE orders (
 INSERT INTO orders (order_id, price, quantity, shipping) VALUES
   (101, 29.90, 2, '{"LOGISTIC_TYPE": "fulfillment", "CARRIER": "express"}');
 
--- Transparently routes the WHERE predicate to `logistic_type` and prunes via its Bloom index
+-- Automatically reads `logistic_type` and `gmv` without scanning `shipping`
 EXPLAIN
 SELECT order_id, price * quantity
 FROM orders

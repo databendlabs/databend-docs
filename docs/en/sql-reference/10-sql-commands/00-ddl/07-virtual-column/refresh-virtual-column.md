@@ -6,18 +6,17 @@ sidebar_position: 2
 import FunctionDescription from '@site/src/components/FunctionDescription';
 import EEFeature from '@site/src/components/EEFeature';
 
-<FunctionDescription description="Introduced or updated: v1.2.979"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 <EEFeature featureName='VIRTUAL COLUMN'/>
 
-Databend automatically builds virtual column sidecars (`_vb_v2`) for newly written `VARIANT` data (enabled by default since v1.2.832). Use `REFRESH VIRTUAL COLUMN` to incrementally backfill historical blocks—such as data loaded before enabling `enable_virtual_column = true`—without rewriting base Parquet files.
+Databend builds virtual columns automatically for newly written `VARIANT` data. Use `REFRESH VIRTUAL COLUMN` to backfill virtual columns online for existing historical data without rewriting table files.
 
 ## Syntax
 
 ```sql
 REFRESH VIRTUAL COLUMN
 { ON | FOR } [ <catalog>. ][ <database>. ]<table_name>
-[ WHERE { segment_location = '<path>' | block_location = '<path>' } ]
 [ LIMIT <n> ]
 [ OVERWRITE ]
 ```
@@ -26,10 +25,9 @@ REFRESH VIRTUAL COLUMN
 
 | Element | Description |
 |---------|-------------|
-| `WHERE ...` | Optional equality predicate targeting a single metadata path (`segment_location = '<path>'` or `block_location = '<path>'`). |
-| `LIMIT <n>` | Optional maximum number of unmaterialized **blocks** to backfill in this run. Omit to process all remaining blocks. |
-| `OVERWRITE` | Rebuilds virtual column sidecar files even for blocks that already have them. |
-| **Output (`refreshed_blocks`)** | Returns a single `UInt64` row indicating the number of blocks refreshed. Already-refreshed blocks—including `VARIANT` blocks with zero extractable subpaths—are skipped; returns `0` once backfill is complete. |
+| `LIMIT <n>` | Optional maximum number of data blocks to backfill in this run. Omit to process all remaining data. |
+| `OVERWRITE` | Rebuilds virtual columns even for data blocks that already have them. |
+| **Output (`refreshed_blocks`)** | Number of data blocks refreshed in this run. Already-refreshed data is skipped; returns `0` when backfill is complete. |
 
 ## Access Control Requirements
 

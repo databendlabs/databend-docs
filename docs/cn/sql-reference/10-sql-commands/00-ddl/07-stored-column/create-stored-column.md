@@ -6,11 +6,11 @@ sidebar_position: 1
 import FunctionDescription from '@site/src/components/FunctionDescription';
 import EEFeature from '@site/src/components/EEFeature';
 
-<FunctionDescription description="Introduced or updated: v1.2.979"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 <EEFeature featureName='COMPUTED COLUMN'/>
 
-在创建表时定义一个或多个 `STORED` 存储计算列。数据写入或更新时，Databend 会根据同行基础列自动计算表达式结果并物理持久化至 Parquet 数据块中，同时维护独立的列级 Zone Map 及可选 Bloom 索引统计信息。
+在建表时定义一个或多个 `STORED` 存储计算列。数据写入或更新时，系统会根据同行其他列自动算出结果并按列持久化存储，同时维护列级 Zone Map 及可选的 Bloom 索引统计信息。
 
 如需在不重写存量数据的前提下为已有表新增 `STORED` 列，请参阅 [`ALTER STORED COLUMN`](alter-stored-column.md)。
 
@@ -20,23 +20,24 @@ import EEFeature from '@site/src/components/EEFeature';
 CREATE TABLE [ IF NOT EXISTS ] [ <database>. ]<table_name> (
   <base_col> <data_type>,
   ...,
-  <stored_col> <data_type> AS ( <expr> ) STORED
-  -- 或：<stored_col> <data_type> GENERATED ALWAYS AS ( <expr> ) STORED
+  <stored_col> <data_type> [ NOT NULL | NULL ] AS ( <expr> ) STORED
+  -- 或：<stored_col> <data_type> [ NOT NULL | NULL ] GENERATED ALWAYS AS ( <expr> ) STORED
 )
 ```
 
 ## 表达式与使用规则
 
-- `<expr>` 必须是仅引用同表基础列的确定性内置标量表达式（不支持子查询、聚合/窗口函数、UDF，以及 `current_database()`、`timezone()` 等会话上下文函数；`array_sort()` 须显式指定空值顺序，如 `array_sort(a, 'asc', 'nulls last')`）。详见[持久化表达式限制](../01-table/10-ddl-create-table.md#persisted-expression-restrictions)。
-- 不允许对 `STORED` 列直接执行 `INSERT` 或 `UPDATE` 赋值；当依赖的基础列更新时，`STORED` 列会自动重新计算。
-- `STORED` 列可直接用于 `CLUSTER BY`、`PARTITION BY`、`BLOOM_INDEX_COLUMNS` 以及二级索引（`INVERTED`、`NGRAM`、`VECTOR`、`SPATIAL`）。
+- `<expr>` 必须是仅引用同表基础列的确定性内置标量表达式（不支持子查询、聚合/窗口函数、自定义函数，以及 `current_database()`、`timezone()` 等会话相关函数；`array_sort()` 须显式指定空值顺序，如 `array_sort(a, 'asc', 'nulls last')`）。详见[持久化表达式限制](../01-table/10-ddl-create-table.md#persisted-expression-restrictions)。
+- 与普通列相同，计算列未声明 `NOT NULL` 时默认允许为空（例如可直接定义 `BOOLEAN AS (payload['id'] IS NOT NULL) STORED`）。
+- 不能在 `INSERT` 或 `UPDATE` 中直接给 `STORED` 列赋值；当所依赖的基础列发生变化时，系统会自动更新该列。
+- `STORED` 列可用于 `CLUSTER BY`、`PARTITION BY`、`BLOOM_INDEX_COLUMNS` 及各类二级索引（`INVERTED`、`NGRAM`、`VECTOR`、`SPATIAL`）；`VIRTUAL` 计算列不支持创建索引。
 
 ## 透明表达式改写 {/* #transparent-expression-rewrite */}
 
-当 `enable_stored_column_rewrite = 1`（默认开启）且表上的 `STORED` 列已完成全块物化时，Databend 会将 `SELECT`、`WHERE`、`GROUP BY`、`HAVING`、`ORDER BY`、`JOIN` 及 `COUNT(<expr>)` 中匹配的确定性表达式透明改写为直接读取该 `STORED` 列，无需修改业务 SQL：
+表上的 `STORED` 列完成数据回填后，查询 `SELECT`、`WHERE`、`GROUP BY`、`HAVING`、`ORDER BY`、`JOIN`、`COUNT(<expr>)` 与 `MATCH(<expr>, ...)` 中的同义表达式会自动改读该 `STORED` 列，无需修改业务 SQL：
 
-- **支持改写的表达式**：算术与字符串表达式（`price * quantity`、`concat(a, b)`）、`VARIANT` 路径提取（`payload['user']['tier']::VARCHAR`、`get_path(payload, 'user.tier')::VARCHAR`）、深层 `VARIANT` 前缀路径（如通过 `STORED` 列 `item['nested']` 路由 `item['nested']['a']`）以及 `ARRAY` Lambda 过滤表达式。
-- **裁剪与可观测性**：改写后自动跳过读取未使用的源列或原始 `VARIANT` 列，并复用 Zone Map、Bloom 索引与 Prewhere 裁剪。`EXPLAIN` 会在 `TableScan` 下显示 `stored columns: [...]`；当原始 `VARIANT` 读取占扫描字节 `>= 50%` 时，`EXPLAIN ANALYZE` 会输出优化建议。
+- **支持改写的表达式**：算术、布尔与字符串运算（如 `price * quantity`、`LOWER(sku)`、`payload['id'] IS NOT NULL`）、`VARIANT` 路径与前缀提取（如 `payload['user']['tier']::VARCHAR`、`item['nested']['a']`）、固定格式的日期及带时区偏移的时间解析（如 `TRY_TO_DATE(col, '%Y-%m-%d')`、`TRY_TO_TIMESTAMP(col, '%Y-%m-%dT%H:%M:%S%z')`）、`ARRAY` Lambda 过滤，以及全文检索 [`MATCH(<expr>, '...')`](/sql/sql-functions/search-functions/match)。
+- **索引裁剪与执行计划**：改写后不再扫描未用到的源列或整列 `VARIANT`，并直接利用该列上的 Zone Map、Bloom 索引和全文倒排索引进行裁剪；可在 `EXPLAIN` 的 `TableScan` 节点下通过 `stored columns: [...]` 查看命中的计算列。
 
 ## 权限要求
 
@@ -59,7 +60,7 @@ CREATE TABLE orders (
 INSERT INTO orders (order_id, price, quantity, shipping) VALUES
   (101, 29.90, 2, '{"LOGISTIC_TYPE": "fulfillment", "CARRIER": "express"}');
 
--- 自动将 WHERE 条件与投影改写至 `logistic_type` 和 `gmv`，并利用 Bloom 索引裁剪
+-- 自动改读 `logistic_type` 和 `gmv`，不再读取 `shipping` 列
 EXPLAIN
 SELECT order_id, price * quantity
 FROM orders
