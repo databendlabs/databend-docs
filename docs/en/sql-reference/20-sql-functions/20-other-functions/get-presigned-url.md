@@ -6,7 +6,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 <FunctionDescription description="Introduced or updated: v1.2.980"/>
 
-Generates a temporary HTTP download URL for a file in a stage.
+Generates a temporary HTTPS download URL for a file in a stage.
 
 Use `GET_PRESIGNED_URL` to pass staged files to external UDFs, UDTFs, or HTTP clients without sharing storage credentials.
 

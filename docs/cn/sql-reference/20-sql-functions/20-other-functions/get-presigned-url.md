@@ -6,7 +6,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 <FunctionDescription description="Introduced or updated: v1.2.980"/>
 
-为 Stage 中的文件生成临时 HTTP 下载 URL。
+为 Stage 中的文件生成临时 HTTPS 下载 URL。
 
 使用 `GET_PRESIGNED_URL` 将 Stage 文件交给外部 UDF、UDTF 或 HTTP 客户端读取，无需暴露存储凭证。
 
