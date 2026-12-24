@@ -3,6 +3,10 @@ title: 文档解析流水线
 sidebar_label: 文档解析流水线
 ---
 
+import FunctionDescription from '@site/src/components/FunctionDescription';
+
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
+
 在 Databend Cloud 中搭建一条流水线：把 S3 中的 PDF / 图片变成可检索文档。
 
 ```text
@@ -71,11 +75,7 @@ CREATE OR REPLACE STAGE document_stage
 LIST @document_stage PATTERN = '.*[.](pdf|png|jpg|jpeg)';
 ```
 
-本教程使用长期有效的 Stage 静态凭证。Databend 可以通过 `STAGE_LOCATION` 参数把 External Stage 传给 UDF，因此 UDF 不必再单独配置一套 AWS Key。
-
-:::note[IAM Role / STS Stage]
-`STAGE_LOCATION` 目前要求 Stage 使用静态凭证。如果 Stage 配置了 `role_arn` 或 `security_token`，Databend 会返回 `StageLocation: @... must use a separate credential`。这种情况下，`COPY INTO` 仍可继续用 Role；UDF 需要自行具备对象读权限。
-:::
+支持任意内部或外部 Stage。Databend 通过 [`GET_PRESIGNED_URL`](/sql/sql-functions/other-functions/get-presigned-url) 为每个文件生成临时下载链接，UDF 服务端无需配置存储凭证。
 
 ```sql
 -- 每个源文件一条有效抽取记录；额外的 NULL 触发行由下游过滤。
@@ -110,12 +110,12 @@ CREATE OR REPLACE TABLE ai_documents (
 
 两个标量函数：
 
-- `extract_document(data_stage, path, row_number)` → OCR 文本 + 实体，可空 `VARIANT`
+- `extract_document(file_url, file_path, row_number)` → OCR 文本 + 实体，可空 `VARIANT`
 - `embed_text_768(text)` → `VECTOR(768)`
 
-PDF / 图片不是结构化表格式，`COPY INTO` 仅把它们当文本扫出触发行。UDF 只在 `row_number = 0` 时下载完整对象，其余行返回 `NULL`。
+PDF / 图片不是结构化表格式，`COPY INTO` 仅把它们当文本扫出触发行。UDF 只在 `row_number = 0` 时通过预签名 URL 下载完整对象，其余行返回 `NULL`。
 
-Stage 凭证由 Databend 通过 `STAGE_LOCATION` 注入：规划阶段会把 External Stage 序列化到 Flight Header `databend-stage-mapping`，Python SDK 再把它变成 `StageLocation` 参数。UDF 仍然需要能访问该对象存储的网络。
+Databend 将临时下载链接作为 `STRING` 传入 UDF，UDF 无需对象存储 SDK 或存储凭证。
 
 ```bash
 # Ubuntu/Debian
@@ -123,7 +123,6 @@ sudo apt-get update && sudo apt-get install -y tesseract-ocr
 
 python -m pip install \
   databend-udf \
-  boto3 \
   pymupdf \
   pillow \
   pytesseract \
@@ -134,14 +133,14 @@ python -m spacy download en_core_web_sm
 
 ```python title="document_udf_server.py"
 import io
+import urllib.request
 from pathlib import PurePosixPath
 
-import boto3
 import fitz
 import pytesseract
 import spacy
 from PIL import Image
-from databend_udf import StageLocation, UDFServer, udf
+from databend_udf import UDFServer, udf
 from sentence_transformers import SentenceTransformer
 
 ner_model = spacy.load("en_core_web_sm")
@@ -168,31 +167,12 @@ def read_image(data: bytes) -> str:
     return pytesseract.image_to_string(image, lang="eng").strip()
 
 
-def s3_client(stage: StageLocation):
-    storage = stage.storage or {}
-    return boto3.client(
-        "s3",
-        region_name=storage.get("region") or None,
-        aws_access_key_id=storage.get("access_key_id") or None,
-        aws_secret_access_key=storage.get("secret_access_key") or None,
-        endpoint_url=storage.get("endpoint_url") or None,
-    )
-
-
-def object_key(stage: StageLocation, file_path: str) -> str:
-    relative = str(PurePosixPath(file_path)).lstrip("/")
-    root = (stage.storage or {}).get("root", "").strip("/")
-    prefix = stage.relative_path.strip("/")
-    return "/".join(part for part in (root, prefix, relative) if part)
-
-
 @udf(
-    stage_refs=["data_stage"],
-    input_types=["STRING", "UINT64"],
+    input_types=["STRING", "STRING", "UINT64"],
     result_type="VARIANT NULL",
 )
 def extract_document(
-    data_stage: StageLocation,
+    file_url: str,
     file_path: str,
     row_number: int,
 ) -> dict | None:
@@ -200,13 +180,8 @@ def extract_document(
     if row_number != 0:
         return None
 
-    storage = data_stage.storage or {}
-    bucket = storage.get("bucket")
-    if not bucket:
-        raise ValueError("STAGE_LOCATION is missing storage.bucket")
-
-    key = object_key(data_stage, file_path)
-    file_bytes = s3_client(data_stage).get_object(Bucket=bucket, Key=key)["Body"].read()
+    with urllib.request.urlopen(file_url, timeout=60) as resp:
+        file_bytes = resp.read()
     suffix = PurePosixPath(file_path).suffix.lower()
     text = read_pdf(file_bytes) if suffix == ".pdf" else read_image(file_bytes)
     parsed = ner_model(text)
@@ -258,11 +233,11 @@ Databend Cloud → https://document-udf.example.com:443
                → document_udf_server.py:8815
 ```
 
-主机名加入 Allowlist 后注册函数。`STAGE_LOCATION` 必须是命名参数。`CREATE FUNCTION` 成功也意味着 DNS、TLS、gRPC、Handler 名称和类型均已通过校验：
+主机名加入 Allowlist 后注册函数。`CREATE FUNCTION` 成功也意味着 DNS、TLS、gRPC、Handler 名称和类型均已通过校验：
 
 ```sql
-CREATE OR REPLACE FUNCTION extract_document AS (
-    data_stage STAGE_LOCATION,
+CREATE OR REPLACE FUNCTION extract_document (
+    file_url STRING,
     file_path STRING,
     row_number UINT64
 )
@@ -271,7 +246,7 @@ CREATE OR REPLACE FUNCTION extract_document AS (
     HANDLER = 'extract_document'
     ADDRESS = 'https://document-udf.example.com';
 
-CREATE OR REPLACE FUNCTION embed_text_768 AS (STRING)
+CREATE OR REPLACE FUNCTION embed_text_768 (STRING)
     RETURNS VECTOR(768)
     LANGUAGE python
     HANDLER = 'embed_text_768'
@@ -281,10 +256,10 @@ SELECT VECTOR_DIMS(embed_text_768('supplier agreement'));
 -- 768
 ```
 
-可选：为静态 Token 附加请求 Header（在网关侧校验；基础 `UDFServer` 不做鉴权）：
+可选：为静态 Token 附加请求 Header（在网关侧校验；基础 `UDFServer` 不做鉴权，Header 值会自动脱敏）：
 
 ```sql
-CREATE OR REPLACE FUNCTION embed_text_768 AS (STRING)
+CREATE OR REPLACE FUNCTION embed_text_768 (STRING)
     RETURNS VECTOR(768)
     LANGUAGE python
     HANDLER = 'embed_text_768'
@@ -297,7 +272,6 @@ CREATE OR REPLACE FUNCTION embed_text_768 AS (STRING)
 | `Unallowed UDF server address` | 主机名未加入 UDF Allowlist |
 | `Cannot connect to UDF Server` | DNS、防火墙、TLS 或负载均衡器 |
 | `UDF schema mismatch` | Python 装饰器类型与 SQL 类型不一致 |
-| `StageLocation: @... must use a separate credential` | Stage 使用了 `role_arn` 或 STS 临时凭证 |
 | gRPC `UNIMPLEMENTED`、HTTP 404/502 | 代理未正确转发 Arrow Flight / gRPC |
 
 ## 4. 手动跑通一次
@@ -313,7 +287,7 @@ FROM (
         CONCAT(metadata$filename, LEFT($1, 0)),
         metadata$file_row_number,
         extract_document(
-            @document_stage,
+            get_presigned_url(@document_stage, metadata$filename, 600),
             metadata$filename,
             metadata$file_row_number
         ),
@@ -331,7 +305,7 @@ FILE_FORMAT = (
 说明：
 
 - `$1` 仅用于让 Stage 二进制文件成为合法 `COPY` 源；`LEFT($1, 0)` 返回空字符串。
-- `@document_stage` 是常量 `STAGE_LOCATION`。Databend 会把 Stage 存储凭证注入 UDF；UDF 再结合 `metadata$filename` 下载原始对象。
+- `get_presigned_url(@document_stage, metadata$filename, 600)` 为每个文件生成 10 分钟有效的下载链接。
 
 ```sql
 SELECT
@@ -401,7 +375,7 @@ FROM (
         CONCAT(metadata$filename, LEFT($1, 0)),
         metadata$file_row_number,
         extract_document(
-            @document_stage,
+            get_presigned_url(@document_stage, metadata$filename, 600),
             metadata$filename,
             metadata$file_row_number
         ),

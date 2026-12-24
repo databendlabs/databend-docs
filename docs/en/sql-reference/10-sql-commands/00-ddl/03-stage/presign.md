@@ -15,8 +15,9 @@ curl -X PUT -T books.csv -H "<header-generated-by-presign>" <presigned-url>
 ```
 :::
 
-See also: 
+See also:
 
+- [GET_PRESIGNED_URL](/sql/sql-functions/other-functions/get-presigned-url): Generates download URLs in SQL queries and external UDF/UDTF calls.
 - [LIST STAGE FILES](04-ddl-list-stage.md): Lists files in a stage.
 - [REMOVE STAGE FILES](05-ddl-remove-stage.md): Removes files from a stage.
 

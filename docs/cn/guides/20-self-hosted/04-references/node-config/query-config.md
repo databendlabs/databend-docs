@@ -103,7 +103,7 @@ Python 请求超时不是整个 SQL 的超时。普通查询超时仍控制总�
 
 ### [query.presign_upload] 与 [query.presign_download] 部分
 
-在 Query 节点上独立控制所有 Stage 的 SQL [`PRESIGN`](/sql/sql-commands/ddl/stage/presign) 上传与下载预签名策略。该策略仅作用于新生成的 SQL `PRESIGN` URL（不带动作的 `PRESIGN` 默认为 `DOWNLOAD`），不影响已签发的 URL 或内部 UDF 导入。
+在 Query 节点上控制 [`PRESIGN`](/sql/sql-commands/ddl/stage/presign) 与 [`GET_PRESIGNED_URL()`](/sql/sql-functions/other-functions/get-presigned-url) 的预签名策略（`GET_PRESIGNED_URL()` 遵循 `[query.presign_download]`）。
 
 ```toml
 [query.presign_upload]
@@ -117,8 +117,8 @@ max_expire_secs = 0
 
 | 参数 | 默认值 | 说明 |
 |------|--------|------|
-| `enabled` | `true` | 是否允许在该节点执行 SQL `PRESIGN UPLOAD` 或 `PRESIGN DOWNLOAD`；设为 `false` 将拒绝对应方向的预签名请求。 |
-| `max_expire_secs` | `0` | 设为正整数时，同时作为省略 `EXPIRE` 时的默认有效期以及 `EXPIRE = <seconds>` 允许的最大有效期上限；`0` 保持 `3600` 秒默认有效期且不设服务端上限。 |
+| `enabled` | `true` | 是否允许在该节点执行 `PRESIGN UPLOAD` 或 `PRESIGN DOWNLOAD` / `GET_PRESIGNED_URL()`；设为 `false` 将拒绝对应方向的预签名请求。 |
+| `max_expire_secs` | `0` | 设为正整数时，同时作为省略有效期时的默认值以及允许的最大有效期上限；`0` 保持 `3600` 秒默认值且不设服务端上限。 |
 
 ### [query.settings] 部分
 

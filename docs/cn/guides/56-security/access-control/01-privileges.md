@@ -5,7 +5,7 @@ sidebar_label: 权限
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.955"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 权限（Privilege）是执行某项操作的许可。用户必须拥有特定权限才能在 Databend 中执行相应操作。例如，查询表时需要对该表拥有 `SELECT` 权限；读取 Stage 中的数据集则必须拥有 `READ` 权限。
 
@@ -197,7 +197,7 @@ Databend 提供多种权限，实现对数据库对象的细粒度控制，可�
 | 权限      | 描述                                                                                                   |
 |:----------|:-------------------------------------------------------------------------------------------------------|
 | WRITE     | 写入 Stage，例如 COPY INTO Stage、预签名上传或删除 Stage。                                             |
-| READ      | 读取 Stage，例如列出 Stage、查询 Stage、从 Stage COPY INTO 表、预签名下载。                            |
+| READ      | 读取 Stage，例如列出 Stage、查询 Stage、从 Stage COPY INTO 表、`READ_FILE`、`PRESIGN DOWNLOAD`、`GET_PRESIGNED_URL`。 |
 | ALL       | 授予指定对象类型的 READ、WRITE 权限。                                                                  |
 | OWNERSHIP | 授予对 Stage 的完全控制权；在特定对象上一次只能有一个角色持有此权限。                                  |
 

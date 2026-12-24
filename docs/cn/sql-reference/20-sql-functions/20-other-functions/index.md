@@ -8,6 +8,7 @@ title: 其他函数
 |----------|-------------|
 | [ASSUME_NOT_NULL](assume-not-null.md) | 提示可空列中的值永远不为 NULL |
 | [EXISTS](exists.md) | 如果子查询产生任何行，则返回 TRUE |
+| [GET_PRESIGNED_URL](get-presigned-url.md) | 为 Stage 中的文件生成临时 HTTPS 下载 URL |
 | [GROUPING](grouping.md) | 揭示输出列是否在 GROUPING SETS 中被聚合 |
 | [HUMANIZE_NUMBER](humanize-number.md) | 使用单位后缀格式化大数字 |
 | [HUMANIZE_SIZE](humanize-size.md) | 将字节数格式化为可读单位 |
