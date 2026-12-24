@@ -4,7 +4,7 @@ sidebar_position: 1
 ---
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.955"/>
+<FunctionDescription description="Introduced or updated: Unreleased"/>
 
 创建通过 Flight 调用远程 handler 的外部函数，通常使用 Python 或其他服务。
 
@@ -18,6 +18,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 CREATE [ OR REPLACE ] FUNCTION [ IF NOT EXISTS ] <function_name>
     ( <input_param_types> ) RETURNS <return_type> LANGUAGE <language_name>
     HANDLER = '<handler_name>' ADDRESS = '<udf_server_address>'
+    [ HEADERS = ( '<header_name>' = '<header_value>', ... ) ]
     [ EXTERNAL_ACCESS_INTEGRATIONS = (<integration_name>, ...) ]
     [ DESC = '<description>' ]
 ```
@@ -30,6 +31,7 @@ CREATE [ OR REPLACE ] FUNCTION [ IF NOT EXISTS ] <function_name>
 | `LANGUAGE` | Handler 使用的语言，例如 `python`。 |
 | `HANDLER` | 远程 handler 名称。 |
 | `ADDRESS` | Arrow Flight UDF 服务器的 HTTP(S) 地址，不是 REST 端点。 |
+| `HEADERS` | 可选的静态 HTTP 请求头，其值在 `system.user_functions` 中自动脱敏。 |
 | `EXTERNAL_ACCESS_INTEGRATIONS` | 可选、非空的 integration 标识符列表，仅支持带远程 `ADDRESS` 的定义。 |
 | `DESC` | 可选的函数描述。 |
 
@@ -113,4 +115,19 @@ SELECT gcd(48, 18);
 
 SELECT gcd(100, 75);
 -- 返回：25
+```
+
+### 通过 `GET_PRESIGNED_URL` 读取 Stage 文件
+
+将 [`GET_PRESIGNED_URL()`](/sql/sql-functions/other-functions/get-presigned-url) 作为 `VARCHAR` 参数传入，即可让外部 UDF 或 UDTF 在不接触存储凭证的情况下读取 Stage 文件：
+
+```sql
+CREATE OR REPLACE FUNCTION parse_file (file_url VARCHAR)
+    RETURNS VARCHAR
+    LANGUAGE python
+    HANDLER = 'parse_file'
+    ADDRESS = 'https://udf.example.com';
+
+SELECT f.name, parse_file(GET_PRESIGNED_URL(@my_stage, f.name, 600))
+FROM LIST_STAGE(LOCATION => '@my_stage/incoming/') AS f;
 ```

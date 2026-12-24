@@ -93,7 +93,21 @@ ORDER BY similarity ASC
 LIMIT 5;
 ```
 
+## Reading Staged Files in External UDFs
+
+Use [`GET_PRESIGNED_URL()`](/sql/sql-functions/other-functions/get-presigned-url) to pass temporary download URLs as `VARCHAR` arguments—no storage credentials or SDK needed in the UDF server:
+
+```sql
+-- Batch process files in a stage with a scalar external UDF
+SELECT f.name, parse_file(GET_PRESIGNED_URL(@my_stage, f.name, 600))
+FROM LIST_STAGE(LOCATION => '@my_stage/incoming/') AS f;
+
+-- Or expand a staged file with an external table function (UDTF)
+SELECT * FROM parse_file_udtf(GET_PRESIGNED_URL(@my_stage, 'report.csv', 300));
+```
+
 ## Learn More
 
-- **[External Functions Guide](/guides/ai-agents/external-functions)** - Complete setup and deployment instructions
-- **[Databend Cloud](https://databend.com)** - Try external functions with a free account
+- **[External Function SQL Reference](/sql/sql-commands/ddl/external-function)** — Complete `CREATE FUNCTION` syntax and examples
+- **[AI Document Pipeline](./06-document-pipeline.md)** — End-to-end OCR, NER, and embedding pipeline with `GET_PRESIGNED_URL`
+- **[External Access Integrations](/guides/security/external-access-integration)** — SQL-managed outbound host/port rules for remote UDFs

@@ -9,7 +9,9 @@ Reads a file from a stage and returns its contents as raw bytes.
 ## Syntax
 
 ```sql
+READ_FILE(@<stage>/<path-to-file>)
 READ_FILE('@<stage>/<path-to-file>')
+READ_FILE(@<stage>, '<path-to-file>')
 READ_FILE('@<stage>', '<path-to-file>')
 ```
 
@@ -31,7 +33,8 @@ If any argument is `NULL`, the result is `NULL`.
 
 - `READ_FILE` reads files from a stage. It does not read local files from the Databend server.
 - The target must be a file, not a directory.
-- The caller must have permission to read the stage.
+- The caller must have `READ` permission on the stage.
+- To generate a temporary download URL for an external UDF or HTTP client, use [`GET_PRESIGNED_URL`](get-presigned-url.md) instead.
 
 ## Examples
 

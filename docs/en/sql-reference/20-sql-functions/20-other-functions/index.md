@@ -8,6 +8,7 @@ This section collects assorted utilities that do not fit into the major function
 |----------|-------------|
 | [ASSUME_NOT_NULL](assume-not-null.md) | Hint that values in a nullable column are never NULL |
 | [EXISTS](exists.md) | Return TRUE if a subquery produces any rows |
+| [GET_PRESIGNED_URL](get-presigned-url.md) | Generate a temporary HTTP download URL for a staged file |
 | [GROUPING](grouping.md) | Reveal whether an output column was aggregated in GROUPING SETS |
 | [HUMANIZE_NUMBER](humanize-number.md) | Format large numbers with unit suffixes |
 | [HUMANIZE_SIZE](humanize-size.md) | Format byte counts into readable units |

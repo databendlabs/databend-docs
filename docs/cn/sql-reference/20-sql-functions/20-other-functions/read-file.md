@@ -9,7 +9,9 @@ title: READ_FILE
 ## 语法
 
 ```sql
+READ_FILE(@<stage>/<path-to-file>)
 READ_FILE('@<stage>/<path-to-file>')
+READ_FILE(@<stage>, '<path-to-file>')
 READ_FILE('@<stage>', '<path-to-file>')
 ```
 
@@ -31,7 +33,8 @@ READ_FILE('@<stage>', '<path-to-file>')
 
 - `READ_FILE` 读取的是 Stage 中的文件，不会读取 Databend 服务器本地文件。
 - 目标必须是文件，不能是目录。
-- 调用方需要具备相应 Stage 的读取权限。
+- 调用方需要具备相应 Stage 的 `READ` 权限。
+- 如需为外部 UDF 或 HTTP 客户端生成临时下载链接，请使用 [`GET_PRESIGNED_URL`](get-presigned-url.md)。
 
 ## 示例
 

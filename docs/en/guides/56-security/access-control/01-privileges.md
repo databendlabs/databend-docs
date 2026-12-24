@@ -197,7 +197,7 @@ Please note that you can use the [USE DATABASE](/sql/sql-commands/ddl/database/d
 | Privilege | Description                                                                                                   |
 |:----------|:--------------------------------------------------------------------------------------------------------------|
 | WRITE     | Write into a stage. For example, copy into a stage, presign upload or removes a stage                         |
-| READ      | Read a stage. For example, list stage, query stage, copy into table from stage, presign download              |
+| READ      | Read a stage. For example, list stage, query stage, copy into table from stage, `READ_FILE`, `PRESIGN DOWNLOAD`, `GET_PRESIGNED_URL` |
 | ALL       | Grants READ, WRITE privileges for the specified object type.                                                  |
 | OWNERSHIP | Grants full control over a stage.  Only a single role can hold this privilege on a specific object at a time. |
 

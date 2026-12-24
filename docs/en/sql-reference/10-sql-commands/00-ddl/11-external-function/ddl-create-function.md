@@ -4,7 +4,7 @@ sidebar_position: 1
 ---
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.955"/>
+<FunctionDescription description="Introduced or updated: Unreleased"/>
 
 Creates an external function that calls a remote handler over Flight (typically Python or other services).
 
@@ -18,6 +18,7 @@ Creates an external function that calls a remote handler over Flight (typically 
 CREATE [ OR REPLACE ] FUNCTION [ IF NOT EXISTS ] <function_name>
     ( <input_param_types> ) RETURNS <return_type> LANGUAGE <language_name>
     HANDLER = '<handler_name>' ADDRESS = '<udf_server_address>'
+    [ HEADERS = ( '<header_name>' = '<header_value>', ... ) ]
     [ EXTERNAL_ACCESS_INTEGRATIONS = (<integration_name>, ...) ]
     [ DESC = '<description>' ]
 ```
@@ -30,6 +31,7 @@ CREATE [ OR REPLACE ] FUNCTION [ IF NOT EXISTS ] <function_name>
 | `LANGUAGE` | The handler language, such as `python`. |
 | `HANDLER` | The remote handler name. |
 | `ADDRESS` | The HTTP(S) address of an Arrow Flight UDF server, not a REST endpoint. |
+| `HEADERS` | Optional static HTTP headers sent to the Flight server. Values are masked in `system.user_functions`. |
 | `EXTERNAL_ACCESS_INTEGRATIONS` | Optional, nonempty list of integration identifiers. Supported only with a remote `ADDRESS`. |
 | `DESC` | Optional function description. |
 
@@ -113,4 +115,19 @@ SELECT gcd(48, 18);
 
 SELECT gcd(100, 75);
 -- Returns: 25
+```
+
+### Reading Staged Files via `GET_PRESIGNED_URL`
+
+Pass [`GET_PRESIGNED_URL()`](/sql/sql-functions/other-functions/get-presigned-url) as a `VARCHAR` argument to let an external UDF or UDTF download staged files without storage credentials:
+
+```sql
+CREATE OR REPLACE FUNCTION parse_file (file_url VARCHAR)
+    RETURNS VARCHAR
+    LANGUAGE python
+    HANDLER = 'parse_file'
+    ADDRESS = 'https://udf.example.com';
+
+SELECT f.name, parse_file(GET_PRESIGNED_URL(@my_stage, f.name, 600))
+FROM LIST_STAGE(LOCATION => '@my_stage/incoming/') AS f;
 ```

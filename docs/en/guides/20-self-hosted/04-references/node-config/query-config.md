@@ -99,7 +99,7 @@ The following is a list of the parameters available within the [[query.users]] s
 
 ### [query.presign_upload] and [query.presign_download] Sections
 
-Control SQL [`PRESIGN`](/sql/sql-commands/ddl/stage/presign) uploads and downloads independently across all stages on the Query node. These policies apply to new SQL `PRESIGN` URLs (`PRESIGN` without an action defaults to `DOWNLOAD`), not to existing URLs or internal UDF imports.
+Control [`PRESIGN`](/sql/sql-commands/ddl/stage/presign) and [`GET_PRESIGNED_URL()`](/sql/sql-functions/other-functions/get-presigned-url) URL generation on the Query node (`GET_PRESIGNED_URL()` follows `[query.presign_download]`).
 
 ```toml
 [query.presign_upload]
@@ -113,8 +113,8 @@ max_expire_secs = 0
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `enabled` | `true` | Allows SQL `PRESIGN UPLOAD` or `PRESIGN DOWNLOAD` statements on this node. Set to `false` to reject that direction. |
-| `max_expire_secs` | `0` | Positive values set both the default expiration (when `EXPIRE` is omitted) and the maximum lifetime allowed in `EXPIRE = <seconds>`. `0` keeps the `3600`-second default with no server cap. |
+| `enabled` | `true` | Allows SQL `PRESIGN UPLOAD` or `PRESIGN DOWNLOAD` / `GET_PRESIGNED_URL()` on this node. Set to `false` to reject that direction. |
+| `max_expire_secs` | `0` | Positive values set both the default expiration (when omitted) and the maximum lifetime allowed. `0` keeps the `3600`-second default with no server cap. |
 
 ### [query.settings] Section
 

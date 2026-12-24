@@ -70,11 +70,7 @@ CREATE OR REPLACE STAGE document_stage
 LIST @document_stage PATTERN = '.*[.](pdf|png|jpg|jpeg)';
 ```
 
-Use long-lived stage credentials for this tutorial. Databend can pass that External Stage into the UDF through a `STAGE_LOCATION` parameter, so the UDF does not need a second set of AWS keys.
-
-:::note[IAM Role / STS stages]
-`STAGE_LOCATION` currently requires static stage credentials. If the stage uses `role_arn` or `security_token`, Databend returns `StageLocation: @... must use a separate credential`. In that case, keep Role-based access for `COPY INTO`, and give the UDF its own read permission instead.
-:::
+Works with any internal or external stage. Databend generates a temporary download URL per file via [`GET_PRESIGNED_URL`](/sql/sql-functions/other-functions/get-presigned-url), so the UDF server needs no storage credentials.
 
 ```sql
 -- One useful extraction row per file; extra NULL trigger rows are filtered later.
@@ -109,12 +105,12 @@ CREATE OR REPLACE TABLE ai_documents (
 
 Two scalar functions:
 
-- `extract_document(data_stage, path, row_number)` → OCR text + entities as nullable `VARIANT`
+- `extract_document(file_url, file_path, row_number)` → OCR text + entities as nullable `VARIANT`
 - `embed_text_768(text)` → `VECTOR(768)`
 
-PDF and image files are not structured table formats, so `COPY INTO` scans them as text only to produce trigger rows. The UDF downloads the real object only when `row_number = 0` and returns `NULL` for other rows.
+PDF and image files are not structured table formats, so `COPY INTO` scans them as text only to produce trigger rows. The UDF fetches the file from the presigned URL only when `row_number = 0` and returns `NULL` for other rows.
 
-The stage credentials come from Databend through the `STAGE_LOCATION` parameter. Databend serializes the External Stage into the Flight header `databend-stage-mapping`; the Python SDK injects it as a `StageLocation` argument. The UDF still needs network access to the object store.
+Databend passes a temporary download URL to the UDF as a `STRING`, so the UDF needs no AWS SDK or storage credentials.
 
 ```bash
 # Ubuntu/Debian
@@ -122,7 +118,6 @@ sudo apt-get update && sudo apt-get install -y tesseract-ocr
 
 python -m pip install \
   databend-udf \
-  boto3 \
   pymupdf \
   pillow \
   pytesseract \
@@ -133,14 +128,14 @@ python -m spacy download en_core_web_sm
 
 ```python title="document_udf_server.py"
 import io
+import urllib.request
 from pathlib import PurePosixPath
 
-import boto3
 import fitz
 import pytesseract
 import spacy
 from PIL import Image
-from databend_udf import StageLocation, UDFServer, udf
+from databend_udf import UDFServer, udf
 from sentence_transformers import SentenceTransformer
 
 ner_model = spacy.load("en_core_web_sm")
@@ -167,31 +162,12 @@ def read_image(data: bytes) -> str:
     return pytesseract.image_to_string(image, lang="eng").strip()
 
 
-def s3_client(stage: StageLocation):
-    storage = stage.storage or {}
-    return boto3.client(
-        "s3",
-        region_name=storage.get("region") or None,
-        aws_access_key_id=storage.get("access_key_id") or None,
-        aws_secret_access_key=storage.get("secret_access_key") or None,
-        endpoint_url=storage.get("endpoint_url") or None,
-    )
-
-
-def object_key(stage: StageLocation, file_path: str) -> str:
-    relative = str(PurePosixPath(file_path)).lstrip("/")
-    root = (stage.storage or {}).get("root", "").strip("/")
-    prefix = stage.relative_path.strip("/")
-    return "/".join(part for part in (root, prefix, relative) if part)
-
-
 @udf(
-    stage_refs=["data_stage"],
-    input_types=["STRING", "UINT64"],
+    input_types=["STRING", "STRING", "UINT64"],
     result_type="VARIANT NULL",
 )
 def extract_document(
-    data_stage: StageLocation,
+    file_url: str,
     file_path: str,
     row_number: int,
 ) -> dict | None:
@@ -200,13 +176,8 @@ def extract_document(
     if row_number != 0:
         return None
 
-    storage = data_stage.storage or {}
-    bucket = storage.get("bucket")
-    if not bucket:
-        raise ValueError("STAGE_LOCATION is missing storage.bucket")
-
-    key = object_key(data_stage, file_path)
-    file_bytes = s3_client(data_stage).get_object(Bucket=bucket, Key=key)["Body"].read()
+    with urllib.request.urlopen(file_url, timeout=60) as resp:
+        file_bytes = resp.read()
     suffix = PurePosixPath(file_path).suffix.lower()
     text = read_pdf(file_bytes) if suffix == ".pdf" else read_image(file_bytes)
     parsed = ner_model(text)
@@ -258,11 +229,11 @@ Databend Cloud → https://document-udf.example.com:443
                → document_udf_server.py:8815
 ```
 
-Register the functions after the hostname is on the allowlist. `STAGE_LOCATION` must be a named parameter. A successful `CREATE FUNCTION` also verifies DNS, TLS, gRPC routing, handler name, and types:
+Register the functions after the hostname is on the allowlist. A successful `CREATE FUNCTION` also verifies DNS, TLS, gRPC routing, handler name, and types:
 
 ```sql
-CREATE OR REPLACE FUNCTION extract_document AS (
-    data_stage STAGE_LOCATION,
+CREATE OR REPLACE FUNCTION extract_document (
+    file_url STRING,
     file_path STRING,
     row_number UINT64
 )
@@ -271,7 +242,7 @@ CREATE OR REPLACE FUNCTION extract_document AS (
     HANDLER = 'extract_document'
     ADDRESS = 'https://document-udf.example.com';
 
-CREATE OR REPLACE FUNCTION embed_text_768 AS (STRING)
+CREATE OR REPLACE FUNCTION embed_text_768 (STRING)
     RETURNS VECTOR(768)
     LANGUAGE python
     HANDLER = 'embed_text_768'
@@ -281,10 +252,10 @@ SELECT VECTOR_DIMS(embed_text_768('supplier agreement'));
 -- 768
 ```
 
-Optional request header for a static token (validate it at the gateway; base `UDFServer` does not authenticate):
+Optional request header for a static token (validate it at the gateway; base `UDFServer` does not authenticate, and header values are masked):
 
 ```sql
-CREATE OR REPLACE FUNCTION embed_text_768 AS (STRING)
+CREATE OR REPLACE FUNCTION embed_text_768 (STRING)
     RETURNS VECTOR(768)
     LANGUAGE python
     HANDLER = 'embed_text_768'
@@ -297,7 +268,6 @@ CREATE OR REPLACE FUNCTION embed_text_768 AS (STRING)
 | `Unallowed UDF server address` | Hostname not on the UDF allowlist |
 | `Cannot connect to UDF Server` | DNS, firewall, TLS, or load balancer |
 | `UDF schema mismatch` | Python decorator types ≠ SQL types |
-| `StageLocation: @... must use a separate credential` | Stage uses `role_arn` or STS temporary credentials |
 | gRPC `UNIMPLEMENTED`, HTTP 404/502 | Proxy is not forwarding Arrow Flight / gRPC |
 
 ## 4. Run Once Manually
@@ -313,7 +283,7 @@ FROM (
         CONCAT(metadata$filename, LEFT($1, 0)),
         metadata$file_row_number,
         extract_document(
-            @document_stage,
+            get_presigned_url(@document_stage, metadata$filename, 600),
             metadata$filename,
             metadata$file_row_number
         ),
@@ -331,7 +301,7 @@ FILE_FORMAT = (
 Notes:
 
 - `$1` is only referenced so the staged binary becomes a valid `COPY` source; `LEFT($1, 0)` contributes an empty string.
-- `@document_stage` is a constant `STAGE_LOCATION`. Databend injects its storage credentials into the UDF; the UDF downloads the original object with `metadata$filename`.
+- `get_presigned_url(@document_stage, metadata$filename, 600)` generates a 10-minute download URL for each file.
 
 ```sql
 SELECT
@@ -401,7 +371,7 @@ FROM (
         CONCAT(metadata$filename, LEFT($1, 0)),
         metadata$file_row_number,
         extract_document(
-            @document_stage,
+            get_presigned_url(@document_stage, metadata$filename, 600),
             metadata$filename,
             metadata$file_row_number
         ),

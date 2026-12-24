@@ -197,7 +197,7 @@ Databend 提供多种权限，实现对数据库对象的细粒度控制，可�
 | 权限      | 描述                                                                                                   |
 |:----------|:-------------------------------------------------------------------------------------------------------|
 | WRITE     | 写入 Stage，例如 COPY INTO Stage、预签名上传或删除 Stage。                                             |
-| READ      | 读取 Stage，例如列出 Stage、查询 Stage、从 Stage COPY INTO 表、预签名下载。                            |
+| READ      | 读取 Stage，例如列出 Stage、查询 Stage、从 Stage COPY INTO 表、`READ_FILE`、`PRESIGN DOWNLOAD`、`GET_PRESIGNED_URL`。 |
 | ALL       | 授予指定对象类型的 READ、WRITE 权限。                                                                  |
 | OWNERSHIP | 授予对 Stage 的完全控制权；在特定对象上一次只能有一个角色持有此权限。                                  |
 

@@ -17,6 +17,7 @@ curl -X PUT -T books.csv -H "<header-generated-by-presign>" <presigned-url>
 
 参见：
 
+- [GET_PRESIGNED_URL](/sql/sql-functions/other-functions/get-presigned-url)：在 SQL 查询和外部 UDF/UDTF 中生成下载链接。
 - [LIST STAGE FILES](04-ddl-list-stage.md)：列出 stage 中的文件。
 - [REMOVE STAGE FILES](05-ddl-remove-stage.md)：从 stage 中删除文件。
 

@@ -72,7 +72,21 @@ ORDER BY similarity ASC
 LIMIT 5;
 ```
 
+## 在外部 UDF 中安全读取 Stage 文件
+
+使用 [`GET_PRESIGNED_URL()`](/sql/sql-functions/other-functions/get-presigned-url) 将临时下载链接作为 `VARCHAR` 参数传入外部 UDF/UDTF，无需在服务端配置存储凭证或 SDK：
+
+```sql
+-- 搭配 LIST_STAGE 批量将 Stage 文件交给标量外部 UDF 处理
+SELECT f.name, parse_file(GET_PRESIGNED_URL(@my_stage, f.name, 600))
+FROM LIST_STAGE(LOCATION => '@my_stage/incoming/') AS f;
+
+-- 或将预签名下载链接传入外部表函数（UDTF）展开结果
+SELECT * FROM parse_file_udtf(GET_PRESIGNED_URL(@my_stage, 'report.csv', 300));
+```
+
 ## 相关文档
 
-- **[外部函数 SQL 参考](/sql/sql-commands/ddl/external-function)** — `CREATE FUNCTION` 完整参数与语法说明
+- **[外部函数 SQL 参考](/sql/sql-commands/ddl/external-function)** — `CREATE FUNCTION` 完整语法与示例
+- **[文档解析流水线](./06-document-pipeline.md)** — 基于 `GET_PRESIGNED_URL` 的 PDF/图片 OCR 与向量入库端到端示例
 - **[UDF 出站网络控制](/guides/security/external-access-integration)** — 通过 SQL 管控外部函数与 Python UDF 的出站访问目标
