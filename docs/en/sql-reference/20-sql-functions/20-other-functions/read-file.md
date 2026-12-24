@@ -2,6 +2,10 @@
 title: READ_FILE
 ---
 
+import FunctionDescription from '@site/src/components/FunctionDescription';
+
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
+
 Reads a file from a stage and returns its contents as raw bytes.
 
 `READ_FILE` is useful when you want to package staged assets such as documents, images, or model inputs into downstream datasets.

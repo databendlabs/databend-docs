@@ -3,6 +3,10 @@ title: 文档解析流水线
 sidebar_label: 文档解析流水线
 ---
 
+import FunctionDescription from '@site/src/components/FunctionDescription';
+
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
+
 在 Databend Cloud 中搭建一条流水线：把 S3 中的 PDF / 图片变成可检索文档。
 
 ```text

@@ -4,7 +4,7 @@ title: GET_PRESIGNED_URL
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 为 Stage 中的文件生成临时 HTTP 下载 URL。
 

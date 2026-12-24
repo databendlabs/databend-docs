@@ -2,6 +2,10 @@
 title: READ_FILE
 ---
 
+import FunctionDescription from '@site/src/components/FunctionDescription';
+
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
+
 从 Stage 中读取文件，并将文件内容作为原始二进制数据返回。
 
 `READ_FILE` 适合把已经存放在 Stage 中的文档、图片或其他原始资产读入查询，再进一步封装成下游数据集。

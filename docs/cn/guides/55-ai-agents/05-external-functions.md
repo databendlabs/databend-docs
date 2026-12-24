@@ -3,6 +3,10 @@ title: 外部 AI 函数
 sidebar_label: 外部 AI 函数
 ---
 
+import FunctionDescription from '@site/src/components/FunctionDescription';
+
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
+
 通过将 Databend 与你自己的基础设施连接，构建强大的 AI/ML 能力。外部函数（External Functions）允许你部署自定义模型、利用 GPU 加速，并与任何 ML 框架集成，同时确保数据安全。
 
 ## 核心能力

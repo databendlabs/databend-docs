@@ -4,7 +4,7 @@ title: GET_PRESIGNED_URL
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 Generates a temporary HTTP download URL for a file in a stage.
 

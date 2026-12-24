@@ -4,7 +4,7 @@ sidebar_position: 1
 ---
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 创建通过 Flight 调用远程 handler 的外部函数，通常使用 Python 或其他服务。
 
