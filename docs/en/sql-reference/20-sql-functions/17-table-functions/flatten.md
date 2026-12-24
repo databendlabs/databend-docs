@@ -28,7 +28,7 @@ Transforms nested JSON or array data into a tabular format, where each element o
 | `OUTER` | Include rows with zero results (with NULL values) | `FALSE` |
 | `RECURSIVE` | Flatten nested elements | `FALSE` |
 | `MODE` | Flatten objects, arrays, or both | `'BOTH'` |
-| `LATERAL` | Enable cross-referencing with preceding table expressions | Optional |
+| `LATERAL` | Lets `INPUT` refer to columns of the tables that come before `FLATTEN` in the `FROM` clause. See [Flattening a Column of Each Row](#flattening-a-column-of-each-row). | Optional |
 
 ## Output Columns
 
@@ -41,7 +41,7 @@ Transforms nested JSON or array data into a tabular format, where each element o
 | `VALUE` | Value of the flattened element |
 | `THIS` | Element being flattened |
 
-**Note:** When using LATERAL, output columns may vary due to dynamic cross-referencing.
+**Note:** With `LATERAL`, `SELECT *` also returns the columns of the tables that come before `FLATTEN`.
 
 ## Examples
 
@@ -114,7 +114,7 @@ Results in nested objects being flattened:
 
 ```sql
 -- Use LATERAL FLATTEN to transform a JSON array into rows
--- This allows direct access to array elements without a table
+-- The input is a constant, so LATERAL is optional in this query
 SELECT 
   f.value:item::STRING AS item_name,
   f.value:price::FLOAT AS price
@@ -135,3 +135,61 @@ Results:
 | coffee    | 2.5   |
 | donut     | 1.2   |
 ```
+
+### Flattening a Column of Each Row
+
+Use `LATERAL` when the JSON data is in a table column. `FLATTEN` runs once for each row of the table before it. Each output row keeps the columns of its source row.
+
+```sql
+CREATE TABLE orders (order_id INT, items VARIANT);
+
+INSERT INTO orders VALUES
+  (1, PARSE_JSON('[{"item":"coffee","qty":2},{"item":"donut","qty":1}]')),
+  (2, PARSE_JSON('[{"item":"tea","qty":3}]')),
+  (3, PARSE_JSON('[]'));
+
+SELECT
+  o.order_id,
+  f.index,
+  f.value:item::STRING AS item,
+  f.value:qty::INT AS qty
+FROM orders o, LATERAL FLATTEN(INPUT => o.items) f
+ORDER BY o.order_id, f.index;
+```
+
+Results:
+
+```text
+| order_id | index | item   | qty |
+|----------|-------|--------|-----|
+| 1        | 0     | coffee | 2   |
+| 1        | 1     | donut  | 1   |
+| 2        | 0     | tea    | 3   |
+```
+
+Order 3 has an empty array, so it returns no rows. To keep it, set `OUTER => TRUE`:
+
+```sql
+SELECT
+  o.order_id,
+  f.index,
+  f.value:item::STRING AS item,
+  f.value:qty::INT AS qty
+FROM orders o, LATERAL FLATTEN(INPUT => o.items, OUTER => TRUE) f
+ORDER BY o.order_id, f.index;
+```
+
+Results:
+
+```text
+| order_id | index | item   | qty  |
+|----------|-------|--------|------|
+| 1        | 0     | coffee | 2    |
+| 1        | 1     | donut  | 1    |
+| 2        | 0     | tea    | 3    |
+| 3        | NULL  | NULL   | NULL |
+```
+
+:::note
+Write `LATERAL`, and put the table before it in the `FROM` clause. Otherwise, the query fails with an error such as `column items doesn't exist`.
+:::

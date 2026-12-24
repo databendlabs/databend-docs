@@ -28,7 +28,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 | `OUTER` | 包含结果为零的行（即值为 NULL 的行） | `FALSE` |
 | `RECURSIVE` | 递归展平嵌套元素 | `FALSE` |
 | `MODE` | 展平对象、数组或两者 | `'BOTH'` |
-| `LATERAL` | 启用与前面表表达式的交叉引用 | 可选 |
+| `LATERAL` | 允许 `INPUT` 引用 `FROM` 子句中位于 `FLATTEN` 之前的表的列。参见[展平每一行的列](#flattening-a-column-of-each-row)。 | 可选 |
 
 ## 输出列
 
@@ -41,7 +41,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 | `VALUE` | 展平元素的值 |
 | `THIS` | 正在被展平的元素 |
 
-**注意：** 使用 LATERAL 时，由于动态交叉引用，输出列可能有所不同。
+**注意：** 使用 `LATERAL` 时，`SELECT *` 还会返回位于 `FLATTEN` 之前的表的列。
 
 ## 示例
 
@@ -114,6 +114,7 @@ SELECT * FROM FLATTEN(
 
 ```sql
 -- Use LATERAL FLATTEN to transform a JSON array into rows
+-- The input is a constant, so LATERAL is optional in this query
 SELECT 
   f.value:item::STRING AS item_name,
   f.value:price::FLOAT AS price
@@ -134,3 +135,61 @@ FROM
 | coffee    | 2.5   |
 | donut     | 1.2   |
 ```
+
+### 展平每一行的列 {/* #flattening-a-column-of-each-row */}
+
+JSON 数据存放在表的列中时，使用 `LATERAL`。`FLATTEN` 会对它前面的表的每一行各执行一次，把该行的数组展开为多行。每个输出行都保留其来源行的列。
+
+```sql
+CREATE TABLE orders (order_id INT, items VARIANT);
+
+INSERT INTO orders VALUES
+  (1, PARSE_JSON('[{"item":"coffee","qty":2},{"item":"donut","qty":1}]')),
+  (2, PARSE_JSON('[{"item":"tea","qty":3}]')),
+  (3, PARSE_JSON('[]'));
+
+SELECT
+  o.order_id,
+  f.index,
+  f.value:item::STRING AS item,
+  f.value:qty::INT AS qty
+FROM orders o, LATERAL FLATTEN(INPUT => o.items) f
+ORDER BY o.order_id, f.index;
+```
+
+结果：
+
+```text
+| order_id | index | item   | qty |
+|----------|-------|--------|-----|
+| 1        | 0     | coffee | 2   |
+| 1        | 1     | donut  | 1   |
+| 2        | 0     | tea    | 3   |
+```
+
+订单 3 的数组为空，因此不返回任何行。要保留该订单，请设置 `OUTER => TRUE`：
+
+```sql
+SELECT
+  o.order_id,
+  f.index,
+  f.value:item::STRING AS item,
+  f.value:qty::INT AS qty
+FROM orders o, LATERAL FLATTEN(INPUT => o.items, OUTER => TRUE) f
+ORDER BY o.order_id, f.index;
+```
+
+结果：
+
+```text
+| order_id | index | item   | qty  |
+|----------|-------|--------|------|
+| 1        | 0     | coffee | 2    |
+| 1        | 1     | donut  | 1    |
+| 2        | 0     | tea    | 3    |
+| 3        | NULL  | NULL   | NULL |
+```
+
+:::note
+写上 `LATERAL`，并在 `FROM` 子句中把表写在它之前。否则查询会失败，并报类似 `column items doesn't exist` 的错误。
+:::
