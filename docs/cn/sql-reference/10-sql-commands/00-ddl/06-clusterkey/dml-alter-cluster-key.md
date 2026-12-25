@@ -11,10 +11,8 @@ sidebar_position: 3
 ## 语法
 
 ```sql
-ALTER TABLE [ IF EXISTS ] <name> CLUSTER BY [ LINEAR | HILBERT ] ( <expr1> [ , <expr2> ... ] )
+ALTER TABLE [ IF EXISTS ] <name> CLUSTER BY ( <expr1> [ , <expr2> ... ] )
 ```
-
-`LINEAR` 为默认排序方式。`HILBERT` 使用二维 Hilbert 曲线，必须且仅能指定 2 个列或表达式。
 
 ## 示例
 

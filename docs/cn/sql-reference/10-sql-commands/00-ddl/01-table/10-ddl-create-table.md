@@ -49,12 +49,10 @@ CREATE [ OR REPLACE ] TABLE [ IF NOT EXISTS ] [ <database_name>. ]<table_name>
 )
 [ ENGINE = FUSE ]
 [ PARTITION BY ( <expr> [ , <expr> ... ] ) ]
-[ CLUSTER BY [ LINEAR | HILBERT ] ( <expr> [ , <expr> ... ] ) ]
+[ CLUSTER BY ( <expr> [ , <expr> ... ] ) ]
 [ TTL <ttl_expression> ]
 [ <fuse_engine_option> = <value> ... ]
 ```
-
-`CLUSTER BY` 默认采用 `LINEAR` 排序。`HILBERT` 使用二维 Hilbert 曲线，必须且仅能指定 2 个列或表达式。
 
 ### 行级 TTL {/* #row-level-ttl */}
 

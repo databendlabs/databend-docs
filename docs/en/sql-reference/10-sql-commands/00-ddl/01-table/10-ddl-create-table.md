@@ -49,12 +49,10 @@ CREATE [ OR REPLACE ] TABLE [ IF NOT EXISTS ] [ <database_name>. ]<table_name>
 )
 [ ENGINE = FUSE ]
 [ PARTITION BY ( <expr> [ , <expr> ... ] ) ]
-[ CLUSTER BY [ LINEAR | HILBERT ] ( <expr> [ , <expr> ... ] ) ]
+[ CLUSTER BY ( <expr> [ , <expr> ... ] ) ]
 [ TTL <ttl_expression> ]
 [ <fuse_engine_option> = <value> ... ]
 ```
-
-`CLUSTER BY` defaults to `LINEAR` ordering. `HILBERT` uses a 2D Hilbert curve and requires exactly 2 columns or expressions.
 
 ### Row-Level TTL
 

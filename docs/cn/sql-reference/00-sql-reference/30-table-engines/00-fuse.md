@@ -32,7 +32,7 @@ CREATE TABLE <table_name> (
   <column_definitions>
 ) [ENGINE = FUSE]
 [PARTITION BY (<expr> [, <expr>, ...] )]
-[CLUSTER BY [ LINEAR | HILBERT ] (<expr> [, <expr>, ...] )]
+[CLUSTER BY (<expr> [, <expr>, ...] )]
 [<Options>];
 ```
 
@@ -59,7 +59,7 @@ CREATE TABLE <table_name> (
 #### `CLUSTER BY`
 
 - **描述：**
-  按一个或多个表达式对表数据进行物理排序，以提升数据块裁剪效果。默认采用 `LINEAR` 线性排序；使用 `HILBERT` 可沿二维 Hilbert 空间填充曲线组织数值或日期时间表达式，适用于多维范围过滤查询。更多信息请参见[聚簇键（Cluster Key）](/guides/query/acceleration/cluster-key)。
+  按一个或多个表达式对表数据进行物理排序，以提升数据块裁剪效果。更多信息请参见[聚簇键（Cluster Key）](/guides/query/acceleration/cluster-key)。
 
 ---
 

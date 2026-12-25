@@ -31,7 +31,7 @@ CREATE TABLE <table_name> (
   <column_definitions>
 ) [ENGINE = FUSE]
 [PARTITION BY (<expr> [, <expr>, ...] )]
-[CLUSTER BY [ LINEAR | HILBERT ] (<expr> [, <expr>, ...] )]
+[CLUSTER BY (<expr> [, <expr>, ...] )]
 [<Options>];
 ```
 
@@ -55,7 +55,7 @@ Below are the main parameters for creating a Fuse Engine table:
 
 #### `CLUSTER BY`
 - **Description:**
-  Sorts table data along one or more expressions to improve block pruning. `LINEAR` is the default ordering strategy. Use `HILBERT` to cluster 2D numeric or date-time expressions along a Hilbert space-filling curve for multi-dimensional range filters. For more information, see [Cluster Key](/guides/query/acceleration/cluster-key).
+  Sorts table data along one or more expressions to improve block pruning. For more information, see [Cluster Key](/guides/query/acceleration/cluster-key).
 
 ---
 

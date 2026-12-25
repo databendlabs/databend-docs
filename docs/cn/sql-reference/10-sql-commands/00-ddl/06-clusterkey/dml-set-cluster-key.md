@@ -17,10 +17,8 @@ Cluster key 旨在通过将数据进行物理聚类来提高查询性能。例�
 ## 语法
 
 ```sql
-CREATE TABLE <name> ... CLUSTER BY [ LINEAR | HILBERT ] ( <expr1> [ , <expr2> ... ] )
+CREATE TABLE <name> ... CLUSTER BY ( <expr1> [ , <expr2> ... ] )
 ```
-
-`LINEAR` 为默认排序方式。`HILBERT` 使用二维 Hilbert 曲线，必须且仅能指定 2 个列或表达式。
 
 ## 示例
 
