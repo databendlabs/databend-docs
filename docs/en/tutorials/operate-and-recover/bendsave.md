@@ -13,21 +13,14 @@ Before you start, ensure you have the following prerequisites in place:
     - [AWS CLI](https://aws.amazon.com/cli/): Used to manage buckets in MinIO.
     - If you are on AWS EC2, make sure your security group allows inbound traffic on port `8000`, as this is required for BendSQL to connect to Databend.
 
-- BendSQL is installed on your local machine. See [Installing BendSQL](/guides/connect/bendsql#installing-bendsql) for instructions on how to install BendSQL using various package managers.
+- BendSQL is installed on your local machine. See [BendSQL CLI](/guides/connect/bendsql) for installation instructions.
 
-- The Databend release package: Download the release from the [Databend GitHub Releases page](https://github.com/databendlabs/databend/releases). The package contains the `databend-bendsave` binary in the `bin` directory, which is the tool we'll use for backup and restore operations in this tutorial.
+- The Databend release package: Download the latest release for your architecture from the [Databend GitHub Releases page](https://github.com/databendlabs/databend/releases) to get `databend-meta`, `databend-query`, and the sample configuration files.
+
+- The `databend-bendsave` binary: `databend-bendsave` is not bundled in prebuilt release tarballs. Build it from the [Databend repository](https://github.com/databendlabs/databend) with Cargo, then copy `target/release/databend-bendsave` into your extracted `bin/` directory (or add it to your `PATH`):
+
 ```bash
-databend-v1.2.725-nightly-x86_64-unknown-linux-gnu/
-├── bin
-│   ├── bendsql
-│   ├── databend-bendsave  # The BendSave binary used in this tutorial
-│   ├── databend-meta
-│   ├── databend-metactl
-│   └── databend-query
-├── configs
-│   ├── databend-meta.toml
-│   └── databend-query.toml
-└── ...
+cargo build --release --bin databend-bendsave
 ```
 
 ## Step 1: Launch MinIO in Docker
@@ -57,12 +50,10 @@ aws --endpoint-url http://127.0.0.1:9000/ s3 mb s3://databend
 
 ## Step 2: Set up Databend
 
-1. Download the latest Databend release and extract it to get the necessary binaries:
+1. Download the latest Databend release tarball for your architecture from the [Databend GitHub Releases page](https://github.com/databendlabs/databend/releases), then extract it:
 
 ```bash
-wget https://github.com/databendlabs/databend/releases/download/v1.2.25-nightly/databend-dbg-v1.2.725-nightly-x86_64-unknown-linux-gnu.tar.gz
-
-tar -xzvf databend-dbg-v1.2.725-nightly-x86_64-unknown-linux-gnu.tar.gz
+tar -xzvf databend-<version>-<arch>-unknown-linux-gnu.tar.gz
 ```
 
 2. Configure the **databend-query.toml** configuration file in the **configs** folder. 
@@ -82,6 +73,7 @@ auth_type = "no_password"
 # Storage config.
 [storage]
 type = "s3"
+allow_insecure = true
 ...
 # To use an Amazon S3-like storage service, uncomment this block and set your values.
 [storage.s3]

@@ -17,7 +17,7 @@ The CREATE TASK statement is used to define a new task that executes a specified
 CREATE [ OR REPLACE ] TASK [ IF NOT EXISTS ] <name>
  WAREHOUSE = <string>
  SCHEDULE = { <num> MINUTE | <num> SECOND | USING CRON <expr> <time_zone> }
- [ AFTER <string>
+ [ AFTER <string> ]
  [ WHEN <boolean_expr> ]
  [ SUSPEND_TASK_AFTER_NUM_FAILURES = <num> ]
  [ ERROR_INTEGRATION = <string> ]
@@ -196,19 +196,19 @@ In this example, a task named `daily_sales_summary` is created with **second-lev
 ```sql
 CREATE TASK IF NOT EXISTS process_orders
  WAREHOUSE = 'etl'
- AFTER task1
+ AFTER 'task1'
 AS
  INSERT INTO data_warehouse.orders SELECT * FROM staging.orders;
 ```
 
-In this example, a task named `process_orders` is created, and it is defined to run **after the successful completion** of **task1** and **task2**. This is useful for creating **dependencies** in a **Directed Acyclic Graph (DAG)** of tasks. The task uses the **etl** warehouse and transfers data from the staging area to the data warehouse.
+In this example, a task named `process_orders` is created to run **after the successful completion** of **task1**. This is useful for creating **dependencies** in a **Directed Acyclic Graph (DAG)** of tasks. The task uses the **etl** warehouse and transfers data from the staging area to the data warehouse.
 
-> Tip: Using the AFLTER parameter does not require setting the SCHEDULE parameter.
+> Tip: Using the AFTER parameter does not require setting the SCHEDULE parameter.
 
 ### Conditional Execution
 
 ```sql
-CREATE TASK IF NOT EXISTS hourly_data_cleanup
+CREATE TASK IF NOT EXISTS daily_data_cleanup
  WAREHOUSE = 'maintenance'
  SCHEDULE = USING CRON '0 0 9 * * *' 'America/Los_Angeles'
  WHEN STREAM_STATUS('db1.change_stream') = TRUE
@@ -218,7 +218,7 @@ AS
 
 ```
 
-In this example, a task named `hourly_data_cleanup` is created. It uses the **maintenance** warehouse and is scheduled to run **every hour**. The task deletes data from the archived_data table that is older than 24 hours. The task only runs **if the condition is met** using the **STREAM_STATUS** function to check if the `db1.change_stream` contains change data.
+In this example, a task named `daily_data_cleanup` is created. It uses the **maintenance** warehouse and is scheduled to run **every day at 9:00 AM** Pacific Time. The task deletes data from the archived_data table that is older than 24 hours. The task only runs **if the condition is met** using the **STREAM_STATUS** function to check if the `db1.change_stream` contains change data.
 
 ### Error Integration
 

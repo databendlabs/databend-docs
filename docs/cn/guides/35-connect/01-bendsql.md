@@ -34,9 +34,6 @@ bendsql
 # 连接私有化部署 HTTP 端口（默认 8000）
 export BENDSQL_DSN="databend://root:@127.0.0.1:8000/default?sslmode=disable"
 bendsql
-
-# 连接私有化部署 Arrow Flight SQL 端口（8900）
-bendsql --dsn="databend+flight://root:@127.0.0.1:8900/default?connect_timeout=10"
 ```
 
 常用 DSN 参数：`warehouse`（Cloud 计算集群名）、`sslmode=disable`（本地未开启 TLS 时必填）、`presign=auto|detect|on|off`（预签名直传开关）、`connect_timeout`、`page_request_timeout_secs`。

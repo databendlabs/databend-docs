@@ -11,7 +11,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 ## 语法
 
 ```sql
-SHOW USER FUNCTIONS
+SHOW USER FUNCTIONS [ LIKE '<pattern>' | WHERE <expr> | LIMIT <n> ]
 ```
 
 ## 输出列
@@ -19,22 +19,23 @@ SHOW USER FUNCTIONS
 | 列 | 描述 |
 |--------|-------------|
 | `name` | 函数名称 |
-| `is_aggregate` | 是否为聚合函数（对于 UDF 为 NULL） |
+| `is_aggregate` | 是否为聚合函数（`true` 或 `false`） |
 | `description` | 函数描述（如果提供） |
 | `arguments` | 函数参数，以 JSON 格式表示 |
-| `language` | 编程语言：SQL、python、javascript、wasm 或 external |
+| `language` | 声明的语言（例如 `SQL`、`python`、`javascript` 或 `wasm`） |
 | `created_on` | 函数创建时间戳 |
+| `update_on` | 函数最近更新时间戳 |
 
 ## 示例
 
 ```sql
 SHOW USER FUNCTIONS;
 
-┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│  name  │    is_aggregate   │ description │           arguments           │ language │         created_on         │
-│ String │ Nullable(Boolean) │    String   │            Variant            │  String  │          Timestamp         │
-├────────┼───────────────────┼─────────────┼───────────────────────────────┼──────────┼────────────────────────────┤
-│ get_v1 │ NULL              │             │ {"parameters":["input_json"]} │ SQL      │ 2024-11-18 23:20:28.432842 │
-│ get_v2 │ NULL              │             │ {"parameters":["input_json"]} │ SQL      │ 2024-11-18 23:21:46.838744 │
-└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌────────┬──────────────┬─────────────┬───────────────────────────────┬──────────┬────────────────────────────┬────────────────────────────┐
+│  name  │ is_aggregate │ description │           arguments           │ language │         created_on         │          update_on         │
+│ String │   Boolean    │   String    │            Variant            │  String  │         Timestamp          │         Timestamp          │
+├────────┼──────────────┼─────────────┼───────────────────────────────┼──────────┼────────────────────────────┼────────────────────────────┤
+│ get_v1 │ false        │             │ {"parameters":["input_json"]} │ SQL      │ 2024-11-18 23:20:28.432842 │ 2024-11-18 23:20:28.432842 │
+│ gcd    │ false        │             │ {"parameters":["INT","INT"]}  │ python   │ 2024-11-18 23:21:46.838744 │ 2024-11-18 23:21:46.838744 │
+└────────┴──────────────┴─────────────┴───────────────────────────────┴──────────┴────────────────────────────┴────────────────────────────┘
 ```

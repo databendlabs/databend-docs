@@ -39,8 +39,8 @@ This page provides a comprehensive overview of Numeric functions in Databend, or
 | [LN](ln.md) | Returns the natural logarithm of x | `LN(2.718281828459045)` → `1` |
 | [LOG10](log10.md) | Returns the base-10 logarithm of x | `LOG10(100)` → `2` |
 | [LOG2](log2.md) | Returns the base-2 logarithm of x | `LOG2(8)` → `3` |
-| [LOGX](logx.md) | Returns the logarithm of y to base x | `LOGX(2, 8)` → `3` |
-| [LOGBX](logbx.md) | Returns the logarithm of x to base b | `LOGBX(8, 2)` → `3` |
+| [LOG(x)](logx.md) | Returns the natural logarithm of x | `LOG(2)` → `0.6931471805599453` |
+| [LOG(base, x)](logbx.md) | Returns the logarithm of x to the specified base | `LOG(2, 8)` → `3` |
 
 ## Trigonometric Functions
 
@@ -67,5 +67,5 @@ This page provides a comprehensive overview of Numeric functions in Databend, or
 | [SIGN](sign.md) | Returns the sign of x | `SIGN(-5)` → `-1` |
 | [FACTORIAL](factorial.md) | Returns the factorial of x | `FACTORIAL(5)` → `120` |
 | [RAND](rand.md) | Returns a random number between 0 and 1 | `RAND()` → `0.123...` (random) |
-| [RANDN](randn.md) | Returns a random number from standard normal distribution | `RANDN()` → `-0.123...` (random) |
+| [RAND([seed])](randn.md) | Returns a uniform random number in `[0, 1)` with an optional seed | `RAND(1)` → `0.7133693869548766` |
 | [CRC32](crc32.md) | Returns the CRC32 checksum of a string | `CRC32('Databend')` → `3899655467` |

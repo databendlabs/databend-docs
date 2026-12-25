@@ -22,7 +22,7 @@ Databend 使用 Fuse Engine 作为其默认存储引擎，提供类似于 Git �
 
 - **分析**：具有列式存储的 OLAP 查询
 - **数仓**：大量历史数据
-- **时间回溯**：访问历史数据版本
+- **历史快照与恢复**：访问历史数据版本
 - **云存储**：针对对象存储进行了优化
 
 ## 语法
@@ -66,7 +66,7 @@ CREATE TABLE <table_name> (
 #### `<Options>`
 
 - **描述：**
-  Fuse Engine 提供了各种选项（不区分大小写），允许您自定义表的属性。
+  Fuse Engine 提供了各种选项（不区分大小写），允许你自定义表的属性。
   - 有关详细信息，请参见 [Fuse Engine Options](#fuse-engine-options)。
   - 使用空格分隔多个选项。
   - 使用 [ALTER TABLE](../../10-sql-commands/00-ddl/01-table/90-alter-table.md#fuse-引擎选项) 修改表的选项。
@@ -97,15 +97,6 @@ CREATE TABLE <table_name> (
   为非临时外部 Fuse 表后续写入的数据指定 S3 存储类别，取值不区分大小写。S3 或 S3 兼容服务必须支持所选类别。内部表和临时表不接受此选项。
 
   配置步骤、数据库默认值和示例请参阅[选择 S3 存储类别](/guides/data-management/external-tables#s3-storage-class)。
-
----
-
-### `snapshot_loc`
-
-- **语法：**
-  `snapshot_loc = '<snapshot_loc>'`
-- **描述：**
-  以字符串格式指定位置参数，允许轻松共享表而无需复制数据。
 
 ---
 
@@ -222,7 +213,7 @@ CREATE TABLE <table_name> (
 - **语法：**
   `data_retention_num_snapshots_to_keep = <n>`
 - **描述：**
-  指定执行 [`VACUUM ALL`](../../10-sql-commands/45-maintenance/02-vacuum-all.md) 时保留的最新快照数量。支持全局或表级配置，表级选项优先于同名会话或全局设置。设为非零值时优先于 `data_retention_time_in_days`；设为 `0`（默认值）时按保留时长清理。
+  指定执行 [`VACUUM ALL`](../../10-sql-commands/45-maintenance/02-vacuum-all.md) 时保留的最新快照数量。作为表级选项配置时，取值必须大于 `0`，并优先于同名会话/全局设置以及 `data_retention_time_in_days`。`0`（改为按保留时长清理）仅对会话或全局设置有效。
 
   **示例：**
 

@@ -88,7 +88,7 @@ Only add columns to `USING` when the policy body needs them.
 
 ### VARIANT sub-field masking
 
-Hide specific JSON keys with `object_delete`. All access paths honor the mask (subscript, path functions, cast, `json_object_keys`).
+Hide specific JSON keys with `object_delete`. All access paths honor the mask (subscript, path functions, cast, `object_keys`).
 
 ```sql
 CREATE TABLE events (id INT, data VARIANT);
@@ -127,7 +127,7 @@ SELECT data['content'] FROM events;                 -- NULL
 SELECT data['name'] FROM events;                    -- "alice"
 SELECT json_path_query_first(data, '$.content');    -- NULL
 SELECT data::STRING FROM events;                    -- {"age":30,"name":"alice"}
-SELECT json_object_keys(data) FROM events;          -- ["age","name"]
+SELECT object_keys(data) FROM events;               -- ["age","name"]
 SELECT * FROM events WHERE data['content'] IS NOT NULL;
 -- empty
 ```
@@ -237,6 +237,7 @@ A column cannot have both policies at once. Mask when the row should stay visibl
 - Not supported on temporary tables, views, or streams
 - Policy names are globally unique across masking and row access policies
 - Policy argument names are lowercased at create time
+- Schema-rewriting `ALTER TABLE` operations and computed columns referencing masked columns are not allowed on tables with masking policies
 
 ## Best Practices
 

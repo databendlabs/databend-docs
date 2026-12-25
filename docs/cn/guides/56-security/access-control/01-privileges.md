@@ -92,10 +92,10 @@ Databend 提供多种权限，实现对数据库对象的细粒度控制，可�
 | ATTACH TABLE      | Global, Database              | 将现有存储数据附加为表。还需要满足原有的 `CREATE` 权限要求。 |
 | CREATE            | Global, Table                 | 创建表。                                                                                                                              |
 | CREATE DATABASE   | Global                        | 创建数据库。                                                                                                                          |
-| CREATE WAREHOUSE  | Global                        | 创建 Warehouse。                                                                                                                            |
+| CREATE WAREHOUSE  | Global                        | 创建计算集群。                                                                                                                            |
 | CREATE CONNECTION | Global                        | 创建 Connection。                                                                                                                           |
 | CREATE SEQUENCE   | Global                        | 创建 Sequence。                                                                                                                             |
-| CREATE PROCEDURE  | PROCEDURE                     | 创建 Procedure。                                                                                                                            |
+| CREATE PROCEDURE  | Global                        | 创建 Procedure。                                                                                                                            |
 | CREATE MASKING POLICY | Global                    | 创建脱敏策略。                                                                                                                              |
 | CREATE ROW ACCESS POLICY | Global                 | 创建 Row Access Policy。                                                                                                                    |
 | DELETE            | Table                         | 删除或截断表中的行。                                                                                                                               |
@@ -104,7 +104,7 @@ Databend 提供多种权限，实现对数据库对象的细粒度控制，可�
 | SELECT            | Database, Table               | 从表选择行；显示或使用数据库。                                                                                                                     |
 | UPDATE            | Table                         | 更新表中的行。                                                                                                                                     |
 | GRANT             | Global                        | 向角色授予/撤销权限。                                                                                                                               |
-| SUPER             | Global, Table                 | 终止查询；设置全局配置；优化表；分析表；创建或删除 Stage 和 Catalog。 |
+| SUPER             | Global, Table                 | 终止查询；设置全局配置；优化表；分析表；创建或删除 Stage 和 Catalog；创建 UDF（`CREATE FUNCTION`）。 |
 | USAGE             | Global                        | “无权限”的同义词。                                                                                                                                 |
 | CREATE ROLE       | Global                        | 创建角色。                                                                                                                                         |
 | DROP ROLE         | Global                        | 删除角色。                                                                                                                                         |
@@ -132,14 +132,14 @@ Databend 提供多种权限，实现对数据库对象的细粒度控制，可�
 | ALL               | 授予指定对象类型的全部权限。                                                                               |
 | ALTER             | 添加或删除表列；修改 Cluster Key；重新聚簇表。                                                             |
 | ATTACH TABLE      | 在任意数据库中将现有存储数据附加为表。还需要满足原有的 `CREATE` 权限要求。 |
-| CREATEROLE        | 创建角色。                                                                                                 |
-| CREAT DATABASE    | 创建 DATABASE。                                                                                            |
-| CREATE WAREHOUSE  | 创建 WAREHOUSE。                                                                                           |
-| CREATE CONNECTION | 创建 CONNECTION。                                                                                          |
-| DROPUSER          | 删除用户。                                                                                                 |
-| CREATEUSER        | 创建用户。                                                                                                 |
-| DROPROLE          | 删除角色。                                                                                                 |
-| SUPER             | 终止查询；设置或取消设置；创建或删除 Stage 和 Catalog；调用函数；COPY INTO Stage。 |
+| CREATE ROLE       | 创建角色。                                                                                                 |
+| CREATE DATABASE   | 创建数据库。                                                                                               |
+| CREATE WAREHOUSE  | 创建计算集群。                                                                                             |
+| CREATE CONNECTION | 创建 Connection。                                                                                          |
+| DROP USER         | 删除用户。                                                                                                 |
+| CREATE USER       | 创建用户。                                                                                                 |
+| DROP ROLE         | 删除角色。                                                                                                 |
+| SUPER             | 终止查询；设置或取消设置；创建或删除 Stage 和 Catalog；创建 UDF（`CREATE FUNCTION`）；调用函数；COPY INTO Stage。 |
 | USAGE             | 仅连接到 Databend 查询。                                                                                   |
 | CREATE            | 创建表。                                                                                                 |
 | DROP              | 删除 UDF。                                                                                                 |
@@ -158,7 +158,7 @@ Databend 提供多种权限，实现对数据库对象的细粒度控制，可�
 | SELECT    | 从表选择行；SHOW CREATE 表；DESCRIBE 表。                                                                 |
 | UPDATE    | 更新表中的行。                                                                                            |
 | SUPER     | 优化或分析表。                                                                                            |
-| OWNERSHIP | 授予对数据库的完全控制权；在特定对象上一次只能有一个角色持有此权限。                                      |
+| OWNERSHIP | 授予对表的完全控制权；在特定对象上一次只能有一个角色持有此权限。                                          |
 
 ### 视图权限
 
@@ -224,8 +224,8 @@ Operator 限制与策略行为见[UDF 出站网络控制](/guides/security/exter
 
 | 权限      | 描述                                                                                   |
 |:----------|:---------------------------------------------------------------------------------------|
-| USAGE     | 可使用 UDF，例如 COPY INTO Stage、预签名上传。                                         |
-| ALL       | 授予指定对象类型的 READ、WRITE 权限。                                                  |
+| USAGE     | 允许在查询中调用 UDF。                                                                 |
+| ALL       | 授予该 UDF 的全部权限（`USAGE`）。                                                     |
 | OWNERSHIP | 授予对 UDF 的完全控制权；在特定对象上一次只能有一个角色持有此权限。                    |
 
 > 注意：

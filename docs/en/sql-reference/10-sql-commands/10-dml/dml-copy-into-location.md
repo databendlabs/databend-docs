@@ -25,7 +25,6 @@ FROM { [<database_name>.]<table_name> | ( <query> ) }
          | TYPE = { CSV | TSV | NDJSON | PARQUET } [ formatTypeOptions ]
        ) ]
 [ copyOptions ]
-[ VALIDATION_MODE = RETURN_ROWS ]
 [ DETAILED_OUTPUT = true | false ]
 ```
 
@@ -58,7 +57,7 @@ externalLocation ::=
   )
 ```
 
-For the connection parameters available for accessing Amazon S3-like storage services, see [Connection Parameters](/00-sql-reference/51-connect-parameters.md).
+For the connection parameters available for accessing Amazon S3-like storage services, see [Connection Parameters](../../00-sql-reference/51-connect-parameters.md).
 </TabItem>
 
 <TabItem value="Azure Blob Storage" label="Azure Blob Storage">
@@ -71,7 +70,7 @@ externalLocation ::=
   )
 ```
 
-For the connection parameters available for accessing Azure Blob Storage, see [Connection Parameters](/00-sql-reference/51-connect-parameters.md).
+For the connection parameters available for accessing Azure Blob Storage, see [Connection Parameters](../../00-sql-reference/51-connect-parameters.md).
 </TabItem>
 
 <TabItem value="Google Cloud Storage" label="Google Cloud Storage">
@@ -84,7 +83,7 @@ externalLocation ::=
   )
 ```
 
-For the connection parameters available for accessing Google Cloud Storage, see [Connection Parameters](/00-sql-reference/51-connect-parameters.md).
+For the connection parameters available for accessing Google Cloud Storage, see [Connection Parameters](../../00-sql-reference/51-connect-parameters.md).
 </TabItem>
 
 <TabItem value="Alibaba Cloud OSS" label="Alibaba Cloud OSS">
@@ -97,7 +96,7 @@ externalLocation ::=
   )
 ```
 
-For the connection parameters available for accessing Alibaba Cloud OSS, see [Connection Parameters](/00-sql-reference/51-connect-parameters.md).
+For the connection parameters available for accessing Alibaba Cloud OSS, see [Connection Parameters](../../00-sql-reference/51-connect-parameters.md).
 </TabItem>
 
 <TabItem value="Tencent Cloud Object Storage" label="Tencent Cloud Object Storage">
@@ -110,7 +109,7 @@ externalLocation ::=
   )
 ```
 
-For the connection parameters available for accessing Tencent Cloud Object Storage, see [Connection Parameters](/00-sql-reference/51-connect-parameters.md).
+For the connection parameters available for accessing Tencent Cloud Object Storage, see [Connection Parameters](../../00-sql-reference/51-connect-parameters.md).
 </TabItem>
 
 </Tabs>
@@ -150,9 +149,9 @@ copyOptions ::=
 | ---------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | SINGLE           | false                  | When `true`, the command unloads data into one single file.                                                                                                                    |
 | MAX_FILE_SIZE    | 67108864 bytes (64 MB) | The maximum size (in bytes) of each file to be created. Effective when `SINGLE` is false.                                                                                      |
-| OVERWRITE        | false                  | When `true`, existing files with the same name at the target path will be overwritten. Note: `OVERWRITE = true` requires `USE_RAW_PATH = true` and `INCLUDE_QUERY_ID = false`. |
-| INCLUDE_QUERY_ID | true                   | When `true`, a unique UUID will be included in the exported file names.                                                                                                        |
-| USE_RAW_PATH     | false                  | When `true`, the exact user-provided path (including the full file name) will be used for exporting the data. If set to `false`, the user must provide a directory path.       |
+| OVERWRITE        | false                  | When `true`, overwrites an existing file with the same name at the target path. Requires both `SINGLE = true` and `USE_RAW_PATH = true`.                                      |
+| INCLUDE_QUERY_ID | true                   | When `true`, includes a unique UUID in the exported file names. Setting `INCLUDE_QUERY_ID = false` requires `USE_RAW_PATH = true`.                                            |
+| USE_RAW_PATH     | false                  | When `true`, writes to the exact user-provided file path (must not end with `/`) and requires `SINGLE = true`. When `false`, provide a directory path.                        |
 
 ### DETAILED_OUTPUT
 
@@ -285,6 +284,10 @@ LIST @my_internal_stage;
 ### Example 3: Unloading to Bucket
 
 This example unloads data into a bucket on MinIO:
+
+:::note
+Using an `http://` endpoint requires `storage.allow_insecure = true` in `databend-query.toml`.
+:::
 
 ```sql
 -- Unload data from the table to a bucket named 'databend' on MinIO using the PARQUET file format

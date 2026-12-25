@@ -17,7 +17,7 @@ CREATE TASK 语句用于定义一个新任务，该任务可按计划或基于 D
 CREATE [ OR REPLACE ] TASK [ IF NOT EXISTS ] <name>
  WAREHOUSE = <string>
  SCHEDULE = { <num> MINUTE | <num> SECOND | USING CRON <expr> <time_zone> }
- [ AFTER <string>
+ [ AFTER <string> ]
  [ WHEN <boolean_expr> ]
  [ SUSPEND_TASK_AFTER_NUM_FAILURES = <num> ]
  [ ERROR_INTEGRATION = <string> ]
@@ -196,7 +196,7 @@ AS
 ```sql
 CREATE TASK IF NOT EXISTS process_orders
  WAREHOUSE = 'etl'
- AFTER task1
+ AFTER 'task1'
 AS
  INSERT INTO data_warehouse.orders SELECT * FROM staging.orders;
 ```
@@ -208,7 +208,7 @@ AS
 ### 条件执行
 
 ```sql
-CREATE TASK IF NOT EXISTS hourly_data_cleanup
+CREATE TASK IF NOT EXISTS daily_data_cleanup
  WAREHOUSE = 'maintenance'
  SCHEDULE = USING CRON '0 0 9 * * *' 'America/Los_Angeles'
  WHEN STREAM_STATUS('db1.change_stream') = TRUE
@@ -217,7 +217,7 @@ AS
  WHERE archived_date < DATEADD(HOUR, -24, CURRENT_TIMESTAMP());
 ```
 
-本例创建名为 `hourly_data_cleanup` 的任务，使用 **maintenance** 计算集群，**每小时**运行，删除 archived_data 表中超过 24 小时的数据。仅当 **STREAM_STATUS** 函数检测到 `db1.change_stream` 包含变更数据时才运行。
+本例创建名为 `daily_data_cleanup` 的任务，使用 **maintenance** 计算集群，于太平洋时间**每天上午 9:00** 运行，删除 archived_data 表中超过 24 小时的数据。仅当 **STREAM_STATUS** 函数检测到 `db1.change_stream` 包含变更数据时才运行。
 
 ### 错误集成
 

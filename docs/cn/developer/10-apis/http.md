@@ -19,7 +19,7 @@ HTTP API 适合需要轻量级 HTTP 集成或构建自定义工具的场景。
 
 ### Databend Cloud
 
-连接到 Databend Cloud 时，您会获得如下格式的 DSN（数据源名称）：
+连接到 Databend Cloud 时，你会获得如下格式的 DSN（数据源名称）：
 
 ```
 databend://user:password@tn3ftqihs.gw.aws-us-east-2.default.databend.com:443/default?warehouse=my-warehouse
@@ -29,10 +29,10 @@ databend://user:password@tn3ftqihs.gw.aws-us-east-2.default.databend.com:443/def
 
 | DSN 组件 | 说明 | HTTP API 用法 |
 |----------|------|---------------|
-| `user:password` | 您的凭证 | 基础认证：`-u "user:password"` |
-| `tn3ftqihs` | 您的租户 ID | 端点 host 的一部分 |
+| `user:password` | 你的凭证 | 基础认证：`-u "user:password"` |
+| `tn3ftqihs` | 你的租户 ID | 端点 host 的一部分 |
 | `tn3ftqihs.gw...databend.com` | 完整 host | 端点：`https://<host>/v1/query/` |
-| `warehouse=my-warehouse` | Warehouse 名称 | 请求头：`X-DATABEND-WAREHOUSE: my-warehouse` |
+| `warehouse=my-warehouse` | 计算集群名称 | 请求头：`X-DATABEND-WAREHOUSE: my-warehouse` |
 | `default` | 数据库名称 | 请求体中：`"session": {"database": "default"}` |
 
 **完整示例：**
@@ -46,9 +46,9 @@ curl -u "user:password" \
   --data-raw '{"sql": "SELECT 1"}'
 ```
 
-### 自托管 Databend
+### 私有化部署 Databend
 
-自托管安装时，HTTP Handler 默认运行在 8000 端口：
+私有化部署时，HTTP Handler 默认运行在 8000 端口：
 
 ```bash
 curl -u root: \
@@ -123,7 +123,7 @@ curl -u "user:password" \
   },
   "stats_uri": "/v1/query/b22c5bba-5e78-4e50-87b0-ec3855c757f5",
   "final_uri": "/v1/query/b22c5bba-5e78-4e50-87b0-ec3855c757f5/final",
-  "next_uri": null,
+  "next_uri": "/v1/query/b22c5bba-5e78-4e50-87b0-ec3855c757f5/final",
   "kill_uri": "/v1/query/b22c5bba-5e78-4e50-87b0-ec3855c757f5/kill"
 }
 ```
@@ -142,14 +142,13 @@ curl -u "user:password" \
 | 字段 | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
 | database | string | "default" | 当前数据库 |
-| keep_server_session_secs | int | 0 | 查询完成后保持会话的秒数 |
 | settings | map | {} | 查询设置（值为字符串） |
 
 **Pagination 对象：**
 
 | 字段 | 类型 | 默认值 | 描述 |
 |------|------|--------|------|
-| wait_time_secs | int | 1 | 等待结果的最大秒数 |
+| wait_time_secs | int | 10 | 等待结果的最大秒数 |
 
 ### 响应字段
 
@@ -162,7 +161,7 @@ curl -u "user:password" \
 | data | array | 结果行，以字符串数组形式返回 |
 | error | object | 错误详情（成功时为 null） |
 | stats | object | 执行统计信息 |
-| next_uri | string | 下一页结果的 URL（无更多结果时为 null） |
+| next_uri | string | 下一页结果的 URL，或在结束查询前指向 `/v1/query/<id>/final`（仅在调用 `/final` 后返回 `null`） |
 | final_uri | string | 完成并关闭查询的 URL |
 | kill_uri | string | 取消查询的 URL |
 
@@ -186,20 +185,15 @@ curl -u "user:password" \
 
 ```json
 {
-  "id": "b22c5bba-5e78-4e50-87b0-ec3855c757f5",
-  "session_id": "5643627c-a900-43ac-978f-8c76026d9944",
-  "session": {},
-  "schema": [],
-  "data": [],
   "state": "Succeeded",
   "error": null,
+  "warnings": [],
   "stats": {
     "scan_progress": {"rows": 5, "bytes": 40},
     "write_progress": {"rows": 0, "bytes": 0},
     "result_progress": {"rows": 5, "bytes": 80},
     "running_time_ms": 12.443044
-  },
-  "next_uri": null
+  }
 }
 ```
 
@@ -302,7 +296,7 @@ curl -u "user:password" \
 
 ```bash
 curl -u "user:password" \
-  -H "stage_name:my_stage" \
+  -H "X-DATABEND-STAGE-NAME: my_stage" \
   -F "upload=@./data.csv" \
   -XPUT 'https://<endpoint>/v1/upload_to_stage'
 ```
@@ -391,7 +385,7 @@ curl -u "user:password" \
       "database": "production",
       "settings": {
         "max_threads": "4",
-        "max_memory_usage": "10737418240"
+        "max_query_memory_usage": "10737418240"
       }
     }
   }'
@@ -475,3 +469,36 @@ curl -u "user:password" \
 
 - **官方命令行客户端**：[BendSQL](https://github.com/databendlabs/bendsql) - 基于此 HTTP Handler 构建
 - **参考实现**：[sqllogictest client](https://github.com/databendlabs/databend/blob/main/tests/sqllogictests/src/client/http_client.rs)
+
+---
+
+## 管理 API：存储过程管理
+
+以下管理 API 端点用于管理存储过程。这些端点运行在管理 API 地址（通过 `admin_api_address` 配置）上，并要求节点处于管理模式。
+
+### 列出所有存储过程
+
+```
+GET /v1/tenants/<tenant>/procedures
+```
+
+以 JSON 数组形式返回指定租户下的所有存储过程。响应字段与 [SHOW PROCEDURES](/sql/sql-commands/ddl/procedure/show-procedures) SQL 命令保持一致。
+
+**响应字段：**
+
+| 字段 | 说明 |
+| --- | --- |
+| name | 存储过程名称 |
+| procedure_id | 唯一存储过程 ID |
+| arguments | 包含返回类型的存储过程签名 |
+| comment | 用户提供的注释 |
+| description | 描述信息（例如 `"user-defined procedure"`） |
+| created_on | 创建时间（UTC） |
+
+### 按 ID 获取存储过程
+
+```
+GET /v1/tenants/<tenant>/procedures/<procedure_id>
+```
+
+按数字 ID 返回指定存储过程的详细信息。如果不存在，返回 `404`。

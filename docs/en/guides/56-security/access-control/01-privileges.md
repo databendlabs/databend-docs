@@ -94,7 +94,7 @@ Databend offers a range of privileges that allow you to exercise fine-grained co
 | CREATE WAREHOUSE  | Global                        | Creates a warehouse.                                                                                                                               |
 | CREATE CONNECTION | Global                        | Creates a connection.                                                                                                                              |
 | CREATE SEQUENCE   | Global                        | Creates a sequence.                                                                                                                                |
-| CREATE PROCEDURE  | PROCEDURE                     | Creates a procedure.                                                                                                                               |
+| CREATE PROCEDURE  | Global                        | Creates a procedure.                                                                                                                               |
 | CREATE MASKING POLICY | Global                    | Creates a masking policy.                                                                                                                          |
 | CREATE ROW ACCESS POLICY | Global                 | Creates a row access policy.                                                                                                                       |
 | DELETE            | Table                         | Deletes or truncates rows in a table.                                                                                                              |
@@ -103,7 +103,7 @@ Databend offers a range of privileges that allow you to exercise fine-grained co
 | SELECT            | Database, Table               | Selects rows from a table. Shows or uses a database.                                                                                               |
 | UPDATE            | Table                         | Updates rows in a table.                                                                                                                           |
 | GRANT             | Global                        | Grants / revokes privileges to / from a role.                                                                                                      |
-| SUPER             | Global, Table                 | Kills a query. Sets global configs. Optimizes a table. Analyzes a table. Creates or drops stages and catalogs. |
+| SUPER             | Global, Table                 | Kills a query. Sets global configs. Optimizes or analyzes a table. Creates or drops stages and catalogs. Creates a UDF (`CREATE FUNCTION`). |
 | USAGE             | Global                        | Synonym for “no privileges”.                                                                                                                       |
 | CREATE ROLE       | Global                        | Creates a role.                                                                                                                                    |
 | DROP ROLE         | Global                        | Drops a role.                                                                                                                                      |
@@ -131,14 +131,14 @@ The same requirements apply to `CREATE TABLE` with `STORAGE_PREFIX`. Ordinary ta
 | ALL               | Grants all the privileges for the specified object type.                                                          |
 | ALTER             | Adds or drops a table column. Alters a cluster key. Re-clusters a table.                                          |
 | ATTACH TABLE      | Attaches existing storage data as a table in any database. Also requires the existing `CREATE` permission. |
-| CREATEROLE        | Creates a role.                                                                                                   |
-| CREAT DATABASE    | Creates a DATABASE.                                                                                               |
-| CREATE WAREHOUSE  | Creates a WAREHOUSE.                                                                                              |
-| CREATE CONNECTION | Creates a CONNECTION.                                                                                             |
-| DROPUSER          | Drops a user.                                                                                                     |
-| CREATEUSER        | Creates a user.                                                                                                   |
-| DROPROLE          | Drops a role.                                                                                                     |
-| SUPER             | Kills a query. Sets or unsets a setting. Creates or drops stages and catalogs. Calls a function. COPY INTO a stage. |
+| CREATE ROLE       | Creates a role.                                                                                                   |
+| CREATE DATABASE   | Creates a database.                                                                                               |
+| CREATE WAREHOUSE  | Creates a warehouse.                                                                                              |
+| CREATE CONNECTION | Creates a connection.                                                                                             |
+| DROP USER         | Drops a user.                                                                                                     |
+| CREATE USER       | Creates a user.                                                                                                   |
+| DROP ROLE         | Drops a role.                                                                                                     |
+| SUPER             | Kills a query. Sets or unsets a setting. Creates or drops stages and catalogs. Creates a UDF (`CREATE FUNCTION`). Calls a function. COPY INTO a stage. |
 | USAGE             | Connects to a databend query only.                                                                                |
 | CREATE            | Creates a table.                                                                                                    |
 | DROP              | Drops a UDF.                                                                                                      |
@@ -157,7 +157,7 @@ The same requirements apply to `CREATE TABLE` with `STORAGE_PREFIX`. Ordinary ta
 | SELECT    | Selects rows from a table. SHOW CREATE a table. DESCRIBE a table.                                                |
 | UPDATE    | Updates rows in a table.                                                                                         |
 | SUPER     | Optimizes or analyzes a table.                                                                                   |
-| OWNERSHIP | Grants full control over a database.  Only a single role can hold this privilege on a specific object at a time. |
+| OWNERSHIP | Grants full control over a table. Only a single role can hold this privilege on a specific object at a time. |
 
 ### View Privileges
 
@@ -222,9 +222,9 @@ Creating a UDF requires global `SUPER`, not ordinary `CREATE`. For remote UDFs w
 
 | Privilege | Description                                                                                                 |
 |:----------|:------------------------------------------------------------------------------------------------------------|
-| USAGE     | Can use UDF. For example, copy into a stage, presign upload                                                 |
-| ALL       | Grants READ, WRITE privileges for the specified object type.                                                |
-| OWNERSHIP | Grants full control over a UDF.  Only a single role can hold this privilege on a specific object at a time. |
+| USAGE     | Calls a UDF in queries.                                                                                     |
+| ALL       | Grants all privileges on the UDF (`USAGE`).                                                                 |
+| OWNERSHIP | Grants full control over a UDF. Only a single role can hold this privilege on a specific object at a time.  |
 
 > Note:
 > 

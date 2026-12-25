@@ -141,9 +141,9 @@ Only approved HTTP(S) access through synchronous proxy-aware clients is supporte
 | DECIMAL | decimal.Decimal |
 | VARCHAR | str |
 | BINARY | bytes |
-| LIST | list |
+| ARRAY | list |
 | MAP | dict |
-| STRUCT | object |
+| TUPLE | object |
 | JSON | dict/list |
 
 ### Examples
@@ -202,7 +202,7 @@ Since v1.2.957, each in-process JavaScript runtime has a default heap limit of 1
 | DATE/TIMESTAMP | Date |
 | ARRAY | Array |
 | MAP | Object |
-| STRUCT | Object |
+| TUPLE | Object |
 | JSON | Object/Array |
 
 ### Example
@@ -375,4 +375,3 @@ DROP WORKER calculate_age_js;
 For security reasons, environment variables for UDFs are managed separately in the cloud console. After creating a UDF and its worker, configure any required environment variables through the Databend Cloud interface.
 
 For more information, see [Worker Management](../20-worker/index.md).
-```

@@ -13,16 +13,14 @@ Databend 支持多种文件格式用于数据导入与导出。本页介绍支�
 
 ```sql
 -- 指定标准文件格式
-... FILE_FORMAT = ( TYPE = { CSV | TSV | NDJSON | PARQUET | ORC | AVRO } [ formatTypeOptions ] )
+... FILE_FORMAT = ( TYPE = { CSV | TEXT | TSV | NDJSON | PARQUET | ORC | AVRO } [ formatTypeOptions ] )
 
 -- 指定自定义文件格式
 ... FILE_FORMAT = ( FORMAT_NAME = '<your-custom-format>' )
 ```
 
 :::note
-- 从 Databend `v1.2.891-nightly` 开始，`TEXT` 可作为 `TSV` 的别名使用。
-- 较旧版本的 Server 可能不支持 `TYPE = TEXT`，因此本页在语法和示例中仍以 `TSV` 为主，以兼容不同版本。
-- 如果你的环境只面向 Databend `v1.2.891-nightly` 及之后版本，新的配置更推荐使用 `TYPE = TEXT`。
+`TEXT` 是标准格式名称，`TSV` 是 `TEXT` 的兼容别名。导出的 `TEXT` / `TSV` 文件使用 `.txt` 扩展名。
 :::
 
 Databend 按如下优先级确定 COPY 或 Select 语句使用的文件格式：
@@ -31,7 +29,7 @@ Databend 按如下优先级确定 COPY 或 Select 语句使用的文件格式：
 3. 如果创建 Stage 时也未定义文件格式，Databend 默认使用 PARQUET 格式。
 
 :::note
-- Databend 目前仅支持 ORC 和 AVRO 作为数据源。尚不支持将数据导出到 ORC 或 AVRO 文件中。
+- 上述所有格式（`CSV`、`TEXT`/`TSV`、`NDJSON`、`PARQUET`、`ORC` 和 `AVRO`）均支持数据导入和导出。
 - 有关在 Databend 中管理自定义文件格式的信息，请参阅 [文件格式](../10-sql-commands/00-ddl/13-file-format/index.md)。
 :::
 
@@ -48,7 +46,7 @@ formatTypeOptions ::=
   ESCAPE = '<character>'
   NAN_DISPLAY = '<string>'
   ROW_TAG = '<string>'
-  COMPRESSION = AUTO | GZIP | BZ2 | BROTLI | ZSTD | DEFLATE | RAW_DEFLATE | XZ | NONE
+  COMPRESSION = AUTO | GZIP | BZ2 | BROTLI | ZSTD | DEFLATE | RAWDEFLATE | XZ | NONE
 ```
 ## CSV 选项
 
@@ -201,14 +199,6 @@ Databend CSV 符合 [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180) 标准，
 
 **默认值**: `HEX`
 
-### GEOMETRY_FORMAT
-
-`Geometry` 列的编码格式。
-
-**可用值**: `EWKT`、`WKB`、`WKB`、`EWKB`、`GEOJSON`
-
-**默认值**: `EWKT`
-
 ### ENCODING（仅导入）
 
 源文件的字符集编码。设置为非 UTF-8 编码时，文件内容会在字段解析之前先转码为 UTF-8。
@@ -241,7 +231,7 @@ Databend CSV 符合 [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180) 标准，
 | `BROTLI`         | 如果导入/导出 Brotli 压缩文件，则必须指定。                            |
 | `ZSTD`           | 支持 Zstandard v0.8（及更高版本）。                                      |
 | `DEFLATE`        | Deflate 压缩文件（带有 zlib 标头，RFC1950）。                           |
-| `RAW_DEFLATE`    | Deflate 压缩文件（没有任何标头，RFC1951）。                            |
+| `RAWDEFLATE`     | 无标头的 Deflate 压缩文件（RFC1951）；也支持写作 `'raw_deflate'`。      |
 | `XZ`             |                                                                       |
 
 **默认值**: `NONE`
@@ -251,7 +241,7 @@ Databend CSV 符合 [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180) 标准，
 
 ## TEXT / TSV 选项
 
-Databend TSV（在 `v1.2.891-nightly` 及之后版本中也称为 `TEXT`）在两种名称下使用相同的格式和选项。为了兼容旧版本 Server，示例仍使用 `TSV`。
+`TEXT` 是 Databend 转义分隔文本格式的标准名称，`TSV` 是其兼容别名，两者使用完全相同的格式与选项。导出的文件使用 `.txt` 扩展名。
 
 Databend TSV 遵循以下规则：
 

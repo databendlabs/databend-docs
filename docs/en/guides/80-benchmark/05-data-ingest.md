@@ -213,16 +213,16 @@ CONNECTION = (
 2. Unload data to the external stage.
 
 ```sql
-CREATE or REPLACE FILE FORMAT tsv_unload_format_gzip
-    TYPE = TSV,
+CREATE OR REPLACE FILE FORMAT text_unload_format_gzip
+    TYPE = TEXT,
     COMPRESSION = gzip;
 
- COPY INTO @hits_unload_stage
+COPY INTO @hits_unload_stage
 FROM (
     SELECT *
-    FROM hits limit <the-rows-you-want>
+    FROM hits LIMIT <the-rows-you-want>
 )
-FILE_FORMAT = (FORMAT_NAME = 'tsv_unload_format_gzip')
+FILE_FORMAT = (FORMAT_NAME = 'text_unload_format_gzip')
 DETAILED_OUTPUT = true;
 ```
 
@@ -231,8 +231,8 @@ DETAILED_OUTPUT = true;
 ```sql
 COPY INTO hits
     FROM @hits_unload_stage
-    PATTERN = '.*[.]tsv.gz'
-    FILE_FORMAT = (TYPE = TSV,  COMPRESSION=auto);
+    PATTERN = '.*[.]txt[.]gz'
+    FILE_FORMAT = (TYPE = TEXT, COMPRESSION = auto);
 ```
 
 4. Measure results from the dashboard.

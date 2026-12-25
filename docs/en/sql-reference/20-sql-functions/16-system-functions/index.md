@@ -26,5 +26,4 @@ This page provides reference information for the system-related functions in Dat
 |----------|-------------|--------|
 | [FUSE_STATISTIC](fuse_statistic.md) | Returns statistics information of a table | `FUSE_STATISTIC('default', 'mytable')` |
 | [FUSE_ENCODING](fuse_encoding.md) | Returns encoding information of a table | `FUSE_ENCODING('default', 'mytable')` |
-| [FUSE_VIRTUAL_COLUMN](fuse_virtual_column.md) | Returns virtual column information | `FUSE_VIRTUAL_COLUMN('default', 'mytable')` |
 | [FUSE_TIME_TRAVEL_SIZE](fuse_time_travel_size.md) | Returns time travel storage information | `FUSE_TIME_TRAVEL_SIZE('default', 'mytable')` |

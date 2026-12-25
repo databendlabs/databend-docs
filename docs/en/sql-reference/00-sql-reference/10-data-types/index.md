@@ -67,7 +67,7 @@ Databend performs automatic conversions in well-defined situations:
 4. All types can upcast to `VARIANT`.
 5. Complex types coerce element-wise (`Array<T> -> Array<U>` when `T -> U`; same for tuples/maps).
 
-When a target column is `NOT NULL`, explicitly cast to `Nullable<T>` or use `TRY_CAST` if your data may contain NULLs.
+When a target column is `NOT NULL` and your input may contain `NULL`s, use `COALESCE` or `IFNULL` to provide a non-null fallback value before inserting or casting.
 
 ```sql
 SELECT CONCAT('1', col);      -- safe (strings)

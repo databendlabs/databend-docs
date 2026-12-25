@@ -60,7 +60,7 @@ SELECT * FROM system.settings;
 | `query_result_cache_max_bytes` | `1048576` | `UInt64` | 单条查询结果缓存的最大字节数。 |
 | `query_result_cache_min_execute_secs` | `1` | `UInt64` | 查询至少执行达到该秒数后才写入结果缓存。 |
 | `query_result_cache_ttl_secs` | `300` | `UInt64` | 查询结果缓存的存活时间（秒）。 |
-| `query_tag` | `""` | `String` | 记录到 `system.query_log` 与 `system_history.query_history` 的会话标签。 |
+| `query_tag` | `""` | `String` | 记录到 `system_history.query_history` 的自定义会话标签。 |
 | `quoted_ident_case_sensitive` | `1` | `UInt64` | 双引号包裹的标识符是否区分大小写（`1` 区分，`0` 不区分）。 |
 | `sql_dialect` | `PostgreSQL` | `String` | SQL 方言兼容模式（`PostgreSQL`、`MySQL`、`Hive` 或 `Prql`）。 |
 | `timezone` | `UTC` | `String` | 会话 IANA 时区名称（例如 `'UTC'` 或 `'Asia/Shanghai'`）。 |

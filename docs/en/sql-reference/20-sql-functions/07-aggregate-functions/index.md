@@ -97,7 +97,7 @@ This page provides a comprehensive overview of aggregate functions in Databend, 
 | Function | Description | Example |
 |----------|-------------|---------|
 | [RETENTION](aggregate-retention.md) | Calculates retention rates | `RETENTION(action = 'signup', action = 'purchase')` → `[100, 40]` |
-| [WINDOWFUNNEL](aggregate-windowfunnel.md) | Searches for event sequences within time window | `WINDOWFUNNEL(1800)(timestamp, event='view', event='click', event='purchase')` → `2` |
+| [WINDOW_FUNNEL](aggregate-windowfunnel.md) | Searches for event sequences within time window | `WINDOW_FUNNEL(1800)(timestamp, event='view', event='click', event='purchase')` → `2` |
 
 ## Anonymization
 

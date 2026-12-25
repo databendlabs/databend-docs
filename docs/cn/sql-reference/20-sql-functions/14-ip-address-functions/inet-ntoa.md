@@ -7,7 +7,7 @@ title: INET_NTOA
 ## 语法
 
 ```sql
-INET_NOTA( <int32> )
+INET_NTOA( <int32> )
 ```
 
 ## 别名

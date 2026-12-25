@@ -49,7 +49,7 @@ By default, Databend follows PostgreSQL-style identifier casing: unquoted identi
 
 - `quoted_ident_case_sensitive`: Defaults to `1`, so double-quoted identifiers preserve the case of characters and are case-sensitive. Setting it to `0` makes double-quoted identifiers case-insensitive.
 
-If you prefer MySQL-style behavior where identifiers are case-insensitive regardless of quoting, set both `unquoted_ident_case_sensitive` and `quoted_ident_case_sensitive` to `0`.
+If you prefer MySQL-style behavior where identifiers are case-insensitive regardless of quoting, set both `unquoted_ident_case_sensitive` and `quoted_ident_case_sensitive` to `0`. Setting `unquoted_ident_case_sensitive = 1` together with `quoted_ident_case_sensitive = 0` is not supported and raises an error.
 :::
 
 ### Why `SELECT *` works but `SELECT <column>` fails

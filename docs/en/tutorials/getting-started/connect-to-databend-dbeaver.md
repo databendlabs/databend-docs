@@ -30,7 +30,7 @@ If no custom values for `QUERY_DEFAULT_USER` or `QUERY_DEFAULT_PASSWORD` are spe
 ```bash
 docker run -d --name databend \
   -e MINIO_ENABLED=true \
-  -p 3307:3307 -p 8000:8000 -p 8124:8124 -p 8900:8900 \
+  -p 3307:3307 -p 8000:8000 \
   datafuselabs/databend:nightly
 ```
 

@@ -34,9 +34,6 @@ bendsql
 # Self-Hosted HTTP API (default port 8000)
 export BENDSQL_DSN="databend://root:@127.0.0.1:8000/default?sslmode=disable"
 bendsql
-
-# Self-Hosted Arrow Flight SQL (port 8900)
-bendsql --dsn="databend+flight://root:@127.0.0.1:8900/default?connect_timeout=10"
 ```
 
 Common DSN query parameters: `warehouse` (Cloud), `sslmode=disable` (local HTTP), `presign=auto|detect|on|off` (presigned stage transfers), `connect_timeout`, and `page_request_timeout_secs`.

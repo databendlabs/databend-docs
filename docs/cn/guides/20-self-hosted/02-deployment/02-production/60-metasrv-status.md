@@ -7,7 +7,7 @@ description: Meta Service HTTP API
 为了捕获和跟踪对分析有用的各类元数据统计信息，Databend 提供了多种 HTTP API。
 
 :::note
-除非另有说明，这些 HTTP API 默认使用 `28002` 端口。要更改默认端口，请在配置文件 `databend-meta.toml` 中编辑 `admin_api_address` 的值。
+除非另有说明，这些 HTTP API 默认使用 `28002` 端口，可在 `databend-meta.toml` 中通过 `admin_api_address` 修改。若已配置 `[admin_auth]`，请求这些接口时需携带 `Authorization: Bearer <token>` 请求头。
 :::
 
 ## 集群节点 API
@@ -16,7 +16,7 @@ description: Meta Service HTTP API
 
 ### 请求端点
 
-`http://<address>:<port>/v1/cluster/nodes`
+`GET http://<address>:<port>/v1/cluster/nodes`
 
 ### 响应示例
 
@@ -41,7 +41,7 @@ description: Meta Service HTTP API
 
 ### 请求端点
 
-`http://<address>:<port>/v1/cluster/status`
+`GET http://<address>:<port>/v1/cluster/status`
 
 ### 响应示例
 
@@ -89,7 +89,7 @@ databend-metactl status
 
 ### 请求端点
 
-`http://<address>:<port>/v1/metrics`
+`GET http://<address>:<port>/v1/metrics`
 
 ### 响应示例
 
@@ -151,7 +151,11 @@ metasrv_meta_network_rpc_delay_seconds_count 3283
 
 ### 请求端点
 
-`http://<address>:<port>/v1/ctrl/trigger_snapshot`
+`POST http://<address>:<port>/v1/ctrl/trigger_snapshot`
+
+```shell
+curl -X POST http://<address>:<port>/v1/ctrl/trigger_snapshot
+```
 
 ### 响应示例
 

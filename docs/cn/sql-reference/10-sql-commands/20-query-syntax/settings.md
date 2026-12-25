@@ -68,20 +68,20 @@ SETTINGS (timezone = 'America/Toronto') SELECT timezone(), now();
 此示例演示了如何使用 date_format_style 设置在 MySQL 和 Oracle 日期格式化样式之间切换:
 
 ```sql
--- 默认 MySQL 样式日期格式化
-SELECT to_string('2024-04-05'::DATE, '%b');
+-- 默认 Oracle 样式日期格式化
+SELECT to_string('2024-04-05'::DATE, 'MON');
 
 ┌────────────────────────────────┐
-│ to_string('2024-04-05', '%b')  │
+│ to_string('2024-04-05', 'MON') │
 ├────────────────────────────────┤
 │ Apr                            │
 └────────────────────────────────┘
 
--- Oracle 样式日期格式化
-SETTINGS (date_format_style = 'Oracle') SELECT to_string('2024-04-05'::DATE, 'MON');
+-- MySQL 样式日期格式化
+SETTINGS (date_format_style = 'MySQL') SELECT to_string('2024-04-05'::DATE, '%b');
 
 ┌────────────────────────────────┐
-│ to_string('2024-04-05', 'MON') │
+│ to_string('2024-04-05', '%b')  │
 ├────────────────────────────────┤
 │ Apr                            │
 └────────────────────────────────┘

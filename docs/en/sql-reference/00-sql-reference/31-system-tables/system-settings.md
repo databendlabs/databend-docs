@@ -60,7 +60,7 @@ The table below lists commonly tuned session and tenant settings. Internal optim
 | `query_result_cache_max_bytes` | `1048576` | `UInt64` | Maximum size in bytes of a single cached query result. |
 | `query_result_cache_min_execute_secs` | `1` | `UInt64` | Minimum execution duration in seconds before a query result is cached. |
 | `query_result_cache_ttl_secs` | `300` | `UInt64` | Time-to-live in seconds for cached query results. |
-| `query_tag` | `""` | `String` | Custom session label recorded in `system.query_log` and `system_history.query_history`. |
+| `query_tag` | `""` | `String` | Custom session label recorded in `system_history.query_history`. |
 | `quoted_ident_case_sensitive` | `1` | `UInt64` | Treats double-quoted identifiers as case-sensitive (`1`) or case-insensitive (`0`). |
 | `sql_dialect` | `PostgreSQL` | `String` | SQL dialect conventions (`PostgreSQL`, `MySQL`, `Hive`, or `Prql`). |
 | `timezone` | `UTC` | `String` | IANA session timezone (for example, `'UTC'` or `'America/Los_Angeles'`). |

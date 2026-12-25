@@ -93,15 +93,6 @@ Below are the available Fuse Engine options, grouped by their purpose:
 
 ---
 
-### `snapshot_loc`
-- **Syntax:**
-  `snapshot_loc = '<snapshot_loc>'`
-- **Description:**
-  Specifies a location parameter in string format, allowing easy sharing of a table without data copy.
-
----
-
-
 ### `block_size_threshold`
 - **Syntax:**
   `block_size_threshold = <n>`
@@ -206,7 +197,7 @@ Below are the available Fuse Engine options, grouped by their purpose:
 - **Syntax:**
   `data_retention_num_snapshots_to_keep = <n>`
 - **Description:**
-  Specifies how many recent snapshots [`VACUUM ALL`](../../10-sql-commands/45-maintenance/02-vacuum-all.md) retains. You can set this option globally or per table; a table-level option overrides the session or global setting. When nonzero, this option overrides `data_retention_time_in_days`. Set to `0` (default) to use time-based retention instead.
+  Specifies how many recent snapshots [`VACUUM ALL`](../../10-sql-commands/45-maintenance/02-vacuum-all.md) retains. When set as a table option, the value must be greater than `0`, and it overrides the session or global setting and `data_retention_time_in_days`. `0` (use time-based retention) is only valid as a session or global setting.
 
   **Examples:**
   ```sql

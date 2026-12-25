@@ -10,7 +10,7 @@ import EEFeature from '@site/src/components/EEFeature';
 
 <EEFeature featureName='QUERY HISTORY'/>
 
-**Complete SQL execution audit trail** - Records comprehensive details of all SQL queries executed in Databend. Each query generates two entries (start and finish), providing complete visibility into:
+**SQL execution audit trail** — Records details of SQL queries executed in Databend (one merged record per `query_id`) for:
 
 - **Performance Analysis**: Query duration, resource usage, and optimization opportunities
 - **Security Auditing**: Who executed what queries, when, and from where
@@ -19,7 +19,7 @@ import EEFeature from '@site/src/components/EEFeature';
 
 ## Credential Masking
 
-`query_text` masks recognized SQL credential values. Ordinary query literals can remain visible. Logged errors are scrubbed using recorded hidden values; errors returned to the submitting client are unchanged. See [Credential Masking](../31-system-tables/system-query-log.md#credential-masking) for the scope and limitations. This does not sanitize history that was recorded by older versions.
+`query_text` masks recognized SQL credential values (such as passwords, connection secrets, UDF headers, and webhook options). Ordinary query literals (such as `WHERE token = 'abc'`) remain visible. Logged error copies are scrubbed using the masked values, while errors returned to the submitting client are unchanged. Restrict access to query history and avoid placing secrets in plain query literals.
 
 ## Fields
 
@@ -75,6 +75,8 @@ import EEFeature from '@site/src/components/EEFeature';
 | has_profile               | BOOLEAN          | Whether the query has an associated execution profile.                                        |
 | peek_memory_usage         | VARIANT          | The peak memory usage during query execution (as a JSON object).                              |
 | session_id                | VARCHAR          | The session identifier associated with the query.                                             |
+| session_settings          | VARCHAR          | Non-default session settings active for the query.                                            |
+| resource_usage            | VARIANT          | Resource and storage I/O usage snapshot for the query.                                        |
 
 
 ## Metric Scopes

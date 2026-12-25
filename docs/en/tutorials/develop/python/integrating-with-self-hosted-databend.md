@@ -100,7 +100,7 @@ from databend_sqlalchemy import connector
 
 # Connecting to a local Databend with a SQL user named 'user1' and password 'abc123' as an example.
 # Feel free to use your own values while maintaining the same format.
-conn = connector.connect(f"http://user1:abc123@127.0.0.1:8000").cursor()
+conn = connector.connect("databend://user1:abc123@127.0.0.1:8000/?sslmode=disable").cursor()
 conn.execute("CREATE DATABASE IF NOT EXISTS bookstore")
 conn.execute("USE bookstore")
 conn.execute("CREATE TABLE IF NOT EXISTS booklist(title VARCHAR, author VARCHAR, date VARCHAR)")
@@ -142,8 +142,8 @@ from sqlalchemy import create_engine, text
 
 # Connecting to a local Databend with a SQL user named 'user1' and password 'abc123' as an example.
 # Feel free to use your own values while maintaining the same format.
-# Setting secure=False means the client will connect to Databend using HTTP instead of HTTPS.
-engine = create_engine("databend://user1:abc123@127.0.0.1:8000/default?secure=False")
+# Setting sslmode=disable connects to Databend over HTTP instead of HTTPS.
+engine = create_engine("databend://user1:abc123@127.0.0.1:8000/default?sslmode=disable")
 
 connection1 = engine.connect()
 connection2 = engine.connect()

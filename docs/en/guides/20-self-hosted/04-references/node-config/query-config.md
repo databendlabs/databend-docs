@@ -21,7 +21,7 @@ The following is a list of the parameters available within the [query] section:
 | ------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | max_active_sessions             | Maximum number of active sessions. Defaults to `256`.                                                       |
 | shutdown_wait_timeout_ms        | Graceful shutdown timeout in milliseconds. Defaults to `5000`.                                              |
-| flight_api_address              | IP address and port for cluster shuffle RPC and Arrow Flight SQL connections. Defaults to `127.0.0.1:9090`. |
+| flight_api_address              | IP address and port for internal cluster shuffle RPC. Defaults to `127.0.0.1:9090`. |
 | admin_api_address               | Address for the Admin REST API. Defaults to `127.0.0.1:8080`.                                               |
 | metric_api_address              | Address for the Metrics REST API. Defaults to `127.0.0.1:7070`.                                             |
 | mysql_handler_host              | Hostname for the MySQL query handler.                                                                       |
@@ -169,7 +169,7 @@ For usage instructions, see [Data Lineage](/guides/data-management/data-lineage#
 
 ## [log] Section
 
-This section can include these subsections: [log.file], [log.stderr], [log.query], and [log.tracing].
+This section can include these subsections: [log.file], [log.stderr], [log.query], [log.tracing], and [log.history].
 
 ### [log.file] Section
 
@@ -221,19 +221,20 @@ The following is a list of the parameters available within the [log.history] sec
 | log_only           | Bool: true/false. Nodes with enabled will delegate transformation tasks to other nodes, reducing their own workload.                                                                                                                                                                                                  |
 | interval           | Specifies the interval (in seconds) at which the history log is flushed. Defaults to 2.                                                                                                                                                                                                             |
 | stage_name         | Specifies the name of the staging area that temporarily holds log data before it is finally copied into the table. Defaults to a unique value to avoid conflicts.                                                                                                                                   |
-| level              | Sets the log level (DEBUG, TRACE, INFO, WARN, or ERROR) for history logging. Defaults to WARN.                                                                                                                                                                                                      |
-| retention_interval | The interval (in hours) at which the retention process is triggered to check if need to clean up old data. Defaults to 24.                                                                                                                                                                          |
-| tables             | Specifies which history tables to enable and their retention policies. This is an array of objects, each with table_name (the name of the history table) and retention (the retention period in hours for that table).                                                                              |
-| storage            | Specifies the storage location for history tables. By default, history tables use the same storage configuration as defined in the [storage] section, but you can specify an alternative storage location specifically for history tables. The format is exactly the same as the [storage] section. |
+| level              | Sets the log level (`DEBUG`, `TRACE`, `INFO`, `WARN`, or `ERROR`) for history logging. Defaults to `INFO`.                                                                                                                                                                                        |
+| retention_interval | The interval (in hours) at which the retention process is triggered to check if need to clean up old data. Defaults to `24`.                                                                                                                                                                      |
+| tables             | Specifies which history tables to enable and their retention policies. This is an array of objects, each with `table_name` (the name of the history table) and `retention` (the retention period in hours for that table).                                                                        |
+| storage_on         | Enables dedicated storage (`[log.history.storage]`) for history tables. Defaults to `false`. Must be set to `true` for `[log.history.storage]` to take effect.                                                                                                                                    |
+| storage            | Dedicated storage configuration (`[log.history.storage]`) for history tables, using the same format as `[storage]`. Takes effect only when `storage_on = true`; otherwise history tables use the main `[storage]` configuration.                                                                  |
 
 `tables` are an array of objects, each object has two parameters:
 | Parameter | Description |
 | --------- | ----------- |
 | table_name | The name of the history table. (currently support: `log_history`, `profile_history`, `query_history`, `login_history`) |
 | retention | The retention period in hours for that table. |
-Note: `log_history` table will be enable in default
+Note: `log_history` table is enabled by default.
 
-If `storage` is specified, the original default history tables will be dropped and recreated with the new storage configuration. All nodes under the same tenant must maintain the same `storage` configuration to ensure consistency.
+When `storage_on = true` and `[log.history.storage]` is configured, the original default history tables are dropped and recreated with the new storage configuration. All nodes under the same tenant must use the same storage configuration to ensure consistency.
 
 ## [meta] Section
 

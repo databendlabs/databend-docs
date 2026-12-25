@@ -13,16 +13,14 @@ To specify a file format in a statement, use the following syntax:
 
 ```sql
 -- Specify a standard file format
-... FILE_FORMAT = ( TYPE = { CSV | TSV | NDJSON | PARQUET | ORC | AVRO } [ formatTypeOptions ] )
+... FILE_FORMAT = ( TYPE = { CSV | TEXT | TSV | NDJSON | PARQUET | ORC | AVRO } [ formatTypeOptions ] )
 
 -- Specify a custom file format
 ... FILE_FORMAT = ( FORMAT_NAME = '<your-custom-format>' )
 ```
 
 :::note
-- Starting in Databend `v1.2.891-nightly`, `TEXT` is supported as an alias for `TSV`.
-- Older servers may reject `TYPE = TEXT`, so this page continues to use `TSV` in syntax and examples for cross-version compatibility.
-- If you only target Databend `v1.2.891-nightly` or later, prefer `TYPE = TEXT` for new configurations.
+`TEXT` is the canonical format name, and `TSV` is a compatibility alias for `TEXT`. Unloaded `TEXT` / `TSV` files use the `.txt` extension.
 :::
 
 Databend determines the file format used by a COPY or Select statement in the following order of priority:
@@ -31,7 +29,7 @@ Databend determines the file format used by a COPY or Select statement in the fo
 3. If no file format was defined for the stage during its creation, Databend defaults to using the PARQUET format.
 
 :::note
-- Databend currently supports ORC and AVRO as a source ONLY. Unloading data into an ORC or AVRO file is not supported yet.
+- All listed formats (`CSV`, `TEXT`/`TSV`, `NDJSON`, `PARQUET`, `ORC`, and `AVRO`) support both loading and unloading.
 - For managing custom file formats in Databend, see [File Format](../10-sql-commands/00-ddl/13-file-format/index.md).
 :::
 
@@ -48,7 +46,7 @@ formatTypeOptions ::=
   ESCAPE = '<character>'
   NAN_DISPLAY = '<string>'
   ROW_TAG = '<string>'
-  COMPRESSION = AUTO | GZIP | BZ2 | BROTLI | ZSTD | DEFLATE | RAW_DEFLATE | XZ | NONE
+  COMPRESSION = AUTO | GZIP | BZ2 | BROTLI | ZSTD | DEFLATE | RAWDEFLATE | XZ | NONE
 ```
 
 ## CSV Options
@@ -202,14 +200,6 @@ Encoding format for `Binary` column.
 
 **Default**: `HEX`
 
-### GEOMETRY_FORMAT
-
-Encoding format for `Geometry` column.
-
-**Available Values**: `EWKT`, `WKB`, `WKB`, `EWKB`, `GEOJSON`
-
-**Default**: `EWKT`
-
 ### ENCODING (Load Only)
 
 Character set encoding of the source file. When set to a non-UTF-8 encoding, the file content is transcoded to UTF-8 before field parsing.
@@ -242,7 +232,7 @@ The compression algorithm.
 | `BROTLI`         | Must be specified if loading/unloading Brotli-compressed files. |
 | `ZSTD`           | Zstandard v0.8 (and higher) is supported.                       |
 | `DEFLATE`        | Deflate-compressed files (with zlib header, RFC1950).           |
-| `RAW_DEFLATE`    | Deflate-compressed files (without any header, RFC1951).         |
+| `RAWDEFLATE`     | Deflate-compressed files without header (RFC1951); also accepts `'raw_deflate'`. |
 | `XZ`             |                                                                 |
 
 **Default**: `NONE`
@@ -251,7 +241,7 @@ The compression algorithm.
 
 ## TEXT / TSV Options
 
-Databend TSV (also called `TEXT` in `v1.2.891-nightly` and later) uses the same format and options under both names. The examples use `TSV` for compatibility with older server versions.
+`TEXT` is the canonical name for Databend's escaped delimited text format. `TSV` is a compatibility alias with the same options. Unloaded files use the `.txt` extension.
 
 Databend TSV is subject to the following conditions:
 

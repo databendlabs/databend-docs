@@ -18,9 +18,10 @@ COSINE_DISTANCE(vector1, vector2)
 
 ## Returns
 
-Returns a FLOAT value between 0 and 1:
-- 0: Identical vectors (completely similar)
-- 1: Orthogonal vectors (completely dissimilar)
+Returns a FLOAT value in `[0, 2]`:
+- `0`: Identical direction (completely similar)
+- `1`: Orthogonal vectors (unrelated)
+- `2`: Opposite direction (completely dissimilar)
 
 ## Description
 

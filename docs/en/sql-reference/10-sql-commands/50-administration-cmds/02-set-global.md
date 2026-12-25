@@ -22,10 +22,10 @@ SET [ SESSION | GLOBAL ] <setting_name> = <new_value>
 
 ## Examples
 
-The following example sets the `max_memory_usage` setting to `4 GB`:
+The following example sets the `max_query_memory_usage` setting to `4 GB`:
 
 ```sql
-SET max_memory_usage = 1024*1024*1024*4;
+SET max_query_memory_usage = 1024*1024*1024*4;
 ```
 
 The following example sets the `max_threads` setting to `4`:

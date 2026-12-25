@@ -141,9 +141,9 @@ Obtain the connection information from Databend Cloud. For how to do that, refer
 
 2. In the window, provide the connection information you obtained in [Step 1](#step-1-obtain-connection-information) and click **Sign In**.
 
-| Parameter | Description                                                          | For This Tutorial                                                          |
-| --------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| URL       | Format: `jdbc:databend://{user}:{password}@{host}:{port}/{database}` | `jdbc:databend://cloudapp:<your-password>@https://<your-host>:443/default` |
+| Parameter | Description                                                                                 | For This Tutorial                                                                               |
+| --------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| URL       | Format: `jdbc:databend://{user}:{password}@{host}:{port}/{database}?warehouse={warehouse}&ssl=true` | `jdbc:databend://cloudapp:<your-password>@<your-host>:443/default?warehouse=<your-warehouse>&ssl=true` |
 | Dialect   | Select "MySQL" for SQL dialect.                                      | MySQL                                                                      |
 | Username  | SQL user for connecting to Databend Cloud                            | cloudapp                                                                   |
 | Password  | SQL user for connecting to Databend Cloud                            | Your password                                                              |

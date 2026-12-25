@@ -30,6 +30,8 @@ import TabItem from '@theme/TabItem';
 - 如果命令里没有 **endpoint_url**，Databend 会默认把 Stage 建在 Amazon S3。因此在 S3 兼容对象存储或其他对象存储上建外部 Stage 时，记得显式填写 **endpoint_url**。
 
 - **region** 通常不需手动填写，Databend 会自动识别区域信息；若识别失败，则回落到 `us-east-1`。例如在 MinIO 未配置区域时仍能正常工作。如果看到 “region is missing” 或 “The bucket you are trying to access requires a specific endpoint...” 之类的错误提示，请确认实际区域并为 **region** 指定正确值。
+
+- 使用 `http://` 端点（例如本地 MinIO）需要在 `databend-query.toml` 中设置 `storage.allow_insecure = true`。
 :::
 
 ```sql title='示例'
@@ -144,7 +146,6 @@ CREATE STAGE my_gcs_stage
 | access_key_id        	| Yes       	| 阿里云 OSS Access Key ID。                              	|
 | access_key_secret    	| Yes       	| 阿里云 OSS Access Key Secret。                          	|
 | endpoint_url         	| Yes       	| 阿里云 OSS 的 Endpoint URL。                            	|
-| presign_endpoint_url 	| No        	| 用于预签名 URL 的 Endpoint。                            	|
 
 ```sql title='示例'
 -- 创建阿里云 OSS 连接

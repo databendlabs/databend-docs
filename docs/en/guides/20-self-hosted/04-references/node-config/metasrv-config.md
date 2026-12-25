@@ -96,7 +96,7 @@ password = "<strong-password>"
 | Parameter | Description |
 |-----------|-------------|
 | `on` | Enables file logging. Default: `true`. |
-| `level` | Log filter level. Built-in default: `"WARN,databend=DEBUG,openraft=DEBUG"` (`"WARN"` in `databend-meta.toml`). |
+| `level` | Log filter level. Built-in default: `"Warn,databend_=Info,openraft=Info"` (`"WARN"` in `databend-meta.toml`). |
 | `dir` | Directory where log files are written. Default: `"./.databend/logs"`. |
 | `format` | Log output format (`"text"` or `"json"`). Default: `"text"`. |
 | `limit` | Maximum number of rotated log files retained. Default: `48`. |
@@ -105,8 +105,8 @@ password = "<strong-password>"
 
 | Parameter | Description |
 |-----------|-------------|
-| `on` | Enables stderr logging. Default: `true`. |
-| `level` | Log filter level. Default: `"WARN"`. |
+| `on` | Enables stderr logging. Default: `false`. |
+| `level` | Log filter level. Default: `"Warn,databend_=Info,openraft=Info"`. |
 | `format` | Log output format (`"text"` or `"json"`). Default: `"text"`. |
 
 ## [raft_config] Section
@@ -137,6 +137,5 @@ password = "<strong-password>"
 | `snapshot_chunk_size` | Chunk size in bytes when streaming snapshots. Default: `4 MiB`. |
 | `snapshot_logs_since_last` | Log entries committed before triggering a new Raft snapshot. Default: `1024`. |
 | `snapshot_db_block_keys` | Maximum keys per block in the snapshot database. Default: `8000`. |
-| `snapshot_db_block_cache_item` | Number of snapshot blocks cached. Default: `1024`. |
 | `snapshot_db_block_cache_size` | Total memory budget for cached snapshot blocks. Default: `1 GiB`. |
 | `max_applied_log_to_keep` | Applied log entries retained after a snapshot is built. Default: `1000`. |

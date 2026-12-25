@@ -7,7 +7,7 @@ Converts a 32-bit integer to an IPv4 address.
 ## Syntax
 
 ```sql
-INET_NOTA( <int32> )
+INET_NTOA( <int32> )
 ```
 
 ## Aliases

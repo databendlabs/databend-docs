@@ -60,4 +60,4 @@ FROM app_events;
 | [`SHOW VIRTUAL COLUMNS`](/sql/sql-commands/ddl/virtual-column/show-virtual-columns) | 查看已提取的虚拟列路径及推断类型 |
 | [`VACUUM VIRTUAL COLUMN FROM <table>`](/sql/sql-commands/maintenance/vacuum-all) | 回收指定表上不再使用的虚拟列空间 |
 | [`VACUUM ALL`](/sql/sql-commands/maintenance/vacuum-all) | 一键回收全租户过期快照与未使用的存储空间 |
-| [`FUSE_VIRTUAL_COLUMN()`](/sql/sql-functions/system-functions/fuse_virtual_column) | 查看虚拟列元数据统计信息 |
+| [`system.virtual_columns`](/sql/sql-reference/system-tables/system-virtual-columns) | 查询各表已提取的虚拟列信息 |

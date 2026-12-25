@@ -12,7 +12,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 ### 标量 SQL 函数
 ```sql
-ALTER FUNCTION [ IF EXISTS ] <function_name> 
+ALTER FUNCTION <function_name>
     ( [<parameter_list>] ) 
     RETURNS <return_type>
     AS $$ <expression> $$
@@ -21,7 +21,7 @@ ALTER FUNCTION [ IF EXISTS ] <function_name>
 
 ### 表函数
 ```sql
-ALTER FUNCTION [ IF EXISTS ] <function_name> 
+ALTER FUNCTION <function_name>
     ( [<parameter_list>] ) 
     RETURNS TABLE ( <column_definition_list> ) 
     AS $$ <sql_statement> $$
@@ -30,7 +30,7 @@ ALTER FUNCTION [ IF EXISTS ] <function_name>
 
 ### 嵌入式函数
 ```sql
-ALTER FUNCTION [ IF EXISTS ] <function_name> 
+ALTER FUNCTION <function_name>
     ( [<parameter_list>] ) 
     RETURNS <return_type>
     LANGUAGE <language>

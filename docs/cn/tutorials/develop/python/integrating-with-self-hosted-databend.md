@@ -1,13 +1,13 @@
 ---
-title: "Python Driver 开发 (自建)"
-sidebar_label: "Python Driver 开发 (自建)"
+title: "Python Driver 开发（私有化部署）"
+sidebar_label: "Python Driver 开发（私有化部署）"
 ---
 
-本教程介绍如何通过 Python 连接本地部署的 Databend，并分别使用 `databend-driver`、`databend-sqlalchemy` Connector 以及 Engine 三种方式完成建库、建表、写入、查询与清理等操作。
+本教程介绍如何通过 Python 连接私有化部署的 Databend，并分别使用 `databend-driver`、`databend-sqlalchemy` Connector 以及 Engine 三种方式完成建库、建表、写入、查询与清理等操作。
 
 ## 开始之前
 
-请确认已成功部署自建 Databend 实例，详见[在 Docker 上部署](/guides/self-hosted/deployment/deploying-local)。
+请确认已完成 Databend 私有化部署，详见[在 Docker 上部署](/guides/self-hosted/deployment/deploying-local)。
 
 ## 步骤 1：准备 SQL 账号
 
@@ -97,7 +97,7 @@ pip install databend-sqlalchemy
 from databend_sqlalchemy import connector
 
 # 示例：使用 SQL 用户 user1/abc123 连接本地 Databend。
-conn = connector.connect(f"http://user1:abc123@127.0.0.1:8000").cursor()
+conn = connector.connect("databend://user1:abc123@127.0.0.1:8000/?sslmode=disable").cursor()
 conn.execute("CREATE DATABASE IF NOT EXISTS bookstore")
 conn.execute("USE bookstore")
 conn.execute("CREATE TABLE IF NOT EXISTS booklist(title VARCHAR, author VARCHAR, date VARCHAR)")
@@ -137,8 +137,8 @@ pip install databend-sqlalchemy
 from sqlalchemy import create_engine, text
 
 # 示例：使用 SQL 用户 user1/abc123 连接本地 Databend。
-# secure=False 表示通过 HTTP（非 HTTPS）连接。
-engine = create_engine("databend://user1:abc123@127.0.0.1:8000/default?secure=False")
+# 设置 sslmode=disable 表示通过 HTTP（非 HTTPS）连接。
+engine = create_engine("databend://user1:abc123@127.0.0.1:8000/default?sslmode=disable")
 
 connection1 = engine.connect()
 connection2 = engine.connect()

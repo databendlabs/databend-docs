@@ -12,11 +12,11 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 ![Alt text](/img/sql/merge-into-single-clause.jpeg)
 
-MERGE 语句通常包含 MATCHED 和/或 NOT MATCHED 子句，指示 Databend 如何处理匹配和不匹配的场景。对于 MATCHED 子句，您可以选择在目标表上执行 **UPDATE** 或 **DELETE** 操作。相反，对于 NOT MATCHED 子句，可用的选择是 **INSERT**。
+MERGE 语句通常包含 MATCHED 和/或 NOT MATCHED 子句，指示 Databend 如何处理匹配和不匹配的场景。对于 MATCHED 子句，你可以选择在目标表上执行 **UPDATE** 或 **DELETE** 操作。相反，对于 NOT MATCHED 子句，可用的选择是 **INSERT**。
 
 ## 多个 MATCHED 和 NOT MATCHED 子句
 
-MERGE 语句可以包含多个 MATCHED 和/或 NOT MATCHED 子句，为您提供灵活性，可以根据 MERGE 操作期间满足的条件指定要执行的不同操作。
+MERGE 语句可以包含多个 MATCHED 和/或 NOT MATCHED 子句，为你提供灵活性，可以根据 MERGE 操作期间满足的条件指定要执行的不同操作。
 
 ![Alt text](/img/sql/merge-into-multi-clause.jpeg)
 
@@ -89,9 +89,6 @@ INSERT INTO salaries VALUES
     (1, 50000.00),
     (2, 60000.00);
 
--- 启用 MERGE INTO
-
-```sql
 -- 基于 'employees' 表中的员工详细信息将数据合并到 'salaries' 表中
 MERGE INTO salaries
     USING (SELECT * FROM employees) AS employees
@@ -160,8 +157,6 @@ VALUES
     (2, 'Emma', 29, 'Ottawa'),
     (4, 'Frank', 32, 'Edmonton');
 
--- Enable MERGE INTO
-
 -- 将 source_table 中的数据合并到 target_table 中
 MERGE INTO target_table AS T
     USING (SELECT * FROM source_table) AS S
@@ -222,8 +217,6 @@ CREATE TABLE removals (
 INSERT INTO removals VALUES
     (103, 'Account Closed', '2023-04-01'),
     (105, 'Customer Request', '2023-04-05');
-
--- Enable MERGE INTO
 
 -- 使用 MERGE 删除出现在 removals 表中的非活跃客户
 MERGE INTO customers AS c

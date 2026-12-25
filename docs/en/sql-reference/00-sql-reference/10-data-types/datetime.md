@@ -14,7 +14,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 |--------------|---------------------------|--------------|-------------|----------------------------|--------------------------------|--------------------------------------------------------------------------------|
 | DATE         |                           | 4 bytes      | Day         | 0001-01-01                 | 9999-12-31                     | `YYYY-MM-DD`                                                                   |
 | TIMESTAMP    | DATETIME                  | 8 bytes      | Microsecond | 0000-12-31 00:00:00.000000 UTC | 9999-12-31 23:59:59.999999 UTC | `YYYY-MM-DD hh:mm:ss[.fraction]`, uses session timezone for display            |
-| TIMESTAMP_TZ | TIMESTAMP WITH TIME ZONE  | 8 bytes      | Microsecond | 0000-12-31 00:00:00.000000 UTC | 9999-12-31 23:59:59.999999 UTC | `YYYY-MM-DD hh:mm:ss[.fraction]±hh:mm`, stores UTC value plus offset           |
+| TIMESTAMP_TZ | TIMESTAMP WITH TIME ZONE  | 16 bytes     | Microsecond | 0000-12-31 00:00:00.000000 UTC | 9999-12-31 23:59:59.999999 UTC | `YYYY-MM-DD hh:mm:ss[.fraction]±hh:mm`, stores UTC value plus offset           |
 
 `DATE` keeps only calendar values, `TIMESTAMP` stores UTC internally but renders through the current session timezone, and `TIMESTAMP_TZ` preserves the original offset for auditing or replication scenarios.
 
@@ -179,26 +179,25 @@ Functions such as [TO_DATE](../../20-sql-functions/05-datetime-functions/to-date
 
 Use `date_format_style` to switch between two format vocabularies:
 
-- **MySQL** (default) uses specifiers like `%Y`, `%m`, `%d`.
-- **Oracle** uses specifiers like `YYYY`, `MM`, `DD` to match ANSI-style masks.
+- **Oracle** (default) uses specifiers like `YYYY`, `MM`, `DD` to match ANSI-style masks.
+- **MySQL** uses specifiers like `%Y`, `%m`, `%d`.
 
 ```sql
--- Oracle-style mask
-SETTINGS (date_format_style = 'Oracle')
+-- Oracle-style mask (default)
 SELECT to_string('2024-04-05'::DATE, 'YYYY-MM-DD');
 ```
 
 Result (Oracle):
 ```
-┌──────────────────────────────────────┐
+┌─────────────────────────────────────────────┐
 │ to_string('2024-04-05'::DATE, 'YYYY-MM-DD') │
-├──────────────────────────────────────┤
-│ 2024-04-05                           │
-└──────────────────────────────────────┘
+├─────────────────────────────────────────────┤
+│ 2024-04-05                                  │
+└─────────────────────────────────────────────┘
 ```
 
 ```sql
--- Back to MySQL-style mask
+-- Switch to MySQL-style mask
 SETTINGS (date_format_style = 'MySQL')
 SELECT to_string('2024-04-05'::DATE, '%Y-%m-%d');
 ```
@@ -372,25 +371,25 @@ When `date_format_style` is set to 'Oracle', the following format specifiers are
 | TZH:TZM       | Time zone hour and minute with colon         | +08:00                                            |
 | TZH           | Time zone hour                               | +08                                               |
 
-Examples comparing MySQL and Oracle format styles with the same data:
+Examples comparing Oracle and MySQL format styles with the same data:
 
 ```sql
--- MySQL format style (default)
-SELECT to_string('2022-12-25'::DATE, '%m/%d/%Y');
-
-┌────────────────────────────────┐
-│ to_string('2022-12-25', '%m/%d/%Y') │
-├────────────────────────────────┤
-│ 12/25/2022                     │
-└────────────────────────────────┘
-
--- Oracle format style (same data as MySQL example above)
-SETTINGS (date_format_style = 'Oracle')
+-- Oracle format style (default)
 SELECT to_string('2022-12-25'::DATE, 'MM/DD/YYYY');
 
-┌────────────────────────────────┐
+┌───────────────────────────────────────┐
 │ to_string('2022-12-25', 'MM/DD/YYYY') │
-├────────────────────────────────┤
-│ 12/25/2022                     │
-└────────────────────────────────┘
+├───────────────────────────────────────┤
+│ 12/25/2022                            │
+└───────────────────────────────────────┘
+
+-- MySQL format style (same data as Oracle example above)
+SETTINGS (date_format_style = 'MySQL')
+SELECT to_string('2022-12-25'::DATE, '%m/%d/%Y');
+
+┌─────────────────────────────────────┐
+│ to_string('2022-12-25', '%m/%d/%Y') │
+├─────────────────────────────────────┤
+│ 12/25/2022                          │
+└─────────────────────────────────────┘
 ```

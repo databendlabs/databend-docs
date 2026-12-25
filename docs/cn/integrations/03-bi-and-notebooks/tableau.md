@@ -7,11 +7,11 @@ sidebar_position: 2
 
 Databend 目前提供两种与 Tableau 的集成方式。第一种方法通过 Tableau 中的 Other Databases (JDBC) 接口实现，适用于 Databend 和 Databend Cloud。第二种方法推荐使用 Databend 专门开发的 [databend-tableau-connector-jdbc](https://github.com/databendcloud/databend-tableau-connector-jdbc) 连接器，以获得与 Databend 的最佳连接效果。
 
-`databend-tableau-connector-jdbc` 连接器通过其 JDBC 驱动提供更快的性能，特别是在创建 Extracts 时，且作为跨平台 jar 文件更易于安装，无需平台特定编译。它允许您针对标准 Tableau 功能（包括多表 JOIN 和集合操作）微调 SQL 查询，并提供用户友好的连接对话框，实现无缝集成体验。
+`databend-tableau-connector-jdbc` 连接器通过其 JDBC 驱动提供更快的性能，特别是在创建 Extracts 时，且作为跨平台 jar 文件更易于安装，无需平台特定编译。它允许你针对标准 Tableau 功能（包括多表 JOIN 和集合操作）微调 SQL 查询，并提供用户友好的连接对话框，实现无缝集成体验。
 
 ## 教程-1：与 Databend 集成（通过 Other Databases (JDBC) 接口）
 
-本教程将指导您在本地部署 Databend 并与 [Tableau Desktop](https://www.tableau.com/products/desktop) 集成。开始前，请先[下载](https://www.tableau.com/products/desktop/download) Tableau Desktop 并按屏幕指引完成安装。
+本教程将指导你在本地部署 Databend 并与 [Tableau Desktop](https://www.tableau.com/products/desktop) 集成。开始前，请先[下载](https://www.tableau.com/products/desktop/download) Tableau Desktop 并按屏幕指引完成安装。
 
 ### 步骤 1. 部署 Databend
 
@@ -55,11 +55,11 @@ GRANT ROLE tableau_role TO tableau;
 
 ![Alt text](/img/integration/tableau-2.png)
 
-一切就绪！现在您可以将表拖至工作区开始查询和进一步分析。
+一切就绪！现在你可以将表拖至工作区开始查询和进一步分析。
 
 ## 教程-2：与 Databend 集成（通过 databend-tableau-connector-jdbc 连接器）
 
-本教程将指导您在本地部署 Databend 并与 [Tableau Desktop](https://www.tableau.com/products/desktop) 集成。开始前，请先[下载](https://www.tableau.com/products/desktop/download) Tableau Desktop 并按屏幕指引完成安装。
+本教程将指导你在本地部署 Databend 并与 [Tableau Desktop](https://www.tableau.com/products/desktop) 集成。开始前，请先[下载](https://www.tableau.com/products/desktop/download) Tableau Desktop 并按屏幕指引完成安装。
 
 ### 步骤 1. 部署 Databend
 
@@ -115,7 +115,7 @@ GRANT ROLE tableau_role TO tableau;
 
 ## 教程 3：与 Databend Cloud 集成
 
-本教程将指导您将 Databend Cloud 与 [Tableau Desktop](https://www.tableau.com/products/desktop) 集成。开始前，请先[下载](https://www.tableau.com/products/desktop/download) Tableau Desktop 并按屏幕指引完成安装。
+本教程将指导你将 Databend Cloud 与 [Tableau Desktop](https://www.tableau.com/products/desktop) 集成。开始前，请先[下载](https://www.tableau.com/products/desktop/download) Tableau Desktop 并按屏幕指引完成安装。
 
 ### 步骤 1. 获取连接信息
 
@@ -141,15 +141,15 @@ GRANT ROLE tableau_role TO tableau;
 
 2. 在窗口中填写[步骤 1](#step-1-obtain-connection-information) 获取的连接信息，点击 **Sign In**。
 
-| 参数 | 描述                                                          | 本教程示例                                                          |
-| --------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| URL       | 格式：`jdbc:databend://{user}:{password}@{host}:{port}/{database}` | `jdbc:databend://cloudapp:<your-password>@https://<your-host>:443/default` |
-| Dialect   | 选择 SQL 方言为 "MySQL"。                                      | MySQL                                                                      |
-| Username  | 连接 Databend Cloud 的 SQL 用户                            | cloudapp                                                                   |
-| Password  | 连接 Databend Cloud 的 SQL 用户密码                            | 您的密码                                                              |
+| 参数 | 描述                                                                                                | 本教程示例                                                                                             |
+| --------- | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| URL       | 格式：`jdbc:databend://{user}:{password}@{host}:{port}/{database}?warehouse={warehouse}&ssl=true` | `jdbc:databend://cloudapp:<your-password>@<your-host>:443/default?warehouse=<your-warehouse>&ssl=true` |
+| Dialect   | 选择 SQL 方言为 "MySQL"。                                                                            | MySQL                                                                                                  |
+| Username  | 连接 Databend Cloud 的 SQL 用户                                                                      | cloudapp                                                                                               |
+| Password  | 连接 Databend Cloud 的 SQL 用户密码                                                                  | 你的密码                                                                                               |
 
 3. 当 Tableau 工作簿打开后，选择要查询的数据库、模式和表。本教程中，**Database** 和 **Schema** 均选择 _default_。
 
 ![Alt text](@site/static/img/documents/BI/tableau-2.png)
 
-一切就绪！现在您可以将表拖至工作区开始查询和进一步分析。
+一切就绪！现在你可以将表拖至工作区开始查询和进一步分析。

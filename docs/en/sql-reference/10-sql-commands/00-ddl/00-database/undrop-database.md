@@ -29,10 +29,10 @@ UNDROP DATABASE <database_name>
     root@localhost:8000/default> UNDROP DATABASE doc;
     error: APIError: QueryFailed: [2301]Database 'doc' already exists
     ```
-- Undropping a database does not automatically restore ownership to the original role. After undropping, ownership must be manually granted to the previous role or another role. Until then, the database will be accessible only to the `account-admin` role.
+- Undropping a database does not automatically restore ownership to the original role. After undropping, ownership must be manually granted to the previous role or another role. Until then, the database will be accessible only to the `account_admin` role.
 
     ```sql title='Examples:'
-    GRNAT OWNERSHIP on doc.* to ROLE writer;
+    GRANT OWNERSHIP on doc.* to ROLE writer;
     ```
 
 ## Examples

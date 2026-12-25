@@ -11,7 +11,7 @@ import DetailsWrap from '@site/src/components/DetailsWrap';
 
 - 下表中列出的某些参数可能未出现在 [databend-query.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-query.toml) 中。如需使用这些参数，可手动将其添加到文件。
 
-- 您可在 GitHub 上找到[示例配置文件](https://github.com/databendlabs/databend/tree/main/scripts/ci/deploy/config)，这些文件为不同部署环境配置了 Databend。它们仅用于内部测试，请勿直接修改。若您的部署场景类似，可参考这些文件编辑自己的配置。
+- 你可在 GitHub 上找到[示例配置文件](https://github.com/databendlabs/databend/tree/main/scripts/ci/deploy/config)，这些文件为不同部署环境配置了 Databend。它们仅用于内部测试，请勿直接修改。若你的部署场景类似，可参考这些文件编辑自己的配置。
 
 ## [query] 部分
 
@@ -21,7 +21,7 @@ import DetailsWrap from '@site/src/components/DetailsWrap';
 | ------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | max_active_sessions | 最大活跃会话数，默认为 `256`。 |
 | shutdown_wait_timeout_ms | 优雅停机等待超时时间（毫秒），默认为 `5000`。 |
-| flight_api_address | 集群内部 Shuffle RPC 与 Arrow Flight SQL 监听的 IP 地址与端口，默认为 `127.0.0.1:9090`。 |
+| flight_api_address | 集群内部 Shuffle RPC 监听的 IP 地址与端口，默认为 `127.0.0.1:9090`。 |
 | admin_api_address | Admin REST API 地址，默认为 `127.0.0.1:8080`。 |
 | metric_api_address | Metrics REST API 地址，默认为 `127.0.0.1:7070`。 |
 | mysql_handler_host | MySQL 查询处理器主机名。 |
@@ -173,7 +173,7 @@ on = true
 
 ## [log] 部分
 
-该部分可包含以下子部分：[log.file]、[log.stderr]、[log.query] 和 [log.tracing]。
+该部分可包含以下子部分：[log.file]、[log.stderr]、[log.query]、[log.tracing] 和 [log.history]。
 
 ### [log.file] 部分
 
@@ -225,10 +225,11 @@ on = true
 | log_only | 启用后，节点将转换任务委托给其他节点，减轻自身负载。 |
 | interval | 历史日志刷新的间隔（秒），默认为 2。 |
 | stage_name | 临时保存日志数据的暂存区名称，默认为唯一值以避免冲突。 |
-| level | 历史日志的日志级别（DEBUG、TRACE、INFO、WARN 或 ERROR），默认为 WARN。 |
-| retention_interval | 触发保留流程检查并清理旧数据的间隔（小时），默认为 24。 |
-| tables | 指定要启用的历史表及其保留策略。该数组中的每个对象包含 table_name（历史表名）和 retention（该表的保留时长，单位小时）。 |
-| storage | 指定历史表的存储位置。默认与 [storage] 部分配置相同，也可单独指定，格式与 [storage] 部分完全一致。 |
+| level | 历史日志的日志级别（`DEBUG`、`TRACE`、`INFO`、`WARN` 或 `ERROR`），默认为 `INFO`。 |
+| retention_interval | 触发保留流程检查并清理旧数据的间隔（小时），默认为 `24`。 |
+| tables | 指定要启用的历史表及其保留策略。该数组中的每个对象包含 `table_name`（历史表名）和 `retention`（该表的保留时长，单位小时）。 |
+| storage_on | 是否为历史表启用独立存储（`[log.history.storage]`），默认为 `false`。必须设为 `true`，`[log.history.storage]` 配置才会生效。 |
+| storage | 历史表的独立存储配置（`[log.history.storage]`），格式与 `[storage]` 相同。仅在 `storage_on = true` 时生效，否则沿用主 `[storage]` 配置。 |
 
 `tables` 为对象数组，每个对象包含两个参数：
 | 参数 | 描述 |
@@ -237,7 +238,7 @@ on = true
 | retention | 该表的保留时长（小时）。 |
 注意：`log_history` 表默认启用。
 
-若指定了 `storage`，原有默认历史表将被删除并以新存储配置重建。同一租户下所有节点必须使用相同的 `storage` 配置以保证一致性。
+启用 `storage_on = true` 并配置 `[log.history.storage]` 后，原有默认历史表会被删除并以新存储配置重建。同一租户下的所有节点必须使用相同的存储配置以保证一致性。
 
 ## [meta] 部分
 

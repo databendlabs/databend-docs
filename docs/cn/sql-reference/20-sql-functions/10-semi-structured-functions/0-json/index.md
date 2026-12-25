@@ -21,7 +21,7 @@ title: JSON 函数
 
 | 函数 | 描述 | 示例 |
 |----------|-------------|---------|
-| [JSON_TO_STRING](json/json-to-string) | 将 JSON 值转换为字符串 | `JSON_TO_STRING({"name":"John"})` → `'{"name":"John"}'` |
+| [JSON_TO_STRING](json/json-to-string) | 将 JSON 值转换为字符串 | `JSON_TO_STRING(PARSE_JSON('{"name":"John"}'))` → `'{"name":"John"}'` |
 | [TO_JSON](json/to-json) | 将 JSON 值转换为 JSON 文本 | `TO_JSON(PARSE_JSON('"John"'))` → `'"John"'` |
 
 ## JSON 路径操作
@@ -29,7 +29,7 @@ title: JSON 函数
 | 函数 | 描述 | 示例 |
 |----------|-------------|---------|
 | [JSON_PATH_EXISTS](json/json-path-exists) | 检查 JSON 路径是否存在 | `JSON_PATH_EXISTS('{"a":1}', '$.a')` → `true` |
-| [JSON_PATH_MATCH](json/json-path-match) | 按路径模式匹配 JSON 值 | `JSON_PATH_MATCH('{"items":[1,2,3]}', '$.items[*]')` → `[1,2,3]` |
+| [JSON_PATH_MATCH](json/json-path-match) | 评估 JSONPath 谓词并返回布尔值 | `JSON_PATH_MATCH('{"items":[1,2,3]}', '$.items[*] > 2')` → `true` |
 | [JSON_PATH_QUERY](json/json-path-query) | 使用 JSONPath 查询 JSON 数据 | `JSON_PATH_QUERY('{"a":1,"b":2}', '$.a')` → `1` |
 | [JSON_PATH_QUERY_ARRAY](json/json-path-query-array) | 查询 JSON 数据并以数组形式返回结果 | `JSON_PATH_QUERY_ARRAY('[1,2,3]', '$[*]')` → `[1,2,3]` |
 | [JSON_PATH_QUERY_FIRST](json/json-path-query-first) | 返回 JSON 路径查询的第一个结果 | `JSON_PATH_QUERY_FIRST('[1,2,3]', '$[*]')` → `1` |
@@ -45,7 +45,7 @@ title: JSON 函数
 | [JSON_EXTRACT_PATH_TEXT](json/json-extract-path-text) | 使用路径从 JSON 提取文本值 | `JSON_EXTRACT_PATH_TEXT('{"name":"John"}', 'name')` → `'John'` |
 | [JSON_EACH](json/json-each) | 将 JSON 对象展开为键值对 | `JSON_EACH('{"a":1,"b":2}')` → `[("a",1),("b",2)]` |
 | [JSON_ARRAY_ELEMENTS](json/json-array-elements) | 将 JSON 数组展开为单个元素 | `JSON_ARRAY_ELEMENTS('[1,2,3]')` → `1, 2, 3` |
-| [JQ](json/jq) | 使用 jq 风格查询处理 JSON | `JQ('{"name":"John"}', '.name')` → `"John"` |
+| [JQ](json/jq) | 使用 jq 风格查询处理 JSON | `JQ('.name', '{"name":"John"}')` → `"John"` |
 
 ## JSON 格式化与处理
 

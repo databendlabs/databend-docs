@@ -123,7 +123,7 @@ curl -u "user:password" \
   },
   "stats_uri": "/v1/query/b22c5bba-5e78-4e50-87b0-ec3855c757f5",
   "final_uri": "/v1/query/b22c5bba-5e78-4e50-87b0-ec3855c757f5/final",
-  "next_uri": null,
+  "next_uri": "/v1/query/b22c5bba-5e78-4e50-87b0-ec3855c757f5/final",
   "kill_uri": "/v1/query/b22c5bba-5e78-4e50-87b0-ec3855c757f5/kill"
 }
 ```
@@ -142,14 +142,13 @@ curl -u "user:password" \
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
 | database | string | "default" | Current database |
-| keep_server_session_secs | int | 0 | Keep session alive for N seconds |
 | settings | map | {} | Query settings (values as strings) |
 
 **Pagination Object:**
 
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
-| wait_time_secs | int | 1 | Max seconds to wait for results |
+| wait_time_secs | int | 10 | Max seconds to wait for results |
 
 ### Response Fields
 
@@ -162,7 +161,7 @@ curl -u "user:password" \
 | data | array | Result rows as string arrays |
 | error | object | Error details (null if successful) |
 | stats | object | Execution statistics |
-| next_uri | string | URL for next page (null if complete) |
+| next_uri | string | URL for the next page, or `/v1/query/<id>/final` before finalization (`null` only from `/final`) |
 | final_uri | string | URL to finalize and close query |
 | kill_uri | string | URL to cancel the query |
 
@@ -186,20 +185,15 @@ curl -u "user:password" \
 
 ```json
 {
-  "id": "b22c5bba-5e78-4e50-87b0-ec3855c757f5",
-  "session_id": "5643627c-a900-43ac-978f-8c76026d9944",
-  "session": {},
-  "schema": [],
-  "data": [],
   "state": "Succeeded",
   "error": null,
+  "warnings": [],
   "stats": {
     "scan_progress": {"rows": 5, "bytes": 40},
     "write_progress": {"rows": 0, "bytes": 0},
     "result_progress": {"rows": 5, "bytes": 80},
     "running_time_ms": 12.443044
-  },
-  "next_uri": null
+  }
 }
 ```
 
@@ -302,7 +296,7 @@ Upload a file to an internal or external stage.
 
 ```bash
 curl -u "user:password" \
-  -H "stage_name:my_stage" \
+  -H "X-DATABEND-STAGE-NAME: my_stage" \
   -F "upload=@./data.csv" \
   -XPUT 'https://<endpoint>/v1/upload_to_stage'
 ```
@@ -391,7 +385,7 @@ curl -u "user:password" \
       "database": "production",
       "settings": {
         "max_threads": "4",
-        "max_memory_usage": "10737418240"
+        "max_query_memory_usage": "10737418240"
       }
     }
   }'
@@ -508,20 +502,3 @@ GET /v1/tenants/<tenant>/procedures/<procedure_id>
 ```
 
 Returns the details of a specific procedure by its numeric ID. Returns `404` if not found.
-
-### Get Procedure by Name
-
-```
-GET /v1/tenants/<tenant>/procedures/<name>?args=<arg_types>
-```
-
-Returns the details of a procedure by name. The `args` query parameter is a comma-separated list of argument types (e.g., `INT32,STRING`). Omit `args` for procedures that take no arguments.
-
-**Response fields:**
-
-| Field     | Description                          |
-| --------- | ------------------------------------ |
-| signature | The full procedure signature         |
-| returns   | The return type                      |
-| language  | The procedure language (e.g., SQL)   |
-| body      | The procedure body                   |

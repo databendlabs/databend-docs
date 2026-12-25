@@ -485,24 +485,28 @@ MONEY        USD 125,000             1
 
 ### Semantic
 
-Embed the query and rank documents by vector distance. Use this when the wording differs from the document, but the meaning is similar.
+Generate the query embedding first, then pass it as a constant `VECTOR(768)` literal to rank documents by vector distance. Use this when the wording differs from the document, but the meaning is similar.
 
 ```sql
-WITH query_vector AS (
-    SELECT embed_text_768(
-        'contracts that require advance termination notice'
-    ) AS embedding
-)
+-- Step 1: Compute the 768-dimensional query vector
+SELECT embed_text_768(
+    'contracts that require advance termination notice'
+);
+
+-- Step 2: Pass the returned vector as a constant VECTOR(768) literal
 SELECT
     document_id,
     file_path,
-    COSINE_DISTANCE(doc.embedding, query.embedding) AS distance,
+    COSINE_DISTANCE(embedding, [0.012, -0.034, ...]::VECTOR(768)) AS distance,
     LEFT(content, 200) AS preview
-FROM ai_documents AS doc
-CROSS JOIN query_vector AS query
+FROM ai_documents
 ORDER BY distance
 LIMIT 10;
 ```
+
+:::tip
+Pass the query vector as a constant `VECTOR(768)` literal to enable HNSW vector index acceleration; comparing against a vector column from a `CROSS JOIN` or CTE falls back to a full scan.
+:::
 
 ```text
 file_path                                  distance  preview
@@ -516,19 +520,17 @@ Lower cosine distance means closer semantic match.
 Combine a category filter, keyword match, and vector similarity in one query. Use this when you want both exact constraints and semantic ranking.
 
 ```sql
-WITH query_vector AS (
-    SELECT embed_text_768(
-        'supplier contract cancellation terms'
-    ) AS embedding
-)
+-- Step 1: Compute the query vector
+SELECT embed_text_768('supplier contract cancellation terms');
+
+-- Step 2: Pass the returned vector as a constant VECTOR(768) literal
 SELECT
-    doc.document_id,
-    doc.file_path,
+    document_id,
+    file_path,
     SCORE() AS text_score,
-    COSINE_DISTANCE(doc.embedding, query.embedding) AS vector_distance
-FROM ai_documents AS doc
-CROSS JOIN query_vector AS query
-WHERE doc.source_group = 'contracts'
+    COSINE_DISTANCE(embedding, [0.021, -0.019, ...]::VECTOR(768)) AS vector_distance
+FROM ai_documents
+WHERE source_group = 'contracts'
   AND QUERY('content:(terminate OR notice OR cancellation)')
 ORDER BY vector_distance, text_score DESC
 LIMIT 10;
@@ -544,8 +546,8 @@ contracts/supplier-agreement.pdf           1.27        0.21
 ```sql
 SHOW TASKS LIKE '%documents%';
 
-SELECT * FROM task_history('ingest_documents', 10);
-SELECT * FROM task_history('embed_new_documents', 10);
+SELECT * FROM task_history(task_name => 'ingest_documents', result_limit => 10);
+SELECT * FROM task_history(task_name => 'embed_new_documents', result_limit => 10);
 
 SELECT COUNT(*) AS waiting_for_embedding
 FROM document_raw_stream

@@ -13,21 +13,12 @@ sidebar_label: 'BendSave 备份与恢复'
   - [Docker](https://www.docker.com/)：用于部署本地 MinIO。
   - [AWS CLI](https://aws.amazon.com/cli/)：用于管理 MinIO 中的 Bucket。
   - 如果在 AWS EC2 上操作，请确保安全组放开 `8000` 端口，以便 BendSQL 连接 Databend。
-- 本地安装 BendSQL，参见 [安装 BendSQL](/guides/connect/bendsql#installing-bendsql)。
-- Databend 发布包：从 [Databend GitHub Releases](https://github.com/databendlabs/databend/releases) 下载。该包的 `bin` 目录包含本教程所需的 `databend-bendsave` 二进制：
+- 本地安装 BendSQL，详见 [BendSQL 命令行](/guides/connect/bendsql)。
+- Databend 发布包：从 [Databend GitHub Releases](https://github.com/databendlabs/databend/releases) 下载对应架构的最新版本，获取 `databend-meta`、`databend-query` 与示例配置文件。
+- `databend-bendsave` 二进制文件：预编译发布包不包含 `databend-bendsave`，需要从 [Databend 源码仓库](https://github.com/databendlabs/databend)编译，并将生成的 `target/release/databend-bendsave` 复制到解压后的 `bin/` 目录（或加入 `PATH`）：
 
 ```bash
-databend-v1.2.725-nightly-x86_64-unknown-linux-gnu/
-├── bin
-│   ├── bendsql
-│   ├── databend-bendsave  # 本教程所用的 BendSave
-│   ├── databend-meta
-│   ├── databend-metactl
-│   └── databend-query
-├── configs
-│   ├── databend-meta.toml
-│   └── databend-query.toml
-└── ...
+cargo build --release --bin databend-bendsave
 ```
 
 ## 步骤 1：在 Docker 中启动 MinIO
@@ -57,12 +48,10 @@ aws --endpoint-url http://127.0.0.1:9000/ s3 mb s3://databend
 
 ## 步骤 2：部署 Databend
 
-1. 下载并解压最新 Databend：
+1. 从 [Databend GitHub Releases](https://github.com/databendlabs/databend/releases) 下载对应架构的最新发布包并解压：
 
 ```bash
-wget https://github.com/databendlabs/databend/releases/download/v1.2.25-nightly/databend-dbg-v1.2.725-nightly-x86_64-unknown-linux-gnu.tar.gz
-
-tar -xzvf databend-dbg-v1.2.725-nightly-x86_64-unknown-linux-gnu.tar.gz
+tar -xzvf databend-<version>-<arch>-unknown-linux-gnu.tar.gz
 ```
 
 2. 编辑 **configs/databend-query.toml**：
@@ -81,6 +70,7 @@ auth_type = "no_password"
 ...
 [storage]
 type = "s3"
+allow_insecure = true
 ...
 [storage.s3]
 bucket = "databend"

@@ -24,7 +24,7 @@ QUERY('<query_expr>'[, '<options>'])
 | Expression | Purpose | Example |
 |------------|---------|---------|
 | `column:keyword` | Matches rows where `column` contains the keyword. Append `*` for suffix matching. | `QUERY('meta.detections.label:pedestrian')` |
-| `column:"exact phrase"` | Matches rows that contain the exact phrase. | `QUERY('meta.scene.summary:"vehicle stopped at red traffic light"')` |
+| `column:"exact phrase"` | Matches rows that contain the exact phrase. | `QUERY('meta.frame.location.intersection:"SOMA School Zone"')` |
 | `column:+required -excluded` | Requires or excludes terms in the same column. | `QUERY('meta.tags:+commute -cyclist')` |
 | `column:term1 AND term2` / `column:term1 OR term2` | Combines multiple terms with boolean operators. `AND` has higher precedence than `OR`. | `QUERY('meta.signals.traffic_light:red AND meta.vehicle.lane:center')` |
 | `column:IN [value1 value2 ...]` | Matches any value from the list. | `QUERY('meta.tags:IN [stop urban]')` |
@@ -168,8 +168,8 @@ WHERE QUERY('meta.detections.label:IN [pedestrian cyclist] AND meta.detections.c
 ```sql
 SELECT id, meta['frame']['timestamp'] AS ts
 FROM frames
-WHERE QUERY('meta.scene.summary:"vehicle stopped at red traffic light"');
--- Returns id 2
+WHERE QUERY('meta.frame.location.intersection:"SOMA School Zone"');
+-- Returns id 3
 ```
 
 ### Example: School-Zone Filter

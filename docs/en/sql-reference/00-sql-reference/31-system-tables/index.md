@@ -27,7 +27,6 @@ System tables are organized in the `system` schema and can be queried using stan
 
 | Table | Description |
 |-------|-------------|
-| [system.query_log](system-query-log.md) | Contains information about executed queries, including performance metrics. |
 | [system.metrics](system-metrics.md) | Contains information about system metric events. |
 | [system.query_cache](system-query-cache.md) | Provides information about the query cache. |
 | [system.locks](system-locks.md) | Contains information about acquired locks in the system. |
@@ -63,7 +62,7 @@ System tables are organized in the `system` schema and can be queried using stan
 
 | Table | Description |
 |-------|-------------|
-| [system.numbers](system-numbers.md) | A table containing a single column with integers starting from 0, useful for generating test data. |
+| [numbers()](system-numbers.md) | Table function generating sequential integers starting from 0 for test data. |
 | [system.streams](system-streams.md) | Contains information about streams in the system. |
-| [system.temp_tables](system-temp-tables.md) | Contains information about temporary tables. |
+| [system.temporary_tables](system-temp-tables.md) | Contains information about temporary tables. |
 | [system.temp_files](system-temp-files.md) | Contains information about temporary files. |

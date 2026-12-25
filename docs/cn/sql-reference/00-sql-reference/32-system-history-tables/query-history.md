@@ -10,7 +10,7 @@ import EEFeature from '@site/src/components/EEFeature';
 
 <EEFeature featureName='QUERY HISTORY'/>
 
-**完整的 SQL 执行审计跟踪**：记录在 Databend 中执行的所有 SQL 查询（Query）的全面详细信息。每个查询（Query）生成两个条目（开始和结束），提供对以下内容的完全可见性：
+**SQL 执行审计日志**：记录 Databend 中每条 SQL 的执行详情（每个 `query_id` 合并为一条记录），可用于：
 
 - **性能分析**：查询（Query）持续时间、资源使用情况和优化机会
 - **安全审计**：谁在何时何地执行了哪些查询（Query）
@@ -19,7 +19,7 @@ import EEFeature from '@site/src/components/EEFeature';
 
 ## 凭证脱敏
 
-`query_text` 会对可识别的 SQL 凭证值进行脱敏。普通查询字面量仍可能显示。日志中的错误会使用已记录的隐藏值进行清理；返回给提交查询的客户端的错误保持不变。有关范围和限制，请参阅[凭证脱敏](../31-system-tables/system-query-log.md#credential-masking)。这不会清理旧版本已记录的历史数据。
+`query_text` 会自动脱敏可识别的 SQL 凭证（如密码、连接密钥、UDF 请求头及 Webhook 认证信息）；普通查询字面量（如 `WHERE token = 'abc'`）会保持原样。写入日志的错误信息会同步清理对应凭证，返回给客户端的报错则不受影响。请妥善控制查询历史表的访问权限，勿将敏感信息直接写入普通 SQL 字面量。
 
 ## 字段
 
@@ -75,6 +75,8 @@ import EEFeature from '@site/src/components/EEFeature';
 | has_profile               | BOOLEAN          | 查询是否关联执行配置文件。                                        |
 | peek_memory_usage         | VARIANT          | 查询执行期间的峰值内存使用情况（以 JSON 对象表示）。                              |
 | session_id                | VARCHAR          | 与查询关联的会话标识符。                                             |
+| session_settings          | VARCHAR          | 当前查询生效的非默认会话设置。                                       |
+| resource_usage            | VARIANT          | 本次查询的资源与存储 I/O 使用快照。                                  |
 
 
 ## 指标范围

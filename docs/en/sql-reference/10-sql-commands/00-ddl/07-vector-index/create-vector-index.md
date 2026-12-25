@@ -42,7 +42,7 @@ CREATE [OR REPLACE] TABLE <table_name> (
 
 - **`ef_construct`** (optional, default: 100) - Controls the size of the dynamic candidate list during index construction:
   - Higher values improve index quality but increase construction time and memory
-  - Must be >= 40
+  - Must be >= 4
   - Typical range: 40-500
 
 - **`refine`** (optional, default: `false`) - Stores FP16 vectors with the index for result refinement. This option was introduced in v1.2.957. It adds storage and read costs. Query settings control how Databend uses the stored FP16 data.
@@ -186,7 +186,7 @@ INSERT INTO wiki_articles VALUES
 (4, 'Computer Vision', [0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1]);
 
 -- Find the 2 most similar articles to a query vector using cosine distance
-SELECT id, title, cosine_distance(embedding, [0.12, 0.22, 0.32, 0.42, 0.52, 0.62, 0.72, 0.82]) AS distance
+SELECT id, title, cosine_distance(embedding, [0.12, 0.22, 0.32, 0.42, 0.52, 0.62, 0.72, 0.82]::VECTOR(8)) AS distance
 FROM wiki_articles
 ORDER BY distance ASC
 LIMIT 2;
@@ -254,6 +254,7 @@ Choose the appropriate distance metric based on your use case. See [Vector Funct
 ## Limitations
 
 - Vector indexes only support columns with [VECTOR](/sql/sql-reference/data-types/vector) data type
-- The `distance` parameter is required; indexes without it will be ignored
+- The `distance` parameter is required; omitting it returns an error
+- Query vectors must be constant `VECTOR` literals to use the vector index; comparing against a vector column from a join or subquery falls back to a full scan
 - HNSW search and quantized scores are approximate. Accuracy depends on the data and index/search settings. Test recall with representative queries.
 - Index size increases with higher `m` values (approximately `m * vector_dimension * 4 bytes` per vector)

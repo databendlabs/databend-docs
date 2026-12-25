@@ -103,7 +103,6 @@ externalLocation ::=
       | ACCESS_KEY_ID = '<your-ak>'
       ACCESS_KEY_SECRET = '<your-sk>'
       ENDPOINT_URL = '<endpoint-url>'
-      [ PRESIGN_ENDPOINT_URL = '<presign-endpoint-url>' ]
     )
   
   /* Tencent Cloud Object Storage */
@@ -132,7 +131,7 @@ externalLocation ::=
 
 formatTypeOptions ::=
   /* Common options for all formats */
-  [ COMPRESSION = AUTO | GZIP | BZ2 | BROTLI | ZSTD | DEFLATE | RAW_DEFLATE | XZ | NONE ]
+  [ COMPRESSION = AUTO | GZIP | BZ2 | BROTLI | ZSTD | DEFLATE | RAWDEFLATE | XZ | NONE ]
   
   /* CSV specific options */
   [ RECORD_DELIMITER = '<character>' ]
@@ -181,7 +180,7 @@ copyOptions ::=
   [ ON_ERROR = { continue | abort | abort_N } ]
   [ MAX_FILES = <num> ]
   [ RETURN_FAILED_ONLY = <bool> ]
-  [ COLUMN_MATCH_MODE = { case-sensitive | case-insensitive } ]
+  [ COLUMN_MATCH_MODE = { CASE_SENSITIVE | CASE_INSENSITIVE } ]
   [ SCHEMA_EVOLUTION = (
       [ SAMPLE_FILES = AUTO | <positive_integer> ]
       [ , SAMPLE_RECORDS_PER_FILE = AUTO | <positive_integer> ]
@@ -207,7 +206,7 @@ These options are available for all file formats:
 
 | Option | Description | Values | Default |
 |--------|-------------|--------|--------|
-| COMPRESSION | Compression algorithm for data files | AUTO, GZIP, BZ2, BROTLI, ZSTD, DEFLATE, RAW_DEFLATE, XZ, NONE | AUTO |
+| COMPRESSION | Compression algorithm for data files | AUTO, GZIP, BZ2, BROTLI, ZSTD, DEFLATE, RAWDEFLATE, XZ, NONE | NONE |
 
 </TabItem>
 
@@ -297,7 +296,7 @@ These options are available for all file formats:
 | ON_ERROR | How to handle errors: `continue`, `abort`, or `abort_N` | `abort` |
 | MAX_FILES | Maximum number of files to load (up to 15,000) | - |
 | RETURN_FAILED_ONLY | Only returns files with recorded errors, including files with loaded rows and tolerated skipped rows | `false` |
-| COLUMN_MATCH_MODE | For Parquet: column name matching mode | `case-insensitive` |
+| COLUMN_MATCH_MODE | For Parquet: column name matching mode | `CASE_INSENSITIVE` |
 | SCHEMA_EVOLUTION | For NDJSON: sampling options used to infer columns that are missing from the target table. Requires `ENABLE_SCHEMA_EVOLUTION = true` and the `ALTER` privilege on the target table. | `AUTO` sampling |
 
 ### SCHEMA_EVOLUTION Options
@@ -591,14 +590,14 @@ When specifying the pattern for staged files in paths with multiple folders, rem
 
 ```sql
 -- File path: raw/year=2025/month=01/sales_20250101.parquet
-COPY INTO ... FROM @sales_stage/raw/ PATTERN = 'year=2025/month=01/.*sales_.*[.]parquet') ...
+COPY INTO ... FROM @sales_stage/raw/ PATTERN = 'year=2025/month=01/.*sales_.*[.]parquet' ...
 ```
 
 - If you want to match any part of the file path that contains the desired pattern, use '.*' before and after the pattern (e.g., '.*sales_20250101.*') to match any occurrences of 'sales_20250101' within the path.
 
 ```sql
 -- File path: raw/year=2025/month=01/sales_20250101.parquet
-COPY INTO ... FROM @sales_stage/raw/ PATTERN = '.*sales_20250101.*') ...
+COPY INTO ... FROM @sales_stage/raw/ PATTERN = '.*sales_20250101.*' ...
 ```
 
 ### Example 5: Loading to Table with Extra Columns

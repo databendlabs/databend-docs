@@ -72,7 +72,7 @@ if __name__ == '__main__':
 
 ```sql
 -- Register the external function in Databend
-CREATE OR REPLACE FUNCTION ai_embed_768 AS (STRING)
+CREATE OR REPLACE FUNCTION ai_embed_768 (STRING)
     RETURNS VECTOR(768)
     LANGUAGE python
     HANDLER = 'ai_embed_768'

@@ -9,7 +9,7 @@ sidebar_label: 角色
 
 ## 继承角色 & 建立层级结构
 
-角色授予允许一个角色继承另一个角色的权限。这有助于构建灵活的层级结构（类似于组织架构）。Databend 主要包含两个[内置角色](#built-in-roles)：最高层级的 `account-admin` 和最低层级的 `public`。
+角色授予允许一个角色继承另一个角色的权限。这有助于构建灵活的层级结构（类似于组织架构）。Databend 主要包含两个[内置角色](#built-in-roles)：最高层级的 `account_admin` 和最低层级的 `public`。
 
 假设我们创建了三个角色：_manager_、_engineer_ 和 _intern_。如果我们把 _intern_ 角色授予 _engineer_，那么 _engineer_ 不仅拥有自己的权限，还会继承 _intern_ 的权限。以此类推，如果把 _engineer_ 角色授予 _manager_，那么 _manager_ 将同时获得 _engineer_ 和 _intern_ 的所有权限。
 
@@ -21,10 +21,10 @@ Databend 附带以下内置角色：
 
 | 内置角色      | 描述                                                                       |
 | ------------- | -------------------------------------------------------------------------- |
-| account-admin | 拥有所有权限，是所有其他角色的父角色，可以无缝切换为租户内的任何角色。 |
+| account_admin | 拥有所有权限，是所有其他角色的父角色，可以无缝切换为租户内的任何角色。 |
 | public        | 不继承任何权限，所有其他角色都是它的父角色。任何角色都可以切换为 public 角色。 |
 
-在 Databend Cloud 中，你可以在邀请用户时直接分配 `account-admin` 角色，或者在用户加入后进行分配。如果你使用的是 Databend 社区版或企业版，请在部署时先配置好 `account-admin` 用户，然后再按需分配给其他用户。关于管理员用户的配置详情，请参阅[配置管理员用户](../../20-self-hosted/04-references/admin-users.md)。
+在 Databend Cloud 中，你可以在邀请用户时直接分配 `account_admin` 角色，或者在用户加入后进行分配。如果你使用的是 Databend 社区版或企业版，请在部署时先配置好 `account_admin` 用户，然后再按需分配给其他用户。关于管理员用户的配置详情，请参阅[配置管理员用户](../../20-self-hosted/04-references/admin-users.md)。
 
 ## 设置默认角色
 

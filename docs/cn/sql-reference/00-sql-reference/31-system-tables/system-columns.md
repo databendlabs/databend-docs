@@ -13,16 +13,18 @@ DESC system.columns;
 | database           | VARCHAR | NO   |         |       |
 | table              | VARCHAR | NO   |         |       |
 | type               | VARCHAR | NO   |         |       |
+| data_type          | VARCHAR | NO   |         |       |
 | default_kind       | VARCHAR | NO   |         |       |
 | default_expression | VARCHAR | NO   |         |       |
 | is_nullable        | BOOLEAN | NO   | false   |       |
 | comment            | VARCHAR | NO   |         |       |
++--------------------+---------+------+---------+-------+
 
 ```
 
 ```sql
 +--------------------------+----------+---------------------+------------------+-------------------+--------------+--------------------+-------------+---------+
-| name                     | database | table               | column_type      | data_type         | default_kind | default_expression | is_nullable | comment |
+| name                     | database | table               | type             | data_type         | default_kind | default_expression | is_nullable | comment |
 +--------------------------+----------+---------------------+------------------+-------------------+--------------+--------------------+-------------+---------+
 | id                       | system   | processes           | String           | VARCHAR           |              |                    | NO          |         |
 | type                     | system   | processes           | String           | VARCHAR           |              |                    | NO          |         |

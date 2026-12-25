@@ -20,18 +20,23 @@ pip install databend-sqlalchemy
 
 ```python
 from sqlalchemy import create_engine, text
-from sqlalchemy.engine.base import Connection, Engine
 
-# Connecting to Databend Cloud with your credentials (replace PASSWORD, HOST, DATABASE, and WAREHOUSE_NAME)
+# Replace the placeholders with your Databend Cloud credentials
+username = "cloudapp"
+password = "<your-password>"
+host = "<your-host>:443"
+database = "default"
+warehouse = "<your-warehouse>"
+
 engine = create_engine(
-    f"databend://{username}:{password}@{host_port_name}/{database_name}?sslmode=disable"
+    f"databend://{username}:{password}@{host}/{database}?warehouse={warehouse}"
 )
-cursor = engine.connect()
-cursor.execute(text('DROP TABLE IF EXISTS data'))
-cursor.execute(text('CREATE TABLE IF NOT EXISTS  data( Col1 TINYINT, Col2 VARCHAR )'))
-cursor.execute(text("INSERT INTO data VALUES (1,'zz')"))
-res = cursor.execute(text("SELECT * FROM data"))
-print(res.fetchall())
+with engine.connect() as conn:
+    conn.execute(text("DROP TABLE IF EXISTS data"))
+    conn.execute(text("CREATE TABLE IF NOT EXISTS data (Col1 TINYINT, Col2 VARCHAR)"))
+    conn.execute(text("INSERT INTO data VALUES (1, 'zz')"))
+    res = conn.execute(text("SELECT * FROM data"))
+    print(res.fetchall())
 ```
 
 2. Run `python main.py`:

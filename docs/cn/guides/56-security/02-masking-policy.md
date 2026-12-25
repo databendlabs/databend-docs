@@ -89,7 +89,7 @@ id | email           | is_vip
 
 ### VARIANT 字段级脱敏
 
-用 `object_delete` 隐藏指定 JSON key。下标、路径函数、CAST、`json_object_keys` 都会遵守脱敏。
+用 `object_delete` 隐藏指定 JSON key。下标、路径函数、CAST、`object_keys` 都会遵守脱敏。
 
 ```sql
 CREATE TABLE events (id INT, data VARIANT);
@@ -128,7 +128,7 @@ SELECT data['content'] FROM events;                 -- NULL
 SELECT data['name'] FROM events;                    -- "alice"
 SELECT json_path_query_first(data, '$.content');    -- NULL
 SELECT data::STRING FROM events;                    -- {"age":30,"name":"alice"}
-SELECT json_object_keys(data) FROM events;          -- ["age","name"]
+SELECT object_keys(data) FROM events;               -- ["age","name"]
 SELECT * FROM events WHERE data['content'] IS NOT NULL;
 -- 空
 ```
@@ -238,6 +238,7 @@ DROP MASKING POLICY IF EXISTS email_mask;
 - 不支持临时表、视图、stream
 - 策略名在脱敏与行访问之间全局唯一
 - 参数名创建时规范为小写
+- 绑定了动态数据脱敏策略的表不支持重写表结构的 `ALTER TABLE` 操作，也不支持引用脱敏列的计算列
 
 ## 最佳实践
 
