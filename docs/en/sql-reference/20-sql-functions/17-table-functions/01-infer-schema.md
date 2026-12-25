@@ -34,7 +34,7 @@ INFER_SCHEMA(
   LOCATION => '{ internalStage | externalStage }'
   [ PATTERN => '<regex_pattern>']
   [ FILE_FORMAT => '<format_name>' ]
-  [ MAX_RECORDS_PRE_FILE => <number> ]
+  [ MAX_RECORDS_PER_FILE => <number> ]
   [ MAX_FILE_COUNT => <number> ]
 )
 ```
@@ -46,7 +46,7 @@ INFER_SCHEMA(
 | `LOCATION` | Stage location: `@<stage_name>[/<path>]` | Required | `'@my_stage/data/'` |
 | `PATTERN` | Regular expression pattern to match staged files. It matches the file path portion after `@<stage_name>[/<path>]`. See [Filtering Staged Files with PATTERN](/guides/load-data/stages#filtering-staged-files-with-pattern). | All files | `'.*[.]csv'`, `'.*[.]parquet'` |
 | `FILE_FORMAT` | File format name for parsing | Stage's format | `'csv_format'`, `'NDJSON'` |
-| `MAX_RECORDS_PRE_FILE` | Max records to sample per file | All records | `100`, `1000` |
+| `MAX_RECORDS_PER_FILE` | Max records to sample per file | All records | `100`, `1000` |
 | `MAX_FILE_COUNT` | Max number of files to process | All files | `5`, `10` |
 
 ## Examples
@@ -132,7 +132,7 @@ SELECT * FROM INFER_SCHEMA(
     location => '@test_csv',
     pattern => '.*[.]csv',
     file_format => 'csv_format',
-    max_records_pre_file => 5
+    max_records_per_file => 5
 );
 ```
 
@@ -168,7 +168,7 @@ SELECT * FROM INFER_SCHEMA(
     location => '@test_ndjson',
     pattern => '.*[.]ndjson',
     file_format => 'NDJSON',
-    max_records_pre_file => 5
+    max_records_per_file => 5
 );
 ```
 
@@ -235,7 +235,7 @@ SELECT * FROM INFER_SCHEMA(location => '@my_stage/data.csv.zip');
 SELECT * FROM INFER_SCHEMA(
     location => '@my_stage/data.ndjson.xz',
     file_format => 'NDJSON',
-    max_records_pre_file => 50
+    max_records_per_file => 50
 );
 ```
 

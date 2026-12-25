@@ -34,7 +34,7 @@ SELECT
 
 ### 持久化 Bitmap
 
-使用 `BUILD_BITMAP` 将数组转换为位图，然后将其插入表中。随后可以使用 `BITMAP_COUNT` 等聚合函数快速读取存储的值。
+使用 `BUILD_BITMAP` 将数组转换为位图并插入表中。随后可以使用 `BITMAP_COUNT`、`BITMAP_HAS_ALL` 等标量函数快速查询存储的值。
 
 ```sql
 CREATE TABLE user_visits (

@@ -15,11 +15,11 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 ```sql
 SELECT * FROM system.virtual_columns;
 
-╭───────────────────────────────────────────────────────────────────────────────────────────────────╮
-│ database │  table │ source_column │ virtual_column_id │ virtual_column_name │ virtual_column_type │
-│  String  │ String │     String    │       UInt32      │        String       │        String       │
-├──────────┼────────┼───────────────┼───────────────────┼─────────────────────┼─────────────────────┤
-│ default  │ test   │ val           │        3000000000 │ ['id']              │ UInt64              │
-│ default  │ test   │ val           │        3000000001 │ ['name']            │ String              │
-╰───────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭───────────────────────────────────────────────────────────────────────────────╮
+│ database │  table │ source_column │ virtual_column_name │ virtual_column_type │
+│  String  │ String │     String    │        String       │        String       │
+├──────────┼────────┼───────────────┼─────────────────────┼─────────────────────┤
+│ default  │ test   │ val           │ ['id']              │ UInt64              │
+│ default  │ test   │ val           │ ['name']            │ String              │
+╰───────────────────────────────────────────────────────────────────────────────╯
 ```

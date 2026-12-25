@@ -97,7 +97,7 @@ title: '聚合函数'
 | 函数 | 描述 | 示例 |
 |----------|-------------|---------|
 | [RETENTION](aggregate-retention.md) | 计算留存率 | `RETENTION(action = 'signup', action = 'purchase')` → `[100, 40]` |
-| [WINDOWFUNNEL](aggregate-windowfunnel.md) | 在时间窗口内搜索事件序列 | `WINDOWFUNNEL(1800)(timestamp, event='view', event='click', event='purchase')` → `2` |
+| [WINDOW_FUNNEL](aggregate-windowfunnel.md) | 在时间窗口内搜索事件序列 | `WINDOW_FUNNEL(1800)(timestamp, event='view', event='click', event='purchase')` → `2` |
 
 ## 匿名化
 

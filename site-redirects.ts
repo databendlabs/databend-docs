@@ -2083,7 +2083,7 @@ const siteRedirects = [
   },
   {
     from: '/guides/deploy/deploy/production/metasrv-grpc',
-    to: '/guides/self-hosted/deployment/production/metasrv-grpc'
+    to: '/guides/self-hosted/deployment/production/metasrv-cli-api'
   },
   {
     from: '/guides/deploy/deploy/production/metasrv-backup-restore',
@@ -2263,6 +2263,18 @@ const siteRedirects = [
   {
     from: '/guides/overview/dce',
     to: '/guides/self-hosted/editions/community'
+  },
+  {
+    from: '/guides/self-hosted/deployment/production/metasrv-grpc',
+    to: '/guides/self-hosted/deployment/production/metasrv-cli-api'
+  },
+  {
+    from: '/sql/sql-reference/system-tables/system-query-log',
+    to: '/sql/sql-reference/system-history-tables/query-history'
+  },
+  {
+    from: '/sql/sql-functions/system-functions/fuse_virtual_column',
+    to: '/sql/sql-reference/system-tables/system-virtual-columns'
   }
 ];
 export default siteRedirects;

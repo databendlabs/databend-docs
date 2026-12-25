@@ -14,7 +14,7 @@ In this tutorial, we will guide you through the process of connecting to a self-
 ### Before You Start
 
 - Ensure that [Docker](https://www.docker.com/) is installed on your local machine, as it will be used to launch Databend.
-- Ensure that BendSQL is installed on your machine. See [Installing BendSQL](/guides/connect/bendsql#installing-bendsql) for instructions on how to install BendSQL using various package managers.
+- Ensure that BendSQL is installed on your machine. See [BendSQL CLI](/guides/connect/bendsql) for installation instructions.
 
 </StepContent>
 <StepContent number="2">
@@ -28,7 +28,7 @@ docker run -d --name databend \
   -e MINIO_ENABLED=true \
   -e QUERY_DEFAULT_USER=eric \
   -e QUERY_DEFAULT_PASSWORD=abc123 \
-  -p 3307:3307 -p 8000:8000 -p 8124:8124 -p 8900:8900 \
+  -p 3307:3307 -p 8000:8000 \
   datafuselabs/databend:nightly
 ```
 
@@ -94,13 +94,12 @@ Bye~
 ➜  ~
 ```
 
-### Bendsql UI
-With `--ui` option, BendSQL will start a web server and open a browser to show the UI interface.
-We can execute sql or analyze query performance with BendSQL in the browser.
-Also we can share the results with others by copying the url.
+### BendSQL UI
+
+With the `--ui` option, BendSQL starts a local web server and opens a browser interface. You can run SQL queries, analyze query performance, and share results by copying the URL.
 
 ```bash
-❯ Bendsql -h 127.0.0.1 --port 8000 --ui
+❯ bendsql -h 127.0.0.1 --port 8000 --ui
 ```
 
 </StepContent>

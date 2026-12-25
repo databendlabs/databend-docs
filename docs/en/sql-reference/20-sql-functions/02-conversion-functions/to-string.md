@@ -44,16 +44,16 @@ SELECT TO_STRING(FROM_BASE64('xOO6ww=='), 'gbk');
 
 Databend supports two date format styles that can be selected using the `date_format_style` setting:
 
-- **MySQL** (default): Uses MySQL-compatible format specifiers like `%Y`, `%m`, `%d`, etc.
-- **Oracle**: Uses format specifiers like `YYYY`, `MM`, `DD`, etc., which follow a standardized format commonly used in many database systems.
+- **Oracle** (default): Uses format specifiers like `YYYY`, `MM`, `DD`, etc., which follow a standardized format commonly used in many database systems.
+- **MySQL**: Uses MySQL-compatible format specifiers like `%Y`, `%m`, `%d`, etc.
 
 To switch between format styles, use the `date_format_style` setting:
 
 ```sql
--- Set Oracle-style date format
-SETTINGS (date_format_style = 'Oracle') SELECT to_string('2024-04-05'::DATE, 'YYYY-MM-DD');
+-- Oracle-style date format (default)
+SELECT to_string('2024-04-05'::DATE, 'YYYY-MM-DD');
 
--- Set MySQL date format style (default)
+-- Set MySQL-style date format
 SETTINGS (date_format_style = 'MySQL') SELECT to_string('2024-04-05'::DATE, '%Y-%m-%d');
 ```
 
@@ -135,7 +135,19 @@ SELECT
 │ 20223-12-25                │ 20223-12-25              │ 20223-12-25            │ 20223-12-25               │ 20223-12-25                   │
 └────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 
--- Using MySQL format style (default)
+-- Using Oracle format style (default)
+SELECT
+  TO_STRING('2022-12-25', 'MM/DD/YYYY'),
+  TO_CHAR('2022-12-25', 'MM/DD/YYYY');  -- Using TO_CHAR alias
+
+┌───────────────────────────────────────┬─────────────────────────────────────┐
+│ to_string('2022-12-25', 'MM/DD/YYYY') │ to_char('2022-12-25', 'MM/DD/YYYY') │
+├───────────────────────────────────────┼─────────────────────────────────────┤
+│ 12/25/2022                            │ 12/25/2022                          │
+└───────────────────────────────────────┴─────────────────────────────────────┘
+
+-- Using MySQL format style (same data as Oracle example above)
+SETTINGS (date_format_style = 'MySQL')
 SELECT
   DATE_FORMAT('2022-12-25', '%m/%d/%Y'),
   TO_STRING('2022-12-25', '%m/%d/%Y'),
@@ -148,16 +160,4 @@ SELECT
 ├───────────────────────────────────────┼─────────────────────────────────────┼───────────────────────────────────┼──────────────────────────────────────┼──────────────────────────────────────────┤
 │ 12/25/2022                            │ 12/25/2022                          │ 12/25/2022                        │ 12/25/2022                           │ 12/25/2022                               │
 └───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-
--- Using Oracle format style (same data as MySQL example above)
-SETTINGS (date_format_style = 'Oracle') 
-SELECT
-  TO_STRING('2022-12-25', 'MM/DD/YYYY'),
-  TO_CHAR('2022-12-25', 'MM/DD/YYYY');  -- Using TO_CHAR alias
-
-┌─────────────────────────────────────────────────────────────────┐
-│ to_string('2022-12-25', 'MM/DD/YYYY') │ to_char('2022-12-25', 'MM/DD/YYYY') │
-├─────────────────────────────────────┼───────────────────────────────────┤
-│ 12/25/2022                        │ 12/25/2022                        │
-
-└─────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+```

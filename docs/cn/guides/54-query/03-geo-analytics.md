@@ -107,7 +107,7 @@ FRAME-0102| VID-20250101-001 | pedestrian | 180.277138577
 FRAME-0101| VID-20250101-001 | hard_brake | 324.291965923
 ```
 
-提示：调试时可以使用 `ST_ASTEXT(l.geom)` 查看几何文本；如果更偏好大圆距离计算，可以使用 [`HAVERSINE`](/sql/sql-functions/geospatial-functions#trigonometric-distance-functions)。
+提示：调试时可以使用 `ST_ASTEXT(l.position_wgs84)` 查看几何文本；如果更偏好大圆距离计算，可以使用 [`HAVERSINE`](/sql/sql-functions/geospatial-functions#trigonometric-distance-functions)。
 
 ```sql
 WITH school_zone AS (

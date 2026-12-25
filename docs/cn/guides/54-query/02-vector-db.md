@@ -85,22 +85,26 @@ INSERT INTO frame_events VALUES
 ---
 
 ## 2. 运行余弦相似度搜索
-提取某一帧的向量嵌入，并利用 HNSW 索引快速返回其最近邻（Nearest Neighbours）。
+先获取参考帧的向量（或由模型生成查询向量），再将其作为 `VECTOR(512)` 常量字面量传入查询，以检索最相近的帧。
 
 ```sql
-WITH query_embedding AS (
-    SELECT embedding
-    FROM frame_embeddings
-    WHERE frame_id = 'FRAME-0101'
-)
-SELECT e.frame_id,
-       e.video_id,
-       COSINE_DISTANCE(e.embedding, q.embedding) AS distance
-FROM frame_embeddings AS e
-CROSS JOIN query_embedding AS q
+-- 第一步：获取参考向量（或由模型生成查询向量）
+SELECT embedding
+FROM frame_embeddings
+WHERE frame_id = 'FRAME-0101';
+
+-- 第二步：将返回的向量作为 VECTOR(512) 常量字面量传入
+SELECT frame_id,
+       video_id,
+       COSINE_DISTANCE(embedding, [0.012, -0.045, ...]::VECTOR(512)) AS distance
+FROM frame_embeddings
 ORDER BY distance
 LIMIT 3;
 ```
+
+:::tip
+将查询向量作为 `VECTOR` 常量字面量（如 `[...]::VECTOR(512)`）传入才能触发 HNSW 向量索引加速；通过 `CROSS JOIN` 或 CTE 传入向量列会退化为全表扫描。
+:::
 
 示例输出：
 
@@ -113,20 +117,15 @@ FRAME-0102| VID-20250101-001 | 0.9842
 
 距离越小 = 越相似。即使有数百万帧，`VECTOR INDEX` 也能保持低延迟。
 
-在向量比较之前或之后添加传统谓词（路线、视频、传感器视图）以缩小候选集。
+你可以结合传统过滤条件（路线、视频、传感器视角）来缩小向量检索的候选范围：
 
 ```sql
-WITH query_embedding AS (
-    SELECT embedding
-    FROM frame_embeddings
-    WHERE frame_id = 'FRAME-0201'
-)
-SELECT e.frame_id,
-       e.sensor_view,
-       COSINE_DISTANCE(e.embedding, q.embedding) AS distance
-FROM frame_embeddings AS e
-CROSS JOIN query_embedding AS q
-WHERE e.sensor_view = 'rear_cam'
+-- 将 [...] 替换为 512 维查询向量（例如来自 FRAME-0201）
+SELECT frame_id,
+       sensor_view,
+       COSINE_DISTANCE(embedding, [0.031, -0.018, ...]::VECTOR(512)) AS distance
+FROM frame_embeddings
+WHERE sensor_view = 'rear_cam'
 ORDER BY distance
 LIMIT 5;
 ```
@@ -143,20 +142,15 @@ FRAME-0401| rear_cam    | 1.0537
 ---
 
 ## 3. 丰富相似帧信息
-将匹配度最高的 Top-N 帧物化（Materialize），然后关联 `frame_events` 表，为下游分析提供更多上下文信息。
+将匹配度最高的 Top-N 帧物化，然后关联 `frame_events` 表，为下游分析提供更多上下文信息。
 
 ```sql
-WITH query_embedding AS (
-       SELECT embedding
-       FROM frame_embeddings
-       WHERE frame_id = 'FRAME-0102'
-     ),
-     similar_frames AS (
+-- 将 [...] 替换为 512 维查询向量（例如来自 FRAME-0102）
+WITH similar_frames AS (
        SELECT frame_id,
               video_id,
-              COSINE_DISTANCE(e.embedding, q.embedding) AS distance
-       FROM frame_embeddings e
-       CROSS JOIN query_embedding q
+              COSINE_DISTANCE(embedding, [-0.024, 0.056, ...]::VECTOR(512)) AS distance
+       FROM frame_embeddings
        ORDER BY distance
        LIMIT 5
      )

@@ -9,35 +9,23 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 Databend empowers you to harness the flexibility of environment variables, allowing you to both point to custom configuration files and make precise adjustments to individual configurations. This capability not only enables you to make modifications without disrupting the default setups but also proves especially beneficial when you require swift adjustments, work with containerized environments, or need to safeguard sensitive data.
 
 :::note
-
-- Not all configurations can be managed solely through environment variables. In some cases, adjustments might necessitate modifications within the configuration files rather than relying on environment variables.
-  :::
+Not all settings can be controlled through environment variables. Use the configuration files when an environment variable is not supported.
+:::
 
 ## Setting Configuration File Paths
 
-METASRV_CONFIG_FILE and CONFIG_FILE are environment variables used to designate the locations of your configuration files, [databend-meta.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-meta.toml) and [databend-query.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-query.toml). They provide a way to tailor the paths of configuration files in Databend. If you'd like to depart from the default setup and opt for custom configuration file locations, these variables empower you to specify the exact paths for your files.
+`METASRV_CONFIG_FILE` and `CONFIG_FILE` set the paths to [databend-meta.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-meta.toml) and [databend-query.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-query.toml).
 
-```sql title='Example'
+```bash title='Example'
 export METASRV_CONFIG_FILE='/etc/databend/databend-meta.toml'
 export CONFIG_FILE='/etc/databend/databend-query.toml'
 ```
 
 ## Meta Environment Variables
 
-Below is a list of available environment variables, each correspondingly mapped to parameters found in the configuration file [databend-meta.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-meta.toml). For detailed explanations of each parameter, see [Meta Configurations](metasrv-config.md).
+`databend-meta` supports only `METASRV_CONFIG_FILE` to specify the path to its configuration file. It does not load individual parameters from environment variables (such as `METASRV_*`, `KVSRV_*`, or `ADMIN_API_ADDRESS`).
 
-| Environment Variable            | Mapped to               |
-| ------------------------------- | ----------------------- |
-| METASRV_LOG_DIR                 | log_dir                 |
-| ADMIN_API_ADDRESS               | admin_api_address       |
-| METASRV_GRPC_API_ADDRESS        | grpc_api_address        |
-| METASRV_GRPC_API_ADVERTISE_HOST | grpc_api_advertise_host |
-| KVSRV_ID                        | id                      |
-| KVSRV_RAFT_DIR                  | raft_dir                |
-| KVSRV_API_PORT                  | raft_api_port           |
-| KVSRV_LISTEN_HOST               | raft_listen_host        |
-| KVSRV_ADVERTISE_HOST            | raft_advertise_host     |
-| KVSRV_SINGLE                    | single                  |
+Configure all Meta node settings in [databend-meta.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-meta.toml). For details, see [Meta Configurations](metasrv-config.md).
 
 ## Query Environment Variables
 

@@ -12,7 +12,7 @@ Alters a user-defined function. Supports all function types: Scalar SQL, Tabular
 
 ### For Scalar SQL Functions
 ```sql
-ALTER FUNCTION [ IF EXISTS ] <function_name> 
+ALTER FUNCTION <function_name>
     ( [<parameter_list>] ) 
     RETURNS <return_type>
     AS $$ <expression> $$
@@ -21,7 +21,7 @@ ALTER FUNCTION [ IF EXISTS ] <function_name>
 
 ### For Tabular SQL Functions
 ```sql
-ALTER FUNCTION [ IF EXISTS ] <function_name> 
+ALTER FUNCTION <function_name>
     ( [<parameter_list>] ) 
     RETURNS TABLE ( <column_definition_list> ) 
     AS $$ <sql_statement> $$
@@ -30,7 +30,7 @@ ALTER FUNCTION [ IF EXISTS ] <function_name>
 
 ### For Embedded Functions
 ```sql
-ALTER FUNCTION [ IF EXISTS ] <function_name> 
+ALTER FUNCTION <function_name>
     ( [<parameter_list>] ) 
     RETURNS <return_type>
     LANGUAGE <language>

@@ -103,7 +103,6 @@ externalLocation ::=
       | ACCESS_KEY_ID = '<your-ak>'
       ACCESS_KEY_SECRET = '<your-sk>'
       ENDPOINT_URL = '<endpoint-url>'
-      [ PRESIGN_ENDPOINT_URL = '<presign-endpoint-url>' ]
     )
   
   /* 腾讯云对象存储 */
@@ -132,7 +131,7 @@ externalLocation ::=
 
 formatTypeOptions ::=
   /* 所有格式通用选项 */
-  [ COMPRESSION = AUTO | GZIP | BZ2 | BROTLI | ZSTD | DEFLATE | RAW_DEFLATE | XZ | NONE ]
+  [ COMPRESSION = AUTO | GZIP | BZ2 | BROTLI | ZSTD | DEFLATE | RAWDEFLATE | XZ | NONE ]
   
   /* CSV 专用选项 */
   [ RECORD_DELIMITER = '<character>' ]
@@ -182,7 +181,7 @@ copyOptions ::=
   [ ON_ERROR = { continue | abort | abort_N } ]
   [ MAX_FILES = <num> ]
   [ RETURN_FAILED_ONLY = <bool> ]
-  [ COLUMN_MATCH_MODE = { case-sensitive | case-insensitive } ]
+  [ COLUMN_MATCH_MODE = { CASE_SENSITIVE | CASE_INSENSITIVE } ]
   [ SCHEMA_EVOLUTION = (
       [ SAMPLE_FILES = AUTO | <positive_integer> ]
       [ , SAMPLE_RECORDS_PER_FILE = AUTO | <positive_integer> ]
@@ -208,7 +207,7 @@ copyOptions ::=
 
 | 选项 | 描述 | 取值 | 默认值 |
 |--------|-------------|--------|--------|
-| COMPRESSION | 数据文件的压缩算法 | AUTO, GZIP, BZ2, BROTLI, ZSTD, DEFLATE, RAW_DEFLATE, XZ, NONE | AUTO |
+| COMPRESSION | 数据文件的压缩算法 | AUTO, GZIP, BZ2, BROTLI, ZSTD, DEFLATE, RAWDEFLATE, XZ, NONE | NONE |
 
 </TabItem>
 
@@ -299,7 +298,7 @@ copyOptions ::=
 | ON_ERROR | 错误处理方式：`continue`、`abort` 或 `abort_N` | `abort` |
 | MAX_FILES | 最大加载文件数（上限 15,000） | - |
 | RETURN_FAILED_ONLY | 仅返回记录了错误的文件，包括已加载部分行且容忍跳过错误行的文件 | `false` |
-| COLUMN_MATCH_MODE | Parquet 列名匹配模式 | `case-insensitive` |
+| COLUMN_MATCH_MODE | Parquet 列名匹配模式 | `CASE_INSENSITIVE` |
 | SCHEMA_EVOLUTION | NDJSON 专用：用于推断目标表中缺失列的采样选项。要求目标表启用 `ENABLE_SCHEMA_EVOLUTION = true`，并且执行角色拥有目标表的 `ALTER` 权限。 | `AUTO` 采样 |
 
 ### SCHEMA_EVOLUTION 选项
@@ -593,14 +592,14 @@ COPY INTO mytable
 
 ```sql
 -- 文件路径：raw/year=2025/month=01/sales_20250101.parquet
-COPY INTO ... FROM @sales_stage/raw/ PATTERN = 'year=2025/month=01/.*sales_.*[.]parquet') ...
+COPY INTO ... FROM @sales_stage/raw/ PATTERN = 'year=2025/month=01/.*sales_.*[.]parquet' ...
 ```
 
 - 若要匹配文件路径中任意位置出现的目标模式，请在模式前后加 '.*'（如 '.*sales_20250101.*'）以匹配路径中任意位置的 'sales_20250101'。
 
 ```sql
 -- 文件路径：raw/year=2025/month=01/sales_20250101.parquet
-COPY INTO ... FROM @sales_stage/raw/ PATTERN = '.*sales_20250101.*') ...
+COPY INTO ... FROM @sales_stage/raw/ PATTERN = '.*sales_20250101.*' ...
 ```
 
 ### 示例 5：加载到含额外列的表

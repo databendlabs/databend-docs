@@ -5,7 +5,7 @@ sidebar_position: 1
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.957"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 为表的 [VECTOR](/sql/sql-reference/data-types/vector) 列创建 Vector Index，使用 HNSW（Hierarchical Navigable Small World）算法实现高效的相似度搜索。
 
@@ -42,7 +42,7 @@ CREATE [OR REPLACE] TABLE <table_name> (
 
 - **`ef_construct`**（可选，默认：100）- 控制索引构建过程中动态候选列表的大小：
   - 更高的值能提升索引质量，但会增加构建时间和内存消耗
-  - 必须 >= 40
+  - 必须 >= 4
   - 典型取值范围：40-500
 
 - **`refine`**（可选，默认：`false`）- 在索引中存储 FP16 向量，用于结果精排。此选项于 v1.2.957 引入，会增加存储和读取开销。查询设置控制 Databend 如何使用存储的 FP16 数据。
@@ -186,7 +186,7 @@ INSERT INTO wiki_articles VALUES
 (4, 'Computer Vision', [0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1]);
 
 -- 使用余弦距离查找与查询向量最相似的 2 篇文章
-SELECT id, title, cosine_distance(embedding, [0.12, 0.22, 0.32, 0.42, 0.52, 0.62, 0.72, 0.82]) AS distance
+SELECT id, title, cosine_distance(embedding, [0.12, 0.22, 0.32, 0.42, 0.52, 0.62, 0.72, 0.82]::VECTOR(8)) AS distance
 FROM wiki_articles
 ORDER BY distance ASC
 LIMIT 2;
@@ -254,6 +254,7 @@ LIMIT 3;
 ## 限制
 
 - Vector Index 仅支持 [VECTOR](/sql/sql-reference/data-types/vector) 数据类型的列
-- `distance` 参数为必需，未指定的索引将被忽略
+- `distance` 参数为必需项，省略该参数会返回错误
+- 查询向量必须为 `VECTOR` 常量字面量才能使用向量索引；通过连接或子查询传入向量列会退化为全表扫描
 - HNSW 搜索和量化分数均为近似结果。准确性取决于数据和索引/搜索设置。请使用有代表性的查询测试召回率。
 - 索引大小随 `m` 值增加而增长（约为每个向量 `m * 向量维度 * 4 字节`）

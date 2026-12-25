@@ -7,7 +7,7 @@ description: Meta Service HTTP APIs
 In order to capture and keep track of various meta stats that are useful for your analysis, Databend provides a number of HTTP APIs.
 
 :::note
-Unless otherwise specified, these HTTP APIs use the port `28002` by default. To change the default port, edit the value of `admin_api_address` in the configuration file `databend-meta.toml`.
+Unless otherwise specified, these HTTP APIs use port `28002` by default. To change it, edit `admin_api_address` in `databend-meta.toml`. If `[admin_auth]` is configured in `databend-meta.toml`, include an `Authorization: Bearer <token>` header on requests to these endpoints.
 :::
 
 ## Cluster Node API
@@ -16,7 +16,7 @@ Returns all the meta nodes in the cluster.
 
 ### Request Endpoint
 
-`http://<address>:<port>/v1/cluster/nodes`
+`GET http://<address>:<port>/v1/cluster/nodes`
 
 ### Response Example
 
@@ -41,7 +41,7 @@ Returns the status information of each meta node in the cluster.
 
 ### Request Endpoint
 
-`http://<address>:<port>/v1/cluster/status`
+`GET http://<address>:<port>/v1/cluster/status`
 
 ### Response Example
 
@@ -89,7 +89,7 @@ Shows a bunch of metrics that Databend captures and tracks about the meta servic
 
 ### Request Endpoint
 
-`http://<address>:<port>/v1/metrics`
+`GET http://<address>:<port>/v1/metrics`
 
 ### Response Example
 
@@ -147,11 +147,15 @@ metasrv_meta_network_rpc_delay_seconds_count 3283
 
 ## Snapshot Trigger API
 
-For debugging use only. Forces raft to create and sync a snapshot to all nodes.
+For debugging use only. Forces Raft to create and sync a snapshot to all nodes.
 
 ### Request Endpoint
 
-`http://<address>:<port>/v1/ctrl/trigger_snapshot`
+`POST http://<address>:<port>/v1/ctrl/trigger_snapshot`
+
+```shell
+curl -X POST http://<address>:<port>/v1/ctrl/trigger_snapshot
+```
 
 ### Response Example
 

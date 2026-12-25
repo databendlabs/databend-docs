@@ -1,30 +1,29 @@
 ---
 title: Obtaining Server Logs
+sidebar_label: Server Logs
 ---
 
-If you get an error from the client, such as:
+When troubleshooting query errors or node issues in a self-hosted deployment, inspect both node log files and query history.
 
-```sql
-ERROR 2013 (HY000): Lost connection to MySQL server during query
-No connection. Trying to reconnect...
+## 1. Check Node Log Files
+
+`databend-query` and `databend-meta` write structured logs to the directory configured under `[log.file]` (by default `.databend/logs`). Timestamps are recorded in UTC.
+
+```bash
+# View recent error entries in databend-query logs
+grep -i "ERROR" .databend/logs/databend-query*.log | tail -n 50
 ```
 
-You can get the server logs from the `system.tracing` table(level=50 only shows the ERROR logs):
+Configure log level, directory, rotation, or stderr output in [`databend-query.toml`](/guides/self-hosted/references/node-config/query-config#log-section) and [`databend-meta.toml`](/guides/self-hosted/references/node-config/metasrv-config#log-configuration).
 
-:::note
-Databend uses [tokio-tracing](https://github.com/tokio-rs/tracing) to trace logs, where the default timezone is UTC and cannot be changed through the Databend timezone setting, therefore the time in the traced log will always be in UTC, and not reflect your local time.
-:::
+## 2. Inspect Failed Queries with SQL
+
+When history logging is enabled, query [`system_history.query_history`](/sql/sql-reference/system-history-tables/query-history) for failed statements and error codes:
 
 ```sql
-SELECT * FROM system.tracing WHERE level=50;
-+------+----------------+----------------------------------------------------------------------------------------------------------------------------------+-------+----------+--------+-------------------------------------+
-| v    | name           | msg                                                                                                                              | level | hostname | pid    | time                                |
-+------+----------------+----------------------------------------------------------------------------------------------------------------------------------+-------+----------+--------+-------------------------------------+
-|    0 | databend-query | [EXECUTE - EVENT] panicked at 'index out of bounds: the len is 1 but the index is 1', common/datablocks/src/data_block.rs:104:17 |    50 | thinkpad | 646495 | 2021-11-17T03:31:27.656710495+00:00 |
-|    0 | databend-query | [EXECUTE - EVENT] panicked at 'index out of bounds: the len is 1 but the index is 1', common/datablocks/src/data_block.rs:104:17 |    50 | thinkpad | 646495 | 2021-11-17T03:31:27.703538995+00:00 |
-|    0 | databend-query | [EXECUTE - EVENT] panicked at 'index out of bounds: the len is 1 but the index is 1', common/datablocks/src/data_block.rs:104:17 |    50 | thinkpad | 646495 | 2021-11-17T03:31:27.755246715+00:00 |
-|    0 | databend-query | [EXECUTE - EVENT] panicked at 'index out of bounds: the len is 1 but the index is 1', common/datablocks/src/data_block.rs:104:17 |    50 | thinkpad | 646495 | 2021-11-17T03:31:51.861038285+00:00 |
-|    0 | databend-query | [EXECUTE - EVENT] panicked at 'index out of bounds: the len is 1 but the index is 1', common/datablocks/src/data_block.rs:104:17 |    50 | thinkpad | 646495 | 2021-11-17T03:31:51.912497882+00:00 |
-|    0 | databend-query | [EXECUTE - EVENT] panicked at 'index out of bounds: the len is 1 but the index is 1', common/datablocks/src/data_block.rs:104:17 |    50 | thinkpad | 646495 | 2021-11-17T03:31:51.956650623+00:00 |
-+------+----------------+----------------------------------------------------------------------------------------------------------------------------------+-------+----------+--------+-------------------------------------+
+SELECT event_time, query_id, sql_user, exception_code, exception_text, query_text
+FROM system_history.query_history
+WHERE exception_code != 0
+ORDER BY event_time DESC
+LIMIT 20;
 ```

@@ -25,7 +25,7 @@ UNSET [ SESSION | GLOBAL ] ( <setting_name>, <setting_name> [, ...] )
 | `GLOBAL` | Removes only the tenant-level override from Meta service; any active `SESSION` or `LOCAL` override remains in effect. |
 
 :::note
-Since v1.2.605, `UNSET <setting_name>` defaults to `UNSET SESSION <setting_name>`. Use `UNSET GLOBAL <setting_name>` to remove a tenant-wide setting configured with `SET GLOBAL`.
+Since v1.2.605, `UNSET <setting_name>` defaults to `UNSET SESSION <setting_name>`. Use `UNSET GLOBAL <setting_name>` to remove a tenant-wide setting configured with `SET GLOBAL`. Global-only settings require `UNSET GLOBAL`.
 :::
 
 ## Examples

@@ -26,5 +26,4 @@ title: 系统函数 (System Functions)
 |----------|-------------|--------|
 | [FUSE_STATISTIC](fuse_statistic.md) | 返回表的统计信息 | `FUSE_STATISTIC('default', 'mytable')` |
 | [FUSE_ENCODING](fuse_encoding.md) | 返回表的编码信息 | `FUSE_ENCODING('default', 'mytable')` |
-| [FUSE_VIRTUAL_COLUMN](fuse_virtual_column.md) | 返回虚拟列信息 | `FUSE_VIRTUAL_COLUMN('default', 'mytable')` |
-| [FUSE_TIME_TRAVEL_SIZE](fuse_time_travel_size.md) | 返回 Time Travel 存储信息 | `FUSE_TIME_TRAVEL_SIZE('default', 'mytable')` |
+| [FUSE_TIME_TRAVEL_SIZE](fuse_time_travel_size.md) | 返回历史快照与恢复的存储占用信息 | `FUSE_TIME_TRAVEL_SIZE('default', 'mytable')` |

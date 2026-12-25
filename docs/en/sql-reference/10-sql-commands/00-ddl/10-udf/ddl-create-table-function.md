@@ -6,11 +6,12 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 <FunctionDescription description="Introduced or updated: v1.2.799"/>
 
-Creates a tabular SQL UDF (UDTF) that encapsulates SQL queries as a table function. Table functions are written in SQL; no external languages are involved.
+Creates a user-defined table function (UDTF) that returns a result set. You can write table functions in SQL or implement them as external functions over Arrow Flight.
 
 ### Supported Languages
 
-- SQL queries only (no external runtimes)
+- **SQL**: Inline SQL queries defined with `AS $$ <sql_statement> $$` (shown below).
+- **External languages**: Remote table functions served over Arrow Flight (for example, Python). See [External Functions](../11-external-function/ddl-create-function.md).
 
 ## Syntax
 

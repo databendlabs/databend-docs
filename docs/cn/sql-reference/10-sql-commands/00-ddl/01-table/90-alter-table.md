@@ -373,7 +373,6 @@ ALTER TABLE [ <database_name>. ]<table_name> UNSET OPTIONS (<options>)
 - `block_size_threshold`
 - `data_retention_period_in_hours`
 - `data_retention_num_snapshots_to_keep`
-- `enable_schema_evolution`
 - `row_per_block`
 - `row_per_page`
 - `s3_storage_class`
@@ -466,14 +465,14 @@ ALTER TABLE sales_data CONNECTION=( connection_name = 's3_role_conn' );
 
 <FunctionDescription description="Introduced or updated: v1.2.891"/>
 
-创建或删除引用特定 FUSE 表快照的命名快照标签。快照标签允许您为表的某个时间点状态创建书签，以便稍后通过 [AT](../../20-query-syntax/03-query-at.md) 子句进行查询。
+创建或删除引用特定 FUSE 表快照的命名快照标签。快照标签允许你为表的某个时间点状态创建书签，以便稍后通过 [AT](../../20-query-syntax/03-query-at.md) 子句进行查询。
 
 完整语法和示例请参阅：
 - [CREATE SNAPSHOT TAG](../21-table-versioning/01-create-snapshot-tag.md)
 - [DROP SNAPSHOT TAG](../21-table-versioning/02-drop-snapshot-tag.md)
 
 :::note
-快照标签与[治理标签](#tag-operations)不同。快照标签为表快照创建书签用于时间回溯，而治理标签为对象附加键值元数据用于分类。
+快照标签与[治理标签](#tag-operations)不同。快照标签为表快照创建书签用于历史快照与恢复，而治理标签为对象附加键值元数据用于分类。
 :::
 
 ## 交换表

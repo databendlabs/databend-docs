@@ -16,7 +16,7 @@ This guideline will introduce how to investigate and manage the compatibility:
 - To find out the build version of databend-query and its compatible databend-meta version:
 
   ```shell
-  databend-query --cmd ver
+  databend-query ver
 
   # output:
   version: 0.7.61-nightly
@@ -44,7 +44,7 @@ A databend-query and databend-meta are compatible iff the following statements h
 
 ```
 databend-query.version >= databend-meta.min-compatible-client-version
-databend-bend.version  >= databend-query.min-compatible-metasrv-version
+databend-meta.version  >= databend-query.min-compatible-metasrv-version
 ```
 
 :::caution

@@ -21,7 +21,7 @@ This section provides reference information for JSON functions in Databend. JSON
 
 | Function | Description | Example |
 |----------|-------------|---------|
-| [JSON_TO_STRING](json/json-to-string) | Converts a JSON value to a string | `JSON_TO_STRING({"name":"John"})` → `'{"name":"John"}'` |
+| [JSON_TO_STRING](json/json-to-string) | Converts a JSON value to a string | `JSON_TO_STRING(PARSE_JSON('{"name":"John"}'))` → `'{"name":"John"}'` |
 | [TO_JSON](json/to-json) | Converts a JSON value to JSON text | `TO_JSON(PARSE_JSON('"John"'))` → `'"John"'` |
 
 ## JSON Path Operations
@@ -29,7 +29,7 @@ This section provides reference information for JSON functions in Databend. JSON
 | Function | Description | Example |
 |----------|-------------|---------|
 | [JSON_PATH_EXISTS](json/json-path-exists) | Checks if a JSON path exists | `JSON_PATH_EXISTS('{"a":1}', '$.a')` → `true` |
-| [JSON_PATH_MATCH](json/json-path-match) | Matches JSON values against a path pattern | `JSON_PATH_MATCH('{"items":[1,2,3]}', '$.items[*]')` → `[1,2,3]` |
+| [JSON_PATH_MATCH](json/json-path-match) | Evaluates a JSONPath predicate and returns a boolean | `JSON_PATH_MATCH('{"items":[1,2,3]}', '$.items[*] > 2')` → `true` |
 | [JSON_PATH_QUERY](json/json-path-query) | Queries JSON data using JSONPath | `JSON_PATH_QUERY('{"a":1,"b":2}', '$.a')` → `1` |
 | [JSON_PATH_QUERY_ARRAY](json/json-path-query-array) | Queries JSON data and returns results as an array | `JSON_PATH_QUERY_ARRAY('[1,2,3]', '$[*]')` → `[1,2,3]` |
 | [JSON_PATH_QUERY_FIRST](json/json-path-query-first) | Returns the first result from a JSON path query | `JSON_PATH_QUERY_FIRST('[1,2,3]', '$[*]')` → `1` |
@@ -45,7 +45,7 @@ This section provides reference information for JSON functions in Databend. JSON
 | [JSON_EXTRACT_PATH_TEXT](json/json-extract-path-text) | Extracts text value from JSON using path | `JSON_EXTRACT_PATH_TEXT('{"name":"John"}', 'name')` → `'John'` |
 | [JSON_EACH](json/json-each) | Expands JSON object into key-value pairs | `JSON_EACH('{"a":1,"b":2}')` → `[("a",1),("b",2)]` |
 | [JSON_ARRAY_ELEMENTS](json/json-array-elements) | Expands JSON array into individual elements | `JSON_ARRAY_ELEMENTS('[1,2,3]')` → `1, 2, 3` |
-| [JQ](json/jq) | Processes JSON using jq-style queries | `JQ('{"name":"John"}', '.name')` → `"John"` |
+| [JQ](json/jq) | Processes JSON using jq-style queries | `JQ('.name', '{"name":"John"}')` → `"John"` |
 
 ## JSON Formatting & Processing
 

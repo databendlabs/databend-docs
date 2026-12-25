@@ -10,7 +10,6 @@ Connect to **Databend Cloud** or **Self-Hosted Databend** from the CLI, official
 |----------|-------------------------------|-----------------------------|
 | **Standard DSN** (`BendSQL`, Python, Go, Node.js, Rust) | `databend://<user>:<pwd>@<tenant>.gw.<region>.default.databend.com:443/<db>?warehouse=<wh>` | `databend://<user>:<pwd>@<host>:8000/<db>?sslmode=disable` |
 | **JDBC URL** (Java, BI tools) | `jdbc:databend://<tenant>.gw.<region>.default.databend.com:443/<db>?warehouse=<wh>&ssl=true` | `jdbc:databend://<host>:8000/<db>?ssl=false` |
-| **Arrow Flight SQL** | Not exposed publicly | `databend+flight://<user>:<pwd>@<host>:8900/<db>` |
 | **HTTP Query API** | `POST https://<tenant>.gw.<region>.default.databend.com/v1/query/` (`X-DATABEND-WAREHOUSE: <wh>`) | `POST http://<host>:8000/v1/query/` |
 
 - **Databend Cloud DSN**: In the [Databend Cloud console](https://app.databend.com), click **Connect** and select your database and warehouse.

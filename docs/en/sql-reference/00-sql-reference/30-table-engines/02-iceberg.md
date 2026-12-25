@@ -120,8 +120,6 @@ docker run -d \
   -e MINIO_ENABLED=true \
   -p 3307:3307 \
   -p 8000:8000 \
-  -p 8124:8124 \
-  -p 8900:8900 \
   datafuselabs/databend
 ```
 
@@ -150,6 +148,10 @@ CREATE CATALOG iceberg TYPE = ICEBERG CONNECTION = (
     "s3.region" = 'us-east-1'
 );
 ```
+
+:::note
+Connecting to `http://` endpoints (such as local MinIO or a local REST catalog) requires `storage.allow_insecure = true` in `databend-query.toml`.
+:::
 
 3. Use the newly created catalog:
 
@@ -287,7 +289,7 @@ CONNECTION=(
 
 ### Catalog Types
 
-Databend supports four types of Iceberg catalogs:
+Databend supports four types of Iceberg catalogs. Local `http://` endpoints (such as MinIO or a local REST catalog) require `storage.allow_insecure = true` in `databend-query.toml`.
 
 - REST Catalog
 
@@ -481,9 +483,13 @@ Both partitioned and non-partitioned tables support single-row and multi-row ins
 
 ### Examples
 
+Switch to your Iceberg catalog (or use a catalog-qualified table name) before creating and writing to Iceberg tables.
+
 #### Non-Partitioned Table
 
 ```sql
+USE CATALOG iceberg;
+
 CREATE TABLE t_scores(id INT, name STRING, score DOUBLE) ENGINE = ICEBERG;
 
 INSERT INTO t_scores VALUES (1, 'alice', 85.5);
@@ -503,6 +509,8 @@ SELECT * FROM t_scores;
 #### Single-Field Partitioned Table
 
 ```sql
+USE CATALOG iceberg;
+
 CREATE TABLE t_partitioned(id INT, category STRING, amount DOUBLE)
 ENGINE = ICEBERG
 PARTITION BY (category);
@@ -525,6 +533,8 @@ SELECT * FROM t_partitioned;
 #### Multi-Field Partitioned Table
 
 ```sql
+USE CATALOG iceberg;
+
 CREATE TABLE t_multi_part(id INT, region STRING, year INT, amount DOUBLE)
 ENGINE = ICEBERG
 PARTITION BY (region, year);

@@ -1,12 +1,12 @@
 ---
-title: "使用 DBeaver 连接自建 Databend"
-sidebar_label: "DBeaver 连接自建 Databend"
+title: "使用 DBeaver 连接私有化部署 Databend"
+sidebar_label: "DBeaver 连接私有化部署"
 ---
 
 import StepsWrap from '@site/src/components/StepsWrap';
 import StepContent from '@site/src/components/Steps/step-content';
 
-本教程将指导你如何使用 DBeaver 连接自建 Databend 实例。
+本教程介绍如何使用 DBeaver 连接私有化部署的 Databend 实例。
 
 <StepsWrap>
 <StepContent number="1">
@@ -30,7 +30,7 @@ import StepContent from '@site/src/components/Steps/step-content';
 ```bash
 docker run -d --name databend \
   -e MINIO_ENABLED=true \
-  -p 3307:3307 -p 8000:8000 -p 8124:8124 -p 8900:8900 \
+  -p 3307:3307 -p 8000:8000 \
   datafuselabs/databend:nightly
 ```
 

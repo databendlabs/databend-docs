@@ -2,20 +2,20 @@
 title: system.build_options
 ---
 
-此系统表描述了当前 Databend 版本的构建选项。
+此系统表展示当前 Databend 版本的构建选项。
 
-- `cargo_features`：已启用的 Cargo 功能特性，这些功能列在 `Cargo.toml` 的 `[features]` 部分。
-- `target_features`：已为当前编译目标启用的目标平台特性。参考：[条件编译 - `target_feature`](https://doc.rust-lang.org/reference/conditional-compilation.html#target_feature) 。
+- `category`：选项类别（例如 `cargo_features` 或 `target_features`）。
+- `name`：构建选项名称。
+- `value`：构建选项的值。
 
 ```sql
-SELECT * FROM system.build_options;
-+----------------+---------------------+
-| cargo_features | target_features     |
-+----------------+---------------------+
-| default        | fxsr                |
-|                | llvm14-builtins-abi |
-|                | sse                 |
-|                | sse2                |
-+----------------+---------------------+
-4 rows in set (0.031 sec)
+SELECT * FROM system.build_options LIMIT 4;
++-----------------+---------+-------+
+| category        | name    | value |
++-----------------+---------+-------+
+| cargo_features  | default | true  |
+| target_features | fxsr    | true  |
+| target_features | sse     | true  |
+| target_features | sse2    | true  |
++-----------------+---------+-------+
 ```

@@ -33,10 +33,10 @@ UNDROP TABLE [ <database_name>. ]<table_name>
     error: APIError: QueryFailed: [2308]Undrop Table 't' already exists
     ```
 
-- Undropping a table does not automatically restore ownership to the original role. After undropping, ownership must be manually granted to the previous role or another role. Until then, the table will be accessible only to the `account-admin` role.
+- Undropping a table does not automatically restore ownership to the original role. After undropping, ownership must be manually granted to the previous role or another role. Until then, the table will be accessible only to the `account_admin` role.
 
     ```sql title='Examples:'
-    GRNAT OWNERSHIP on doc.t to ROLE writer;
+    GRANT OWNERSHIP on doc.t to ROLE writer;
     ```
 
 ## Examples

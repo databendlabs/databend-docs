@@ -2,7 +2,7 @@
 title: 间隔函数（Interval Functions）
 ---
 
-本节提供 Databend 中间隔函数（Interval Functions）的参考信息。这些函数允许您创建各种时间单位的间隔值，用于日期和时间计算。
+本节提供 Databend 中间隔函数（Interval Functions）的参考信息。这些函数允许你创建各种时间单位的间隔值，用于日期和时间计算。
 
 ## 时间单位转换函数
 
@@ -22,7 +22,7 @@ title: 间隔函数（Interval Functions）
 | [TO_HOURS](interval-functions/to-hours) | 将数字转换为小时间隔 | `TO_HOURS(5)` → `5:00:00` |
 | [TO_MINUTES](interval-functions/to-minutes) | 将数字转换为分钟间隔 | `TO_MINUTES(90)` → `1:30:00` |
 | [TO_SECONDS](interval-functions/to-seconds) | 将数字转换为秒数间隔 | `TO_SECONDS(3600)` → `1:00:00` |
-| [EPOCH](interval-functions/epoch) | TO_SECONDS 的别名 | `EPOCH(60)` → `00:01:00` |
+| [EPOCH](interval-functions/epoch) | 从时间戳或时间间隔中提取总秒数（返回 DOUBLE） | `EPOCH(TO_MINUTES(1))` → `60` |
 
 ### 更小的时间单位
 
@@ -36,5 +36,5 @@ title: 间隔函数（Interval Functions）
 | 函数 | 描述 | 示例 |
 |----------|-------------|--------|
 | [TO_DECADES](interval-functions/to-decades) | 将数字转换为十年间隔 | `TO_DECADES(2)` → `20 years` |
-| [TO_CENTRIES](interval-functions/to-centries) | 将数字转换为世纪间隔 | `TO_CENTRIES(1)` → `100 years` |
+| [TO_CENTURIES](interval-functions/to-centries) | 将数字转换为世纪间隔 | `TO_CENTURIES(1)` → `100 years` |
 | [TO_MILLENNIA](interval-functions/to-millennia) | 将数字转换为千年间隔 | `TO_MILLENNIA(1)` → `1000 years` |

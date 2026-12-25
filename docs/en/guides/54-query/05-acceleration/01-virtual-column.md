@@ -60,4 +60,4 @@ Both features speed up `VARIANT` queries and can be used on the same table:
 | [`SHOW VIRTUAL COLUMNS`](/sql/sql-commands/ddl/virtual-column/show-virtual-columns) | List extracted virtual column paths and inferred data types |
 | [`VACUUM VIRTUAL COLUMN FROM <table>`](/sql/sql-commands/maintenance/vacuum-all) | Reclaim unused virtual column storage on a table |
 | [`VACUUM ALL`](/sql/sql-commands/maintenance/vacuum-all) | Reclaim expired snapshots and unused storage across the tenant |
-| [`FUSE_VIRTUAL_COLUMN()`](/sql/sql-functions/system-functions/fuse_virtual_column) | Inspect virtual column metadata |
+| [`system.virtual_columns`](/sql/sql-reference/system-tables/system-virtual-columns) | Query extracted virtual columns across tables |

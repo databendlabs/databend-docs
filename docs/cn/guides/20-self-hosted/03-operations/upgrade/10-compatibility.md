@@ -16,7 +16,7 @@ description: 探究和管理兼容性
 - 查看 databend-query 的构建版本及其兼容的 databend-meta 版本：
 
   ```shell
-  databend-query --cmd ver
+  databend-query ver
 
   # output:
   version: 0.7.61-nightly

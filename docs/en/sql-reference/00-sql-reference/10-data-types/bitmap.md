@@ -34,7 +34,7 @@ Result:
 
 ### Persist Bitmaps
 
-Use `BUILD_BITMAP` to turn an array into a bitmap before inserting it into a table. Aggregate functions such as `BITMAP_COUNT` can then read the stored values quickly.
+Use `BUILD_BITMAP` to turn an array into a bitmap before inserting it into a table. Scalar functions such as `BITMAP_COUNT` and `BITMAP_HAS_ALL` can then inspect the stored values quickly.
 
 ```sql
 CREATE TABLE user_visits (

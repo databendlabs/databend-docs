@@ -7,7 +7,7 @@ sidebar_label: "SQLAlchemy 开发 (Cloud)"
 
 ## 开始之前
 
-请确保已创建 Warehouse 并获取连接信息，参考 [连接计算集群](/guides/cloud/resources/warehouses#connecting)。
+请确保已创建计算集群并获取连接信息，详见[连接计算集群](/guides/cloud/resources/warehouses#connecting)。
 
 ## 步骤 1：使用 pip 安装依赖
 
@@ -21,18 +21,23 @@ pip install databend-sqlalchemy
 
 ```python
 from sqlalchemy import create_engine, text
-from sqlalchemy.engine.base import Connection, Engine
 
-# 使用你的凭证连接 Databend Cloud（替换 PASSWORD、HOST、DATABASE 与 WAREHOUSE_NAME）
+# 将占位符替换为你的 Databend Cloud 连接信息
+username = "cloudapp"
+password = "<your-password>"
+host = "<your-host>:443"
+database = "default"
+warehouse = "<your-warehouse>"
+
 engine = create_engine(
-    f"databend://{username}:{password}@{host_port_name}/{database_name}?sslmode=disable"
+    f"databend://{username}:{password}@{host}/{database}?warehouse={warehouse}"
 )
-cursor = engine.connect()
-cursor.execute(text('DROP TABLE IF EXISTS data'))
-cursor.execute(text('CREATE TABLE IF NOT EXISTS  data( Col1 TINYINT, Col2 VARCHAR )'))
-cursor.execute(text("INSERT INTO data VALUES (1,'zz')"))
-res = cursor.execute(text("SELECT * FROM data"))
-print(res.fetchall())
+with engine.connect() as conn:
+    conn.execute(text("DROP TABLE IF EXISTS data"))
+    conn.execute(text("CREATE TABLE IF NOT EXISTS data (Col1 TINYINT, Col2 VARCHAR)"))
+    conn.execute(text("INSERT INTO data VALUES (1, 'zz')"))
+    res = conn.execute(text("SELECT * FROM data"))
+    print(res.fetchall())
 ```
 
 2. 执行 `python main.py`：

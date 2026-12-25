@@ -49,7 +49,7 @@ _my_databend
 
 - `quoted_ident_case_sensitive`：默认值为 `1`，即双引号标识符保留字符大小写、区分大小写。将其设置为 `0` 时，双引号标识符不区分大小写。
 
-如果您希望使用 MySQL 风格、无论是否加引号都不区分大小写的行为，可以将 `unquoted_ident_case_sensitive` 和 `quoted_ident_case_sensitive` 都设置为 `0`。
+如果你希望使用 MySQL 风格、无论是否加引号都不区分大小写的行为，可以将 `unquoted_ident_case_sensitive` 和 `quoted_ident_case_sensitive` 都设置为 `0`。不支持同时设置 `unquoted_ident_case_sensitive = 1` 和 `quoted_ident_case_sensitive = 0`，否则会报错。
 :::
 
 ### 为什么 `SELECT *` 能成功，而 `SELECT <列名>` 却失败
@@ -75,7 +75,7 @@ SELECT "Employee_ID" FROM xxxTable;
 
 这是因为 `unquoted_ident_case_sensitive` 默认值为 `0`，所以 `Employee_ID` 和 `employee_id` 都会被解析为 `employee_id`，而该列并不存在。要确认列名的实际大小写，可以运行 `DESC xxxTable;` 或 `SHOW CREATE TABLE xxxTable;`。
 
-为避免此问题，您可以用双引号并按创建时的确切大小写引用列名；更推荐的做法是，在创建数据库、表和列时只使用小写字母、数字和下划线（不加引号）。
+为避免此问题，你可以用双引号并按创建时的确切大小写引用列名；更推荐的做法是，在创建数据库、表和列时只使用小写字母、数字和下划线（不加引号）。
 
 此示例演示了 Databend 在创建和列出数据库时如何处理标识符的大小写：
 
@@ -166,7 +166,7 @@ name       |value     |default   |level  |description                           
 sql_dialect|PostgreSQL|PostgreSQL|SESSION|Sets the SQL dialect. Available values include "PostgreSQL", "MySQL", and "Hive".|String|
 ```
 
-您可以将其更改为 `MySQL` 以启用双引号 (`"`)：
+你可以将其更改为 `MySQL` 以启用双引号 (`"`)：
 
 ```sql
 SET sql_dialect='MySQL';

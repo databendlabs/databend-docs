@@ -74,7 +74,7 @@ $$;
 CALL PROCEDURE sp_with_declare();
 ```
 
-The `DECLARE` section accepts the same definitions as `LET`, including optional data types, `RESULTSET`, and `CURSOR` declarations. Use a semicolon after each item.
+The `DECLARE` section accepts variable and `RESULTSET` declarations with optional data types. Use a semicolon after each item. Declare cursors inside `BEGIN ... END` with `LET <name> CURSOR FOR ...`.
 
 ### Variables and Assignment
 
@@ -693,7 +693,7 @@ CALL PROCEDURE sp_dynamic_resultset();
 ## Notes and Limitations
 
 - Stored procedures execute in a single transaction; any error rolls back the work performed inside the procedure.
-- Returned values surface as strings at the client, even if a numeric type is declared.
+- Scalar and `TABLE(...)` returns preserve their SQL data types.
 - There is no `TRY ... CATCH` construct; validate inputs and anticipate error conditions explicitly.
 - Validate identifiers before concatenating them into dynamic SQL text to avoid executing unintended statements.
 - A script runs a standalone `SELECT` statement, but does not return its result. To see a value while you debug a script, use `RETURN TABLE(SELECT ...)`.

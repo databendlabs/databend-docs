@@ -7,11 +7,11 @@ import StepContent from '@site/src/components/Steps/step-content';
 
 [Superset](https://superset.apache.org/) 是一款快速、轻量级且直观的数据可视化工具，提供了丰富的选项，使得不同技术水平的用户都能轻松探索和可视化数据，从简单的折线图到高度详细的地理空间图表。
 
-Databend 通过两个 Python 库与 Superset 集成：[databend-py](https://github.com/databendcloud/databend-py) 和 [databend-sqlalchemy](https://github.com/databendcloud/databend-sqlalchemy)。为实现这一集成，您需要基于官方 Superset Docker 镜像构建一个自定义镜像，并包含这两个库。`databend-py` 作为 Databend 的 Python 客户端库，允许 Superset 通过其 API 与 Databend 服务器通信、执行查询并获取结果。同时，`databend-sqlalchemy` 作为 Databend 的 SQLAlchemy 适配器，使 Superset 能够通过 SQLAlchemy 框架与 Databend 集成，将 Superset 生成的 SQL 查询转换为 Databend 可理解的格式。
+Databend 通过两个 Python 库与 Superset 集成：[databend-driver](https://github.com/databendlabs/bendsql/tree/main/bindings/python) 和 [databend-sqlalchemy](https://github.com/databendlabs/databend-sqlalchemy)。要完成集成，你需要基于官方 Superset 镜像构建包含这两个库的自定义 Docker 镜像。`databend-driver` 是 Databend 的官方 Python 客户端，负责与服务通信、执行查询并获取结果；`databend-sqlalchemy` 则提供 SQLAlchemy 适配层，让 Superset 生成的 SQL 能够无缝对接 Databend。
 
 ## 教程：与 Superset 集成
 
-本教程将指导您完成 Databend Cloud 与 Superset 的集成过程。
+本教程将指导你完成 Databend Cloud 与 Superset 的集成过程。
 
 <StepsWrap>
 <StepContent number="1">
@@ -86,10 +86,10 @@ docker exec -it superset superset fab create-admin \
 
 ![Alt text](/img/integration/superset-select-other.png)
 
-4. 在 **BASIC** 选项卡中，设置显示名称（例如 `Databend`），然后输入连接 Databend Cloud 的完整 SQLAlchemy DSN。DSN 格式为：`databend://<username>:<password>@<host>:443/<database>?warehouse=<warehouse_name>`，其中各字段对应您计算集群的连接信息。有关如何获取连接详情的说明，请参阅 [连接到计算集群](/guides/cloud/resources/warehouses#connecting-to-a-warehouse)。
+4. 在 **BASIC** 选项卡中，设置显示名称（例如 `Databend`），然后输入连接 Databend Cloud 的完整 SQLAlchemy DSN。DSN 格式为：`databend://<username>:<password>@<host>:443/<database>?warehouse=<warehouse_name>`，其中各字段对应你计算集群的连接信息。有关如何获取连接详情的说明，请参阅 [连接到计算集群](/guides/cloud/resources/warehouses#connecting-to-a-warehouse)。
 
 :::note
-目前 Databend 数据源还不支持通过参数（host、端口、用户名、密码等单独字段）配置连接，您必须使用完整的 SQLAlchemy DSN 进行连接，即在 URI 中包含用户名、密码、数据库和 warehouse 等信息：`databend://<username>:<password>@<host>:443/<database>?warehouse=<warehouse_name>`。
+目前 Databend 数据源还不支持通过参数（host、端口、用户名、密码等单独字段）配置连接，你必须使用完整的 SQLAlchemy DSN 进行连接，即在 URI 中包含用户名、密码、数据库和 warehouse 等信息：`databend://<username>:<password>@<host>:443/<database>?warehouse=<warehouse_name>`。
 :::
 
 ![Alt text](/img/integration/superset-uri.png)

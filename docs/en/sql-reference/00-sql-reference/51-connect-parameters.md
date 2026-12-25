@@ -31,6 +31,8 @@ The following table lists connection parameters for accessing an Amazon S3-like 
 - If the **endpoint_url** parameter is not specified in the command, Databend will create the stage on Amazon S3 by default. Therefore, when you create an external stage on an S3-compatible object storage or other object storage solutions, be sure to include the **endpoint_url** parameter.
 
 - The **region** parameter is not required because Databend can automatically detect the region information. You typically don't need to manually specify a value for this parameter. In case automatic detection fails, Databend will default to using 'us-east-1' as the region. When deploying Databend with MinIO and not configuring the region information, it will automatically default to using 'us-east-1', and this will work correctly. However, if you receive error messages such as "region is missing" or "The bucket you are trying to access requires a specific endpoint. Please direct all future requests to this particular endpoint", you need to determine your region name and explicitly assign it to the **region** parameter.
+
+- Using an `http://` endpoint (such as local MinIO) requires `storage.allow_insecure = true` in `databend-query.toml`.
 :::
 
 ```sql title='Examples'
@@ -148,7 +150,6 @@ The following table lists connection parameters for accessing Alibaba Cloud OSS:
 | access_key_id        	| Yes       	| Alibaba Cloud OSS access key ID for authentication.     	|
 | access_key_secret    	| Yes       	| Alibaba Cloud OSS access key secret for authentication. 	|
 | endpoint_url         	| Yes       	| Endpoint URL for Alibaba Cloud OSS.                     	|
-| presign_endpoint_url 	| No        	| Endpoint URL for presigning Alibaba Cloud OSS URLs.     	|
 
 ```sql title='Examples'
 -- Create a connection for Alibaba Cloud OSS

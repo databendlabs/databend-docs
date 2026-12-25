@@ -96,7 +96,7 @@ password = "<strong-password>"
 | 参数 | 说明 |
 |------|------|
 | `on` | 是否启用文件日志。默认值：`true`。 |
-| `level` | 日志过滤级别。内置默认值：`"WARN,databend=DEBUG,openraft=DEBUG"`（示例 `databend-meta.toml` 中为 `"WARN"`）。 |
+| `level` | 日志过滤级别。内置默认值：`"Warn,databend_=Info,openraft=Info"`（示例 `databend-meta.toml` 中为 `"WARN"`）。 |
 | `dir` | 日志文件输出目录。默认值：`"./.databend/logs"`。 |
 | `format` | 日志输出格式（`"text"` 或 `"json"`）。默认值：`"text"`。 |
 | `limit` | 保留的滚动日志文件最大数量。默认值：`48`。 |
@@ -105,8 +105,8 @@ password = "<strong-password>"
 
 | 参数 | 说明 |
 |------|------|
-| `on` | 是否启用标准错误流（stderr）日志。默认值：`true`。 |
-| `level` | 日志过滤级别。默认值：`"WARN"`。 |
+| `on` | 是否启用标准错误流（stderr）日志。默认值：`false`。 |
+| `level` | 日志过滤级别。默认值：`"Warn,databend_=Info,openraft=Info"`。 |
 | `format` | 日志输出格式（`"text"` 或 `"json"`）。默认值：`"text"`。 |
 
 ## [raft_config] 部分
@@ -137,6 +137,5 @@ password = "<strong-password>"
 | `snapshot_chunk_size` | 流式传输快照时的分块大小。默认值：`4 MiB`。 |
 | `snapshot_logs_since_last` | 触发构建新快照前允许累积的已提交日志条数。默认值：`1024`。 |
 | `snapshot_db_block_keys` | 快照数据库每个数据块允许的最大键数。默认值：`8000`。 |
-| `snapshot_db_block_cache_item` | 快照数据块缓存条目上限。默认值：`1024`。 |
 | `snapshot_db_block_cache_size` | 快照数据块缓存总内存预算。默认值：`1 GiB`。 |
 | `max_applied_log_to_keep` | 快照生成后保留的已应用日志条数。默认值：`1000`。 |

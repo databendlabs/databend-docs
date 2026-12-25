@@ -14,6 +14,5 @@ title: 生产环境部署
 - [在 Meta Service 中添加和删除节点](20-metasrv-add-remove-node.md)
 - [Meta Service 中的备份和恢复](30-metasrv-backup-restore.md)
 - [Meta Service 状态](60-metasrv-status.md)
-- [Meta Service CLI API](70-metasrv-cli-api.md)
-- [Meta Service gRPC 指南](16-metasrv-grpc.md)
+- [Meta Service 命令行工具](70-metasrv-cli-api.md)
 - [BendDeploy](90-benddeploy/index.md)

@@ -65,7 +65,7 @@ Databend 的列是强类型的。本页概述可用的数据类型、转换规�
 4. 所有类型都可提升为 `VARIANT`。
 5. 复合类型按元素递归转换（例如 `Array<T> -> Array<U>` 当 `T -> U`）。
 
-若目标列为 `NOT NULL` 但数据中可能包含 NULL，请显式转换为 `Nullable<T>` 或使用 `TRY_CAST`。
+若目标列为 `NOT NULL` 且输入数据可能包含 `NULL`，请使用 `COALESCE` 或 `IFNULL` 提供非空默认值后再插入或转换。
 
 ```sql
 SELECT CONCAT('1', col);      -- 字符串拼接

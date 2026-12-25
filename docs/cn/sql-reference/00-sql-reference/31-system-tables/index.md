@@ -27,8 +27,7 @@ Databend 提供了一组系统表，其中包含有关 Databend 部署、数据�
 
 | 表 | 描述 |
 |-------|-------------|
-| [system.query_log](system-query-log.md) | 包含有关已执行查询（Query）的信息，包括性能指标 (Metrics)。 |
-| [system.metrics](system-metrics.md) | 包含有关系统指标事件的信息。 |
+| [system.metrics](system-metrics.md) | 包含系统运行指标事件信息。 |
 | [system.query_cache](system-query-cache.md) | 提供有关查询缓存的信息。 |
 | [system.locks](system-locks.md) | 包含系统中已获取锁的信息。 |
 
@@ -63,7 +62,7 @@ Databend 提供了一组系统表，其中包含有关 Databend 部署、数据�
 
 | 表 | 描述 |
 |-------|-------------|
-| [system.numbers](system-numbers.md) | 一个包含单列整数（从 0 开始）的表，可用于生成测试数据。 |
-| [system.streams](system-streams.md) | 包含系统中流（stream）的信息。 |
-| [system.temp_tables](system-temp-tables.md) | 包含有关临时表的信息。 |
+| [numbers()](system-numbers.md) | 生成从 0 开始递增整数的表函数，常用于构造测试数据。 |
+| [system.streams](system-streams.md) | 包含系统中变更流（Stream）的信息。 |
+| [system.temporary_tables](system-temp-tables.md) | 包含当前临时表的信息。 |
 | [system.temp_files](system-temp-files.md) | 包含有关临时文件的信息。 |

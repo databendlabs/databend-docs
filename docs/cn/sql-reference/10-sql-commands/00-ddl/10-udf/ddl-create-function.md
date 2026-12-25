@@ -142,9 +142,9 @@ Python 运行时需要企业版。你可以用 `PACKAGES` 安装 PyPI 包，用 
 | DECIMAL | decimal.Decimal |
 | VARCHAR | str |
 | BINARY | bytes |
-| LIST | list |
+| ARRAY | list |
 | MAP | dict |
-| STRUCT | object |
+| TUPLE | object |
 | JSON | dict/list |
 
 ### 示例
@@ -203,7 +203,7 @@ SELECT numpy_sqrt(9.0) AS sqrt_val;
 | DATE/TIMESTAMP | Date |
 | ARRAY | Array |
 | MAP | Object |
-| STRUCT | Object |
+| TUPLE | Object |
 | JSON | Object/Array |
 
 ### 示例

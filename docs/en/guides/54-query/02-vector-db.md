@@ -84,22 +84,26 @@ Docs: [Vector type](/sql/sql-reference/data-types/vector) and [Vector index](/sq
 ---
 
 ## 2. Run Cosine Search
-Pull the embedding from one frame and let the HNSW index return the closest neighbours.
+Fetch the embedding for a reference frame (or generate one with your model), then pass it as a constant `VECTOR(512)` literal to find the closest neighbors.
 
 ```sql
-WITH query_embedding AS (
-    SELECT embedding
-    FROM frame_embeddings
-    WHERE frame_id = 'FRAME-0101'
-)
-SELECT e.frame_id,
-       e.video_id,
-       COSINE_DISTANCE(e.embedding, q.embedding) AS distance
-FROM frame_embeddings AS e
-CROSS JOIN query_embedding AS q
+-- Step 1: Fetch a reference embedding (or generate one with your model)
+SELECT embedding
+FROM frame_embeddings
+WHERE frame_id = 'FRAME-0101';
+
+-- Step 2: Pass the returned vector as a constant VECTOR(512) literal
+SELECT frame_id,
+       video_id,
+       COSINE_DISTANCE(embedding, [0.012, -0.045, ...]::VECTOR(512)) AS distance
+FROM frame_embeddings
 ORDER BY distance
 LIMIT 3;
 ```
+
+:::tip
+Pass the query vector as a constant `VECTOR` literal (such as `[...]::VECTOR(512)`) to trigger HNSW vector index acceleration; comparing against a vector column from a `CROSS JOIN` or CTE falls back to a full scan.
+:::
 
 Sample output:
 
@@ -112,20 +116,15 @@ FRAME-0102| VID-20250101-001 | 0.9842
 
 Lower distance = more similar. The `VECTOR INDEX` keeps latency low even with millions of frames.
 
-Add traditional predicates (route, video, sensor view) before or after the vector comparison to narrow the candidate set.
+Add traditional predicates (route, video, sensor view) alongside the vector search to narrow the candidate set:
 
 ```sql
-WITH query_embedding AS (
-    SELECT embedding
-    FROM frame_embeddings
-    WHERE frame_id = 'FRAME-0201'
-)
-SELECT e.frame_id,
-       e.sensor_view,
-       COSINE_DISTANCE(e.embedding, q.embedding) AS distance
-FROM frame_embeddings AS e
-CROSS JOIN query_embedding AS q
-WHERE e.sensor_view = 'rear_cam'
+-- Replace [...] with the 512-dimensional query vector (for example, from FRAME-0201)
+SELECT frame_id,
+       sensor_view,
+       COSINE_DISTANCE(embedding, [0.031, -0.018, ...]::VECTOR(512)) AS distance
+FROM frame_embeddings
+WHERE sensor_view = 'rear_cam'
 ORDER BY distance
 LIMIT 5;
 ```
@@ -145,17 +144,12 @@ The optimizer still uses the vector index while honoring the `sensor_view` filte
 Materialize the top matches, then enrich them with `frame_events` for downstream analytics.
 
 ```sql
-WITH query_embedding AS (
-       SELECT embedding
-       FROM frame_embeddings
-       WHERE frame_id = 'FRAME-0102'
-     ),
-     similar_frames AS (
+-- Replace [...] with the 512-dimensional query vector (for example, from FRAME-0102)
+WITH similar_frames AS (
        SELECT frame_id,
               video_id,
-              COSINE_DISTANCE(e.embedding, q.embedding) AS distance
-       FROM frame_embeddings e
-       CROSS JOIN query_embedding q
+              COSINE_DISTANCE(embedding, [-0.024, 0.056, ...]::VECTOR(512)) AS distance
+       FROM frame_embeddings
        ORDER BY distance
        LIMIT 5
      )

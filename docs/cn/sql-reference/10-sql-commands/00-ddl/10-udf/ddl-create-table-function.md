@@ -6,11 +6,12 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 <FunctionDescription description="引入或更新于：v1.2.799"/>
 
-允许创建表值 SQL UDF (UDTF)，将 SQL 查询封装为表函数。此类函数完全由 SQL 编写，无需依赖外部编程语言。
+创建返回结果集的用户定义表函数（UDTF）。你可以使用 SQL 编写表函数，也可以通过 Arrow Flight 实现外部语言表函数。
 
 ### 支持语言
 
-- 仅支持 SQL 查询（无需外部运行时环境）
+- **SQL**：使用 `AS $$ <sql_statement> $$` 定义的内联 SQL 查询（见下文）。
+- **外部语言**：通过 Arrow Flight 提供服务的远程表函数（例如 Python），参见[外部函数](../11-external-function/ddl-create-function.md)。
 
 ## 语法
 

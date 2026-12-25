@@ -5,7 +5,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 <FunctionDescription description="Introduced or updated: v1.2.162"/>
 
-Returns the encoding types applied to a specific column within a table. It helps you understand how data is compressed and stored in a native format within the table.
+Returns storage and encoding details for a column in a table, including its storage format, block location, compressed and uncompressed sizes, and Parquet encoding levels.
 
 ## Syntax
 
@@ -15,43 +15,41 @@ FUSE_ENCODING('<database_name>', '<table_name>', '<column_name>')
 
 The function returns a result set with the following columns:
 
-| Column            | Data Type        | Description                                                                                                                                                                              |
-|-------------------|------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| VALIDITY_SIZE     | Nullable(UInt32) | The size of a bitmap value that indicates whether each row in the column has a non-null value. This bitmap is used to track the presence or absence of null values in the column's data. |
-| COMPRESSED_SIZE   | UInt32           | The size of the column data after compression.                                                                                                                                           |
-| UNCOMPRESSED_SIZE | UInt32           | The size of the column data before applying encoding.                                                                                                                                    |
-| LEVEL_ONE         | String           | The primary or initial encoding applied to the column.                                                                                                                                   |
-| LEVEL_TWO         | Nullable(String) | A secondary or recursive encoding method applied to the column after the initial encoding.                                                                                               |
+| Column            | Data Type        | Description                                                                                         |
+|-------------------|------------------|-----------------------------------------------------------------------------------------------------|
+| TABLE_NAME        | String           | The name of the table.                                                                              |
+| STORAGE_FORMAT    | String           | The storage format of the data block (for example, `Parquet`).                                      |
+| BLOCK_LOCATION    | String           | The storage path of the data block.                                                                 |
+| COLUMN_NAME       | String           | The name of the column.                                                                             |
+| COLUMN_TYPE       | String           | The data type of the column.                                                                        |
+| VALIDITY_SIZE     | Nullable(UInt32) | The size of the null-tracking validity bitmap, if present.                                          |
+| COMPRESSED_SIZE   | UInt32           | The size of the column data after compression, in bytes.                                            |
+| UNCOMPRESSED_SIZE | UInt32           | The size of the column data before compression, in bytes.                                           |
+| LEVEL_ONE         | String           | The primary Parquet encoding applied to the column.                                                 |
+| LEVEL_TWO         | Nullable(String) | The secondary Parquet encoding applied to the column, if any.                                       |
 
 ## Examples
 
 ```sql
--- Create a table with an integer column 'c' and apply 'Lz4' compression
-CREATE TABLE t(c INT) STORAGE_FORMAT = 'native' COMPRESSION = 'lz4';
+-- Create a standard Parquet table with LZ4 compression
+CREATE TABLE t(c INT) COMPRESSION = 'lz4';
 
--- Insert data into the table.
+-- Insert sequential integers into the table
 INSERT INTO t SELECT number FROM numbers(2048);
 
--- Analyze the encoding for column 'c' in table 't'
-SELECT LEVEL_ONE, LEVEL_TWO, COUNT(*) 
-FROM FUSE_ENCODING('default', 't', 'c') 
-GROUP BY LEVEL_ONE, LEVEL_TWO;
+-- Inspect the encoding for column 'c' in table 't'
+SELECT
+    table_name,
+    storage_format,
+    column_name,
+    column_type,
+    compressed_size,
+    uncompressed_size,
+    level_one,
+    level_two
+FROM FUSE_ENCODING('default', 't', 'c');
 
-level_one   |level_two|count(*)|
-------------+---------+--------+
-DeltaBitpack|         |       1|
-
---  Insert 2,048 rows with the value 1 into the table 't'
-INSERT INTO t (c)
-SELECT 1
-FROM numbers(2048);
-
-SELECT LEVEL_ONE, LEVEL_TWO, COUNT(*) 
-FROM FUSE_ENCODING('default', 't', 'c') 
-GROUP BY LEVEL_ONE, LEVEL_TWO;
-
-level_one   |level_two|count(*)|
-------------+---------+--------+
-OneValue    |         |       1|
-DeltaBitpack|         |       1|
+table_name|storage_format|column_name|column_type|compressed_size|uncompressed_size|level_one|level_two|
+----------+--------------+-----------+-----------+---------------+-----------------+---------+---------+
+t         |Parquet       |c          |Int32      |           1689|             8192|Plain    |NULL     |
 ```

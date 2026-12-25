@@ -17,14 +17,13 @@ CALL system$set_cache_capacity('<cache_name>', <new_capacity>)
 | Parameter    | Description                                                                                                                          |
 |--------------|--------------------------------------------------------------------------------------------------------------------------------------|
 | cache_name   | The name of the cache (see the cache list in [system.caches](../../00-sql-reference/31-system-tables/system-caches.md)) |
-| new_capacity | New capacity value. Unit (count or bytes) depends on the cache type.                                                                 |
+| new_capacity | New capacity limit in bytes for shared memory caches (or bytes, a percentage string, or `'default'` for disk cache targets). |
 
 ## Notes
 
 - If the new capacity is **larger** than the current value, existing cache entries are retained.
 - If the new capacity is **smaller**, entries may be evicted according to the LRU policy.
 - Changes are **not persisted**. After a restart, the capacity reverts to the configuration file value.
-- In releases before the unified disk cache, `disk_cache_column_data` cannot be adjusted with this command. For the new controls, see below.
 
 <h2 id="disk-cache-controls">Disk Cache Controls</h2>
 
@@ -52,10 +51,10 @@ The first two commands fit the default 10:20:70 pool allocation. A disk-kind swi
 
 ## Examples
 
-Set the bloom index metadata cache to 5000 entries:
+Set the bloom index metadata cache to 100 MiB (`104857600` bytes):
 
 ```sql
-CALL system$set_cache_capacity('memory_cache_bloom_index_file_meta_data', 5000);
+CALL system$set_cache_capacity('memory_cache_bloom_index_file_meta_data', 104857600);
 
 ┌────────────────────────┬────────┐
 │ node                   │ result │

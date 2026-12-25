@@ -95,7 +95,7 @@ Result:
 └─────────────────────────────────────┘
 ```
 
-Retrieve the third hobby for each user:
+Group users by their third hobby:
 ```sql
 SELECT
   hobbies [2],
@@ -106,26 +106,6 @@ GROUP BY
   hobbies [2];
 ```
 
-Result:
-```sql
-┌─────────────────────────────────┐
-│     hobbies[2]    │ third_hobby │
-├───────────────────┼─────────────┤
-│ "Swimming"        │           1 │
-│ "Cycling"         │           1 │
-└─────────────────────────────────┘
-```
-
-Retrieve hobbies with a group by:
-```sql
-SELECT
-  hobbies [2],
-  count() AS third_hobby
-FROM
-  user_hobbies
-GROUP BY
-  hobbies [2];
-```
 Result:
 ```sql
 ┌────────────┬─────────────┐

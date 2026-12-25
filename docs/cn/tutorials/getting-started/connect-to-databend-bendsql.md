@@ -1,12 +1,12 @@
 ---
-title: "使用 BendSQL 连接自建 Databend"
-sidebar_label: "BendSQL 连接自建 Databend"
+title: "使用 BendSQL 连接私有化部署 Databend"
+sidebar_label: "BendSQL 连接私有化部署"
 ---
 
 import StepsWrap from '@site/src/components/StepsWrap';
 import StepContent from '@site/src/components/Steps/step-content';
 
-本教程将指导你如何使用 BendSQL 连接自建 Databend 实例。
+本教程介绍如何使用 BendSQL 连接私有化部署的 Databend 实例。
 
 <StepsWrap>
 <StepContent number="1">
@@ -14,7 +14,7 @@ import StepContent from '@site/src/components/Steps/step-content';
 ### 开始之前
 
 - 请先在本地安装 [Docker](https://www.docker.com/)，用于启动 Databend。
-- 请先安装 BendSQL，参见 [安装 BendSQL](/guides/connect/bendsql#installing-bendsql)。
+- 请先安装 BendSQL，详见 [BendSQL 命令行](/guides/connect/bendsql)。
 
 </StepContent>
 <StepContent number="2">
@@ -28,7 +28,7 @@ docker run -d --name databend \
   -e MINIO_ENABLED=true \
   -e QUERY_DEFAULT_USER=eric \
   -e QUERY_DEFAULT_PASSWORD=abc123 \
-  -p 3307:3307 -p 8000:8000 -p 8124:8124 -p 8900:8900 \
+  -p 3307:3307 -p 8000:8000 \
   datafuselabs/databend:nightly
 ```
 
@@ -95,10 +95,11 @@ Bye~
 ```
 
 ### BendSQL UI
-使用 `--ui` 选项时，BendSQL 会启动一个 Web Server 并打开浏览器展示 UI，可在浏览器中执行 SQL、分析查询性能，也可以复制 URL 与他人分享结果。
+
+使用 `--ui` 选项时，BendSQL 会启动本地 Web 服务并打开浏览器界面。你可以在浏览器中执行 SQL、分析查询性能，也可以复制 URL 分享结果。
 
 ```bash
-❯ Bendsql -h 127.0.0.1 --port 8000 --ui
+❯ bendsql -h 127.0.0.1 --port 8000 --ui
 ```
 
 </StepContent>

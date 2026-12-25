@@ -11,7 +11,6 @@ sidebar_label: 连接与驱动
 |------|--------------------------------|------------------------|
 | **标准 DSN**（`BendSQL`、Python、Go、Node.js、Rust） | `databend://<user>:<pwd>@<tenant>.gw.<region>.default.databend.com:443/<db>?warehouse=<wh>` | `databend://<user>:<pwd>@<host>:8000/<db>?sslmode=disable` |
 | **JDBC URL**（Java、BI 工具） | `jdbc:databend://<tenant>.gw.<region>.default.databend.com:443/<db>?warehouse=<wh>&ssl=true` | `jdbc:databend://<host>:8000/<db>?ssl=false` |
-| **Arrow Flight SQL** | 公网不直接暴露 | `databend+flight://<user>:<pwd>@<host>:8900/<db>` |
 | **HTTP 查询接口** | `POST https://<tenant>.gw.<region>.default.databend.com/v1/query/`（`X-DATABEND-WAREHOUSE: <wh>`） | `POST http://<host>:8000/v1/query/` |
 
 - **获取 Cloud 连接串**：登录 Databend Cloud 控制台，点击 **连接（Connect）** 并选择数据库与计算集群即可复制 DSN。

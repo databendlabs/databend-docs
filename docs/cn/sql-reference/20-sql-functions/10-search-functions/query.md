@@ -24,7 +24,7 @@ QUERY('<query_expr>'[, '<options>'])
 | 表达式 | 用途 | 示例 |
 |------------|---------|---------|
 | `column:keyword` | 匹配列中包含关键字的行，追加 `*` 可实现后缀匹配。 | `QUERY('meta.detections.label:pedestrian')` |
-| `column:"exact phrase"` | 匹配包含精确短语的行。 | `QUERY('meta.scene.summary:"vehicle stopped at red traffic light"')` |
+| `column:"exact phrase"` | 匹配包含精确短语的行。 | `QUERY('meta.frame.location.intersection:"SOMA School Zone"')` |
 | `column:+required -excluded` | 在同一列中要求或排除特定词项。 | `QUERY('meta.tags:+commute -cyclist')` |
 | `column:term1 AND term2` / `column:term1 OR term2` | 使用布尔运算符组合多个词项，`AND` 优先级高于 `OR`。 | `QUERY('meta.signals.traffic_light:red AND meta.vehicle.lane:center')` |
 | `column:IN [value1 value2 ...]` | 匹配列表中的任意值。 | `QUERY('meta.tags:IN [stop urban]')` |
@@ -168,8 +168,8 @@ WHERE QUERY('meta.detections.label:IN [pedestrian cyclist] AND meta.detections.c
 ```sql
 SELECT id, meta['frame']['timestamp'] AS ts
 FROM frames
-WHERE QUERY('meta.scene.summary:"vehicle stopped at red traffic light"');
--- 返回 id 2
+WHERE QUERY('meta.frame.location.intersection:"SOMA School Zone"');
+-- 返回 id 3
 ```
 
 ### 示例：学区过滤

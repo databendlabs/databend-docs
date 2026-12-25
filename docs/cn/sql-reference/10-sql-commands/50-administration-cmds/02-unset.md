@@ -25,7 +25,7 @@ UNSET [ SESSION | GLOBAL ] ( <setting_name>, <setting_name> [, ...] )
 | `GLOBAL` | 仅移除 Meta 服务中的租户全局覆盖值；当前已生效的 `SESSION` 或 `LOCAL` 覆盖值保持不变。 |
 
 :::note
-自 v1.2.605 起，`UNSET <setting_name>` 默认等价于 `UNSET SESSION <setting_name>`。如需移除通过 `SET GLOBAL` 设置的租户全局配置，请显式执行 `UNSET GLOBAL <setting_name>`。
+自 v1.2.605 起，`UNSET <setting_name>` 默认等价于 `UNSET SESSION <setting_name>`。如需移除通过 `SET GLOBAL` 设置的租户全局配置，请显式执行 `UNSET GLOBAL <setting_name>`。仅支持全局作用域的设置必须使用 `UNSET GLOBAL`。
 :::
 
 ## 示例

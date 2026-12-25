@@ -89,8 +89,6 @@ INSERT INTO salaries VALUES
     (1, 50000.00),
     (2, 60000.00);
 
--- Enable MERGE INTO
-
 -- Merge data into 'salaries' based on employee details from 'employees'
 MERGE INTO salaries
     USING (SELECT * FROM employees) AS employees
@@ -159,8 +157,6 @@ VALUES
     (2, 'Emma', 29, 'Ottawa'),
     (4, 'Frank', 32, 'Edmonton');
 
--- Enable MERGE INTO
-
 -- Merge data from source_table into target_table
 MERGE INTO target_table AS T
     USING (SELECT * FROM source_table) AS S
@@ -221,8 +217,6 @@ CREATE TABLE removals (
 INSERT INTO removals VALUES
     (103, 'Account Closed', '2023-04-01'),
     (105, 'Customer Request', '2023-04-05');
-
--- Enable MERGE INTO
 
 -- Use MERGE to delete inactive customers that appear in the removals table
 MERGE INTO customers AS c

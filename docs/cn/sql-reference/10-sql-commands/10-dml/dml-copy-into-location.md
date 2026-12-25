@@ -7,7 +7,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 <FunctionDescription description="Introduced or updated: v1.2.941"/>
 
-COPY INTO 允许您将表或查询中的数据卸载到一个或多个文件中，卸载位置可以是以下之一：
+COPY INTO 允许你将表或查询中的数据卸载到一个或多个文件中，卸载位置可以是以下之一：
 
 - 用户/内部/外部 Stage：请参阅 [什么是 Stage？](/guides/load-data/stages) 以了解 Databend 中的 Stage。
 - 在存储服务中创建的存储桶或容器。
@@ -24,7 +24,6 @@ FROM { [<database_name>.]<table_name> | ( <query> ) }
          | TYPE = { CSV | TSV | NDJSON | PARQUET } [ formatTypeOptions ]
        ) ]
 [ copyOptions ]
-[ VALIDATION_MODE = RETURN_ROWS ]
 [ DETAILED_OUTPUT = true | false ]
 ```
 
@@ -57,7 +56,7 @@ externalLocation ::=
   )
 ```
 
-有关访问类似 Amazon S3 的存储服务可用的连接参数，请参阅 [连接参数](/00-sql-reference/51-connect-parameters.md)。
+有关访问类似 Amazon S3 的存储服务可用的连接参数，请参阅 [连接参数](../../00-sql-reference/51-connect-parameters.md)。
 </TabItem>
 
 <TabItem value="Azure Blob Storage" label="Azure Blob Storage">
@@ -70,7 +69,7 @@ externalLocation ::=
   )
 ```
 
-有关访问 Azure Blob Storage 可用的连接参数，请参阅 [连接参数](/00-sql-reference/51-connect-parameters.md)。
+有关访问 Azure Blob Storage 可用的连接参数，请参阅 [连接参数](../../00-sql-reference/51-connect-parameters.md)。
 </TabItem>
 
 <TabItem value="Google Cloud Storage" label="Google Cloud Storage">
@@ -83,7 +82,7 @@ externalLocation ::=
   )
 ```
 
-有关访问 Google Cloud Storage 可用的连接参数，请参阅 [连接参数](/00-sql-reference/51-connect-parameters.md)。
+有关访问 Google Cloud Storage 可用的连接参数，请参阅 [连接参数](../../00-sql-reference/51-connect-parameters.md)。
 </TabItem>
 
 <TabItem value="Alibaba Cloud OSS" label="Alibaba Cloud OSS">
@@ -96,7 +95,7 @@ externalLocation ::=
   )
 ```
 
-有关访问阿里云 OSS 可用的连接参数，请参阅 [连接参数](/00-sql-reference/51-connect-parameters.md)。
+有关访问阿里云 OSS 可用的连接参数，请参阅 [连接参数](../../00-sql-reference/51-connect-parameters.md)。
 </TabItem>
 
 <TabItem value="Tencent Cloud Object Storage" label="Tencent Cloud Object Storage">
@@ -109,7 +108,7 @@ externalLocation ::=
   )
 ```
 
-有关访问腾讯云对象存储可用的连接参数，请参阅 [连接参数](/00-sql-reference/51-connect-parameters.md)。
+有关访问腾讯云对象存储可用的连接参数，请参阅 [连接参数](../../00-sql-reference/51-connect-parameters.md)。
 </TabItem>
 
 </Tabs>
@@ -133,9 +132,9 @@ copyOptions ::=
 | ---------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | SINGLE           | false                  | 如果为 `true`，则命令将数据卸载到单个文件中。                                                                                                  |
 | MAX_FILE_SIZE    | 67108864 bytes (64 MB) | 要创建的每个文件的最大大小（以字节为单位）。当 `SINGLE` 为 false 时生效。                                                                      |
-| OVERWRITE        | false                  | 如果为 `true`，则目标路径下具有相同名称的现有文件将被覆盖。注意：`OVERWRITE = true` 需要 `USE_RAW_PATH = true` 和 `INCLUDE_QUERY_ID = false`。 |
-| INCLUDE_QUERY_ID | true                   | 如果为 `true`，则导出的文件名中将包含唯一的 UUID。                                                                                             |
-| USE_RAW_PATH     | false                  | 如果为 `true`，则将使用用户提供的确切路径（包括完整的文件名）来导出数据。如果设置为 `false`，则用户必须提供目录路径。                          |
+| OVERWRITE        | false                  | 为 `true` 时，覆盖目标路径下同名文件。需要同时设置 `SINGLE = true` 和 `USE_RAW_PATH = true`。 |
+| INCLUDE_QUERY_ID | true                   | 为 `true` 时，导出的文件名中将包含唯一的 UUID。设置 `INCLUDE_QUERY_ID = false` 需要同时设置 `USE_RAW_PATH = true`。 |
+| USE_RAW_PATH     | false                  | 为 `true` 时，使用用户提供的完整文件路径导出数据（路径不能以 `/` 结尾），且需要设置 `SINGLE = true`。为 `false` 时，请提供目录路径。 |
 
 ### DETAILED_OUTPUT
 
@@ -270,6 +269,10 @@ LIST @my_internal_stage;
 ### 示例 3：卸载到 Bucket
 
 此示例将数据卸载到 MinIO 上的一个 bucket 中：
+
+:::note
+使用 `http://` 端点需要在 `databend-query.toml` 中设置 `storage.allow_insecure = true`。
+:::
 
 ```sql
 -- 使用 PARQUET 文件格式将表中的数据卸载到 MinIO 上名为 'databend' 的 bucket 中

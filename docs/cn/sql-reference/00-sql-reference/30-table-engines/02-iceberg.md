@@ -120,8 +120,6 @@ docker run -d \
   -e MINIO_ENABLED=true \
   -p 3307:3307 \
   -p 8000:8000 \
-  -p 8124:8124 \
-  -p 8900:8900 \
   datafuselabs/databend
 ```
 
@@ -150,6 +148,10 @@ CREATE CATALOG iceberg TYPE = ICEBERG CONNECTION = (
     "s3.region" = 'us-east-1'
 );
 ```
+
+:::note
+连接 `http://` 端点（例如本地 MinIO 或本地 REST catalog）需要在 `databend-query.toml` 中设置 `storage.allow_insecure = true`。
+:::
 
 3. 切换到新创建的 catalog：
 
@@ -287,7 +289,7 @@ CONNECTION=(
 
 ### Catalog 类型
 
-Databend 支持四种 Iceberg catalog 类型：
+Databend 支持四种 Iceberg catalog 类型。连接本地 `http://` 端点（例如 MinIO 或本地 REST catalog）时，需要在 `databend-query.toml` 中设置 `storage.allow_insecure = true`。
 
 - REST Catalog
 
@@ -432,7 +434,7 @@ Iceberg 表会拒绝 `INSERT OVERWRITE`、`TRUNCATE TABLE`，以及 `ALTER TABLE
 
 Databend DDL 创建 identity 分区。向其他 Iceberg 客户端创建的表写入数据时，也会应用这些表的 bucket、truncate 和时间分区变换。这不会在 Databend 的 `PARTITION BY` 语法中新增这些变换。
 
-时间旅行读取使用请求指定的快照。写入值无法转换为 Iceberg 物理类型时，转换会报错，不会静默将该值替换为 NULL。
+历史快照读取使用请求指定的快照。写入值无法转换为 Iceberg 物理类型时，转换会报错，不会静默将该值替换为 NULL。
 
 ### 创建 Iceberg 表
 
@@ -481,9 +483,13 @@ INSERT INTO <table_name> VALUES (...), (...);
 
 ### 示例
 
+创建和写入 Iceberg 表前，请先切换到目标 Iceberg catalog（或使用带 catalog 前缀的完整表名）。
+
 #### 非分区表
 
 ```sql
+USE CATALOG iceberg;
+
 CREATE TABLE t_scores(id INT, name STRING, score DOUBLE) ENGINE = ICEBERG;
 
 INSERT INTO t_scores VALUES (1, 'alice', 85.5);
@@ -503,6 +509,8 @@ SELECT * FROM t_scores;
 #### 单字段分区表
 
 ```sql
+USE CATALOG iceberg;
+
 CREATE TABLE t_partitioned(id INT, category STRING, amount DOUBLE)
 ENGINE = ICEBERG
 PARTITION BY (category);
@@ -525,6 +533,8 @@ SELECT * FROM t_partitioned;
 #### 多字段分区表
 
 ```sql
+USE CATALOG iceberg;
+
 CREATE TABLE t_multi_part(id INT, region STRING, year INT, amount DOUBLE)
 ENGINE = ICEBERG
 PARTITION BY (region, year);

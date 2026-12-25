@@ -2,7 +2,7 @@
 title: SLEEP
 ---
 
-Sleeps `seconds` seconds on each data block.
+Sleeps asynchronously once per query for `seconds` seconds.
 
 :::caution
 Only used for testing where sleep is required.
@@ -18,7 +18,7 @@ SLEEP(seconds)
 
 | Arguments   | Description |
 | ----------- | ----------- |
-| seconds  | Must be a constant column of any nonnegative number or float.｜
+| seconds | Non-negative constant integer or floating-point number of seconds to sleep. |
 
 ## Return Type
 

@@ -7,7 +7,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 <FunctionDescription description="Introduced or updated: v1.2.833"/>
 
-Databend 中的存储过程允许您将 SQL 逻辑打包在服务器上运行，并支持控制流、变量、游标和动态语句。本页介绍如何创建存储过程以及编写驱动它们的内联脚本。
+Databend 中的存储过程允许你将 SQL 逻辑打包在服务器上运行，并支持控制流、变量、游标和动态语句。本页介绍如何创建存储过程以及编写驱动它们的内联脚本。
 
 ## 定义存储过程
 
@@ -74,7 +74,7 @@ $$;
 CALL PROCEDURE sp_with_declare();
 ```
 
-`DECLARE` 部分接受与 `LET` 相同的定义，包括可选的数据类型、`RESULTSET` 和 `CURSOR` 声明。每项后使用分号。
+`DECLARE` 部分支持带可选数据类型的变量和 `RESULTSET` 声明，每项末尾使用分号。游标需在 `BEGIN ... END` 块内通过 `LET <name> CURSOR FOR ...` 声明。
 
 ### 变量与赋值
 
@@ -272,7 +272,7 @@ $$;
 CALL PROCEDURE sp_lambda_filter();
 ```
 
-您还可以在 Lambda 主体内放置复杂表达式，例如 `CASE` 逻辑。
+你还可以在 Lambda 主体内放置复杂表达式，例如 `CASE` 逻辑。
 
 ```sql
 CREATE OR REPLACE PROCEDURE sp_lambda_case()
@@ -667,7 +667,7 @@ $$;
 
 动态块将其结果返回给 `EXECUTE IMMEDIATE` 的调用者。在块内使用 `RETURN TABLE` 生成结果集。
 
-您还可以运行单个 SQL 字符串并捕获其输出:
+你还可以运行单个 SQL 字符串并捕获其输出：
 
 ```sql
 EXECUTE IMMEDIATE $$
@@ -693,7 +693,7 @@ CALL PROCEDURE sp_dynamic_resultset();
 ## 注意事项和限制
 
 - 存储过程在单个事务中执行；任何错误都会回滚存储过程内执行的工作。
-- 返回值在客户端显示为字符串，即使声明了数字类型。
+- 标量返回值和 `TABLE(...)` 结果集都会保留其 SQL 数据类型。
 - 没有 `TRY ... CATCH` 结构；显式验证输入并预测错误条件。
 - 在将标识符连接到动态 SQL 文本之前验证它们，以避免执行意外语句。
 - 脚本中单独的 `SELECT` 语句会执行，但不返回结果。调试脚本时，如需查看变量的值，请使用 `RETURN TABLE(SELECT ...)`。

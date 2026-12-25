@@ -11,15 +11,15 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 另请参阅：[SHOW INDEXES](../../10-sql-commands/50-administration-cmds/show-indexes.md)
 
 ```sql
-CREATE TABLE t1(a int,b int);
+CREATE TABLE t1 (id INT, content VARCHAR);
 
-CREATE AGGREGATING INDEX idx1 AS SELECT SUM(a), b FROM default.t1 WHERE b > 3 GROUP BY b;
+CREATE INVERTED INDEX idx_content ON default.t1(content);
 
 SELECT * FROM system.indexes;
 
-+----------+-------------+------------------------------------------------------------+----------------------------+
-| name     | type        | definition                                                 | created_on                 |
-+----------+-------------+------------------------------------------------------------+----------------------------+
-| test_idx | AGGREGATING | SELECT b, SUM(a) FROM default.t1 WHERE (b > 3) GROUP BY b  | 2023-05-17 11:53:54.474377 |
-+----------+-------------+------------------------------------------------------------+----------------------------+
++-------------+----------+----------+-------+----------+-------------+----------------------------+----------------------------+
+| name        | type     | database | table | original | definition  | created_on                 | updated_on                 |
++-------------+----------+----------+-------+----------+-------------+----------------------------+----------------------------+
+| idx_content | INVERTED | default  | t1    |          | t1(content) | 2025-05-13 01:22:34.123456 | 2025-05-13 01:22:34.123456 |
++-------------+----------+----------+-------+----------+-------------+----------------------------+----------------------------+
 ```

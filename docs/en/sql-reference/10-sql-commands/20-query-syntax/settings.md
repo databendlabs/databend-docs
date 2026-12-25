@@ -68,20 +68,20 @@ SETTINGS (timezone = 'America/Toronto') SELECT timezone(), now();
 This example demonstrates how to use the date_format_style setting to switch between MySQL and Oracle date formatting styles:
 
 ```sql
--- Default MySQL style date formatting
-SELECT to_string('2024-04-05'::DATE, '%b');
+-- Default Oracle style date formatting
+SELECT to_string('2024-04-05'::DATE, 'MON');
 
 ┌────────────────────────────────┐
-│ to_string('2024-04-05', '%b')  │
+│ to_string('2024-04-05', 'MON') │
 ├────────────────────────────────┤
 │ Apr                            │
 └────────────────────────────────┘
 
--- Oracle style date formatting
-SETTINGS (date_format_style = 'Oracle') SELECT to_string('2024-04-05'::DATE, 'MON');
+-- MySQL style date formatting
+SETTINGS (date_format_style = 'MySQL') SELECT to_string('2024-04-05'::DATE, '%b');
 
 ┌────────────────────────────────┐
-│ to_string('2024-04-05', 'MON') │
+│ to_string('2024-04-05', '%b')  │
 ├────────────────────────────────┤
 │ Apr                            │
 └────────────────────────────────┘
@@ -113,3 +113,4 @@ This example allows the COPY INTO operation to utilize up to 100 threads for par
 
 ```sql
 SETTINGS (max_threads = 100) COPY INTO ...
+```

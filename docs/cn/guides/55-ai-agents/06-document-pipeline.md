@@ -485,50 +485,52 @@ MONEY        USD 125,000             1
 
 ### 语义检索
 
-把查询文本向量化后，按向量距离排序。适合措辞不同、但语义相近的查询。
+先生成查询向量，再将其作为 `VECTOR(768)` 常量字面量传入查询，按向量距离排序。适合措辞不同、但语义相近的场景。
 
 ```sql
-WITH query_vector AS (
-    SELECT embed_text_768(
-        'contracts that require advance termination notice'
-    ) AS embedding
-)
+-- 第一步：计算 768 维查询向量
+SELECT embed_text_768(
+    'contracts that require advance termination notice'
+);
+
+-- 第二步：将返回的向量作为 VECTOR(768) 常量字面量传入
 SELECT
     document_id,
     file_path,
-    COSINE_DISTANCE(doc.embedding, query.embedding) AS distance,
+    COSINE_DISTANCE(embedding, [0.012, -0.034, ...]::VECTOR(768)) AS distance,
     LEFT(content, 200) AS preview
-FROM ai_documents AS doc
-CROSS JOIN query_vector AS query
+FROM ai_documents
 ORDER BY distance
 LIMIT 10;
 ```
+
+:::tip
+将查询向量作为 `VECTOR(768)` 常量字面量传入才能启用 HNSW 向量索引加速；通过 `CROSS JOIN` 或 CTE 传入向量列会退化为全表扫描。
+:::
 
 ```text
 file_path                                  distance  preview
 contracts/supplier-agreement.pdf           0.18      SUPPLIER AGREEMENT Acme Robotics signed ...
 ```
 
-Cosine Distance 越小，语义越接近。
+余弦距离越小，语义越接近。
 
 ### 混合检索
 
-在同一条查询里组合分类过滤、关键词匹配和向量相似度。适合既要精确约束、又要语义排序的场景。
+在同一条查询中组合分类过滤、关键词匹配与向量相似度。适合既要精确约束、又要语义排序的场景。
 
 ```sql
-WITH query_vector AS (
-    SELECT embed_text_768(
-        'supplier contract cancellation terms'
-    ) AS embedding
-)
+-- 第一步：计算查询向量
+SELECT embed_text_768('supplier contract cancellation terms');
+
+-- 第二步：将返回的向量作为 VECTOR(768) 常量字面量传入
 SELECT
-    doc.document_id,
-    doc.file_path,
+    document_id,
+    file_path,
     SCORE() AS text_score,
-    COSINE_DISTANCE(doc.embedding, query.embedding) AS vector_distance
-FROM ai_documents AS doc
-CROSS JOIN query_vector AS query
-WHERE doc.source_group = 'contracts'
+    COSINE_DISTANCE(embedding, [0.021, -0.019, ...]::VECTOR(768)) AS vector_distance
+FROM ai_documents
+WHERE source_group = 'contracts'
   AND QUERY('content:(terminate OR notice OR cancellation)')
 ORDER BY vector_distance, text_score DESC
 LIMIT 10;
@@ -544,8 +546,8 @@ contracts/supplier-agreement.pdf           1.27        0.21
 ```sql
 SHOW TASKS LIKE '%documents%';
 
-SELECT * FROM task_history('ingest_documents', 10);
-SELECT * FROM task_history('embed_new_documents', 10);
+SELECT * FROM task_history(task_name => 'ingest_documents', result_limit => 10);
+SELECT * FROM task_history(task_name => 'embed_new_documents', result_limit => 10);
 
 SELECT COUNT(*) AS waiting_for_embedding
 FROM document_raw_stream

@@ -9,23 +9,23 @@ description: 'Databend 中用于向量运算和分析的向量函数'
 
 | 函数 | 说明 | 示例 |
 |----------|-------------|--------|
-| [COSINE_DISTANCE](./00-vector-cosine-distance.md) | 计算向量之间的角距离 (Angular Distance)（范围：0-1） | `COSINE_DISTANCE([1,2,3], [4,5,6])` |
-| [L1_DISTANCE](./02-vector-l1-distance.md) | 计算向量之间的曼哈顿（L1）距离 (Manhattan Distance) | `L1_DISTANCE([1,2,3], [4,5,6])` |
-| [L2_DISTANCE](./01-vector-l2-distance.md) | 计算欧几里得（直线）距离 (Euclidean Distance) | `L2_DISTANCE([1,2,3], [4,5,6])` |
+| [COSINE_DISTANCE](./00-vector-cosine-distance.md) | 计算向量之间的余弦距离（范围：0-2） | `COSINE_DISTANCE([1,2,3]::VECTOR(3), [4,5,6]::VECTOR(3))` |
+| [L1_DISTANCE](./02-vector-l1-distance.md) | 计算向量之间的曼哈顿（L1）距离 (Manhattan Distance) | `L1_DISTANCE([1,2,3]::VECTOR(3), [4,5,6]::VECTOR(3))` |
+| [L2_DISTANCE](./01-vector-l2-distance.md) | 计算欧几里得（直线）距离 (Euclidean Distance) | `L2_DISTANCE([1,2,3]::VECTOR(3), [4,5,6]::VECTOR(3))` |
 
 ## 向量分析函数
 
 | 函数 | 说明 | 示例 |
 |----------|-------------|--------|
-| [INNER_PRODUCT](./03-inner-product.md) | 计算两个向量的内积（点积）(Inner Product) | `INNER_PRODUCT([1,2,3], [4,5,6])` |
-| [VECTOR_NORM](./05-vector-norm.md) | 计算向量的 L2 范数（模长）(L2 Norm) | `VECTOR_NORM([1,2,3])` |
-| [VECTOR_DIMS](./04-vector-dims.md) | 返回向量的维度 (Vector Dimensions) | `VECTOR_DIMS([1,2,3])` |
+| [INNER_PRODUCT](./03-inner-product.md) | 计算两个向量的内积（点积）(Inner Product) | `INNER_PRODUCT([1,2,3]::VECTOR(3), [4,5,6]::VECTOR(3))` |
+| [VECTOR_NORM](./05-vector-norm.md) | 计算向量的 L2 范数（模长）(L2 Norm) | `VECTOR_NORM([1,2,3]::VECTOR(3))` |
+| [VECTOR_DIMS](./04-vector-dims.md) | 返回向量的维度 (Vector Dimensions) | `VECTOR_DIMS([1,2,3]::VECTOR(3))` |
 
 ## 距离函数比较
 
 | 函数 | 说明 | 范围 | 最适用场景 | 用例 |
 |----------|-------------|-------|----------|-----------|
-| [COSINE_DISTANCE](./00-vector-cosine-distance.md) | 向量之间的角距离 | [0, 1] | 当方向比大小更重要时 | • 文档相似度<br/>• 语义搜索<br/>• 推荐系统<br/>• 文本分析 |
+| [COSINE_DISTANCE](./00-vector-cosine-distance.md) | 向量之间的余弦距离 | [0, 2] | 当方向比大小更重要时 | • 文档相似度<br/>• 语义搜索<br/>• 推荐系统<br/>• 文本分析 |
 | [L1_DISTANCE](./02-vector-l1-distance.md) | 向量之间的曼哈顿（L1）距离 | [0, ∞) | 对异常值具有鲁棒性 | • 特征比较<br/>• 异常值检测<br/>• 基于网格的路径规划<br/>• 聚类算法 |
 | [L2_DISTANCE](./01-vector-l2-distance.md) | 欧几里得（直线）距离 | [0, ∞) | 当大小很重要时 | • 图像相似度<br/>• 地理数据<br/>• 异常检测<br/>• 基于特征的聚类 |
 
