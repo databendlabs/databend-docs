@@ -14,7 +14,7 @@ sidebar_label: 服务端日志
 grep -i "ERROR" .databend/logs/databend-query*.log | tail -n 50
 ```
 
-如需调整日志级别、输出目录、滚动策略或标准错误输出，请参见 [`databend-query.toml`](/guides/self-hosted/references/node-config/query-config#log-section) 与 [`databend-meta.toml`](/guides/self-hosted/references/node-config/metasrv-config#log-configuration)。
+如需调整日志级别、输出目录、滚动策略或标准错误输出，请参见 [`databend-query.toml`](/guides/self-hosted/references/node-config/query-config#log-部分) 与 [`databend-meta.toml`](/guides/self-hosted/references/node-config/metasrv-config#log-部分)。
 
 ## 2. 通过 SQL 排查失败查询
 

@@ -153,7 +153,7 @@ Before you start, ensure that you have [Python](https://www.python.org/) install
 
 ### Step 1. Obtain Connection Information
 
-Obtain the connection information from Databend Cloud. For instructions, see [Connecting to a Warehouse](/guides/cloud/resources/warehouses#connecting).
+Obtain the connection information from Databend Cloud. For instructions, see [Connecting to a Warehouse](/guides/cloud/resources/warehouses#connecting-to-a-warehouse).
 
 ### Step 2. Deploy Jupyter Notebook
 

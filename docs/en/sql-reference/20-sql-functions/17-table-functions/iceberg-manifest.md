@@ -26,7 +26,9 @@ The function returns a table with the following columns:
 - `existing_data_files_count` (`INT`): The number of existing data files referenced.
 - `deleted_data_files_count` (`INT`): The number of data files deleted.
 - `added_delete_files_count` (`INT`): The number of delete files added.
-- `partition_summaries` (`MAP<STRING, STRING>`): Summary of partition values related to the file.
+- `existing_delete_files_count` (`INT`): The number of existing delete files referenced.
+- `deleted_delete_files_count` (`INT`): The number of delete files deleted.
+- `partition_summaries` (`ARRAY(TUPLE(BOOLEAN, BOOLEAN, STRING, STRING))`): Summary of partition values related to the file.
 
 ## Examples
 

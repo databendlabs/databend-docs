@@ -29,7 +29,7 @@ Databend 和 Databend Cloud 可以通过以下两种方式与 Grafana 集成：
 - 已安装 Grafana。请参考官方安装指南：[https://grafana.com/docs/grafana/latest/setup-grafana/installation](https://grafana.com/docs/grafana/latest/setup-grafana/installation)
 - 以下任选其一：
   - 本地 Databend 实例（请按照 [部署指南](/guides/self-hosted) 完成部署）
-  - 或 Databend Cloud 账户及计算集群的连接信息（详见 [连接计算集群](/guides/cloud/resources/warehouses#connecting)）
+  - 或 Databend Cloud 账户及计算集群的连接信息（详见 [连接计算集群](/guides/cloud/resources/warehouses#连接计算集群)）
 
 ### 步骤 2. 修改 Grafana 配置
 
@@ -170,7 +170,7 @@ REFRESH INVERTED INDEX nginx_request_idx ON nginx_logs;
 
 ![获取连接信息](/img/connect/grafana-get-connect-info.png)
 
-有关获取连接详情的更多信息，请参见 [连接计算集群](/guides/cloud/resources/warehouses#connecting)。
+有关获取连接详情的更多信息，请参见 [连接计算集群](/guides/cloud/resources/warehouses#连接计算集群)。
 
 ### 步骤 3. 配置 Grafana 数据源
 

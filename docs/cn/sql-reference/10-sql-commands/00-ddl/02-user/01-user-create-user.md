@@ -16,20 +16,31 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 ## 语法
 
 ```sql
-CREATE [ OR REPLACE ] USER <name> IDENTIFIED [ WITH <auth_type> ] BY '<password>' 
-[ WITH MUST_CHANGE_PASSWORD = true | false ]
-[ WITH SET PASSWORD POLICY = '<policy_name>' ]
-[ WITH SET NETWORK POLICY = '<policy_name>' ]
-[ WITH DEFAULT_ROLE = '<role_name>' ]
-[ WITH DISABLED = true | false ]
+CREATE [ OR REPLACE ] USER [ IF NOT EXISTS ] <name>
+    IDENTIFIED [ WITH <auth_type> ] [ BY '<password>' ]
+    [ WITH <user_option> [ , ... ] ]
+
+<user_option> ::=
+      MUST_CHANGE_PASSWORD = true | false
+    | SET PASSWORD POLICY = '<policy_name>'
+    | SET NETWORK POLICY = '<policy_name>'
+    | SET WORKLOAD GROUP = '<workload_group_name>'
+    | DEFAULT_ROLE = '<role_name>'
+    | DEFAULT_WAREHOUSE = '<warehouse_name>'
+    | DISABLED = true | false
+    | ADD PUBLIC_KEY = '<public_key>' [ LABEL = '<label>' ]
 ```
 
 **参数：**
 - `<name>`：用户名（不能包含单引号、双引号、退格符或换页符）
-- `<auth_type>`：认证类型 - `double_sha1_password`（默认）、`sha256_password` 或 `no_password`
+- `<auth_type>`：认证类型 —— `double_sha1_password`（默认）、`sha256_password`、`no_password`、`jwt` 或 `key_pair`
+- `BY '<password>'`：密码或密钥凭据。对于 `no_password` 或 `jwt` 等认证类型可省略；使用 `key_pair` 时需提供公钥（PEM 或 base64 格式）
 - `MUST_CHANGE_PASSWORD`：为 `true` 时，用户首次登录必须修改密码
+- `SET PASSWORD POLICY` / `SET NETWORK POLICY` / `SET WORKLOAD GROUP`：为用户绑定密码策略、网络策略或工作负载组
 - `DEFAULT_ROLE`：设置默认角色。角色必须已经存在。非 `public` 角色会授予新用户；`public` 保持隐式可用。
+- `DEFAULT_WAREHOUSE`：设置用户的默认计算集群
 - `DISABLED`：为 `true` 时，用户创建后即被禁用，无法登录
+- `ADD PUBLIC_KEY`：为 `key_pair` 认证添加公钥，并可指定可选的 `LABEL`
 
 ## 默认角色行为
 

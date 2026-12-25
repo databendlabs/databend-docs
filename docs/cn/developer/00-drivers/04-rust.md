@@ -12,8 +12,10 @@ title: Rust
 
 ```toml
 [dependencies]
-databend-driver = "0.7"
+databend-driver = "0.30"
 tokio = { version = "1", features = ["full"] }
+tokio-stream = "0.1"
+chrono = "0.4"
 ```
 
 **连接字符串**：关于 DSN 格式和连接示例，请参阅[驱动概述](./index.md#connection-string-dsn)。

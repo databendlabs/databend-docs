@@ -141,7 +141,8 @@ REMOVE @raw_stage/2026/ PATTERN = 'tmp_.*[.]parquet';
 
 -- 入库前直接用 SELECT 探查 Stage 文件
 SELECT order_id, amount FROM @raw_stage/2026/orders_01.parquet (FILE_FORMAT => 'PARQUET') LIMIT 5;
-SELECT $1 AS id, $2 AS status FROM @raw_stage/orders.csv (FILE_FORMAT => 'CSV', SKIP_HEADER => 1) LIMIT 5;
+CREATE FILE FORMAT my_csv TYPE = CSV SKIP_HEADER = 1;
+SELECT $1 AS id, $2 AS status FROM @raw_stage/orders.csv (FILE_FORMAT => 'my_csv') LIMIT 5;
 SELECT $1:event_id::STRING, $1:payload FROM @raw_stage/events.ndjson (FILE_FORMAT => 'NDJSON') LIMIT 5;
 ```
 

@@ -21,7 +21,7 @@ TASK_HISTORY(
 
 `SCHEDULED_TIME_RANGE_START => <constant_expr>`, `SCHEDULED_TIME_RANGE_END => <constant_expr>`
 
-指定查询的时间范围（TIMESTAMP_LTZ 格式），仅限于过去 7 天内的任务调度记录。如果指定的时间范围超出过去 7 天，函数将返回错误。
+指定查询的时间范围（`TIMESTAMP` 或 `DATE` 格式），仅限于过去 7 天内的任务调度记录。如果指定的时间范围超出过去 7 天，函数将返回错误。
 
 * 如果未指定 `SCHEDULED_TIME_RANGE_END`，函数将返回已完成、正在运行以及计划在未来执行的任务。
 * 如果 `SCHEDULED_TIME_RANGE_END` 为 CURRENT_TIMESTAMP，函数将返回已完成或正在运行的任务。请注意，紧邻当前时间执行的任务可能仍会被标记为“已调度”。
@@ -53,7 +53,7 @@ TASK_HISTORY(
 
 ## 使用须知
 * 此函数最多返回 10,000 行记录，具体数量由 RESULT_LIMIT 参数设定。默认值为 100。
-* 此函数仅返回 ACCOUNTADMIN 角色的结果。
+* 结果可见性基于角色权限控制：仅返回当前会话激活角色及权限可访问的任务执行历史。
 
 
 ## 示例

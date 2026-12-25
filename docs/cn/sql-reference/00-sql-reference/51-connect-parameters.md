@@ -18,7 +18,7 @@ import TabItem from '@theme/TabItem';
 
 | Parameter                 	| Required? 	| Description                                                  	|
 |---------------------------	|-----------	|--------------------------------------------------------------	|
-| endpoint_url              	| Yes       	| Amazon S3 兼容存储的 Endpoint URL。                          	|
+| endpoint_url              	| No        	| S3 兼容存储服务的 Endpoint URL；使用 Amazon S3 时可省略。    	|
 | access_key_id             	| Yes       	| 请求方的 Access Key ID。                                     	|
 | secret_access_key         	| Yes       	| 用于认证的 Secret Access Key。                               	|
 | enable_virtual_host_style 	| No        	| 是否使用虚拟主机样式 URL，默认 *false*。                     	|
@@ -120,7 +120,7 @@ CREATE STAGE my_azure_stage
 可以按照 Google 文档 [Create a service account key](https://cloud.google.com/iam/docs/keys-create-delete#creating) 生成服务账号密钥文件，并用下面的命令把它转成 base64：
 
 ```
-base64 -i <key.json> -o ~/Desktop/base64-encoded-key.txt
+base64 -i <path-to-your-key-file> -o ~/Desktop/base64-encoded-key.txt
 ```
 
 ```sql title='示例'

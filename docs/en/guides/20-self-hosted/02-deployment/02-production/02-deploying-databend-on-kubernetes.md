@@ -1,7 +1,7 @@
 ---
 title: Deploying a Cluster on Kubernetes
 sidebar_label: Deploying a Cluster on Kubernetes
-description: How to Databend a Databend query cluster on Kubernetes.
+description: How to deploy a Databend query cluster on Kubernetes.
 ---
 
 {/* import LanguageFileParse from '@site/src/components/LanguageDocs/file-parse'
@@ -67,7 +67,7 @@ import TabItem from '@theme/TabItem';
 
   - [IRSA](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html) on aws
   - [RRSA](https://www.alibabacloud.com/help/container-service-for-kubernetes/latest/use-rrsa-to-enforce-access-control) on aliyun
-  - [InstanceProfile](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html) on aws (coming soon)
+  - [InstanceProfile](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html) on aws
 
   :::
 
@@ -382,8 +382,8 @@ config:
       # regional endpoint url
       endpoint_url: "https://cos.ap-singapore.myqcloud.com"
       bucket: "test-databend-1234567890"
-      access_key_id: "<key>"
-      secret_access_key: "<secret>"
+      secret_id: "<key>"
+      secret_key: "<secret>"
 ```
 
 </TabItem>
@@ -439,7 +439,7 @@ We use the builtin user `databend` here:
 - local access with kubectl
 
   ```shell
-  nohup kubectl port-forward -n databend-query svc/cluster1-databend-query 3307:3307 &
+  nohup kubectl port-forward -n databend-query svc/cluster1-databend-query 8000:8000 &
   bendsql -h127.0.0.1 -P8000 -udatabend -pdatabend
   ```
 

@@ -10,7 +10,7 @@ Shows the list of [system metrics](../../00-sql-reference/31-system-tables/syste
 ## Syntax
 
 ```sql
-SHOW METRICS [LIKE '<pattern>' | WHERE <expr>] | [LIMIT <limit>]
+SHOW METRICS [LIKE '<pattern>' | WHERE <expr>] [LIMIT <limit>]
 ```
 
 ## Examples

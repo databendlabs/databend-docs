@@ -38,7 +38,7 @@ To follow along, you'll need to install Metabase with Docker. Before you begin, 
 For this tutorial, you can integrate either with Databend or Databend Cloud:
 
 - If you choose to integrate with a local Databend instance, follow the [Deployment Guide](/guides/self-hosted) to deploy it if you don't have one already.
-- If you prefer to integrate with Databend Cloud, make sure you can log in to your account and obtain the connection information for a warehouse. For more details, see [Connecting to a Warehouse](/guides/cloud/resources/warehouses#connecting).
+- If you prefer to integrate with Databend Cloud, make sure you can log in to your account and obtain the connection information for a warehouse. For more details, see [Connecting to a Warehouse](/guides/cloud/resources/warehouses#connecting-to-a-warehouse).
 
 ### Step 2. Deploy Metabase
 
@@ -79,7 +79,8 @@ docker run  -d -p 3000:3000 --name metabase metabase/metabase
 | Port                          | `8000`                 | `443`                              |
 | Username                      | For example, `root`    | `cloudapp`                         |
 | Password                      | Enter your password    | Obtain from connection information |
-| Use a secure connection (SSL) | Toggle off             | Toggle on                          |
+| Use a secure connection (SSL)             | Toggle off             | Toggle on                          |
+| Additional JDBC connection string options | Leave empty            | `warehouse=<your-warehouse>`       |
 
 4. Click **Save changes**, then click **Exit admin**.
 

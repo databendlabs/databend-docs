@@ -11,7 +11,7 @@ slug: /
 | 部署形态 | 格式 |
 |----------|------|
 | **Databend Cloud** | `databend://<用户>:<密码>@<租户>.gw.<区域>.default.databend.com:443/<数据库>?warehouse=<计算集群>` |
-| **私有化部署** | `databend://<用户>:<密码>@<主机>:<端口>/<数据库>` |
+| **私有化部署** | `databend://<用户>:<密码>@<主机>:<端口>/<数据库>?sslmode=disable` |
 
 ## AI 智能体
 

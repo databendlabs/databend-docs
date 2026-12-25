@@ -10,7 +10,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 ## 语法
 
 ```sql
-DROP PROCEDURE <procedure_name>([<parameter_type1>, <parameter_type2>, ...])
+DROP PROCEDURE [ IF EXISTS ] <procedure_name>([<parameter_type1>, <parameter_type2>, ...])
 ```
 
 - 如果一个过程没有参数，使用空括号：`DROP PROCEDURE <procedure_name>()`;

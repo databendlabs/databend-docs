@@ -35,7 +35,7 @@ GROUP BY region;
 
 -- 4. 对刚执行完的结果做二次筛选，或查看缓存列表
 SELECT * FROM RESULT_SCAN(LAST_QUERY_ID()) WHERE revenue > 100000;
-SELECT query_id, sql, result_size, num_rows FROM system.query_cache;
+SELECT query_id, result_size, num_rows, active_result_scan FROM system.query_cache;
 ```
 
 ## 命中条件与参数配置

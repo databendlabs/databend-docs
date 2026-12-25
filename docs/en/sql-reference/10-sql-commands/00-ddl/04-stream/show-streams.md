@@ -34,13 +34,13 @@ This example shows streams belonging to the current database:
 ```sql
 SHOW STREAMS;
 
-┌──────────────────────────────────────────────────────────┐
-│ Streams_in_default │        table_on       │     mode    │
-├────────────────────┼───────────────────────┼─────────────┤
-│ order_changes      │ default.orders        │ append_only │
-│ s_append_only      │ default.t_append_only │ append_only │
-│ s_standard         │ default.t_standard    │ standard    │
-└──────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────┐
+│ Streams_in_default │        table_on       │     mode    │ has_data │
+├────────────────────┼───────────────────────┼─────────────┼──────────┤
+│ order_changes      │ default.orders        │ append_only │ false    │
+│ s_append_only      │ default.t_append_only │ append_only │ false    │
+│ s_standard         │ default.t_standard    │ standard    │ false    │
+└─────────────────────────────────────────────────────────────────────┘
 ```
 
 This example shows detailed information about streams in the current database:
@@ -48,11 +48,11 @@ This example shows detailed information about streams in the current database:
 ```sql
 SHOW FULL STREAMS;
 
-┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│         created_on         │      name     │ database │ catalog │        table_on       │       owner      │ comment │     mode    │ invalid_reason │
-├────────────────────────────┼───────────────┼──────────┼─────────┼───────────────────────┼──────────────────┼─────────┼─────────────┼────────────────┤
-│ 2024-05-12 14:28:33.886271 │ order_changes │ default  │ default │ default.orders        │ NULL             │         │ append_only │                │
-│ 2024-05-12 14:35:05.992050 │ s_append_only │ default  │ default │ default.t_append_only │ NULL             │         │ append_only │                │
-│ 2024-05-12 14:35:05.981121 │ s_standard    │ default  │ default │ default.t_standard    │ NULL             │         │ standard    │                │
-└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│         created_on         │      name     │ database │ catalog │        table_on       │       owner      │ comment │     mode    │ has_data │ invalid_reason │
+├────────────────────────────┼───────────────┼──────────┼─────────┼───────────────────────┼──────────────────┼─────────┼─────────────┼──────────┼────────────────┤
+│ 2024-05-12 14:28:33.886271 │ order_changes │ default  │ default │ default.orders        │ NULL             │         │ append_only │ false    │                │
+│ 2024-05-12 14:35:05.992050 │ s_append_only │ default  │ default │ default.t_append_only │ NULL             │         │ append_only │ false    │                │
+│ 2024-05-12 14:35:05.981121 │ s_standard    │ default  │ default │ default.t_standard    │ NULL             │         │ standard    │ false    │                │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```

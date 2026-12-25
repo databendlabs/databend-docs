@@ -1,6 +1,6 @@
 ---
 title: STDDEV_POP
-title_includes: STD, STDDEV
+title_includes: STD
 ---
 
 Aggregate function.
@@ -8,7 +8,7 @@ Aggregate function.
 The STDDEV_POP() function returns the population standard deviation(the square root of VAR_POP()) of an expression.
 
 :::tip
-STD() or STDDEV() can also be used, which are equivalent but not standard SQL.
+`STD()` can also be used as an equivalent non-standard alias.
 :::
 
 :::caution
@@ -19,7 +19,6 @@ NULL values are not counted.
 
 ```sql
 STDDEV_POP(<expr>)
-STDDEV(<expr>)
 STD(<expr>)
 ```
 

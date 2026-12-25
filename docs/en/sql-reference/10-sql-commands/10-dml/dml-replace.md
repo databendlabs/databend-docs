@@ -142,7 +142,7 @@ FILE_FORMAT = (TYPE = PARQUET);
 3. Replace existing data using the staged Parquet file with `REPLACE INTO`
 
 :::tip
-You can specify the file format and various copy-related settings with the FILE_FORMAT and COPY_OPTIONS available in the [COPY INTO](dml-copy-into-table.md) command.
+When querying staged files in the `FROM` clause, you can pass stage query options such as `FILE_FORMAT`, `FILES`, `PATTERN`, `CONNECTION`, and `CASE_SENSITIVE` (for example, `@mystage (FILE_FORMAT => 'parquet', PATTERN => '.*[.]parquet')`). See [Query Staged Files](/guides/load-data/stages) for details.
 :::
 
 ```sql

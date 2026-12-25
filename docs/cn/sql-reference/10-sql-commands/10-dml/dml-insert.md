@@ -18,7 +18,7 @@ Databend 通过原子操作确保数据完整性。插入、更新、替换和�
 ```sql
 INSERT { OVERWRITE [ INTO ] | INTO } <table>
     -- Optionally specify the columns to insert into
-    ( <column> [ , ... ] )
+    [ ( <column> [ , ... ] ) ]
     -- Insertion options:
     {
         -- Directly insert values or default values
@@ -225,14 +225,12 @@ FILE_FORMAT = (TYPE = PARQUET);
 3. 使用 `INSERT INTO` 从 Staged Parquet 文件插入数据
 
 :::tip
-您可以使用 [COPY INTO](dml-copy-into-table.md) 命令中提供的 FILE_FORMAT 和 COPY_OPTIONS 指定文件格式和各种与复制相关的设置。当 `purge` 设置为 `true` 时，只有在数据更新成功后才会删除原始文件。
+在 `FROM` 子句中查询 Stage 文件时，可以使用 `FILE_FORMAT`、`FILES`、`PATTERN`、`CONNECTION` 和 `CASE_SENSITIVE` 等 Stage 查询选项（例如 `@mystage (FILE_FORMAT => 'parquet', PATTERN => '.*[.]parquet')`）。详情请参阅 [查询 Stage 文件](/guides/load-data/stages)。
 :::
 
 ```sql
-INSERT INTO sample 
-    (id, city, score) 
-ON
-    (Id)
+INSERT INTO sample
+    (id, city, score)
 SELECT
     $1, $2, $3
 FROM

@@ -24,7 +24,14 @@ The official JDBC driver providing standard JDBC 4.0 compatibility for seamless 
 implementation 'com.databend:databend-jdbc:0.4.1'
 ```
 
-**Connection String**: See [Drivers Overview](./index.md#connection-string-dsn) for DSN format and connection examples.
+## Connection String (JDBC URL)
+
+| Deployment         | JDBC URL                                                         |
+| ------------------ | ---------------------------------------------------------------- |
+| **Self-hosted**    | `jdbc:databend://<host>:8000/<db>?ssl=false`                     |
+| **Databend Cloud** | `jdbc:databend://<host>:443/<db>?warehouse=<warehouse>&ssl=true` |
+
+Pass SQL user credentials to `DriverManager.getConnection(url, user, password)` (or via `Properties`). See [Drivers Overview](./index.md#connection-string-dsn) for all driver connection formats.
 
 ---
 
@@ -33,7 +40,7 @@ implementation 'com.databend:databend-jdbc:0.4.1'
 - ✅ **JDBC 4.0 Compatible**: Standard JDBC interface support
 - ✅ **Connection Pooling**: Built-in connection management
 - ✅ **Prepared Statements**: Efficient parameterized queries
-- ✅ **Batch Operations**: Bulk insert and update supportations
+- ✅ **Batch Operations**: Bulk insert and update support
 
 ## Data Type Mappings
 
@@ -70,8 +77,12 @@ implementation 'com.databend:databend-jdbc:0.4.1'
 ```java
 import java.sql.*;
 
-// Connect to Databend
-Connection conn = DriverManager.getConnection("<your-dsn>");
+// Connect to Databend (self-hosted example; for Cloud use port 443, warehouse, and ssl=true)
+Connection conn = DriverManager.getConnection(
+    "jdbc:databend://<host>:8000/<db>?ssl=false",
+    "<user>",
+    "<password>"
+);
 
 // DDL: Create table
 Statement stmt = conn.createStatement();

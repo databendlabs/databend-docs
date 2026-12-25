@@ -45,55 +45,50 @@ GRANT ROLE r1 TO USER u1;
 :::
 
 ```sql
-GRANT { 
-        schemaObjectPrivileges | ALL [ PRIVILEGES ] ON <privileges_level>
-      }
-TO ROLE <role_name>
+GRANT { <privilege> [ , ... ] | ALL [ PRIVILEGES ] }
+    ON <privileges_level>
+    TO { ROLE <role_name> | [ USER ] <user_name> }
 ```
 
 Where:
 
 ```sql
-schemaObjectPrivileges ::=
--- For TABLE
-  { SELECT | INSERT }
-  
--- For SCHEMA
-  { CREATE | DROP | ALTER }
+<privilege> ::=
+-- Global / Account-level
+  { SUPER | GRANT | USAGE | CREATE | DROP | ALTER | ATTACH TABLE
+  | CREATE DATABASE | CREATE WAREHOUSE | CREATE CONNECTION | CREATE SEQUENCE
+  | CREATE PROCEDURE | CREATE USER | DROP USER | CREATE ROLE | DROP ROLE
+  | CREATE MASKING POLICY | APPLY MASKING POLICY
+  | CREATE ROW ACCESS POLICY | APPLY ROW ACCESS POLICY }
 
--- For database or global scope only
-  { ATTACH TABLE }
-  
--- For USER
-  { CREATE USER }
-  
--- For ROLE
-  { CREATE ROLE}
-  
--- For STAGE
-  { READ, WRITE }
-           
--- For UDF
+-- Database / Table / View
+  { SELECT | INSERT | UPDATE | DELETE | CREATE | DROP | ALTER | SUPER | USAGE | ATTACH TABLE }
+
+-- Stage
+  { READ | WRITE }
+
+-- UDF / Integration
   { USAGE }
 
--- For INTEGRATION
-  { USAGE }
+-- Connection / Sequence / Procedure
+  { ACCESS CONNECTION | ACCESS SEQUENCE | ACCESS PROCEDURE }
 
--- For MASKING POLICY (account-level privileges)
-  { CREATE MASKING POLICY | APPLY MASKING POLICY }
-
--- For ROW ACCESS POLICY (account-level privileges)
-  { CREATE ROW ACCESS POLICY | APPLY ROW ACCESS POLICY }
+-- Masking Policy / Row Access Policy
+  { APPLY | OWNERSHIP }
 ```
 
 ```sql
 privileges_level ::=
     *.*
-  | db_name.*
-  | db_name.tbl_name
+  | <db_name>.*
+  | <db_name>.<tbl_name>
+  | MATERIALIZED VIEW [ <db_name>. ]<view_name>
   | STAGE <stage_name>
   | UDF <udf_name>
   | INTEGRATION <integration_name>
+  | CONNECTION <connection_name>
+  | SEQUENCE <sequence_name>
+  | PROCEDURE <procedure_name>
   | MASKING POLICY <policy_name>
   | ROW ACCESS POLICY <policy_name>
 ```

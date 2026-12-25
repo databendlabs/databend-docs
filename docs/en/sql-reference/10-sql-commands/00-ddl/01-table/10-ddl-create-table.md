@@ -201,10 +201,10 @@ By default, **all columns are nullable(NULL)** in Databend. If you need a column
 
 **Parameters:**
 
-- `start_num`: The initial value for the auto-increment sequence (default: 1)
-- `step_num`: The increment value for each new row (default: 1)
-- `ORDER`: Guarantees monotonically increasing values (with potential gaps)
-- `NOORDER`: Does not guarantee order (default)
+- `start_num`: The initial value for the auto-increment sequence (default: `0`)
+- `step_num`: The increment value for each new row (default: `1`)
+- `ORDER`: Guarantees monotonically increasing values, with potential gaps (default)
+- `NOORDER`: Accepted in syntax, but not currently supported
 
 **Key Points:**
 

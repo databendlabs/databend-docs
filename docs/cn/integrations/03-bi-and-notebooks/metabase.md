@@ -38,7 +38,7 @@ java -jar metabase.jar
 本教程可选择与本地 Databend 或 Databend Cloud 集成：
 
 - 如选择本地 Databend 实例，请先按[部署指南](/guides/self-hosted)完成部署（如尚未部署）。
-- 如选择 Databend Cloud，请确保可登录账户并获取计算集群的连接信息。详情参见[连接计算集群](/guides/cloud/resources/warehouses#connecting)。
+- 如选择 Databend Cloud，请确保可登录账户并获取计算集群的连接信息。详情参见[连接计算集群](/guides/cloud/resources/warehouses#连接计算集群)。
 
 ### 步骤 2. 部署 Metabase
 
@@ -80,6 +80,7 @@ docker run  -d -p 3000:3000 --name metabase metabase/metabase
 | 用户名                    | 例如 `root`            | `cloudapp`                         |
 | 密码                      | 输入密码               | 从连接信息获取                     |
 | 使用安全连接 (SSL)        | 关闭                   | 开启                               |
+| 附加 JDBC 连接字符串选项  | 留空                   | `warehouse=<your-warehouse>`       |
 
 4. 点击**保存更改**，然后点击**退出管理**。
 

@@ -234,7 +234,7 @@ on = true
 `tables` 为对象数组，每个对象包含两个参数：
 | 参数 | 描述 |
 | --------- | ----------- |
-| table_name | 历史表名（当前支持：`log_history`、`profile_history`、`query_history`、`login_history`） |
+| table_name | 历史表名（当前支持：`log_history`、`profile_history`、`query_history`、`login_history`、`access_history`、`lineage_history`） |
 | retention | 该表的保留时长（小时）。 |
 注意：`log_history` 表默认启用。
 
@@ -259,7 +259,7 @@ on = true
 
 | 参数 | 描述 |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| type | 对象存储或分布式存储类型，可选值：`s3`、`azblob`、`gcs`、`oss`、`obs`、`cos`、`webhdfs`、`hdfs`。使用 `hdfs` 时，需要在编译 Databend 时启用 `storage-hdfs` 特性。 |
+| type | 对象存储或分布式存储类型，可选值：`s3`、`azblob`、`gcs`、`oss`、`obs`、`cos`、`webhdfs`。 |
 | num_cpus | 查询运行时的最少工作线程数。Databend 取该值、CPU 核数的一半和 2 三者中的最大值。默认为 `0`。 |
 | allow_insecure | 允许 SQL 语句访问不安全的外部存储。默认为 `false`。参见[外部存储访问控制](#external-storage-access-control)。 |
 | endpoint_url_policy | 设置 Databend 如何校验 SQL 语句中外部存储的 endpoint URL。可选值：`permissive`、`strict`、`allowlist`。默认为 `permissive`。参见[外部存储访问控制](#external-storage-access-control)。 |
@@ -294,7 +294,6 @@ Databend 认为以下位置不安全：
 
 - 不以 `https://` 开头的 endpoint URL。
 - 不以 `ftps://` 开头的 FTP endpoint。
-- `hdfs` 类型的存储位置。
 
 `allow_insecure` 为 `false` 时，Databend 会在连接 endpoint 之前拒绝不安全的位置，报错信息为：
 
@@ -378,7 +377,7 @@ SELECT * FROM system.configs WHERE "group" = 'storage';
 获取 `credential` 的方法：按 Google 文档[创建服务账户密钥](https://cloud.google.com/iam/docs/keys-create-delete#creating)生成并下载密钥文件，然后执行：
 
 ```
-base64 -i -o ~/Desktop/base64-encoded-key.txt
+base64 -i <path-to-your-key-file> -o ~/Desktop/base64-encoded-key.txt
 ```
 
 将其转为 base64 字符串。
@@ -434,15 +433,6 @@ base64 -i -o ~/Desktop/base64-encoded-key.txt
 | delegation | WebHDFS 认证用的委托令牌（delegation token）。 |
 | user_name | WebHDFS 请求使用的用户名。 |
 | disable_list_batch | HDFS 服务不支持批量列举时设为 `true`，默认为 `false`。 |
-
-### [storage.hdfs] 部分
-
-使用该部分前，需要在编译 Databend 时启用 `storage-hdfs` 特性。[storage.hdfs] 部分可用参数如下：
-
-| 参数 | 描述 |
-| --------- | ------------------------------------ |
-| name_node | HDFS NameNode 的地址。 |
-| root | Databend 在 HDFS 中操作的目录。 |
 
 ## [cache] 部分
 
@@ -538,7 +528,7 @@ spill_local_disk_max_bytes = 53687091200
 
 ### [spill.storage.s3] 部分（S3 远程存储）
 
-参数配置与 [storage.s3 部分](#storages3-section) 完全一致。
+参数配置与 [storage.s3 部分](#storages3-部分) 完全一致。
 
 - **前缀**：`_query_spill/`（位于 `root` 下）。
 - **AWS S3**：溢出对象将使用 `STANDARD` 存储类型。

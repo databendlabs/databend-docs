@@ -14,6 +14,8 @@ Add the driver to your `Cargo.toml`:
 [dependencies]
 databend-driver = "0.30"
 tokio = { version = "1", features = ["full"] }
+tokio-stream = "0.1"
+chrono = "0.4"
 ```
 
 **Connection String**: See [Drivers Overview](./index.md#connection-string-dsn) for DSN format and connection examples.

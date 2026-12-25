@@ -1,6 +1,6 @@
 ---
 title: STDDEV_POP
-title_includes: STD, STDDEV
+title_includes: STD
 ---
 
 聚合函数。
@@ -8,7 +8,7 @@ title_includes: STD, STDDEV
 STDDEV_POP() 函数返回表达式的总体标准差（VAR_POP() 的平方根）。
 
 :::tip
-也可以使用 STD() 或 STDDEV()，它们是等价的但不是标准 SQL。
+也可以使用等价的非标准 SQL 别名 `STD()`。
 :::
 
 :::caution
@@ -19,7 +19,6 @@ NULL 值不会被计算在内。
 
 ```sql
 STDDEV_POP(<expr>)
-STDDEV(<expr>)
 STD(<expr>)
 ```
 

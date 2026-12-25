@@ -158,4 +158,6 @@ written_io_bytes_cost_ms: 0
              has_profile: NULL
        peek_memory_usage: {"jxSgvulZFAq1sDckR1bu85":223840}
               session_id: e3c54c32-f3c0-4ea9-bdd2-65701aa3f2a6
+        session_settings: 
+          resource_usage: {}
 ```

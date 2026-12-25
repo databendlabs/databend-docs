@@ -17,7 +17,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 ```sql
 -- 修改密码/认证类型
-ALTER USER <name> IDENTIFIED [ WITH auth_type ] BY '<new_password>' [ WITH MUST_CHANGE_PASSWORD = true | false ]
+ALTER USER <name> IDENTIFIED [ WITH auth_type ] [ BY '<new_password>' ] [ WITH MUST_CHANGE_PASSWORD = true | false ]
 
 -- 要求用户在下次登录时修改密码
 ALTER USER <name> WITH MUST_CHANGE_PASSWORD = true
@@ -40,6 +40,9 @@ ALTER USER <name> WITH UNSET NETWORK POLICY
 -- 设置默认角色
 ALTER USER <name> WITH DEFAULT_ROLE = '<role_name>'
 
+-- 设置默认计算集群
+ALTER USER <name> WITH DEFAULT_WAREHOUSE = '<warehouse_name>'
+
 -- 启用或禁用用户
 ALTER USER <name> WITH DISABLED = true | false
 
@@ -47,17 +50,23 @@ ALTER USER <name> WITH DISABLED = true | false
 ALTER USER <name> WITH SET WORKLOAD GROUP = '<workload_group_name>'
 
 -- 取消设置工作负载组
-ALTER USER <name> WITH UNSET WORKLOAD GROUP      
+ALTER USER <name> WITH UNSET WORKLOAD GROUP
+
+-- 添加或移除公钥（适用于 key_pair 认证）
+ALTER USER <name> WITH ADD PUBLIC_KEY = '<public_key>' [ LABEL = '<label>' ]
+ALTER USER <name> WITH REMOVE PUBLIC_KEY { LABEL = '<label>' | FINGERPRINT = '<sha256_fingerprint>' }
 ```
 
-- *auth_type* 可以是 `double_sha1_password`（默认）、`sha256_password` 或 `no_password`
-- 当 `MUST_CHANGE_PASSWORD` 设置为 `true` 时，用户必须在下次登录时更改密码。请注意，这仅对自帐户创建以来从未更改过密码的用户生效。如果用户曾自行更改过密码，则无需再次更改
+- *auth_type* 可以是 `double_sha1_password`（默认）、`sha256_password`、`no_password`、`jwt` 或 `key_pair`。
+- 当 `MUST_CHANGE_PASSWORD` 设置为 `true` 时，用户必须在下次登录时更改密码。请注意，这仅对自帐户创建以来从未更改过密码的用户生效。如果用户曾自行更改过密码，则无需再次更改。
 - `ALTER USER ... WITH DEFAULT_ROLE` 会检查角色是否存在，以及该角色是否已通过直接授权或角色继承对目标用户可用，与登录和 `SET ROLE` 的角色可用性检查一致。它不会新增直接授权。如果任一检查失败，整条语句都会失败，不会修改用户，即使执行者拥有 `GRANT` 权限也一样。
 - 修改默认角色需要全局 `ALTER` 权限，不需要 `GRANT` 权限。授予尚未持有的角色是独立操作，需要 `GRANT` 权限。
 - 修改默认角色会保留所有已有角色授权。内置角色 `public` 对所有用户隐式可用，无需显式授予。将其设为默认角色不会新增角色授权。
 - 重复设置相同的默认角色，仍会检查角色是否存在以及是否对目标用户可用。修改密码或其他无关属性不会恢复已经撤销的默认角色授权。
 - 与 `ALTER USER` 不同，[CREATE USER](01-user-create-user.md) 会在创建用户时授予指定的非 `public` 默认角色。两个命令都保持 `public` 隐式可用。
-- `DISABLED` 允许您启用或禁用用户。被禁用的用户在被启用之前无法登录 Databend。点击[此处](01-user-create-user.md#example-5-creating-user-in-disabled-state)查看示例
+- `DEFAULT_WAREHOUSE` 用于设置用户的默认计算集群。
+- `ADD PUBLIC_KEY` 和 `REMOVE PUBLIC_KEY` 用于管理启用 `key_pair` 认证用户的公钥。
+- `DISABLED` 允许你启用或禁用用户。被禁用的用户在重新启用前无法登录 Databend（例如 `ALTER USER user1 WITH DISABLED = true;`）。你也可以在 [CREATE USER](01-user-create-user.md) 中设置 `DISABLED = true`。
 
 ## 示例
 

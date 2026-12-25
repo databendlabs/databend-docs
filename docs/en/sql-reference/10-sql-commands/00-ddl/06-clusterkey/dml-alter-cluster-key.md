@@ -33,6 +33,6 @@ SELECT * FROM clustering_information('db1','playground');
 -- Delete cluster key
 ALTER TABLE playground DROP CLUSTER KEY;
 
--- Add cluster key by expressions
-ALTER TABLE playground CLUSTER BY(rand()+a); 
+-- Add cluster key by deterministic expressions
+ALTER TABLE playground CLUSTER BY (a + b);
 ```

@@ -16,6 +16,8 @@ This page provides a comprehensive overview of aggregate functions in Databend, 
 | [MIN](aggregate-min.md) | Returns the minimum value | `MIN(price)` → `9.99` |
 | [MAX](aggregate-max.md) | Returns the maximum value | `MAX(price)` → `99.99` |
 | [ANY_VALUE](aggregate-any-value.md) | Returns any value from the group | `ANY_VALUE(status)` → `'active'` |
+| [BOOL_AND](aggregate-bool-and.md) | Returns true if all non-NULL values are true | `BOOL_AND(is_active)` → `true` |
+| [BOOL_OR](aggregate-bool-or.md) | Returns true if at least one non-NULL value is true | `BOOL_OR(is_active)` → `true` |
 
 ## Conditional Aggregation
 
@@ -58,8 +60,8 @@ This page provides a comprehensive overview of aggregate functions in Databend, 
 | Function | Description | Example |
 |----------|-------------|---------|
 | [ARRAY_AGG](aggregate-array-agg.md) | Collects values into an array | `ARRAY_AGG(product)` → `['A', 'B', 'C']` |
-| [GROUP_ARRAY_MOVING_AVG](aggregate-group-array-moving-avg.md) | Moving average over array | `GROUP_ARRAY_MOVING_AVG(3)(values)` → `[null, null, 3.0, 6.0, 9.0]` |
-| [GROUP_ARRAY_MOVING_SUM](aggregate-group-array-moving-sum.md) | Moving sum over array | `GROUP_ARRAY_MOVING_SUM(2)(values)` → `[null, 3, 7, 11, 15]` |
+| [GROUP_ARRAY_MOVING_AVG](aggregate-group-array-moving-avg.md) | Moving average over array | `GROUP_ARRAY_MOVING_AVG(2)(request_num)` → `[5.0, 11.5, 21.5]` |
+| [GROUP_ARRAY_MOVING_SUM](aggregate-group-array-moving-sum.md) | Moving sum over array | `GROUP_ARRAY_MOVING_SUM(2)(request_num)` → `[10, 23, 43]` |
 
 ## Geospatial Aggregation
 
@@ -96,7 +98,7 @@ This page provides a comprehensive overview of aggregate functions in Databend, 
 
 | Function | Description | Example |
 |----------|-------------|---------|
-| [RETENTION](aggregate-retention.md) | Calculates retention rates | `RETENTION(action = 'signup', action = 'purchase')` → `[100, 40]` |
+| [RETENTION](aggregate-retention.md) | Returns retention condition flags (`1` or `0`) | `RETENTION(action = 'signup', action = 'purchase')` → `[1, 1]` |
 | [WINDOW_FUNNEL](aggregate-windowfunnel.md) | Searches for event sequences within time window | `WINDOW_FUNNEL(1800)(timestamp, event='view', event='click', event='purchase')` → `2` |
 
 ## Anonymization

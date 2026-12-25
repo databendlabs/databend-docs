@@ -55,7 +55,7 @@ Below are the main parameters for creating a Fuse Engine table:
 
 #### `CLUSTER BY`
 - **Description:**
-  Specifies the sorting method for data that consists of multiple expressions. For more information, see [Cluster Key](/guides/query/acceleration/cluster-key).
+  Sorts table data along one or more expressions to improve block pruning. For more information, see [Cluster Key](/guides/query/acceleration/cluster-key).
 
 ---
 
@@ -215,7 +215,7 @@ Below are the available Fuse Engine options, grouped by their purpose:
 - **Syntax:**
   `enable_schema_evolution = True / False`
 - **Description:**
-  Controls whether the table schema can be automatically evolved during `COPY INTO` operations. When enabled (set to `True`), Databend automatically adds missing columns to the table when loading Parquet files whose schemas contain columns not present in the destination table. Missing values for existing rows are filled with `NULL`. For more information, see [Schema Evolution](/guides/load-data/schema-evolution#schema-evolution).
+  Controls whether `COPY INTO` automatically evolves the table schema. When set to `True`, Databend appends missing nullable columns discovered in incoming Parquet or NDJSON files to the destination table. Existing rows receive `NULL` for the new columns. For sampling rules and examples, see [Schema Evolution](/guides/load-data/schema-evolution#schema-evolution).
 
   **Examples:**
   ```sql

@@ -62,8 +62,8 @@ SELECT * FROM users;
 SELECT * FROM Fuse_snapshot('default', 'users')\G;
 *************************** 1. row ***************************
          snapshot_id: c5c538d6b8bc42f483eefbddd000af7d
-   snapshot_location: 29356/44446/_ss/c5c538d6b8bc42f483eefbddd000af7d_v2.json
-      format_version: 2
+   snapshot_location: 29356/44446/_ss/c5c538d6b8bc42f483eefbddd000af7d_v4.mpk
+      format_version: 4
 previous_snapshot_id: NULL
        segment_count: 1
          block_count: 1
@@ -95,8 +95,8 @@ DELETE FROM users WHERE id = 1;
 SELECT * FROM Fuse_snapshot('default', 'users')\G;
 *************************** 1. row ***************************
          snapshot_id: 7193af51a4c9423ebd6ddbb04327b280
-   snapshot_location: 29356/44446/_ss/7193af51a4c9423ebd6ddbb04327b280_v2.json
-      format_version: 2
+   snapshot_location: 29356/44446/_ss/7193af51a4c9423ebd6ddbb04327b280_v4.mpk
+      format_version: 4
 previous_snapshot_id: c5c538d6b8bc42f483eefbddd000af7d
        segment_count: 1
          block_count: 1
@@ -107,8 +107,8 @@ previous_snapshot_id: c5c538d6b8bc42f483eefbddd000af7d
            timestamp: 2023-04-19 04:22:20.390430
 *************************** 2. row ***************************
          snapshot_id: c5c538d6b8bc42f483eefbddd000af7d
-   snapshot_location: 29356/44446/_ss/c5c538d6b8bc42f483eefbddd000af7d_v2.json
-      format_version: 2
+   snapshot_location: 29356/44446/_ss/c5c538d6b8bc42f483eefbddd000af7d_v4.mpk
+      format_version: 4
 previous_snapshot_id: NULL
        segment_count: 1
          block_count: 1
@@ -142,8 +142,8 @@ SELECT * FROM users;
 SELECT * FROM Fuse_snapshot('default', 'users')\G;
 *************************** 1. row ***************************
          snapshot_id: c5c538d6b8bc42f483eefbddd000af7d
-   snapshot_location: 29356/44446/_ss/c5c538d6b8bc42f483eefbddd000af7d_v2.json
-      format_version: 2
+   snapshot_location: 29356/44446/_ss/c5c538d6b8bc42f483eefbddd000af7d_v4.mpk
+      format_version: 4
 previous_snapshot_id: NULL
        segment_count: 1
          block_count: 1

@@ -10,7 +10,7 @@ Use it to upload a local file and load it into a table **in the same request** (
 
 ## Overview
 
-HTTP streaming load is an HTTP endpoint that accepts a file upload (multipart) and executes an `INSERT` statement that reads from the special placeholder `@_databend_load`.
+HTTP streaming load is an HTTP endpoint that accepts a file upload (multipart) and executes an `INSERT` statement that reads from the special placeholder `@_streaming_load` (the legacy alias `@_databend_load` is also accepted).
 
 It is useful when you:
 
@@ -25,7 +25,7 @@ It is useful when you:
 
 - Auth: HTTP Basic auth (same as other HTTP handler endpoints).
 - Headers:
-  - `X-Databend-SQL` (required): an `INSERT` statement that reads from `@_databend_load`.
+  - `X-Databend-SQL` (required): an `INSERT` statement that reads from `@_streaming_load`.
 - Body:
   - `multipart/form-data` with a single file field named `upload`.
 
@@ -34,7 +34,7 @@ It is useful when you:
 ```sql
 INSERT INTO <db>.<table>[(<col1>, <col2>, ...)]
 [(VALUES (<expr_or_?>, ...))]
-FROM @_databend_load
+FROM @_streaming_load
 FILE_FORMAT=(type=<format> [<options>...])
 ```
 
@@ -50,7 +50,7 @@ You can:
 Example (load two columns from a CSV file and set a constant):
 
 ```text
-X-Databend-SQL: insert into demo.people(name,age,city) values (?, ?, 'BJ') from @_databend_load file_format=(type=csv skip_header=1)
+X-Databend-SQL: insert into demo.people(name,age,city) values (?, ?, 'BJ') from @_streaming_load file_format=(type=csv skip_header=1)
 ```
 
 ### Column mapping rules
@@ -59,13 +59,13 @@ X-Databend-SQL: insert into demo.people(name,age,city) values (?, ?, 'BJ') from 
   - CSV header: `id,name,age`
   - SQL:
     ```text
-    X-Databend-SQL: insert into demo.people from @_databend_load file_format=(type=csv skip_header=1)
+    X-Databend-SQL: insert into demo.people from @_streaming_load file_format=(type=csv skip_header=1)
     ```
 - **With column list, no `VALUES`**: file fields map to the listed columns in order.
   - CSV header: `id,name`
   - SQL:
     ```text
-    X-Databend-SQL: insert into demo.people(id,name) from @_databend_load file_format=(type=csv skip_header=1)
+    X-Databend-SQL: insert into demo.people(id,name) from @_streaming_load file_format=(type=csv skip_header=1)
     ```
 - **With column list and `VALUES`**:
   - Each target column gets the corresponding expression in `VALUES`.
@@ -73,7 +73,7 @@ X-Databend-SQL: insert into demo.people(name,age,city) values (?, ?, 'BJ') from 
   - CSV header: `name,age`
   - SQL:
     ```text
-    X-Databend-SQL: insert into demo.people(name,age,city) values (?, ?, 'BJ') from @_databend_load file_format=(type=csv skip_header=1)
+    X-Databend-SQL: insert into demo.people(name,age,city) values (?, ?, 'BJ') from @_streaming_load file_format=(type=csv skip_header=1)
     ```
 - **Columns not provided**:
   - Use column `DEFAULT` value if defined.
@@ -82,7 +82,7 @@ X-Databend-SQL: insert into demo.people(name,age,city) values (?, ?, 'BJ') from 
   - By default, Databend errors if the file has more fields than the target column list.
   - To ignore extra fields, set `error_on_column_count_mismatch=false`:
     ```text
-    X-Databend-SQL: insert into demo.people(id,name) from @_databend_load file_format=(type=csv skip_header=1 error_on_column_count_mismatch=false)
+    X-Databend-SQL: insert into demo.people(id,name) from @_streaming_load file_format=(type=csv skip_header=1 error_on_column_count_mismatch=false)
     ```
   - This only helps when you want the **first N fields**. Streaming load maps CSV fields by position and does not support selecting non-adjacent fields (for example, `id,name,age` → insert only `id` and `age`).
     - Workaround: preprocess the CSV to keep only the needed columns, or load via stage and project columns (for example, `SELECT $1, $3 FROM @stage/file.csv`).
@@ -91,7 +91,7 @@ X-Databend-SQL: insert into demo.people(name,age,city) values (?, ?, 'BJ') from 
 
 ```shell
 curl -u "<user>:<password>" \
-  -H "X-Databend-SQL: insert into <db>.<table> from @_databend_load file_format=(type=csv ...)" \
+  -H "X-Databend-SQL: insert into <db>.<table> from @_streaming_load file_format=(type=csv ...)" \
   -F "upload=@./file.csv" \
   -X PUT "http://<host>:8000/v1/streaming_load"
 ```
@@ -99,7 +99,7 @@ curl -u "<user>:<password>" \
 Example (CSV with header row):
 
 ```text
-X-Databend-SQL: insert into demo.people from @_databend_load file_format=(type=csv skip_header=1)
+X-Databend-SQL: insert into demo.people from @_streaming_load file_format=(type=csv skip_header=1)
 ```
 
 ### Response
@@ -112,8 +112,8 @@ On success, returns JSON like:
 
 ### Notes & Limitations
 
-- `@_databend_load` is only valid for `PUT /v1/streaming_load`. It is not accepted by `POST /v1/query`.
-- Supported formats for streaming load: **CSV**, **TSV**, **NDJSON**, **Parquet**.
+- `@_streaming_load` (and its legacy alias `@_databend_load`) is only valid for `PUT /v1/streaming_load`. It is not accepted by `POST /v1/query`.
+- Supported formats for streaming load: **CSV**, **TEXT** (**TSV**), **NDJSON**, **PARQUET**, **ARROW**, **ARROW_STREAM**.
 
 ## CSV FILE_FORMAT options
 
@@ -130,11 +130,11 @@ Common CSV options:
 Examples:
 
 ```text
-X-Databend-SQL: insert into demo.people from @_databend_load file_format=(type=csv skip_header=1)
+X-Databend-SQL: insert into demo.people from @_streaming_load file_format=(type=csv skip_header=1)
 ```
 
 ```text
-X-Databend-SQL: insert into demo.people from @_databend_load file_format=(type=csv field_delimiter='|' quote='\"' skip_header=1)
+X-Databend-SQL: insert into demo.people from @_streaming_load file_format=(type=csv field_delimiter='|' quote='\"' skip_header=1)
 ```
 
 ## Tutorial
@@ -148,10 +148,6 @@ This tutorial uses a local CSV file and loads it into a table on a self-hosted D
 
 ### Step 1. Start Databend with Docker (Quick Test)
 
-:::note
-`PUT /v1/streaming_load` is available in recent nightly builds. If you use a stable Docker tag and get `404 Not Found`, try the `:nightly` image (or build Databend from source).
-:::
-
 ```shell
 docker run -d --name databend-streaming-load \
   -p 8000:8000 \
@@ -159,7 +155,7 @@ docker run -d --name databend-streaming-load \
   -e QUERY_DEFAULT_USER=databend \
   -e QUERY_DEFAULT_PASSWORD=databend \
   --restart unless-stopped \
-  datafuselabs/databend:nightly
+  datafuselabs/databend:latest
 ```
 
 Wait until it is ready:
@@ -208,7 +204,7 @@ Send a `PUT /v1/streaming_load` request:
 
 ```shell
 curl -sS -u databend:databend \
-  -H "X-Databend-SQL: insert into demo.people(id,name,age) from @_databend_load file_format=(type=csv field_delimiter=',' skip_header=1)" \
+  -H "X-Databend-SQL: insert into demo.people(id,name,age) from @_streaming_load file_format=(type=csv field_delimiter=',' skip_header=1)" \
   -F "upload=@./people.csv" \
   -X PUT "http://localhost:8000/v1/streaming_load"
 ```
@@ -240,7 +236,7 @@ EOF
 
 ```shell
 curl -sS -u databend:databend \
-  -H "X-Databend-SQL: insert into demo.people(name,age,city) values (?, ?, 'BJ') from @_databend_load file_format=(type=csv skip_header=1)" \
+  -H "X-Databend-SQL: insert into demo.people(name,age,city) values (?, ?, 'BJ') from @_streaming_load file_format=(type=csv skip_header=1)" \
   -F "upload=@./people_name_age.csv" \
   -X PUT "http://localhost:8000/v1/streaming_load"
 ```
@@ -256,6 +252,5 @@ curl -sS -u databend:databend \
 
 ## Troubleshooting
 
-- `404 Not Found` on `/v1/streaming_load`: use `datafuselabs/databend:nightly` (or build Databend from source).
 - `415 Unsupported Media Type`: send `multipart/form-data` and include exactly one file field named `upload`.
-- `400 Missing required header X-Databend-SQL`: add the `X-Databend-SQL` header and make sure it contains `FROM @_databend_load`.
+- `400 Missing required header X-Databend-SQL`: add the `X-Databend-SQL` header and make sure it contains `FROM @_streaming_load`.

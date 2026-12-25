@@ -12,13 +12,14 @@ Returns a list of the created sequences.
 ## Syntax
 
 ```sql
-SHOW SEQUENCES [ LIKE '<pattern>' | WHERE <expr> ]
+SHOW SEQUENCES [ LIKE '<pattern>' | WHERE <expr> ] [ LIMIT <limit> ]
 ```
 
 | Parameter | Description                                                                                                                 |
 |-----------|-----------------------------------------------------------------------------------------------------------------------------|
 | LIKE      | Filters the results by their names using case-sensitive pattern matching.                                                   |
 | WHERE     | Filters the results using an expression in the WHERE clause. You can filter based on any column in the result set, such as `name`, `start`, `interval`, `current`, `created_on`, `updated_on`, or `comment`. For example: `WHERE start > 0` or `WHERE name LIKE 's%'`. |
+| LIMIT     | Limits the maximum number of returned rows.                                                                                 |
 
 ## Examples
 
@@ -65,3 +66,4 @@ SHOW SEQUENCES LIKE 's%';
 ├────────┼────────┼──────────┼─────────┼────────────────────────────┼────────────────────────────┼──────────────────┤
 │ seq    │      1 │        1 │       4 │ 2025-05-20 02:48:49.749338 │ 2025-05-20 02:49:14.302917 │ NULL             │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+```

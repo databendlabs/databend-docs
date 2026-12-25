@@ -168,8 +168,8 @@ Beyond path accessors, Databend ships a rich Variant toolkit:
 
 - **Parsing & casting**: `parse_json`, `try_parse_json`, `to_variant`, `to_jsonb_binary`
 - **Navigation & projection**: `get_path`, `get_by_keypath`, `flatten`, arrow (`->`, `->>`), path (`#>`, `#>>`) and containment operators (`@>`, `?`)
-- **Modification**: `object_insert`, `object_remove_keys`, concatenation (`||`), `array_*` helpers
-- **Analytics**: `json_extract_keys`, `json_length`, `jsonb_array_elements`, aggregates such as `json_array_agg`
+- **Modification**: `object_insert`, `object_delete`, `delete_by_keypath`, concatenation (`||`), `array_*` helpers
+- **Analytics**: `object_keys`, `array_length`, `flatten`, aggregates such as `json_array_agg`
 
 All functions operate directly on JSONB buffers inside the vectorised engine.
 

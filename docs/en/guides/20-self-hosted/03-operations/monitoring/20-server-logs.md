@@ -14,7 +14,7 @@ When troubleshooting query errors or node issues in a self-hosted deployment, in
 grep -i "ERROR" .databend/logs/databend-query*.log | tail -n 50
 ```
 
-Configure log level, directory, rotation, or stderr output in [`databend-query.toml`](/guides/self-hosted/references/node-config/query-config#log-section) and [`databend-meta.toml`](/guides/self-hosted/references/node-config/metasrv-config#log-configuration).
+Configure log level, directory, rotation, or stderr output in [`databend-query.toml`](/guides/self-hosted/references/node-config/query-config#log-section) and [`databend-meta.toml`](/guides/self-hosted/references/node-config/metasrv-config#log-section).
 
 ## 2. Inspect Failed Queries with SQL
 

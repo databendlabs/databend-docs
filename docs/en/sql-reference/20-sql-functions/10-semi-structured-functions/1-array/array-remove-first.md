@@ -5,63 +5,62 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 <FunctionDescription description="Introduced or updated: v1.2.762"/>
 
-Removes the first occurrence of an element from an array.
+Removes the first element from an array.
 
 ## Syntax
 
 ```sql
-ARRAY_REMOVE_FIRST(array, element)
+ARRAY_REMOVE_FIRST(<array>)
 ```
 
 ## Parameters
 
 | Parameter | Description |
 |-----------|-------------|
-| array     | The source array from which to remove the element. |
-| element   | The element to remove from the array. |
+| `<array>` | The source array. |
 
 ## Return Type
 
-Array with the first occurrence of the specified element removed.
+Array with the first element removed.
 
 ## Notes
 
-This function works with both standard array types and variant array types.
+This function works with both standard arrays and Variant arrays.
 
 ## Examples
 
-### Example 1: Removing from a Standard Array
+### Example 1: Standard Array
 
 ```sql
-SELECT ARRAY_REMOVE_FIRST([1, 2, 2, 3], 2);
+SELECT ARRAY_REMOVE_FIRST([1, 2, 3]);
 ```
 
 Result:
 
 ```
-[1, 2, 3]
+[2, 3]
 ```
 
-### Example 2: Removing from a Variant Array
+### Example 2: Variant Array
 
 ```sql
-SELECT ARRAY_REMOVE_FIRST(PARSE_JSON('["apple", "banana", "apple", "orange"]'), 'apple');
+SELECT ARRAY_REMOVE_FIRST(PARSE_JSON('["apple", "banana", "orange"]'));
 ```
 
 Result:
 
 ```
-["banana", "apple", "orange"]
+["banana", "orange"]
 ```
 
-### Example 3: Element Not Found
+### Example 3: Single-Element Array
 
 ```sql
-SELECT ARRAY_REMOVE_FIRST([1, 2, 3], 4);
+SELECT ARRAY_REMOVE_FIRST([1]);
 ```
 
 Result:
 
 ```
-[1, 2, 3]
+[]
 ```

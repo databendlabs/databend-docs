@@ -23,7 +23,7 @@ CREATE [ OR REPLACE ] STAGE [ IF NOT EXISTS ] <internal_stage_name>
   [ COMMENT = '<string_literal>' ]
 
 -- 外部 Stage
-CREATE STAGE [ IF NOT EXISTS ] <external_stage_name>
+CREATE [ OR REPLACE ] STAGE [ IF NOT EXISTS ] <external_stage_name>
     externalStageParams
   [ FILE_FORMAT = (
          FORMAT_NAME = '<your-custom-format>'
@@ -40,14 +40,11 @@ CREATE STAGE [ IF NOT EXISTS ] <external_stage_name>
 
 ```sql
 externalStageParams ::=
-  '<protocol>://<location>'
-  CONNECTION = (
-        <connection_parameters>
-  )
-|
-  CONNECTION = (
+  URL = '<protocol>://<location>'
+  [ CONNECTION = (
         CONNECTION_NAME = '<your-connection-name>'
-  );
+        | <connection_parameters>
+  ) ]
 ```
 
 不同存储服务可用的连接参数，请参见 [Connection Parameters](/sql/sql-reference/connect-parameters)。

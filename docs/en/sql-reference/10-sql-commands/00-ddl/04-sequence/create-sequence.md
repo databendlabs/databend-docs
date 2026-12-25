@@ -15,15 +15,17 @@ A sequence is an object that automatically generates unique numeric identifiers,
 
 ```sql
 CREATE [ OR REPLACE ] SEQUENCE [ IF NOT EXISTS ] <sequence>
-    [ START [ = ] <start_value> ]
-    [ INCREMENT [ = ] <increment_value> ]
+    [ START [ WITH | = ] <start_value> ]
+    [ INCREMENT [ BY | = ] <increment_value> ]
+    [ COMMENT = '<comment>' ]
 ```
 
-| Parameter           | Description                                           | Default |
-|---------------------|-------------------------------------------------------|---------|
-| `<sequence>`        | The name of the sequence to be created.               | -       |
-| `START`             | The initial value of the sequence.                    | 1       |
-| `INCREMENT`         | The increment value for each call to NEXTVAL.         | 1       |
+| Parameter    | Description                                                                                  | Default |
+|--------------|----------------------------------------------------------------------------------------------|---------|
+| `<sequence>` | The name of the sequence to be created.                                                      | -       |
+| `START`      | The initial value of the sequence.                                                           | 1       |
+| `INCREMENT`  | The increment value for each call to `NEXTVAL`. Valid range: `1` to `9223372036854775807`.   | 1       |
+| `COMMENT`    | Optional comment describing the sequence.                                                    | -       |
 
 ## Access control requirements
 

@@ -45,16 +45,15 @@ formatTypeOptions ::=
   QUOTE = '<character>'
   ESCAPE = '<character>'
   NAN_DISPLAY = '<string>'
-  ROW_TAG = '<string>'
   COMPRESSION = AUTO | GZIP | BZ2 | BROTLI | ZSTD | DEFLATE | RAWDEFLATE | XZ | NONE
 ```
 ## CSV 选项
 
 Databend CSV 符合 [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180) 标准，并遵循以下规则：
 
-- 如果字符串包含 [QUOTE](#quote)、[RECORD_DELIMITER](#record_delimiter) 或 [FIELD_DELIMITER](#field_delimiter) 的字符，则必须加引号。
-- 在带引号的字符串中，除了 [QUOTE](#quote) 之外不会转义任何字符。
-- [FIELD_DELIMITER](#field_delimiter) 和 [QUOTE](#quote) 之间不应留有空格。
+- 如果字符串包含 [QUOTE](#quote仅导入)、[RECORD_DELIMITER](#record_delimiter) 或 [FIELD_DELIMITER](#field_delimiter) 的字符，则必须加引号。
+- 在带引号的字符串中，除了 [QUOTE](#quote仅导入) 之外不会转义任何字符。
+- [FIELD_DELIMITER](#field_delimiter) 和 [QUOTE](#quote仅导入) 之间不应留有空格。
 
 ### RECORD_DELIMITER
 

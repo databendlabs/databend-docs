@@ -22,13 +22,13 @@ CREATE PASSWORD POLICY strict_auth
     COMMENT = '生产账号密码合规策略';
 
 -- 2. 绑定到用户
-ALTER USER analyst_1 SET PASSWORD POLICY strict_auth;
+ALTER USER analyst_1 WITH SET PASSWORD POLICY = 'strict_auth';
 
 -- 3. 查看、修改或解绑
 SHOW PASSWORD POLICIES;
 DESCRIBE PASSWORD POLICY strict_auth;
 ALTER PASSWORD POLICY strict_auth SET PASSWORD_MAX_AGE_DAYS = 60;
-ALTER USER analyst_1 UNSET PASSWORD POLICY;
+ALTER USER analyst_1 WITH UNSET PASSWORD POLICY;
 ```
 
 全部参数说明与默认值请参阅[密码策略 SQL 参考](/sql/sql-commands/ddl/password-policy)。

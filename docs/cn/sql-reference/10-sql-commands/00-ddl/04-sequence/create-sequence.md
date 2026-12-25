@@ -15,15 +15,17 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 ```sql
 CREATE [ OR REPLACE ] SEQUENCE [ IF NOT EXISTS ] <sequence>
-    [ START [ = ] <start_value> ]
-    [ INCREMENT [ = ] <increment_value> ]
+    [ START [ WITH | = ] <start_value> ]
+    [ INCREMENT [ BY | = ] <increment_value> ]
+    [ COMMENT = '<comment>' ]
 ```
 
-| 参数           | 描述                                           | 默认值 |
-|----------------|------------------------------------------------|--------|
-| `<sequence>`   | 要创建的序列名称。                             | -      |
-| `START`        | 序列的初始值。                                 | 1      |
-| `INCREMENT`    | 每次调用 NEXTVAL 时的增量值。                  | 1      |
+| 参数         | 描述                                                                        | 默认值 |
+|--------------|-----------------------------------------------------------------------------|--------|
+| `<sequence>` | 要创建的序列名称。                                                          | -      |
+| `START`      | 序列的初始值。                                                              | 1      |
+| `INCREMENT`  | 每次调用 `NEXTVAL` 时的增量值。有效范围：`1` 至 `9223372036854775807`。     | 1      |
+| `COMMENT`    | 描述序列的可选注释。                                                        | -      |
 
 ## 访问控制要求
 

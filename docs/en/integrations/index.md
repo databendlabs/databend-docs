@@ -12,7 +12,7 @@ Connect SQL clients, AI agents, language drivers, ingestion pipelines, and BI to
 | Deployment | Format |
 |------------|--------|
 | **Databend Cloud** | `databend://<user>:<password>@<tenant>.gw.<region>.default.databend.com:443/<database>?warehouse=<warehouse>` |
-| **Self-Hosted** | `databend://<user>:<password>@<host>:<port>/<database>` |
+| **Self-Hosted** | `databend://<user>:<password>@<host>:<port>/<database>?sslmode=disable` |
 
 ## AI Agents
 

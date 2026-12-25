@@ -25,7 +25,7 @@ import TabItem from '@theme/TabItem';
   在本示例中，您将部署一个由 3 个节点组成的 Databend Meta 集群，以及两个独立的 Databend Query 集群，每个集群也由 3 个节点组成。您应根据实际的部署计划和使用场景来管理和分配资源，以确保服务平稳运行。
 
   :::info[生产环境部署提示]
-  请参考 [部署环境](https://docs.databend.cn/guides/self-hosted/deployment/understanding-deployment-modes#deployment-environments) 为您的集群预留适当的资源。
+  请参考 [部署环境](/guides/self-hosted/deployment/understanding-deployment-modes#部署环境) 为你的集群预留适当的资源。
   :::
 
 - 确保已安装 `helm` 命令，请参阅 [指南](https://helm.sh/docs/intro/install/)
@@ -52,7 +52,7 @@ import TabItem from '@theme/TabItem';
   - 其他 [Apache OpenDAL](https://github.com/databendlabs/opendal#services) 支持的存储服务
 
   :::tip[推荐的存储设置]
-  [准备存储](https://docs.databend.cn/guides/self-hosted/deployment/production/preparing-storage) 提供了关于推荐存储设置的详细说明。
+  [准备存储](/guides/self-hosted/deployment/production/preparing-storage) 提供了关于推荐存储设置的详细说明。
   :::
 
   :::info[高级用户]
@@ -60,7 +60,7 @@ import TabItem from '@theme/TabItem';
   也支持不使用访问密钥的身份验证方法：
   - AWS 上的 [IRSA](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html)
   - 阿里云上的 [RRSA](https://www.alibabacloud.com/help/container-service-for-kubernetes/latest/use-rrsa-to-enforce-access-control)
-  - AWS 上的 [InstanceProfile](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html) (即将支持)
+  - AWS 上的 [InstanceProfile](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html)
 
   :::
 
@@ -370,8 +370,8 @@ config:
       # regional endpoint url
       endpoint_url: "https://cos.ap-singapore.myqcloud.com"
       bucket: "test-databend-1234567890"
-      access_key_id: "<key>"
-      secret_access_key: "<secret>"
+      secret_id: "<key>"
+      secret_key: "<secret>"
 ```
 
 </TabItem>
@@ -427,7 +427,7 @@ cluster1-databend-query   LoadBalancer   10.43.84.243   172.20.0.2    8080:32063
 - 使用 kubectl 本地访问
 
   ```shell
-  nohup kubectl port-forward -n databend-query svc/cluster1-databend-query 3307:3307 &
+  nohup kubectl port-forward -n databend-query svc/cluster1-databend-query 8000:8000 &
   bendsql -h127.0.0.1 -P8000 -udatabend -pdatabend
   ```
 
@@ -449,7 +449,7 @@ helm upgrade --install cluster2 databend/databend-query \
 NAME                                      READY   STATUS    RESTARTS   AGE
 cluster1-databend-query-66647594c-lkkm9    1/1     Running   0          55m
 cluster1-databend-query-66647594c-lpl2s    1/1     Running   0          55m
-cluster1-databend-query-66647594c-4hlpw    1/极简风格：1/1     Running   0          55m
+cluster1-databend-query-66647594c-4hlpw    1/1     Running   0          55m
 cluster2-databend-query-59dcc4949f-9qg9b   1/1     Running   0          53s
 cluster2-databend-query-59dcc4949f-pfxxj   1/1     Running   0          53s
 cluster2-databend-query-59dcc4949f-mmwr9   1/1     Running   0          53s
@@ -468,7 +468,7 @@ cluster2-databend-query-59dcc4949f-mmwr9   1/1     Running   0          53s
    kubectl -n databend-query scale statefulset cluster1-databend-query --replicas=0
 
    # 将查询集群数量扩展到 5
-   kubectl -n databend-query scale statefulset cluster 极简风格：1-databend-query --replicas=5
+   kubectl -n databend-query scale statefulset cluster1-databend-query --replicas=5
   ```
 
 - 在 `values.yaml` 中将 `replicaCount` 更新为任意值，然后再次执行 helm upgrade

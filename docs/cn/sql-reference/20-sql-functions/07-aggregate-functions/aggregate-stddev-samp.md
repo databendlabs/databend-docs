@@ -1,5 +1,6 @@
 ---
 title: STDDEV_SAMP
+title_includes: STDDEV
 ---
 
 返回表达式的样本标准差（VAR_SAMP() 的平方根）。
@@ -11,7 +12,12 @@ title: STDDEV_SAMP
 
 ```sql
 STDDEV_SAMP(<expr>)
+STDDEV(<expr>)
 ```
+
+## 别名
+
+- `STDDEV`
 
 ## 参数
 

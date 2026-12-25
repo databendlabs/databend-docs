@@ -3,65 +3,64 @@ title: ARRAY_REMOVE_FIRST
 ---
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="新增或更新于：v1.2.762"/>
+<FunctionDescription description="Introduced or updated: v1.2.762"/>
 
-从数组中移除第一个出现的指定元素。
+移除数组的第一个元素。
 
 ## 语法
 
 ```sql
-ARRAY_REMOVE_FIRST(array, element)
+ARRAY_REMOVE_FIRST(<array>)
 ```
 
 ## 参数
 
 | 参数 | 说明 |
 |-----------|-------------|
-| array | 要从中移除元素的源数组。 |
-| element | 要从数组中移除的元素。 |
+| `<array>` | 源数组。 |
 
 ## 返回类型
 
-返回移除了首个指定元素的数组。
+移除首个元素后的数组。
 
 ## 注意事项
 
-此函数适用于标准数组类型和 variant 数组类型。
+此函数适用于标准数组和 Variant 数组。
 
 ## 示例
 
-### 示例 1：从标准数组中移除
+### 示例 1：标准数组
 
 ```sql
-SELECT ARRAY_REMOVE_FIRST([1, 2, 2, 3], 2);
+SELECT ARRAY_REMOVE_FIRST([1, 2, 3]);
 ```
 
 结果：
 
 ```
-[1, 2, 3]
+[2, 3]
 ```
 
-### 示例 2：从 Variant 数组中移除
+### 示例 2：Variant 数组
 
 ```sql
-SELECT ARRAY_REMOVE_FIRST(PARSE_JSON('["apple", "banana", "apple", "orange"]'), 'apple');
+SELECT ARRAY_REMOVE_FIRST(PARSE_JSON('["apple", "banana", "orange"]'));
 ```
 
 结果：
 
 ```
-["banana", "apple", "orange"]
+["banana", "orange"]
 ```
 
-### 示例 3：未找到元素
+### 示例 3：单元素数组
 
 ```sql
-SELECT ARRAY_REMOVE_FIRST([1, 2, 3], 4);
+SELECT ARRAY_REMOVE_FIRST([1]);
 ```
 
 结果：
 
 ```
-[1, 2, 3]
+[]
 ```

@@ -10,7 +10,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 ## 语法
 
 ```sql
-SHOW TABLE_FUNCTIONS [LIKE '<pattern>' | WHERE <expr>] | [LIMIT <limit>]
+SHOW TABLE_FUNCTIONS [LIKE '<pattern>' | WHERE <expr>] [LIMIT <limit>]
 ```
 
 ## 示例

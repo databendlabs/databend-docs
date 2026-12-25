@@ -31,12 +31,12 @@ SHOW [ FULL ] VIEWS
 ```sql
 SHOW VIEWS;
 
-┌───────────────────────────────────────────────────────────────────┐
-│ Views_in_default │                   view_query                   │
-├──────────────────┼────────────────────────────────────────────────┤
-│ books_view       │ SELECT id, title, genre FROM default.books     │
-│ users_view       │ SELECT username, email, age FROM default.users │
-└───────────────────────────────────────────────────────────────────┘
+┌──────────────────┐
+│ Views_in_default │
+├──────────────────┤
+│ books_view       │
+│ users_view       │
+└──────────────────┘
 
 SHOW FULL VIEWS;
 
@@ -52,10 +52,10 @@ DROP VIEW books_view;
 
 SHOW VIEWS HISTORY;
 
-┌────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ Views_in_default │                   view_query                   │          drop_time         │
-├──────────────────┼────────────────────────────────────────────────┼────────────────────────────┤
-│ books_view       │ SELECT id, title, genre FROM default.books     │ 2024-04-15 02:29:56.051081 │
-│ users_view       │ SELECT username, email, age FROM default.users │ NULL                       │
-└────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────┐
+│ Views_in_default │          drop_time         │
+├──────────────────┼────────────────────────────┤
+│ books_view       │ 2024-04-15 02:29:56.051081 │
+│ users_view       │ NULL                       │
+└───────────────────────────────────────────────┘
 ```

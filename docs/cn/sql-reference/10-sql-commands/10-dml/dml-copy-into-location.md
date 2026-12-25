@@ -21,7 +21,7 @@ COPY INTO { internalStage | externalStage | externalLocation }
 FROM { [<database_name>.]<table_name> | ( <query> ) }
 [ FILE_FORMAT = (
          FORMAT_NAME = '<your-custom-format>'
-         | TYPE = { CSV | TSV | NDJSON | PARQUET } [ formatTypeOptions ]
+         | TYPE = { CSV | TSV | TEXT | NDJSON | PARQUET | ORC | AVRO } [ formatTypeOptions ]
        ) ]
 [ copyOptions ]
 [ DETAILED_OUTPUT = true | false ]

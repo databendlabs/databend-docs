@@ -14,7 +14,7 @@ sidebar_label: 'bend-archiver 离线迁移 MySQL'
 
 - 本地安装 [Docker](https://www.docker.com/)，用于启动 MySQL。
 - 本地安装 [Go](https://go.dev/dl/)，用于安装 bend-archiver。
-- 本地安装 BendSQL，参见 [安装 BendSQL](/guides/connect/bendsql#installing-bendsql)。
+- 本地安装 BendSQL，参见 [安装 BendSQL](/guides/connect/bendsql#1-安装-bendsql)。
 
 ## 步骤 1：在 Docker 中启动 MySQL
 
@@ -121,7 +121,6 @@ CREATE TABLE my_table (
     "databendTable": "{database}.my_table",
     "batchSize": 2,
     "batchMaxInterval": 30,
-    "maxThread": 1,
     "copyPurge": false,
     "copyForce": false,
     "disableVariantCheck": false,

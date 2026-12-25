@@ -15,13 +15,13 @@ CREATE NETWORK POLICY office_and_agent_ips
     COMMENT = 'Allow office CIDR and AI agent egress IP';
 
 -- 2. Bind to a SQL user
-ALTER USER agent_bot SET NETWORK_POLICY = 'office_and_agent_ips';
+ALTER USER agent_bot WITH SET NETWORK POLICY = 'office_and_agent_ips';
 
 -- 3. Inspect, update, or detach
 SHOW NETWORK POLICIES;
 DESCRIBE NETWORK POLICY office_and_agent_ips;
 ALTER NETWORK POLICY office_and_agent_ips SET ALLOWED_IP_LIST = ('203.0.113.0/24');
-ALTER USER agent_bot UNSET NETWORK_POLICY;
+ALTER USER agent_bot WITH UNSET NETWORK POLICY;
 ```
 
 - See [Network Policy DDL](/sql/sql-commands/ddl/network-policy) for all SQL statements (`CREATE`, `ALTER`, `DROP`, `DESCRIBE`, `SHOW`).

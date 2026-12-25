@@ -13,7 +13,7 @@ Stored procedures in Databend let you package SQL logic that runs on the server 
 
 ```sql
 CREATE [OR REPLACE] PROCEDURE <name>(<param_name> <data_type>, ...)
-RETURNS <return_type> [NOT NULL]
+RETURNS { <return_type> [NOT NULL] | TABLE ( <col> <type>, ... ) }
 LANGUAGE SQL
 [COMMENT = '<text>']
 AS $$
@@ -28,9 +28,9 @@ $$;
 
 | Component | Description |
 |-----------|-------------|
-| `<name>` | Identifier for the procedure. Schema qualification is optional. |
+| `<name>` | Tenant-level identifier for the procedure. Database prefixes (such as `db.proc`) are not supported. |
 | `<param_name> <data_type>` | Input parameters typed with Databend scalar types. Parameters are passed by value. |
-| `RETURNS <return_type> [NOT NULL]` | Declares the logical return type. `NOT NULL` enforces a non-nullable response. |
+| `RETURNS ...` | Declares a scalar return type (with optional `NOT NULL`) or a tabular return schema with `TABLE ( <col> <type>, ... )`. |
 | `LANGUAGE SQL` | Databend currently accepts `SQL` only. |
 | `RETURN` / `RETURN TABLE` | Ends execution and provides either a scalar or tabular result. |
 
@@ -692,7 +692,7 @@ CALL PROCEDURE sp_dynamic_resultset();
 
 ## Notes and Limitations
 
-- Stored procedures execute in a single transaction; any error rolls back the work performed inside the procedure.
+- Statements inside a procedure run sequentially without an implicit enclosing transaction. If a later statement fails, earlier committed DML statements are not rolled back. Explicit transaction statements (`BEGIN`, `COMMIT`, `ABORT`) are not supported inside scripts.
 - Scalar and `TABLE(...)` returns preserve their SQL data types.
 - There is no `TRY ... CATCH` construct; validate inputs and anticipate error conditions explicitly.
 - Validate identifiers before concatenating them into dynamic SQL text to avoid executing unintended statements.

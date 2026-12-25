@@ -176,7 +176,7 @@ SHOW DATABASES;
 
 5. Run a sample query to aggregate TPC-H data:
 
-```bash
+```sql
 SELECT
     l_returnflag,
     l_linestatus,
@@ -222,7 +222,7 @@ This table maps data types between Apache Iceberg™ and Databend. Please note t
 | DATE                                        | [DATE](/sql/sql-reference/data-types/datetime)                           |
 | TIMESTAMP/TIMESTAMPZ                        | [TIMESTAMP](/sql/sql-reference/data-types/datetime)                      |
 | FLOAT                                       | [FLOAT](/sql/sql-reference/data-types/numeric#floating-point-data-types) |
-| DOUBLE                                      | [DOUBLE](/sql/sql-reference/data-types/numeric#floating-point-data-type) |
+| DOUBLE                                      | [DOUBLE](/sql/sql-reference/data-types/numeric#floating-point-data-types) |
 | STRING/BINARY                               | [STRING](/sql/sql-reference/data-types/string)                           |
 | DECIMAL                                     | [DECIMAL](/sql/sql-reference/data-types/decimal)                         |
 | ARRAY&lt;TYPE&gt;                           | [ARRAY](/sql/sql-reference/data-types/array), supports nesting           |

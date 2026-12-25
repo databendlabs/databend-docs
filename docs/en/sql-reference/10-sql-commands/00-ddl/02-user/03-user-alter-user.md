@@ -17,7 +17,7 @@ Modifies a user account, including:
 
 ```sql
 -- Modify password / authentication type
-ALTER USER <name> IDENTIFIED [ WITH auth_type ] BY '<new_password>' [ WITH MUST_CHANGE_PASSWORD = true | false ]
+ALTER USER <name> IDENTIFIED [ WITH auth_type ] [ BY '<new_password>' ] [ WITH MUST_CHANGE_PASSWORD = true | false ]
 
 -- Require user to modify password at next login
 ALTER USER <name> WITH MUST_CHANGE_PASSWORD = true
@@ -40,6 +40,9 @@ ALTER USER <name> WITH UNSET NETWORK POLICY
 -- Set default role
 ALTER USER <name> WITH DEFAULT_ROLE = '<role_name>'
 
+-- Set default warehouse
+ALTER USER <name> WITH DEFAULT_WAREHOUSE = '<warehouse_name>'
+
 -- Enable or disable user
 ALTER USER <name> WITH DISABLED = true | false
 
@@ -47,17 +50,23 @@ ALTER USER <name> WITH DISABLED = true | false
 ALTER USER <name> WITH SET WORKLOAD GROUP = '<workload_group_name>'
 
 -- Unset workload group
-ALTER USER <name> WITH UNSET WORKLOAD GROUP      
+ALTER USER <name> WITH UNSET WORKLOAD GROUP
+
+-- Add or remove public keys (for key_pair authentication)
+ALTER USER <name> WITH ADD PUBLIC_KEY = '<public_key>' [ LABEL = '<label>' ]
+ALTER USER <name> WITH REMOVE PUBLIC_KEY { LABEL = '<label>' | FINGERPRINT = '<sha256_fingerprint>' }
 ```
 
-- *auth_type* can be `double_sha1_password` (default), `sha256_password` or `no_password`.
+- *auth_type* can be `double_sha1_password` (default), `sha256_password`, `no_password`, `jwt`, or `key_pair`.
 - When `MUST_CHANGE_PASSWORD` is set to `true`, the user must change their password at the next login. Please note that this takes effect only for users who have never changed their password since their account was created. If a user has ever changed their password themselves, then they do not need to change it again.
 - `ALTER USER ... WITH DEFAULT_ROLE` checks that the role exists and is already available to the target user through a direct grant or role inheritance, matching the role availability checks at login and in `SET ROLE`. It does not add a direct grant. If either check fails, the entire statement fails without changing the user, even if the executing user has the `GRANT` privilege.
 - Changing the default role requires the global `ALTER` privilege. It does not require the `GRANT` privilege. Granting a missing role is a separate operation that requires `GRANT`.
 - Changing the default role keeps all existing role grants. The built-in role `public` is available to every user and does not require an explicit grant. Selecting it does not add a role grant.
 - Reassigning the same default role still checks that the role exists and is available to the target user. Password changes and other unrelated updates do not restore a revoked default-role grant.
 - Unlike `ALTER USER`, [CREATE USER](01-user-create-user.md) grants the specified non-`public` default role when it creates the user. Both commands keep `public` implicit.
-- `DISABLED` allows you to enable or disable a user. Disabled users cannot log in to Databend until they are enabled. Click [here](01-user-create-user.md#example-5-creating-user-in-disabled-state) to see an example.
+- `DEFAULT_WAREHOUSE` sets the default warehouse for the user.
+- `ADD PUBLIC_KEY` and `REMOVE PUBLIC_KEY` manage public keys for users configured with `key_pair` authentication.
+- `DISABLED` allows you to enable or disable a user. Disabled users cannot log in to Databend until they are enabled (for example, `ALTER USER user1 WITH DISABLED = true;`). You can also set `DISABLED = true` in [CREATE USER](01-user-create-user.md).
 
 
 ## Examples
@@ -143,7 +152,7 @@ SHOW ROLES;
 
 The `writer` row has `is_current` and `is_default` set to `true`. The list still includes `developer`.
 
-### Example 2: Setting & Unsetting Workload Group
+### Example 4: Setting & Unsetting Workload Group
 
 ```sql
 CREATE USER user1 IDENTIFIED BY 'abc123';

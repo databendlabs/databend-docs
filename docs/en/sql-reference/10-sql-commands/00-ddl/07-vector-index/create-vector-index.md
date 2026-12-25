@@ -89,6 +89,10 @@ Vector indexes in Databend use the HNSW algorithm to build a multi-layered graph
 3. **Quantization**: SQ8 quantization reduces index storage. Optional FP16 data supports refinement. Both can affect search accuracy.
 4. **Automatic Building**: The index is automatically built as data is written. Every INSERT, COPY, or data load operation automatically generates the index for new rows - no manual maintenance required
 
+:::note
+By default, Databend builds a vector index only for data blocks whose row count reaches `vector_index_build_threshold` (default: `10000`). To index smaller blocks (for example, during testing), run `SET vector_index_build_threshold = 0;`.
+:::
+
 ## Examples
 
 ### Creating a Table with Vector Index
@@ -159,12 +163,12 @@ SHOW INDEXES;
 
 Result:
 ```
-┌──────────────────────┬────────┬──────────┬────────────────────────────┬──────────────────────────┐
-│ name                 │ type   │ original │ definition                 │ created_on               │
-├──────────────────────┼────────┼──────────┼────────────────────────────┼──────────────────────────┤
-│ idx_embedding        │ VECTOR │          │ documents(embedding)       │ 2025-05-13 01:22:34.123  │
-│ idx_product_embedding│ VECTOR │          │ products(embedding)        │ 2025-05-13 01:23:45.678  │
-└──────────────────────┴────────┴──────────┴────────────────────────────┴──────────────────────────┘
+┌───────────────────────┬────────┬──────────┬───────────┬──────────┬─────────────┬────────────────────────────┬────────────┐
+│ name                  │ type   │ database │ table     │ original │ definition  │ created_on                 │ updated_on │
+├───────────────────────┼────────┼──────────┼───────────┼──────────┼─────────────┼────────────────────────────┼────────────┤
+│ idx_embedding         │ VECTOR │ default  │ documents │          │ (embedding) │ 2025-05-13 01:22:34.123456 │ NULL       │
+│ idx_product_embedding │ VECTOR │ default  │ products  │          │ (embedding) │ 2025-05-13 01:23:45.678901 │ NULL       │
+└───────────────────────┴────────┴──────────┴───────────┴──────────┴─────────────┴────────────────────────────┴────────────┘
 ```
 
 ### Using Vector Index for Similarity Search

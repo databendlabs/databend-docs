@@ -20,11 +20,6 @@ COVAR_POP(<expr1>, <expr2>)
 | `<expr1>` | 任何数值表达式 |
 | `<expr2>` | 任何数值表达式 |
 
-## 别名
-
-- [VAR_POP](aggregate-var-pop.md)
-- [VARIANCE_POP](aggregate-variance-pop.md)
-
 ## 返回类型
 
 float64

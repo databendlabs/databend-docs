@@ -15,17 +15,17 @@ title: 对象函数（Object Functions）
 
 | 函数 | 描述 | 示例 |
 |----------|-------------|---------|
-| [OBJECT_KEYS](object/object-keys) | 以数组形式返回 JSON 对象的所有键 | `OBJECT_KEYS({"name":"John","age":30})` → `["name","age"]` |
+| [OBJECT_KEYS](object/object-keys) | 以数组形式返回 JSON 对象的所有键 | `OBJECT_KEYS(PARSE_JSON('{"name":"John","age":30}'))` → `["name","age"]` |
 
 ## 对象修改
 
 | 函数 | 描述 | 示例 |
 |----------|-------------|---------|
-| [OBJECT_INSERT](object/object-insert) | 在 JSON 对象中插入或更新键值对 | `OBJECT_INSERT({"name":"John"}, "age", 30)` → `{"name":"John","age":30}` |
-| [OBJECT_DELETE](object/object-delete) | 从 JSON 对象中移除键值对 | `OBJECT_DELETE({"name":"John","age":30}, "age")` → `{"name":"John"}` |
+| [OBJECT_INSERT](object/object-insert) | 在 JSON 对象中插入或更新键值对 | `OBJECT_INSERT(PARSE_JSON('{"name":"John"}'), 'age', 30)` → `{"name":"John","age":30}` |
+| [OBJECT_DELETE](object/object-delete) | 从 JSON 对象中移除键值对 | `OBJECT_DELETE(PARSE_JSON('{"name":"John","age":30}'), 'age')` → `{"name":"John"}` |
 
 ## 对象选择
 
 | 函数 | 描述 | 示例 |
 |----------|-------------|---------|
-| [OBJECT_PICK](object/object-pick) | 创建一个仅包含指定键的新对象 | `OBJECT_PICK({"a":1,"b":2,"c":3}, ["a","c"])` → `{"a":1,"c":3}` |
+| [OBJECT_PICK](object/object-pick) | 创建一个仅包含指定键的新对象 | `OBJECT_PICK(PARSE_JSON('{"a":1,"b":2,"c":3}'), 'a', 'c')` → `{"a":1,"c":3}` |

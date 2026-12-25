@@ -1,8 +1,9 @@
 ---
 title: ARRAY_SORT
+title_includes: ARRAY_SORT_ASC_NULL_FIRST, ARRAY_SORT_ASC_NULL_LAST, ARRAY_SORT_DESC_NULL_FIRST, ARRAY_SORT_DESC_NULL_LAST
 ---
 
-对数组进行排序。默认情况下结果按升序排列，NULL 位于末尾。可使用下列变体控制顺序和 NULL 位置：
+对数组元素进行排序。默认情况下按升序排列并将 `NULL` 置于末尾。你可以传入可选的排序方向和 NULL 位置参数，或使用下列显式变体来控制顺序和 `NULL` 位置：
 
 - `ARRAY_SORT_ASC_NULL_FIRST`
 - `ARRAY_SORT_ASC_NULL_LAST`
@@ -12,12 +13,16 @@ title: ARRAY_SORT
 ## 语法
 
 ```sql
-ARRAY_SORT(<array>)
+ARRAY_SORT(<array> [, 'ASC' | 'DESC' [, 'NULLS FIRST' | 'NULLS LAST']])
 ARRAY_SORT_ASC_NULL_FIRST(<array>)
 ARRAY_SORT_ASC_NULL_LAST(<array>)
 ARRAY_SORT_DESC_NULL_FIRST(<array>)
 ARRAY_SORT_DESC_NULL_LAST(<array>)
 ```
+
+:::note
+在持久化表达式（如生成列、默认值或视图）中使用时，必须显式指定 NULL 排序位置——请为 `ARRAY_SORT` 传入全部三个参数，或使用显式的 `ARRAY_SORT_*` 变体。
+:::
 
 ## 返回类型
 
@@ -47,6 +52,18 @@ SELECT ARRAY_SORT([NULL, 2, 1]) AS sort_with_nulls;
 +----------------+
 | [1,2,NULL]     |
 +----------------+
+```
+
+```sql
+SELECT ARRAY_SORT([NULL, 2, 1], 'DESC', 'NULLS FIRST') AS desc_null_first_args;
+```
+
+```
++----------------------+
+| desc_null_first_args |
++----------------------+
+| [NULL,2,1]           |
++----------------------+
 ```
 
 ```sql

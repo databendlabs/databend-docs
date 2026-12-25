@@ -2,7 +2,7 @@
 title: 日期与时间函数
 ---
 
-本文按功能分类整理了 Databend 中的所有日期时间函数，方便您快速查找使用。
+本文按功能分类整理了 Databend 中的所有日期时间函数，方便你快速查找使用。
 
 ## 当前日期与时间函数
 
@@ -36,13 +36,13 @@ title: 日期与时间函数
 | [TO_DATE](to-date.md)                     | 字符串转 DATE 类型           | `TO_DATE('2024-06-04')` → `2024-06-04`                        |
 | [TO_DATETIME](to-datetime.md)             | 字符串转 DATETIME 类型       | `TO_DATETIME('2024-06-04 12:30:45')` → `2024-06-04 12:30:45`  |
 | [TO_TIMESTAMP](to-timestamp.md)           | 字符串转 TIMESTAMP 类型      | `TO_TIMESTAMP('2024-06-04 12:30:45')` → `2024-06-04 12:30:45` |
-| [TO_UNIX_TIMESTAMP](to-unix-timestamp.md) | 日期转 Unix 时间戳           | `TO_UNIX_TIMESTAMP('2024-06-04')` → `1717516800`              |
+| [TO_UNIX_TIMESTAMP](to-unix-timestamp.md) | 日期转 Unix 时间戳           | `TO_UNIX_TIMESTAMP('2024-06-04')` → `1717459200`              |
 | [TO_YYYYMM](to-yyyymm.md)                 | 格式化为 YYYYMM              | `TO_YYYYMM('2024-06-04')` → `202406`                          |
 | [TO_YYYYMMDD](to-yyyymmdd.md)             | 格式化为 YYYYMMDD            | `TO_YYYYMMDD('2024-06-04')` → `20240604`                      |
 | [TO_YYYYMMDDHH](to-yyyymmddhh.md)         | 格式化为 YYYYMMDDHH          | `TO_YYYYMMDDHH('2024-06-04 12:30:45')` → `2024060412`         |
 | [TO_YYYYMMDDHHMMSS](to-yyyymmddhhmmss.md) | 格式化为 YYYYMMDDHHMMSS      | `TO_YYYYMMDDHHMMSS('2024-06-04 12:30:45')` → `20240604123045` |
 | [DATE_FORMAT](date-format.md)             | 按指定格式格式化日期             | `DATE_FORMAT('2024-06-04', '%Y-%m-%d')` → `'2024-06-04'`      |
-| [CONVERT_TIMEZONE](convert-timezone.md)   | 转换时间戳至目标时区             | `CONVERT_TIMEZONE('America/Los_Angeles', '2024-11-01 11:36:10')` → `2024-10-31 20:36:10` |
+| [CONVERT_TIMEZONE](convert-timezone.md)   | 转换时间戳至目标时区             | `CONVERT_TIMEZONE('America/Los_Angeles', '2024-11-01 11:36:10')` → `2024-11-01 04:36:10` |
 
 ## 日期与时间算术函数
 
@@ -53,9 +53,9 @@ title: 日期与时间函数
 | [ADD INTERVAL](addinterval.md)           | 添加时间间隔                                               | `'2024-06-04' + INTERVAL 1 DAY` → `2024-06-05`                                       |
 | [SUBTRACT INTERVAL](subtractinterval.md) | 减去时间间隔                                               | `'2024-06-04' - INTERVAL 1 MONTH` → `2024-05-04`                                     |
 | [DATE_DIFF](date-diff.md)                | 计算日期差值                                       | `DATE_DIFF(DAY, '2024-06-01', '2024-06-04')` → `3`                                   |
-| [TIMESTAMP_DIFF](timestamp-diff.md)      | 计算时间戳差值                                     | `TIMESTAMP_DIFF(HOUR, '2024-06-04 10:00:00', '2024-06-04 15:00:00')` → `5`           |
+| [TIMESTAMP_DIFF](timestamp-diff.md)      | 以时间间隔形式返回两个时间戳的差值                           | `TIMESTAMP_DIFF('2024-06-04 15:00:00', '2024-06-04 10:00:00')` → `5:00:00`           |
 | [MONTHS_BETWEEN](months-between.md)      | 计算月份差值                                       | `MONTHS_BETWEEN('2024-06-04', '2024-01-04')` → `5`                                   |
-| [DATE_BETWEEN](date-between.md)          | 判断日期是否在指定范围内                             | `DATE_BETWEEN('2024-06-04', '2024-06-01', '2024-06-10')` → `true`                    |
+| [DATE_BETWEEN](date-between.md)          | 计算两个日期之间完整时间单位的差值                           | `DATE_BETWEEN(DAY, '2024-06-01', '2024-06-04')` → `3`                                |
 | [AGE](age.md)                            | 计算时间差              | `AGE('2000-01-01'::TIMESTAMP, '1990-05-15'::TIMESTAMP)` → `9 years 7 months 17 days` |
 | [ADD_MONTHS](add-months.md)              | 添加月份（智能处理月末）                             | `ADD_MONTHS('2025-04-30',1)` → `2025-05-31`                                          |
 
@@ -86,4 +86,4 @@ title: 日期与时间函数
 | 函数                      | 描述         | 示例                                                                     |
 |---------------------------|--------------|--------------------------------------------------------------------------|
 | [TIMEZONE](timezone.md)   | 获取当前时区 | `TIMEZONE()` → `'UTC'`                                                   |
-| [TIME_SLOT](time-slot.md) | 获取时间槽   | `TIME_SLOT('2024-06-04 12:30:45', 15, 'MINUTE')` → `2024-06-04 12:30:00` |
+| [TIME_SLOT](time-slot.md) | 将时间戳向下对齐到 30 分钟时间槽（支持可选时区） | `TIME_SLOT('2024-06-04 12:30:45')` → `2024-06-04 12:30:00` |

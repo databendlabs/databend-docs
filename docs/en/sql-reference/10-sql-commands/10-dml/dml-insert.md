@@ -18,7 +18,7 @@ See also: [INSERT (multi-table)](dml-insert-multi.md)
 ```sql
 INSERT { OVERWRITE [ INTO ] | INTO } <table>
     -- Optionally specify the columns to insert into
-    ( <column> [ , ... ] )
+    [ ( <column> [ , ... ] ) ]
     -- Insertion options:
     {
         -- Directly insert values or default values
@@ -225,14 +225,12 @@ FILE_FORMAT = (TYPE = PARQUET);
 3. Insert data from the staged Parquet file with `INSERT INTO`
 
 :::tip
-You can specify the file format and various copy-related settings with the FILE_FORMAT and COPY_OPTIONS available in the [COPY INTO](dml-copy-into-table.md) command. When `purge` is set to `true`, the original file will only be deleted if the data update is successful.
+When querying staged files in the `FROM` clause, you can pass stage query options such as `FILE_FORMAT`, `FILES`, `PATTERN`, `CONNECTION`, and `CASE_SENSITIVE` (for example, `@mystage (FILE_FORMAT => 'parquet', PATTERN => '.*[.]parquet')`). See [Query Staged Files](/guides/load-data/stages) for details.
 :::
 
 ```sql
-INSERT INTO sample 
-    (id, city, score) 
-ON
-    (Id)
+INSERT INTO sample
+    (id, city, score)
 SELECT
     $1, $2, $3
 FROM

@@ -15,10 +15,6 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 TO_SECONDS(<seconds>)
 ```
 
-## 别名
-
-- [EPOCH](epoch.md)
-
 ## 返回类型
 
 Interval（格式为 `hh:mm:ss`）。

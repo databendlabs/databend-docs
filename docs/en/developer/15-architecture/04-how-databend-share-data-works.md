@@ -70,7 +70,7 @@ SELECT order_date, SUM(profit) FROM finance_view GROUP BY order_date;
 **Real-Time Updates**: When source data changes, all attached tables see it instantly
 ```sql
 INSERT INTO company_sales VALUES (1001, 501, 'Laptop', 1299.99, 299.99, 'user@email.com', '2025-01-20');
-SELECT COUNT(*) FROM marketing_view WHERE order_date = '2024-01-20'; -- Returns: 1
+SELECT COUNT(*) FROM marketing_view WHERE order_date = '2025-01-20'; -- Returns: 1
 ```
 
 **Column-Level Security**: Teams only see what they need - Marketing can't see profit, Finance can't see customer emails
@@ -116,7 +116,7 @@ Query: SELECT product, SUM(amount) FROM marketing_view GROUP BY product
 ┌───────────────────┐    ┌─────────────────────────────────────┐
 │ 3. Check Stats &  │───►│ • Segment min/max values            │
 │    Indexes        │    │ • Bloom filters                     │
-└───────────────────┘    │ • Aggregate indexes                 │
+└───────────────────┘    │ • Inverted and vector indexes       │
         │                └─────────────────────────────────────┘
         ▼
 ┌───────────────────┐    ┌─────────────────────────────────────┐

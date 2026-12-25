@@ -2,7 +2,7 @@
 title: MAP (Map) 函数
 ---
 
-本节提供了 Databend 中 MAP 函数的参考信息。MAP 函数允许您创建、操作和提取 MAP 数据结构（键值对）中的信息。
+本节提供了 Databend 中 MAP 函数的参考信息。MAP 函数允许你创建、操作和提取 MAP 数据结构（键值对）中的信息。
 
 ## MAP 创建与合并
 
@@ -30,8 +30,8 @@ title: MAP (Map) 函数
 
 | 函数 | 描述 | 示例 |
 |----------|-------------|--------|
-| [MAP_TRANSFORM_KEYS](map/map-transform-keys) | 对 MAP 中的每个键应用一个函数 | `MAP_TRANSFORM_KEYS({'a':1,'b':2}, x -> UPPER(x))` → `{'A':1,'B':2}` |
-| [MAP_TRANSFORM_VALUES](map/map-transform-values) | 对 MAP 中的每个值应用一个函数 | `MAP_TRANSFORM_VALUES({'a':1,'b':2}, x -> x * 10)` → `{'a':10,'b':20}` |
+| [MAP_TRANSFORM_KEYS](map/map-transform-keys) | 对 MAP 中的每个键应用一个函数 | `MAP_TRANSFORM_KEYS({'a':1,'b':2}, (k, v) -> UPPER(k))` → `{'A':1,'B':2}` |
+| [MAP_TRANSFORM_VALUES](map/map-transform-values) | 对 MAP 中的每个值应用一个函数 | `MAP_TRANSFORM_VALUES({'a':1,'b':2}, (k, v) -> v * 10)` → `{'a':10,'b':20}` |
 
 ## MAP 筛选与选择
 

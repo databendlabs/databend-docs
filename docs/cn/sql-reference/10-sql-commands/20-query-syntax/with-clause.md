@@ -10,9 +10,9 @@ WITH 子句是一个可选子句，位于 SELECT 语句主体之前，用于定�
 
 ```sql
 [ WITH
-    cte_name1 [ ( cte_column_list ) ] AS ( SELECT ... )
-  [ , cte_name2 [ ( cte_column_list ) ] AS ( SELECT ... ) ]
-  [ , cte_nameN [ ( cte_column_list ) ] AS ( SELECT ... ) ]
+    cte_name1 [ ( cte_column_list ) ] AS [ MATERIALIZED ] ( SELECT ... )
+  [ , cte_name2 [ ( cte_column_list ) ] AS [ MATERIALIZED ] ( SELECT ... ) ]
+  [ , cte_nameN [ ( cte_column_list ) ] AS [ MATERIALIZED ] ( SELECT ... ) ]
 ]
 SELECT ...
 ```
@@ -97,6 +97,7 @@ ORDER BY num DESC;
 ## 使用须知
 
 - CTE 是临时的命名结果集，仅在查询期间存在
+- 当同一个 CTE 在查询中被多次引用时，可以使用 `AS MATERIALIZED (...)` 将其物化，避免重复计算
 - 在同一个 WITH 子句中，CTE 名称必须是唯一的
 - 一个 CTE 可以引用在同一个 WITH 子句中先前定义的 CTE
 - 递归 CTE 需要一个锚点子句和一个递归子句，并通过 UNION ALL 连接

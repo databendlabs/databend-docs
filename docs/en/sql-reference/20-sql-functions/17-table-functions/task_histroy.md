@@ -23,7 +23,7 @@ All the arguments are optional.
 
 `SCHEDULED_TIME_RANGE_START => <constant_expr>`, `SCHEDULED_TIME_RANGE_END => <constant_expr>`
 
-Time range (in TIMESTAMP_LTZ format), within the last 7 days, in which the task execution was scheduled. If the time range does not fall within the last 7 days, an error is returned.
+Time range (in `TIMESTAMP` or `DATE` format), within the last 7 days, in which the task execution was scheduled. If the time range does not fall within the last 7 days, an error is returned.
 
 * If `SCHEDULED_TIME_RANGE_END` is not specified, the function returns those tasks that have already completed, are currently running, or are scheduled in the future.
 * If `SCHEDULED_TIME_RANGE_END` is CURRENT_TIMESTAMP, the function returns those tasks that have already completed or are currently running. Note that a task that is executed immediately before the current time might still be identified as scheduled.
@@ -55,7 +55,7 @@ Unique identifier for the root task in a task graph. This ID matches the ID colu
 
 ## Usage Notes
 * This function returns a maximum of 10,000 rows, set in the RESULT_LIMIT argument value. The default value is 100.
-* This function returns results only for the ACCOUNTADMIN role.
+* Visibility is role-based: results include only tasks accessible to the caller's active role and privileges.
 
 
 ## Examples

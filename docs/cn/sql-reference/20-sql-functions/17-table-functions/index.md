@@ -9,7 +9,7 @@ title: 表函数 (Table Functions)
 | 函数 | 描述 | 示例 |
 |------|------|------|
 | [INFER_SCHEMA](./01-infer-schema.md) | 检测文件元数据模式并获取列定义 | `SELECT * FROM INFER_SCHEMA(LOCATION => '@mystage/data/')` |
-| [INSPECT_PARQUET](./02-inspect-parquet.md) | 检查 Parquet 文件结构 | `SELECT * FROM INSPECT_PARQUET(LOCATION => '@mystage/data.parquet')` |
+| [INSPECT_PARQUET](./02-inspect-parquet.md) | 检查 Parquet 文件结构 | `SELECT * FROM INSPECT_PARQUET('@mystage/data.parquet')` |
 | [LIST_STAGE](./03-list-stage.md) | 列出 Stage 中的文件 | `SELECT * FROM LIST_STAGE(LOCATION => '@mystage/data/')` |
 | [RESULT_SCAN](./result-scan.md) | 检索历史查询的结果集 | `SELECT * FROM RESULT_SCAN(LAST_QUERY_ID())` |
 
@@ -23,7 +23,7 @@ title: 表函数 (Table Functions)
 
 | 函数 | 描述 | 示例 |
 |------|------|------|
-| [SHOW_GRANTS](./show-grants.md) | 显示已授予权限 | `SELECT * FROM SHOW_GRANTS()` |
+| [SHOW_GRANTS](./show-grants.md) | 显示已授予权限 | `SELECT * FROM SHOW_GRANTS('role', 'analyst')` |
 | [SHOW_VARIABLES](./show-variables.md) | 显示系统变量 | `SELECT * FROM SHOW_VARIABLES()` |
 | [STREAM_STATUS](./stream-status.md) | 显示流状态信息 | `SELECT * FROM STREAM_STATUS('mystream')` |
 | [TASK_HISTORY](./task_histroy.md) | 显示任务执行历史 | `SELECT * FROM TASK_HISTORY(TASK_NAME => 'mytask')` |
@@ -31,6 +31,7 @@ title: 表函数 (Table Functions)
 | [FUSE_AMEND](./fuse-amend.md) | 执行数据修正操作 | `SELECT * FROM FUSE_AMEND('default', 'mytable')` |
 | [TAG_REFERENCES](./tag-references.md) | 返回指定对象上分配的所有 Tag | `SELECT * FROM TAG_REFERENCES('default.users', 'TABLE')` |
 | [GET_LINEAGE](./get-lineage.md) | 返回对象和列的上游或下游血缘 | `SELECT * FROM GET_LINEAGE('mydb.mytable', 'TABLE', 'UPSTREAM')` |
+| [SYSTEM$SET_CACHE_CAPACITY](./set-cache-capacity.md) | 在运行时设置指定缓存的容量上限 | `CALL system$set_cache_capacity('memory_cache_bloom_index_file_meta_data', 104857600)` |
 
 ## 通知
 
@@ -42,8 +43,8 @@ title: 表函数 (Table Functions)
 
 | 函数 | 描述 | 示例 |
 |------|------|------|
-| [ICEBERG_MANIFEST](./iceberg-manifest.md) | 显示 Iceberg 表清单信息 | `SELECT * FROM ICEBERG_MANIFEST('mytable')` |
-| [ICEBERG_SNAPSHOT](./iceberg-snapshot.md) | 显示 Iceberg 表快照信息 | `SELECT * FROM ICEBERG_SNAPSHOT('mytable')` |
+| [ICEBERG_MANIFEST](./iceberg-manifest.md) | 显示 Iceberg 表清单信息 | `SELECT * FROM ICEBERG_MANIFEST('mydb', 'mytable')` |
+| [ICEBERG_SNAPSHOT](./iceberg-snapshot.md) | 显示 Iceberg 表快照信息 | `SELECT * FROM ICEBERG_SNAPSHOT('mydb', 'mytable')` |
 
 ## 匿名化
 

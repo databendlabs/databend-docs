@@ -20,7 +20,7 @@ Databend 中的结构化与半结构化函数能够高效处理数组（Array）
 | [JSON_PATH_QUERY](semi-structured-functions/json/json-path-query) | 使用 JSONPath 查询 JSON 数据 | `JSON_PATH_QUERY(json_obj, '$.items[*]')` |
 | [JSON_PATH_QUERY_ARRAY](semi-structured-functions/json/json-path-query-array) | 查询 JSON 数据并以数组形式返回结果 | `JSON_PATH_QUERY_ARRAY(json_obj, '$.items')` |
 | [JSON_PATH_QUERY_FIRST](semi-structured-functions/json/json-path-query-first) | 返回 JSON 路径查询的第一个结果 | `JSON_PATH_QUERY_FIRST(json_obj, '$.items[*]')` |
-| [JSON_PATH_MATCH](semi-structured-functions/json/json-path-match) | 根据路径模式匹配 JSON 值 | `JSON_PATH_MATCH(json_obj, '$.age')` |
+| [JSON_PATH_MATCH](semi-structured-functions/json/json-path-match) | 评估 JSONPath 谓词并返回布尔值 | `JSON_PATH_MATCH(json_obj, '$.age > 18')` |
 | [JQ](semi-structured-functions/json/jq) | 使用 jq 语法进行高级 JSON 处理 | `JQ('.name', json_obj)` |
 
 ### 值提取
@@ -52,13 +52,13 @@ Databend 中的结构化与半结构化函数能够高效处理数组（Array）
 |----------|-------------|--------|
 | [ARRAY_CONSTRUCT](semi-structured-functions/array/array-construct) | 从单个值创建数组 | `ARRAY_CONSTRUCT(1, 2, 3)` |
 | [RANGE](semi-structured-functions/array/range) | 生成连续数字的数组 | `RANGE(1, 5)` |
-| [GET](semi-structured-functions/array/get) | 通过索引从数组中获取元素 | `GET(PARSE_JSON('[1,2,3]'), 0)` |
+| [GET](semi-structured-functions/array/get) | 通过索引从数组中获取元素 | `GET([1,2,3], 1)` |
 | [ARRAY_GET](semi-structured-functions/array/array-get) | GET 函数的别名 | `ARRAY_GET([1,2,3], 1)` |
 | [CONTAINS](semi-structured-functions/array/contains) | 检查数组是否包含特定值 | `CONTAINS([1,2,3], 2)` |
 | [ARRAY_CONTAINS](semi-structured-functions/array/array-contains) | 检查数组是否包含特定值 | `ARRAY_CONTAINS([1,2,3], 2)` |
 | [ARRAY_APPEND](semi-structured-functions/array/array-append) | 将元素追加到数组末尾 | `ARRAY_APPEND([1,2], 3)` |
-| [ARRAY_PREPEND](semi-structured-functions/array/array-prepend) | 将元素前插到数组开头 | `ARRAY_PREPEND([2,3], 1)` |
-| [ARRAY_INSERT](semi-structured-functions/array/array-insert) | 在指定位置插入元素 | `ARRAY_INSERT([1,3], 1, 2)` |
+| [ARRAY_PREPEND](semi-structured-functions/array/array-prepend) | 将元素前插到数组开头 | `ARRAY_PREPEND(1, [2,3])` |
+| [ARRAY_INSERT](semi-structured-functions/array/array-insert) | 在指定位置插入元素 | `ARRAY_INSERT(PARSE_JSON('[1,3]'), 1, 2::VARIANT)` |
 | [ARRAY_REMOVE](semi-structured-functions/array/array-remove) | 移除所有出现的指定元素 | `ARRAY_REMOVE([1,2,2,3], 2)` |
 | [ARRAY_REMOVE_FIRST](semi-structured-functions/array/array-remove-first) | 从数组中移除第一个元素 | `ARRAY_REMOVE_FIRST([1,2,3])` |
 | [ARRAY_REMOVE_LAST](semi-structured-functions/array/array-remove-last) | 从数组中移除最后一个元素 | `ARRAY_REMOVE_LAST([1,2,3])` |
@@ -67,18 +67,18 @@ Databend 中的结构化与半结构化函数能够高效处理数组（Array）
 | [SLICE](semi-structured-functions/array/slice) | ARRAY_SLICE 函数的别名 | `SLICE([1,2,3,4], 1, 2)` |
 | [ARRAYS_ZIP](semi-structured-functions/array/arrays-zip) | 按元素方式组合多个数组 | `ARRAYS_ZIP([1,2], ['a','b'])` |
 | [ARRAY_DISTINCT](semi-structured-functions/array/array-distinct) | 从数组中返回唯一元素 | `ARRAY_DISTINCT([1,2,2,3])` |
-| [ARRAY_UNIQUE](semi-structured-functions/array/array-unique) | ARRAY_DISTINCT 函数的别名 | `ARRAY_UNIQUE([1,2,2,3])` |
+| [ARRAY_UNIQUE](semi-structured-functions/array/array-unique) | 返回数组中唯一元素的数量 | `ARRAY_UNIQUE([1,2,2,3])` → `3` |
 | [ARRAY_INTERSECTION](semi-structured-functions/array/array-intersection) | 返回数组之间的共同元素 | `ARRAY_INTERSECTION([1,2,3], [2,3,4])` |
 | [ARRAY_EXCEPT](semi-structured-functions/array/array-except) | 返回存在于第一个数组但不存在于第二个数组中的元素 | `ARRAY_EXCEPT([1,2,3], [2,3])` |
 | [ARRAY_OVERLAP](semi-structured-functions/array/array-overlap) | 检查数组是否有共同元素 | `ARRAY_OVERLAP([1,2], [2,3])` |
 | [ARRAY_TRANSFORM](semi-structured-functions/array/array-transform) | 对每个数组元素应用函数 | `ARRAY_TRANSFORM([1,2,3], x -> x * 2)` |
 | [ARRAY_FILTER](semi-structured-functions/array/array-filter) | 根据条件筛选数组元素 | `ARRAY_FILTER([1,2,3,4], x -> x > 2)` |
-| [ARRAY_REDUCE](semi-structured-functions/array/array-reduce) | 使用聚合将数组归约为单个值 | `ARRAY_REDUCE([1,2,3], 0, (acc, x) -> acc + x)` |
+| [ARRAY_REDUCE](semi-structured-functions/array/array-reduce) | 使用聚合将数组归约为单个值 | `ARRAY_REDUCE([1,2,3], (acc, x) -> acc + x)` |
 | [ARRAY_AGGREGATE](semi-structured-functions/array/array-aggregate) | 使用函数聚合数组元素 | `ARRAY_AGGREGATE([1,2,3], 'sum')` |
 | [ARRAY_COMPACT](semi-structured-functions/array/array-compact) | 从数组中移除 null 值 | `ARRAY_COMPACT([1, NULL, 2, NULL, 3])` |
 | [ARRAY_FLATTEN](semi-structured-functions/array/array-flatten) | 将嵌套数组展平为单个数组 | `ARRAY_FLATTEN([[1,2], [3,4]])` |
 | [ARRAY_REVERSE](semi-structured-functions/array/array-reverse) | 反转数组元素的顺序 | `ARRAY_REVERSE([1,2,3])` |
-| [ARRAY_INDEXOF](semi-structured-functions/array/array-indexof) | 返回元素首次出现的索引 | `ARRAY_INDEXOF([1,2,3,2], 2)` |
+| [ARRAY_INDEXOF](semi-structured-functions/array/array-indexof) | 返回元素首次出现的索引 | `ARRAY_INDEXOF([1,2,3,2], 2)` → `2` |
 | [UNNEST](semi-structured-functions/array/unnest) | 将数组展开为单独的行 | `UNNEST([1,2,3])` |
 
 ## 对象函数
@@ -103,8 +103,8 @@ Databend 中的结构化与半结构化函数能够高效处理数组（Array）
 | [MAP_CONTAINS_KEY](semi-structured-functions/map/map-contains-key) | 检查映射是否包含特定键 | `MAP_CONTAINS_KEY({'a':1}, 'a')` |
 | [MAP_INSERT](semi-structured-functions/map/map-insert) | 向映射中插入键值对 | `MAP_INSERT({'a':1}, 'b', 2)` |
 | [MAP_DELETE](semi-structured-functions/map/map-delete) | 从映射中移除键值对 | `MAP_DELETE({'a':1, 'b':2}, 'b')` |
-| [MAP_TRANSFORM_KEYS](semi-structured-functions/map/map-transform-keys) | 对映射中的每个键应用函数 | `MAP_TRANSFORM_KEYS(map, k -> UPPER(k))` |
-| [MAP_TRANSFORM_VALUES](semi-structured-functions/map/map-transform-values) | 对映射中的每个值应用函数 | `MAP_TRANSFORM_VALUES(map, v -> v * 2)` |
+| [MAP_TRANSFORM_KEYS](semi-structured-functions/map/map-transform-keys) | 对映射中的每个键应用函数 | `MAP_TRANSFORM_KEYS(map, (k, v) -> UPPER(k))` |
+| [MAP_TRANSFORM_VALUES](semi-structured-functions/map/map-transform-values) | 对映射中的每个值应用函数 | `MAP_TRANSFORM_VALUES(map, (k, v) -> v * 2)` |
 | [MAP_FILTER](semi-structured-functions/map/map-filter) | 根据谓词筛选键值对 | `MAP_FILTER(map, (k, v) -> v > 10)` |
 | [MAP_PICK](semi-structured-functions/map/map-pick) | 使用指定键创建新映射 | `MAP_PICK({'a':1, 'b':2, 'c':3}, 'a', 'c')` |
 

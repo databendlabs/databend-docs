@@ -16,6 +16,8 @@ title: '聚合函数'
 | [MIN](aggregate-min.md) | 返回最小值 | `MIN(price)` → `9.99` |
 | [MAX](aggregate-max.md) | 返回最大值 | `MAX(price)` → `99.99` |
 | [ANY_VALUE](aggregate-any-value.md) | 从分组中返回任意一个值 | `ANY_VALUE(status)` → `'active'` |
+| [BOOL_AND](aggregate-bool-and.md) | 如果所有非 NULL 值均为 true，则返回 true | `BOOL_AND(is_active)` → `true` |
+| [BOOL_OR](aggregate-bool-or.md) | 如果至少有一个非 NULL 值为 true，则返回 true | `BOOL_OR(is_active)` → `true` |
 
 ## 条件聚合
 
@@ -58,8 +60,8 @@ title: '聚合函数'
 | 函数 | 描述 | 示例 |
 |----------|-------------|---------|
 | [ARRAY_AGG](aggregate-array-agg.md) | 将值收集到一个数组中 | `ARRAY_AGG(product)` → `['A', 'B', 'C']` |
-| [GROUP_ARRAY_MOVING_AVG](aggregate-group-array-moving-avg.md) | 计算数组的移动平均值 | `GROUP_ARRAY_MOVING_AVG(3)(values)` → `[null, null, 3.0, 6.0, 9.0]` |
-| [GROUP_ARRAY_MOVING_SUM](aggregate-group-array-moving-sum.md) | 计算数组的移动总和 | `GROUP_ARRAY_MOVING_SUM(2)(values)` → `[null, 3, 7, 11, 15]` |
+| [GROUP_ARRAY_MOVING_AVG](aggregate-group-array-moving-avg.md) | 计算数组的移动平均值 | `GROUP_ARRAY_MOVING_AVG(2)(request_num)` → `[5.0, 11.5, 21.5]` |
+| [GROUP_ARRAY_MOVING_SUM](aggregate-group-array-moving-sum.md) | 计算数组的移动总和 | `GROUP_ARRAY_MOVING_SUM(2)(request_num)` → `[10, 23, 43]` |
 
 ## 地理空间聚合
 
@@ -96,7 +98,7 @@ title: '聚合函数'
 
 | 函数 | 描述 | 示例 |
 |----------|-------------|---------|
-| [RETENTION](aggregate-retention.md) | 计算留存率 | `RETENTION(action = 'signup', action = 'purchase')` → `[100, 40]` |
+| [RETENTION](aggregate-retention.md) | 返回各留存条件的满足标志（`1` 或 `0`） | `RETENTION(action = 'signup', action = 'purchase')` → `[1, 1]` |
 | [WINDOW_FUNNEL](aggregate-windowfunnel.md) | 在时间窗口内搜索事件序列 | `WINDOW_FUNNEL(1800)(timestamp, event='view', event='click', event='purchase')` → `2` |
 
 ## 匿名化

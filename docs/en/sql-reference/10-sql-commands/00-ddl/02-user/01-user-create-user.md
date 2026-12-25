@@ -16,20 +16,31 @@ See also:
 ## Syntax
 
 ```sql
-CREATE [ OR REPLACE ] USER <name> IDENTIFIED [ WITH <auth_type> ] BY '<password>' 
-[ WITH MUST_CHANGE_PASSWORD = true | false ]
-[ WITH SET PASSWORD POLICY = '<policy_name>' ]
-[ WITH SET NETWORK POLICY = '<policy_name>' ]
-[ WITH DEFAULT_ROLE = '<role_name>' ]
-[ WITH DISABLED = true | false ]
+CREATE [ OR REPLACE ] USER [ IF NOT EXISTS ] <name>
+    IDENTIFIED [ WITH <auth_type> ] [ BY '<password>' ]
+    [ WITH <user_option> [ , ... ] ]
+
+<user_option> ::=
+      MUST_CHANGE_PASSWORD = true | false
+    | SET PASSWORD POLICY = '<policy_name>'
+    | SET NETWORK POLICY = '<policy_name>'
+    | SET WORKLOAD GROUP = '<workload_group_name>'
+    | DEFAULT_ROLE = '<role_name>'
+    | DEFAULT_WAREHOUSE = '<warehouse_name>'
+    | DISABLED = true | false
+    | ADD PUBLIC_KEY = '<public_key>' [ LABEL = '<label>' ]
 ```
 
 **Parameters:**
 - `<name>`: Username (cannot contain single quotes, double quotes, backspace, or form feed characters)
-- `<auth_type>`: Authentication type - `double_sha1_password` (default), `sha256_password`, or `no_password`
+- `<auth_type>`: Authentication type — `double_sha1_password` (default), `sha256_password`, `no_password`, `jwt`, or `key_pair`
+- `BY '<password>'`: Password or key credential. Optional for authentication types such as `no_password` or `jwt`; for `key_pair`, supply a public key (PEM or base64)
 - `MUST_CHANGE_PASSWORD`: When `true`, user must change password at first login
+- `SET PASSWORD POLICY` / `SET NETWORK POLICY` / `SET WORKLOAD GROUP`: Assigns a password policy, network policy, or workload group to the user
 - `DEFAULT_ROLE`: Sets the default role. The role must exist. Non-`public` roles are granted to the new user; `public` remains implicit.
+- `DEFAULT_WAREHOUSE`: Sets the default warehouse for the user
 - `DISABLED`: When `true`, user is created in disabled state and cannot log in
+- `ADD PUBLIC_KEY`: Adds a public key with an optional `LABEL` for `key_pair` authentication
 
 ## Default Role Behavior
 

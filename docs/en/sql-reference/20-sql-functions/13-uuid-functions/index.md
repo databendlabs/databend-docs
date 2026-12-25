@@ -13,15 +13,14 @@ This page provides reference information for the UUID-related functions in Datab
 
 ## Usage Examples
 
-### Generating Primary Keys
+### Generating Unique Identifiers
 
 ```sql
--- Create a table with UUID primary key
+-- Create a table with an auto-generated UUID column
 CREATE TABLE users (
-  id UUID DEFAULT GEN_RANDOM_UUID(),
+  id VARCHAR DEFAULT GEN_RANDOM_UUID(),
   username VARCHAR,
-  email VARCHAR,
-  PRIMARY KEY(id)
+  email VARCHAR
 );
 
 -- Insert data without specifying UUID

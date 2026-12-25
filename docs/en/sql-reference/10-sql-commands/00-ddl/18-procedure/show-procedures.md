@@ -10,7 +10,7 @@ Returns a list of all stored procedures in the system.
 ## Syntax
 
 ```sql
-SHOW PROCEDURES
+SHOW PROCEDURES [ LIKE '<pattern>' | WHERE <expr> ] [ LIMIT <limit> ]
 ```
 
 ## Examples

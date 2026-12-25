@@ -13,7 +13,7 @@ See also: [system.functions](../../00-sql-reference/31-system-tables/system-func
 ## Syntax
 
 ```sql
-SHOW FUNCTIONS [LIKE '<pattern>' | WHERE <expr>] | [LIMIT <limit>]
+SHOW FUNCTIONS [LIKE '<pattern>' | WHERE <expr>] [LIMIT <limit>]
 ```
 
 ## Example

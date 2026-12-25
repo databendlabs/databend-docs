@@ -13,7 +13,7 @@ See also: [system.indexes](../../00-sql-reference/31-system-tables/system-indexe
 ## Syntax
 
 ```sql
-SHOW INDEXES [LIKE '<pattern>' | WHERE <expr>] | [LIMIT <limit>]
+SHOW INDEXES [LIKE '<pattern>' | WHERE <expr>] [LIMIT <limit>]
 ```
 
 ## Example

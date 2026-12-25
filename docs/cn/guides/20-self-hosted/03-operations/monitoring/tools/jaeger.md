@@ -36,7 +36,7 @@ docker run --rm -d --name jaeger \
 
 1. 按照 [部署指南](/guides/self-hosted) 部署 Databend。
 
-2. 在配置文件 [databend-query.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-query.toml) 中启用 tracing。更多信息，请参见 [通过配置文件启用](../30-tracing.md#enabling-with-configuration-file)。
+2. 在配置文件 [databend-query.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-query.toml) 中启用 tracing。更多信息，请参见 [启用 OpenTelemetry 追踪](../30-tracing.md#启用-opentelemetry-追踪)。
 
 ```toml title='databend-query.toml'
 ...
@@ -55,7 +55,7 @@ INSERT INTO t1 VALUES(1);
 INSERT INTO t1 SELECT * FROM t1;
 ```
 
-### 步骤 3. 在 Jaegar 上检查追踪信息
+### 步骤 3. 在 Jaeger 上检查追踪信息
 
 1. 访问 http://127.0.0.1:16686/ 并选择 **Search** 选项卡。
 

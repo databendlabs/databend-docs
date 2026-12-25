@@ -153,7 +153,7 @@ df.plot.bar(x='date', y='count')
 
 ### 步骤 1. 获取连接信息
 
-从 Databend Cloud 获取连接信息，具体操作请参阅[连接计算集群](/guides/cloud/resources/warehouses#connecting)。
+从 Databend Cloud 获取连接信息，具体操作请参阅[连接计算集群](/guides/cloud/resources/warehouses#连接计算集群)。
 
 ### 步骤 2. 部署 Jupyter Notebook
 

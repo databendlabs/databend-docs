@@ -2,4 +2,4 @@
 title: ST_GEOMFROMTEXT
 ---
 
-[ST_GEOMTRYFROMWKT](st-geometryfromwkt.md) 的别名。
+[ST_GEOMETRYFROMWKT](st-geometryfromwkt.md) 的别名。

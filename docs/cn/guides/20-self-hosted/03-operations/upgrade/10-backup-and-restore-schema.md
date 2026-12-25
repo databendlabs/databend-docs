@@ -42,7 +42,7 @@ mydumper --host 127.0.0.1 --user user1 --password abc123 --port 3307 \
 ```
 
 :::tip
-`--host`: 不要转储或导入表数据。
+`--host`: Databend 服务器的主机地址。
 
 `--no-locks`: 不执行临时共享读锁。
 

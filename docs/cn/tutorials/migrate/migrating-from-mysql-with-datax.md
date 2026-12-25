@@ -46,7 +46,7 @@ databend> create table migrated_db.tb01(id int null, d double null, t TIMESTAMP 
             "connection": [
               {
                 "jdbcUrl": [
-                  "jdbc:mysql://127.0.0.1:3307/db"
+                  "jdbc:mysql://127.0.0.1:3306/db"
                 ],
                 "driver": "com.mysql.jdbc.Driver",
                 "table": [

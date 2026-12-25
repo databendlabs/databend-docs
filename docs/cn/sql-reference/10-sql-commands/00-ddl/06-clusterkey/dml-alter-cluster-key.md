@@ -33,6 +33,6 @@ SELECT * FROM clustering_information('db1','playground');
 -- 删除 cluster key
 ALTER TABLE playground DROP CLUSTER KEY;
 
--- 通过表达式添加 cluster key
-ALTER TABLE playground CLUSTER BY(rand()+a); 
+-- 通过确定性表达式添加 cluster key
+ALTER TABLE playground CLUSTER BY (a + b);
 ```

@@ -15,17 +15,17 @@ This section provides reference information for object functions in Databend. Ob
 
 | Function | Description | Example |
 |----------|-------------|---------|
-| [OBJECT_KEYS](object/object-keys) | Returns all keys from a JSON object as an array | `OBJECT_KEYS({"name":"John","age":30})` → `["name","age"]` |
+| [OBJECT_KEYS](object/object-keys) | Returns all keys from a JSON object as an array | `OBJECT_KEYS(PARSE_JSON('{"name":"John","age":30}'))` → `["name","age"]` |
 
 ## Object Modification
 
 | Function | Description | Example |
 |----------|-------------|---------|
-| [OBJECT_INSERT](object/object-insert) | Inserts or updates a key-value pair in a JSON object | `OBJECT_INSERT({"name":"John"}, "age", 30)` → `{"name":"John","age":30}` |
-| [OBJECT_DELETE](object/object-delete) | Removes a key-value pair from a JSON object | `OBJECT_DELETE({"name":"John","age":30}, "age")` → `{"name":"John"}` |
+| [OBJECT_INSERT](object/object-insert) | Inserts or updates a key-value pair in a JSON object | `OBJECT_INSERT(PARSE_JSON('{"name":"John"}'), 'age', 30)` → `{"name":"John","age":30}` |
+| [OBJECT_DELETE](object/object-delete) | Removes a key-value pair from a JSON object | `OBJECT_DELETE(PARSE_JSON('{"name":"John","age":30}'), 'age')` → `{"name":"John"}` |
 
 ## Object Selection
 
 | Function | Description | Example |
 |----------|-------------|---------|
-| [OBJECT_PICK](object/object-pick) | Creates a new object with only specified keys | `OBJECT_PICK({"a":1,"b":2,"c":3}, ["a","c"])` → `{"a":1,"c":3}` |
+| [OBJECT_PICK](object/object-pick) | Creates a new object with only specified keys | `OBJECT_PICK(PARSE_JSON('{"a":1,"b":2,"c":3}'), 'a', 'c')` → `{"a":1,"c":3}` |

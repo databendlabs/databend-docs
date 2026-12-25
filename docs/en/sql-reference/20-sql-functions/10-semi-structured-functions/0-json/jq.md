@@ -22,6 +22,11 @@ JQ (<jq_expression>, <json_data>)
 
 The JQ function returns a set of JSON values, where each value corresponds to an element of the transformed or extracted result based on the `<jq_expression>`.
 
+## Notes
+
+- `env` is disabled and cannot access environment variables.
+- `halt` and `halt_error` raise a query error.
+
 ## Examples
 
 To start, we create a table named `customer_data` with columns for `id` and `profile`, where `profile` is a JSON type to store user information:

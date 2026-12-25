@@ -56,4 +56,25 @@ FROM events_tuple;
 └──────────────────────────┴──────────────────┘
 ```
 
+当可空元组本身为 `NULL` 时，访问其任意字段都会返回 `NULL`：
+
+```sql
+INSERT INTO events_tuple VALUES (NULL);
+
+SELECT
+  event_info.1 AS event_time,
+  event_info.2 AS description
+FROM events_tuple
+WHERE event_info IS NULL;
+```
+
+结果：
+```
+┌────────────┬─────────────┐
+│ event_time │ description │
+├────────────┼─────────────┤
+│ NULL       │ NULL        │
+└────────────┴─────────────┘
+```
+
 当需要在 SQL 表达式中传递分组值而不引入额外的表列时，元组非常方便。
