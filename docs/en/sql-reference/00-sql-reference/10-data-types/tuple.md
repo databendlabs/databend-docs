@@ -56,4 +56,25 @@ Result:
 └──────────────────────────┴──────────────────┘
 ```
 
+Reading a field of a nullable tuple returns `NULL` when the tuple itself is `NULL`:
+
+```sql
+INSERT INTO events_tuple VALUES (NULL);
+
+SELECT
+  event_info.1 AS event_time,
+  event_info.2 AS description
+FROM events_tuple
+WHERE event_info IS NULL;
+```
+
+Result:
+```
+┌────────────┬─────────────┐
+│ event_time │ description │
+├────────────┼─────────────┤
+│ NULL       │ NULL        │
+└────────────┴─────────────┘
+```
+
 Tuples are handy when you need to pass grouped values through SQL expressions without introducing additional table columns.

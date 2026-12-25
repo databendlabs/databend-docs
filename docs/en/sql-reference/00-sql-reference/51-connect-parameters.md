@@ -19,7 +19,7 @@ The following table lists connection parameters for accessing an Amazon S3-like 
 
 | Parameter                 	| Required? 	| Description                                                  	|
 |---------------------------	|-----------	|--------------------------------------------------------------	|
-| endpoint_url              	| Yes       	| Endpoint URL for Amazon S3-like storage service.             	|
+| endpoint_url              	| No        	| Endpoint URL for S3-compatible storage services. Optional for Amazon S3. 	|
 | access_key_id             	| Yes       	| Access key ID for identifying the requester.                 	|
 | secret_access_key         	| Yes       	| Secret access key for authentication.                        	|
 | enable_virtual_host_style 	| No        	| Whether to use virtual host-style URLs. Defaults to *false*. 	|
@@ -124,7 +124,7 @@ from the Google documentation to create and download a service account key file.
 convert it into a base64 string via the following command:
 
 ```
-base64 -i -o ~/Desktop/base64-encoded-key.txt
+base64 -i <path-to-your-key-file> -o ~/Desktop/base64-encoded-key.txt
 ```
 
 ```sql title='Examples'

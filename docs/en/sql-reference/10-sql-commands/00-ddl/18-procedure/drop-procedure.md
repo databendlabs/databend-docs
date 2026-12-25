@@ -10,7 +10,7 @@ Deletes an existing stored procedure.
 ## Syntax
 
 ```sql
-DROP PROCEDURE <procedure_name>([<parameter_type1>, <parameter_type2>, ...])
+DROP PROCEDURE [ IF EXISTS ] <procedure_name>([<parameter_type1>, <parameter_type2>, ...])
 ```
 
 - If a procedure has no parameters, use empty parentheses: `DROP PROCEDURE <procedure_name>()`;

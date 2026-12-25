@@ -12,7 +12,7 @@ title: 查询语法
 | **[FROM / JOIN](query-syntax/query-join)** | 指定数据源并组合多个表 |
 | **[WHERE](query-syntax/query-select#where-clause)** | 根据条件过滤行 |
 | **[GROUP BY](query-syntax/query-group-by)** | 对行进行分组并执行聚合（SUM、COUNT、AVG 等） |
-| **[HAVING](query-syntax/query-group-by#having-clause)** | 过滤分组后的结果 |
+| **[HAVING](query-syntax/query-select#having-子句)** | 过滤分组后的结果 |
 | **[ORDER BY](query-syntax/query-select#order-by-clause)** | 对查询结果排序 |
 | **[LIMIT / TOP](query-syntax/top)** | 限制返回的行数 |
 

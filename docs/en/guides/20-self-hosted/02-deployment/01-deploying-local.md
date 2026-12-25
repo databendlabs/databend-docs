@@ -48,7 +48,7 @@ services:
     volumes:
       - databend-meta-data:/data/
     healthcheck:
-      test: ["CMD", "databend-metactl", "--grpc-api-address", "0.0.0.0:9191", "status"]
+      test: ["CMD", "databend-metactl", "status", "--grpc-api-address", "127.0.0.1:9191"]
       interval: 5s
       timeout: 3s
       retries: 10

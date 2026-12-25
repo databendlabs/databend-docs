@@ -1,28 +1,34 @@
 ---
 title: TO_DECIMAL
+title_includes: TRY_TO_DECIMAL, TO_NUMBER, TO_NUMERIC, TRY_TO_NUMBER, TRY_TO_NUMERIC
 ---
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
 <FunctionDescription description="Introduced or updated: v1.2.959"/>
 
-将一个值转换为 DECIMAL 数据类型。
+将一个值转换为 DECIMAL 数据类型。`TRY_TO_DECIMAL` 执行相同的转换，但当输入值无法转换时返回 `NULL` 而不是报错。
+
+## 别名
+
+- `TO_NUMBER`、`TO_NUMERIC`（`TO_DECIMAL` 的别名）
+- `TRY_TO_NUMBER`、`TRY_TO_NUMERIC`（`TRY_TO_DECIMAL` 的别名）
 
 ## 语法
 
 ```sql
-TO_DECIMAL
-( <expr> [, '<format>' ] [, <precision> [, <scale> ] ] )
+TO_DECIMAL( <expr> [, '<format>' ] [, <precision> [, <scale> ] ] )
+TRY_TO_DECIMAL( <expr> [, '<format>' ] [, <precision> [, <scale> ] ] )
 ```
 
 ## 参数
 
 | 参数      | 说明                                                                                                                                 |
 |-----------|--------------------------------------------------------------------------------------------------------------------------------------|
-| expr      | 布尔、数字、字符串或变体类型的表达式。                                                                                               |
+| expr      | 布尔、数字、字符串或 Variant 类型的表达式。                                                                                          |
 | format    | 可选。格式化字符串，用于指定十进制结果所需的精度和小数位数，可定义总位数和小数点后的位数。                                           |
-| precision | 可选。结果中有效数字的总位数，默认为 38。                                                                                            |
-| scale     | 可选。小数点后的位数，必须不超过精度值，默认为 0。                                                                                   |
+| precision | 可选。常量整数，指定结果中有效数字的总位数（取值范围 `1` 到 `76`，默认为 `38`）。非常量或超出范围的值会报错。                        |
+| scale     | 可选。常量整数，指定小数点后的位数（取值范围 `0` 到 `<precision>`，默认为 `0`）。非常量或超出范围的值会报错。                        |
 
 ### 格式说明符 (Format Specifiers)
 

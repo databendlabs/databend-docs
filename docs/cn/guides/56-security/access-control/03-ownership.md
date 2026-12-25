@@ -55,7 +55,7 @@ CREATE USER u1 IDENTIFIED BY '123' WITH DEFAULT_ROLE = 'role1';
 GRANT CREATE ON db.* TO ROLE role1;
 GRANT ROLE role1 TO u1;
 
--- 在 u1 登录 atabend 后，role1 已被授予 u1，因此 u1 可以在 db 下创建和拥有表：
+-- 在 u1 登录 Databend 后，role1 已被授予 u1，因此 u1 可以在 db 下创建和拥有表：
 u1> CREATE TABLE db.t(id INT);
 u1> INSERT INTO db.t VALUES(1);
 u1> SELECT * FROM db.t;

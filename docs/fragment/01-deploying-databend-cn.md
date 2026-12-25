@@ -235,7 +235,7 @@ secret_access_key = "<your-access-key>"
 
 <TabItem value="Google GCS" label="Google GCS">
 
-对于 `credential` 参数，粘贴在步骤 [设置对象存储](#setting-up-your-object-storage) 中获得的 Base64 编码的字符串（用双引号括起来）。
+对于 `credential` 参数，粘贴在步骤 [设置对象存储](#设置对象存储) 中获得的 Base64 编码的字符串（用双引号括起来）。
 
 ```toml title='databend-query.toml'
 [storage]
@@ -501,7 +501,7 @@ curl -I  http://127.0.0.1:8080/v1/health
 
 ### 安装 BendSQL
 
-按照 [安装 BendSQL](/guides/connect/bendsql#installing-bendsql) 在您的机器上安装 BendSQL。
+按照 [安装 BendSQL](/guides/connect/bendsql#1-安装-bendsql) 在您的机器上安装 BendSQL。
 
 </StepContent>
 

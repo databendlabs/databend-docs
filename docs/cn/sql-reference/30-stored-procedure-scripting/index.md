@@ -13,7 +13,7 @@ Databend 中的存储过程允许你将 SQL 逻辑打包在服务器上运行，
 
 ```sql
 CREATE [OR REPLACE] PROCEDURE <name>(<param_name> <data_type>, ...)
-RETURNS <return_type> [NOT NULL]
+RETURNS { <return_type> [NOT NULL] | TABLE ( <col> <type>, ... ) }
 LANGUAGE SQL
 [COMMENT = '<text>']
 AS $$
@@ -28,9 +28,9 @@ $$;
 
 | 组件 | 描述 |
 |-----------|-------------|
-| `<name>` | 存储过程的标识符。模式限定是可选的。 |
+| `<name>` | 租户级的存储过程标识符。不支持数据库前缀（如 `db.proc`）。 |
 | `<param_name> <data_type>` | 使用 Databend 标量类型定义的输入参数。参数按值传递。 |
-| `RETURNS <return_type> [NOT NULL]` | 声明逻辑返回类型。`NOT NULL` 强制返回非空响应。 |
+| `RETURNS ...` | 声明标量返回类型（可选 `NOT NULL`），或通过 `TABLE ( <col> <type>, ... )` 声明返回表结构。 |
 | `LANGUAGE SQL` | Databend 目前仅接受 `SQL`。 |
 | `RETURN` / `RETURN TABLE` | 结束执行并提供标量或表格结果。 |
 
@@ -692,7 +692,7 @@ CALL PROCEDURE sp_dynamic_resultset();
 
 ## 注意事项和限制
 
-- 存储过程在单个事务中执行；任何错误都会回滚存储过程内执行的工作。
+- 存储过程内的语句按顺序执行，不包含隐式外层事务。如果后续语句失败，前面已提交的 DML 语句不会回滚。脚本内部不支持显式事务控制语句（`BEGIN`、`COMMIT`、`ABORT`）。
 - 标量返回值和 `TABLE(...)` 结果集都会保留其 SQL 数据类型。
 - 没有 `TRY ... CATCH` 结构；显式验证输入并预测错误条件。
 - 在将标识符连接到动态 SQL 文本之前验证它们，以避免执行意外语句。

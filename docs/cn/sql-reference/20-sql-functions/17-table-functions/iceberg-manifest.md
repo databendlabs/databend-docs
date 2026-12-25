@@ -26,7 +26,9 @@ ICEBERG_MANIFEST('<数据库名>', '<表名>');
 - `existing_data_files_count` (`INT`): 引用的现有数据文件数量。
 - `deleted_data_files_count` (`INT`): 删除的数据文件数量。
 - `added_delete_files_count` (`INT`): 新增删除文件数量。
-- `partition_summaries` (`MAP<STRING, STRING>`): 文件相关分区值的摘要。
+- `existing_delete_files_count` (`INT`): 引用的现有删除文件数量。
+- `deleted_delete_files_count` (`INT`): 删除的删除文件数量。
+- `partition_summaries` (`ARRAY(TUPLE(BOOLEAN, BOOLEAN, STRING, STRING))`): 文件相关分区值的摘要。
 
 ## 示例
 

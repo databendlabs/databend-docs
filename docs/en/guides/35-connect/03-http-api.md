@@ -13,7 +13,7 @@ Execute SQL statements directly over HTTPS/HTTP without installing a database dr
 | `GET /v1/query/<query_id>/page/<page_no>` | Fetch subsequent result pages (`next_uri`) |
 | `GET /v1/query/<query_id>` | Poll running query status and scan/write progress (`stats_uri`) |
 | `GET /v1/query/<query_id>/kill` | Cancel a running query (`kill_uri`) |
-| `GET /v1/query/<query_id>/final` | Close the query cursor once finished (`final_uri`) |
+| `GET /v1/query/<query_id>/final` | Close the query cursor manually if you stop pagination early (`final_uri`) |
 
 ## 2. Submit a Query
 
@@ -44,7 +44,7 @@ curl -u "root:" \
 ## 3. Paginate Results & Handle Errors
 
 - Always inspect the JSON `error` field even when HTTP status is `200`.
-- Keep following `next_uri` (with the same auth and `X-DATABEND-WAREHOUSE` header) until `next_uri` is `null` and `state` is `"Succeeded"`, collecting `data` rows from every response page, then call `final_uri`.
+- Follow `next_uri` with the same credentials and `X-DATABEND-WAREHOUSE` header until `next_uri` returns `null` and `state` is `"Succeeded"`, collecting `data` rows from each page. Draining `next_uri` to `null` invokes `final_uri` automatically; call `final_uri` manually only when stopping early.
 - To preserve session state (`USE <db>`, `SET <var>`, or temporary tables) across requests, pass the returned `session` object into your next `POST /v1/query/` payload.
 
 For the full request/response schema, see [HTTP Handler Reference](/developer/apis/http). For Databend Cloud control-plane APIs (warehouses, tasks, billing, and data integration), see [Cloud API](/guides/ai-agents/cloud-api).

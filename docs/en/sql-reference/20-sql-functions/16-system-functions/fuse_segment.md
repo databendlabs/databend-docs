@@ -12,8 +12,10 @@ See Also:
 ## Syntax
 
 ```sql
-FUSE_SEGMENT('<database_name>', '<table_name>','<snapshot_id>')
+FUSE_SEGMENT('<database_name>', '<table_name>'[, '<snapshot_id>'])
 ```
+
+If `<snapshot_id>` is omitted, the function returns segment information for the table's current snapshot.
 
 ## Examples
 

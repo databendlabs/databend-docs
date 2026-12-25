@@ -36,13 +36,13 @@ This page provides a comprehensive overview of Date & Time functions in Databend
 | [TO_DATE](to-date.md)                     | Converts a string to DATE type              | `TO_DATE('2024-06-04')` → `2024-06-04`                        |
 | [TO_DATETIME](to-datetime.md)             | Converts a string to DATETIME type          | `TO_DATETIME('2024-06-04 12:30:45')` → `2024-06-04 12:30:45`  |
 | [TO_TIMESTAMP](to-timestamp.md)           | Converts a string to TIMESTAMP type         | `TO_TIMESTAMP('2024-06-04 12:30:45')` → `2024-06-04 12:30:45` |
-| [TO_UNIX_TIMESTAMP](to-unix-timestamp.md) | Converts a date to Unix timestamp           | `TO_UNIX_TIMESTAMP('2024-06-04')` → `1717516800`              |
+| [TO_UNIX_TIMESTAMP](to-unix-timestamp.md) | Converts a date to Unix timestamp           | `TO_UNIX_TIMESTAMP('2024-06-04')` → `1717459200`              |
 | [TO_YYYYMM](to-yyyymm.md)                 | Formats date as YYYYMM                      | `TO_YYYYMM('2024-06-04')` → `202406`                          |
 | [TO_YYYYMMDD](to-yyyymmdd.md)             | Formats date as YYYYMMDD                    | `TO_YYYYMMDD('2024-06-04')` → `20240604`                      |
 | [TO_YYYYMMDDHH](to-yyyymmddhh.md)         | Formats date as YYYYMMDDHH                  | `TO_YYYYMMDDHH('2024-06-04 12:30:45')` → `2024060412`         |
 | [TO_YYYYMMDDHHMMSS](to-yyyymmddhhmmss.md) | Formats date as YYYYMMDDHHMMSS              | `TO_YYYYMMDDHHMMSS('2024-06-04 12:30:45')` → `20240604123045` |
 | [DATE_FORMAT](date-format.md)             | Formats a date according to a format string | `DATE_FORMAT('2024-06-04', '%Y-%m-%d')` → `'2024-06-04'`      |
-| [CONVERT_TIMEZONE](convert-timezone.md)   | Converts a timestamp to the target timezone | `CONVERT_TIMEZONE('America/Los_Angeles', '2024-11-01 11:36:10')` → `2024-10-31 20:36:10` |
+| [CONVERT_TIMEZONE](convert-timezone.md)   | Converts a timestamp to the target timezone | `CONVERT_TIMEZONE('America/Los_Angeles', '2024-11-01 11:36:10')` → `2024-11-01 04:36:10` |
 
 ## Date & Time Arithmetic Functions
 
@@ -53,9 +53,9 @@ This page provides a comprehensive overview of Date & Time functions in Databend
 | [ADD INTERVAL](addinterval.md)           | Adds an interval to a date                                                                   | `'2024-06-04' + INTERVAL 1 DAY` → `2024-06-05`                                       |
 | [SUBTRACT INTERVAL](subtractinterval.md) | Subtracts an interval from a date                                                            | `'2024-06-04' - INTERVAL 1 MONTH` → `2024-05-04`                                     |
 | [DATE_DIFF](date-diff.md)                | Returns the difference between two dates                                                     | `DATE_DIFF(DAY, '2024-06-01', '2024-06-04')` → `3`                                   |
-| [TIMESTAMP_DIFF](timestamp-diff.md)      | Returns the difference between two timestamps                                                | `TIMESTAMP_DIFF(HOUR, '2024-06-04 10:00:00', '2024-06-04 15:00:00')` → `5`           |
+| [TIMESTAMP_DIFF](timestamp-diff.md)      | Returns the difference between two timestamps as an interval                                 | `TIMESTAMP_DIFF('2024-06-04 15:00:00', '2024-06-04 10:00:00')` → `5:00:00`           |
 | [MONTHS_BETWEEN](months-between.md)      | Returns the number of months between two dates                                               | `MONTHS_BETWEEN('2024-06-04', '2024-01-04')` → `5`                                   |
-| [DATE_BETWEEN](date-between.md)          | Checks if a date is between two other dates                                                  | `DATE_BETWEEN('2024-06-04', '2024-06-01', '2024-06-10')` → `true`                    |
+| [DATE_BETWEEN](date-between.md)          | Returns the number of complete units between two dates                                       | `DATE_BETWEEN(DAY, '2024-06-01', '2024-06-04')` → `3`                                |
 | [AGE](age.md)                            | Calculate the difference between timestamps or between a timestamp and the current date/time | `AGE('2000-01-01'::TIMESTAMP, '1990-05-15'::TIMESTAMP)` → `9 years 7 months 17 days` |
 | [ADD_MONTHS](add-months.md)              | Adds months to a date while preserving end-of-month days.                                    | `ADD_MONTHS('2025-04-30',1)` → `2025-05-31`                                          |
 
@@ -86,4 +86,4 @@ This page provides a comprehensive overview of Date & Time functions in Databend
 | Function                  | Description                  | Example                                                                  |
 |---------------------------|------------------------------|--------------------------------------------------------------------------|
 | [TIMEZONE](timezone.md)   | Returns the current timezone | `TIMEZONE()` → `'UTC'`                                                   |
-| [TIME_SLOT](time-slot.md) | Returns time slots           | `TIME_SLOT('2024-06-04 12:30:45', 15, 'MINUTE')` → `2024-06-04 12:30:00` |
+| [TIME_SLOT](time-slot.md) | Rounds a timestamp down to a 30-minute slot (optional timezone) | `TIME_SLOT('2024-06-04 12:30:45')` → `2024-06-04 12:30:00` |

@@ -32,7 +32,7 @@ CREATE TABLE <table_name> (
   <column_definitions>
 ) [ENGINE = FUSE]
 [PARTITION BY (<expr> [, <expr>, ...] )]
-[CLUSTER BY (<expr> [, <expr>, ...] )]
+[CLUSTER BY [ LINEAR | HILBERT ] (<expr> [, <expr>, ...] )]
 [<Options>];
 ```
 
@@ -59,7 +59,7 @@ CREATE TABLE <table_name> (
 #### `CLUSTER BY`
 
 - **描述：**
-  指定由多个表达式组成的数据的排序方法。有关更多信息，请参见 [Cluster Key](/guides/query/acceleration/cluster-key)。
+  按一个或多个表达式对表数据进行物理排序，以提升数据块裁剪效果。默认采用 `LINEAR` 线性排序；使用 `HILBERT` 可沿二维 Hilbert 空间填充曲线组织数值或日期时间表达式，适用于多维范围过滤查询。更多信息请参见[聚簇键（Cluster Key）](/guides/query/acceleration/cluster-key)。
 
 ---
 
@@ -67,7 +67,7 @@ CREATE TABLE <table_name> (
 
 - **描述：**
   Fuse Engine 提供了各种选项（不区分大小写），允许你自定义表的属性。
-  - 有关详细信息，请参见 [Fuse Engine Options](#fuse-engine-options)。
+  - 有关详细信息，请参见 [Fuse Engine 选项](#fuse-engine-选项)。
   - 使用空格分隔多个选项。
   - 使用 [ALTER TABLE](../../10-sql-commands/00-ddl/01-table/90-alter-table.md#fuse-引擎选项) 修改表的选项。
   - 使用 [SHOW CREATE TABLE](../../10-sql-commands/00-ddl/01-table/show-create-table.md) 显示表的选项。
@@ -233,7 +233,7 @@ CREATE TABLE <table_name> (
 - **语法：**
   `enable_schema_evolution = True / False`
 - **描述：**
-  控制表在 `COPY INTO` 操作中是否可以自动演进结构。启用后（设置为 `True`），当加载的 Parquet 文件结构包含目标表中不存在的列时，Databend 会自动将这些缺失的列添加到表中。已有行的缺失值将用 `NULL` 填充。更多信息请参阅 [Schema Evolution](/guides/load-data/schema-evolution#schema-evolution)。
+  控制表在 `COPY INTO` 导入时是否自动演进表结构。启用后（设置为 `True`），加载包含目标表缺失列的 Parquet 或 NDJSON 文件时，Databend 会自动将这些新列作为可空列追加到表末尾，已有行对应的新列值填充为 `NULL`。采样规则与示例请参阅[表结构自动演进（Schema Evolution）](/guides/load-data/schema-evolution#schema-evolution)。
 
   **示例：**
 

@@ -2,4 +2,4 @@
 title: ST_GEOMETRYFROMEWKB
 ---
 
-Alias for [ST_GEOMTRYFROMWKB](st-geometryfromwkb.md).
+Alias for [ST_GEOMETRYFROMWKB](st-geometryfromwkb.md).

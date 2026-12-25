@@ -38,7 +38,7 @@ Databend ships with two complementary sets of geospatial capabilities: PostGIS-s
 | [ST_ASTEXT](st-astext.md) | Convert geometry to WKT |  | `ST_ASTEXT(ST_MAKEGEOMPOINT(-122.35, 37.55))` → `'POINT(-122.35 37.55)'` |
 | [ST_ASWKT](st-aswkt.md) | Convert geometry to WKT |  | `ST_ASWKT(ST_MAKEGEOMPOINT(-122.35, 37.55))` → `'POINT(-122.35 37.55)'` |
 | [ST_ASBINARY](st-asbinary.md) / [ST_ASWKB](st-aswkb.md) | Convert geometry to WKB |  | `ST_ASBINARY(ST_MAKEGEOMPOINT(-122.35, 37.55))` → `WKB representation` |
-| [ST_ASEWKT](st-asewkt.md) | Convert geometry to EWKT |  | `ST_ASEWKT(ST_MAKEGEOMPOINT(-122.35, 37.55))` → `'SRID=4326;POINT(-122.35 37.55)'` |
+| [ST_ASEWKT](st-asewkt.md) | Convert geometry to EWKT | `ST_MAKEGEOMPOINT` uses SRID `0` | `ST_ASEWKT(ST_MAKEPOINT(-122.35, 37.55))` → `'SRID=4326;POINT(-122.35 37.55)'` |
 | [ST_ASEWKB](st-asewkb.md) | Convert geometry to EWKB |  | `ST_ASEWKB(ST_MAKEGEOMPOINT(-122.35, 37.55))` → `EWKB representation` |
 | [ST_ASGEOJSON](st-asgeojson.md) | Convert geometry to GeoJSON |  | `ST_ASGEOJSON(ST_MAKEGEOMPOINT(-122.35, 37.55))` → `'{"type":"Point","coordinates":[-122.35,37.55]}'` |
 | [ST_GEOHASH](st-geohash.md) | Convert geometry to GeoHash |  | `ST_GEOHASH(ST_MAKEGEOMPOINT(-122.35, 37.55), 7)` → `'9q8yyk8'` |
@@ -51,7 +51,7 @@ Databend ships with two complementary sets of geospatial capabilities: PostGIS-s
 | [ST_DIMENSION](st-dimension.md) | Return the topological dimension |  | `ST_DIMENSION(ST_MAKEGEOMPOINT(-122.35, 37.55))` → `0` |
 | [ST_CENTROID](st-centroid.md) | Return the centroid of a geometry | GEOMETRY only | `ST_CENTROID(TO_GEOMETRY('LINESTRING(0 0, 2 0)'))` → `POINT(1 0)` |
 | [ST_ENVELOPE](st-envelope.md) | Return the minimum bounding rectangle | GEOMETRY only | `ST_ENVELOPE(TO_GEOMETRY('LINESTRING(0 0, 2 3)'))` → `POLYGON((0 0,2 0,2 3,0 3,0 0))` |
-| [ST_SRID](st-srid.md) | Return the SRID of a geometry |  | `ST_SRID(ST_MAKEGEOMPOINT(-122.35, 37.55))` → `4326` |
+| [ST_SRID](st-srid.md) | Return the SRID of a geometry | `ST_MAKEGEOMPOINT` returns `0` | `ST_SRID(ST_MAKEPOINT(-122.35, 37.55))` → `4326` |
 | [ST_POINTN](st-pointn.md) | Return a specific point from a LineString |  | `ST_POINTN(ST_MAKELINE(...), 1)` → `POINT(-122.35 37.55)` |
 | [ST_STARTPOINT](st-startpoint.md) | Return the first point in a LineString |  | `ST_STARTPOINT(ST_MAKELINE(...))` → `POINT(-122.35 37.55)` |
 | [ST_ENDPOINT](st-endpoint.md) | Return the last point in a LineString |  | `ST_ENDPOINT(ST_MAKELINE(...))` → `POINT(-122.40 37.60)` |
@@ -73,8 +73,8 @@ Databend ships with two complementary sets of geospatial capabilities: PostGIS-s
 | [ST_DISJOINT](st-disjoint.md) | Test whether two geometries are disjoint | GEOMETRY only | `ST_DISJOINT(TO_GEOMETRY('POINT(3 3)'), TO_GEOMETRY('POLYGON((0 0,2 0,2 2,0 2,0 0))'))` → `TRUE` |
 | [ST_WITHIN](st-within.md) | Test whether one geometry is within another | GEOMETRY only | `ST_WITHIN(TO_GEOMETRY('POINT(1 1)'), TO_GEOMETRY('POLYGON((0 0,2 0,2 2,0 2,0 0))'))` → `TRUE` |
 | [ST_EQUALS](st-equals.md) | Test whether two geometries are spatially equal | GEOMETRY only | `ST_EQUALS(TO_GEOMETRY('POINT(1 1)'), TO_GEOMETRY('POINT(1 1)'))` → `TRUE` |
-| [ST_LENGTH](st-length.md) | Measure the length of a LineString |  | `ST_LENGTH(ST_MAKELINE(...))` → `5.57` |
-| [ST_DISTANCE](st-distance.md) | Measure the distance between geometries |  | `ST_DISTANCE(ST_MAKEGEOMPOINT(-122.35, 37.55), ST_MAKEGEOMPOINT(-122.40, 37.60))` → `5.57` |
+| [ST_LENGTH](st-length.md) | Measure the length of a LineString | Planar for GEOMETRY; meters for GEOGRAPHY | `ST_LENGTH(ST_MAKELINE(...))` → `0.0707` |
+| [ST_DISTANCE](st-distance.md) | Measure the distance between geometries | Planar for GEOMETRY; meters for GEOGRAPHY | `ST_DISTANCE(ST_MAKEGEOMPOINT(-122.35, 37.55), ST_MAKEGEOMPOINT(-122.40, 37.60))` → `0.0707` |
 | [ST_DWITHIN](st-dwithin.md) | Test whether two geometries are within a distance | GEOMETRY only | `ST_DWITHIN(TO_GEOMETRY('POINT(0 0)'), TO_GEOMETRY('POINT(1 1)'), 1.5)` → `TRUE` |
 | [ST_UNION](st-union.md) | Return the combined geometry of two inputs | GEOMETRY only | `ST_UNION(TO_GEOMETRY('POINT(0 0)'), TO_GEOMETRY('POINT(1 1)'))` → `MULTIPOINT(0 0,1 1)` |
 | [ST_INTERSECTION](st-intersection.md) | Return the shared part of two geometries | GEOMETRY only | `ST_INTERSECTION(TO_GEOMETRY('LINESTRING(0 0, 1 1)'), TO_GEOMETRY('LINESTRING(0 0, 1 1)'))` → `LINESTRING(0 0,1 1)` |
@@ -94,11 +94,11 @@ Databend ships with two complementary sets of geospatial capabilities: PostGIS-s
 | Function | Description | Example |
 |----------|-------------|---------|
 | [GEO_TO_H3](geo-to-h3.md) | Convert longitude/latitude to an H3 index | `GEO_TO_H3(37.7950, 55.7129, 15)` → `644325524701193974` |
-| [H3_TO_GEO](h3-to-geo.md) | Convert an H3 index to longitude/latitude | `H3_TO_GEO(644325524701193974)` → `[37.7950, 55.7129]` |
+| [H3_TO_GEO](h3-to-geo.md) | Convert an H3 index to longitude/latitude | `H3_TO_GEO(644325524701193974)` → `(37.7950, 55.7129)` |
 | [H3_TO_STRING](h3-to-string.md) | Convert an H3 index to its string form | `H3_TO_STRING(644325524701193974)` → `'8f2830828052d25'` |
 | [STRING_TO_H3](string-to-h3.md) | Convert an H3 string to an index | `STRING_TO_H3('8f2830828052d25')` → `644325524701193974` |
 | [GEOHASH_ENCODE](geohash-encode.md) | Encode longitude/latitude to GeoHash | `GEOHASH_ENCODE(37.7950, 55.7129, 12)` → `'ucfv0nzpt3s7'` |
-| [GEOHASH_DECODE](geohash-decode.md) | Decode a GeoHash to longitude/latitude | `GEOHASH_DECODE('ucfv0nzpt3s7')` → `[37.7950, 55.7129]` |
+| [GEOHASH_DECODE](geohash-decode.md) | Decode a GeoHash to longitude/latitude | `GEOHASH_DECODE('ucfv0nzpt3s7')` → `(37.7950, 55.7129)` |
 
 ## H3 Cell Properties
 
@@ -122,7 +122,7 @@ Databend ships with two complementary sets of geospatial capabilities: PostGIS-s
 | [GEO_DISTANCE](geo-distance.md) | Approximate distance in meters using WGS84 | `GEO_DISTANCE(0, 0, 0, 0)` → `0` |
 | [GREAT_CIRCLE_DISTANCE](great-circle-distance.md) | Great-circle distance in meters | `GREAT_CIRCLE_DISTANCE(0, 0, 0, 0)` → `0` |
 | [GREAT_CIRCLE_ANGLE](great-circle-angle.md) | Great-circle central angle in degrees | `GREAT_CIRCLE_ANGLE(0, 0, 45, 0)` → `45` |
-| [POINT_IN_POLYGON](point-in-polygon.md) | Check if a point lies inside a polygon | `POINT_IN_POLYGON([lon, lat], [[p1_lon, p1_lat], ...])` → `TRUE` |
+| [POINT_IN_POLYGON](point-in-polygon.md) | Check if a point lies inside a polygon | `POINT_IN_POLYGON((lon, lat), [(x1, y1), ...])` → `1` |
 | [POINT_IN_ELLIPSES](point-in-ellipses.md) | Check if a point lies inside any ellipse | `POINT_IN_ELLIPSES(10, 10, 10, 9.1, 1, 0.9999)` → `1` |
 
 ## H3 Neighborhoods

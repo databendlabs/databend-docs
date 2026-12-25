@@ -57,7 +57,7 @@ Result:
 ### Example 3: Prepending a Complex Element
 
 ```sql
-SELECT ARRAY_PREPEND(PARSE_JSON('{"value": 0}'), [1, 2, 3]);
+SELECT ARRAY_PREPEND(PARSE_JSON('{"value": 0}'), PARSE_JSON('[1, 2, 3]'));
 ```
 
 Result:

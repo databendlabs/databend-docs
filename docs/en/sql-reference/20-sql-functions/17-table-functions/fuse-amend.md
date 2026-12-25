@@ -15,4 +15,8 @@ CALL SYSTEM$FUSE_AMEND('<database_name>', '<table_name>');
 
 ## Examples
 
-This function is designed for fail-safe scenarios. See the [Fail-Safe Guide](/sql/sql-functions/table-functions/fuse-amend) for details.
+```sql
+CALL SYSTEM$FUSE_AMEND('default', 'mytable');
+```
+
+This function is designed for emergency snapshot repair using S3-compatible object storage versioning. For standard snapshot recovery and restoring dropped tables, see [Time Travel](/guides/data-management/time-travel).

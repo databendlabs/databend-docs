@@ -9,17 +9,16 @@ DESC system.columns;
 +--------------------+---------+------+---------+-------+
 | Field              | Type    | Null | Default | Extra |
 +--------------------+---------+------+---------+-------+
-| name               | VARCHAR | NO   |         |       |
-| database           | VARCHAR | NO   |         |       |
-| table              | VARCHAR | NO   |         |       |
-| type               | VARCHAR | NO   |         |       |
-| data_type          | VARCHAR | NO   |         |       |
-| default_kind       | VARCHAR | NO   |         |       |
-| default_expression | VARCHAR | NO   |         |       |
-| is_nullable        | BOOLEAN | NO   | false   |       |
-| comment            | VARCHAR | NO   |         |       |
+| name               | VARCHAR | NO   | ''      |       |
+| database           | VARCHAR | NO   | ''      |       |
+| table              | VARCHAR | NO   | ''      |       |
+| type               | VARCHAR | NO   | ''      |       |
+| data_type          | VARCHAR | NO   | ''      |       |
+| default_kind       | VARCHAR | NO   | ''      |       |
+| default_expression | VARCHAR | NO   | ''      |       |
+| is_nullable        | VARCHAR | NO   | ''      |       |
+| comment            | VARCHAR | NO   | ''      |       |
 +--------------------+---------+------+---------+-------+
-
 ```
 
 ```sql

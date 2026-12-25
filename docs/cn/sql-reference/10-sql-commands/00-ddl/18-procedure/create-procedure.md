@@ -10,8 +10,8 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 ## 语法
 
 ```sql
-CREATE PROCEDURE <procedure_name>(<parameter_name> <data_type>, ...)
-RETURNS <return_data_type> [NOT NULL]
+CREATE [ OR REPLACE ] PROCEDURE [ IF NOT EXISTS ] <procedure_name>(<parameter_name> <data_type>, ...)
+RETURNS { <return_data_type> [NOT NULL] | TABLE ( <col_name> <data_type>, ... ) }
 LANGUAGE <language>
 [ COMMENT = '<comment>' ]
 AS $$
@@ -28,7 +28,7 @@ $$;
 |---|---|
 | `<procedure_name>` | 存储过程的名称。 |
 | `<parameter_name> <data_type>` | 输入参数（可选），每个参数都指定了数据类型。可以定义多个参数，用逗号分隔。 |
-| `RETURNS <return_data_type> [NOT NULL]` | 指定返回值的数据类型。`NOT NULL` 确保返回值不为 NULL。 |
+| `RETURNS ...` | 声明标量返回类型（可选 `NOT NULL`），或通过 `TABLE ( <col_name> <data_type>, ... )` 声明返回表结构。 |
 | `LANGUAGE` | 指定编写存储过程主体的语言。目前仅支持 `SQL`。 |
 | `COMMENT` | 描述存储过程的可选文本。 |
 | `AS ...` | 包含存储过程的主体，其中包含 SQL 语句、变量声明、循环和 RETURN 语句。 |

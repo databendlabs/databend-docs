@@ -36,7 +36,7 @@ docker run --rm -d --name jaeger \
 
 1. Follow the [Deployment Guide](/guides/self-hosted) to deploy Databend.
 
-2. Enable tracing in the configuration file [databend-query.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-query.toml). For more information, see [Enabling with Configuration File](../30-tracing.md#enabling-with-configuration-file).
+2. Enable tracing in the configuration file [databend-query.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-query.toml). For more information, see [Enable OpenTelemetry Tracing](../30-tracing.md#enable-opentelemetry-tracing).
 
 ```toml title='databend-query.toml'
 ...
@@ -55,7 +55,7 @@ INSERT INTO t1 VALUES(1);
 INSERT INTO t1 SELECT * FROM t1;
 ```
 
-### Step 3. Check Tracing Information on Jaegar
+### Step 3. Check Tracing Information on Jaeger
 
 1. Go to http://127.0.0.1:16686/ and select the **Search** tab.
 

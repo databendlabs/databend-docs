@@ -25,11 +25,6 @@ COVAR_SAMP(<expr1>, <expr2>)
 | `<expr1>` | Any numerical expression |
 | `<expr2>` | Any numerical expression |
 
-## Aliases
-
-- [VAR_SAMP](aggregate-var-samp.md)
-- [VARIANCE_SAMP](aggregate-variance-samp.md)
-
 ## Return Type
 
 float64, when `n <= 1`, returns +∞.

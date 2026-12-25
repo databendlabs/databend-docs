@@ -42,7 +42,7 @@ mydumper --host 127.0.0.1 --user user1 --password abc123 --port 3307 \
 ```
 
 :::tip
-`--host`: Do not dump or import table data.
+`--host`: The Databend server host address.
 
 `--no-locks`: Do not execute the temporary shared read lock.
 

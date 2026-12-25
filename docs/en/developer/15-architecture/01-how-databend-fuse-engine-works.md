@@ -210,10 +210,12 @@ Beyond basic block/segment pruning using statistics, Fuse Engine offers speciali
 
 | Index Type          | Brief Description                                         | Accelerates Queries Like...                         | Example Query Snippet                   |
 | :------------------ | :-------------------------------------------------------- | :-------------------------------------------------- | :-------------------------------------- |
-| **Aggregate Index** | Pre-computes aggregate results for specified groups       | Faster `COUNT`, `SUM`, `AVG`... + `GROUP BY`          | `SELECT COUNT(*)... GROUP BY city`      |
+| **Vector Index**    | HNSW index for approximate nearest-neighbor vector search | Vector similarity search (e.g., RAG, embeddings)    | `ORDER BY cosine_distance(vec, [...]) LIMIT 10` |
 | **Full-Text Index** | Inverted index for fast keyword search within text        | Text search using `MATCH` (e.g., logs)              | `WHERE MATCH(log_entry, 'error')`     |
 | **JSON Index**      | Indexes specific paths/keys within JSON documents       | Filtering on specific JSON paths/values             | `WHERE event_data:user.id = 123`      |
 | **Bloom Filter Index** | Probabilistic check to quickly skip non-matching blocks | Fast point lookups (`=`) & `IN` list filtering      | `WHERE user_id = 'xyz'` |
+
+For pre-computed aggregations (`COUNT`, `SUM`, `AVG` with `GROUP BY`), use **Materialized Views**.
 
 
 

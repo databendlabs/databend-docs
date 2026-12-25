@@ -184,7 +184,7 @@ secret_access_key = "<your-access-key>"
 
 <TabItem value="Google GCS" label="Google GCS">
 
-For the `credential` parameter, paste the Base64-encoded string obtained in Step [Setting up Your Object Storage](#setting-up-your-object-storage) (enclosed in double quotation marks).
+For the `credential` parameter, paste the Base64-encoded string obtained in Step [Set up object storage](#set-up-object-storage) (enclosed in double quotation marks).
 
 ```toml title='databend-query.toml'
 [storage]
@@ -333,7 +333,7 @@ In this step, you will run a simple query against Databend using [BendSQL](https
 
 ### Install BendSQL
 
-Follow [Installing BendSQL](/guides/connect/bendsql#installing-bendsql) to install BendSQL on your machine.
+Follow [Install BendSQL](/guides/connect/bendsql#1-install-bendsql) to install BendSQL on your machine.
 
 </StepContent>
 

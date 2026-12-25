@@ -130,7 +130,7 @@ ORDER BY store_id;
 
 ### Filter with spatial joins
 
-Spatial indexes are also useful in joins where the join condition is a supported spatial predicate.
+Spatial indexes are also useful in joins where the join condition is a supported spatial predicate. Spatial join execution is disabled by default (`enable_spatial_join = 0`); enable it before running the join:
 
 ```sql
 CREATE TABLE districts (
@@ -147,6 +147,8 @@ INSERT INTO districts VALUES
 ```
 
 ```sql
+SET enable_spatial_join = 1;
+
 SELECT d.district_name, s.store_name
 FROM districts AS d
 JOIN stores AS s

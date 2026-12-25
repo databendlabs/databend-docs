@@ -10,7 +10,7 @@ This page provides a comprehensive overview of String functions in Databend, org
 |----------|-------------|---------|
 | [CONCAT](concat.md) | Concatenates strings | `CONCAT('data', 'bend')` → `'databend'` |
 | [CONCAT_WS](concat-ws.md) | Concatenates strings with a separator | `CONCAT_WS('-', 'data', 'bend')` → `'data-bend'` |
-| [INSERT](insert.md) | Inserts a string at a specified position | `INSERT('databend', 5, 0, 'cloud')` → `'databcloudbend'` |
+| [INSERT](insert.md) | Inserts a string at a specified position | `INSERT('databend', 5, 0, 'cloud')` → `'datacloudbend'` |
 | [REPLACE](replace.md) | Replaces occurrences of a substring | `REPLACE('databend', 'bend', 'cloud')` → `'datacloud'` |
 | [TRANSLATE](translate.md) | Replaces characters with their replacements | `TRANSLATE('databend', 'abn', '123')` → `'d1t12e3d'` |
 
@@ -25,7 +25,7 @@ This page provides a comprehensive overview of String functions in Databend, org
 | [SPLIT](split.md)                               | Splits a string into an array                                        | `SPLIT('data,bend', ',')` → `['data', 'bend']`                                         |
 | [SPLIT_PART](split-part.md)                     | Returns a specific part after splitting                              | `SPLIT_PART('data,bend', ',', 2)` → `'bend'`                                           |
 | [REGEXP_SPLIT_TO_ARRAY](regexp-split-array.md)  | Split a string into an array of segments using the specified pattern | `regexp_split_to_array('apple,banana,orange', ',');` → `'['apple','banana','orange']'` |
-| [REGEXP_SPLIT_TO_TABLE](regexp-split-table.md)  | Split a string into a table of segments using the specified pattern  | `regexp_split_to_table('data,bend', ',', 2)`                                           |
+| [REGEXP_SPLIT_TO_TABLE](regexp-split-table.md)  | Split a string into a table of segments using the specified pattern  | `REGEXP_SPLIT_TO_TABLE('data,bend', ',', 'i')`                                         |
 
 ## String Padding and Formatting
 
@@ -74,14 +74,14 @@ This page provides a comprehensive overview of String functions in Databend, org
 | Function | Description | Example |
 |----------|-------------|---------|
 | [LIKE](like.md) | Pattern matching with wildcards | `'databend' LIKE 'data%'` → `true` |
-| [NOT_LIKE](not-like.md) | Negated LIKE | `'databend' NOT LIKE 'cloud%'` → `true` |
+| [NOT LIKE](not-like.md) | Negated LIKE | `'databend' NOT LIKE 'cloud%'` → `true` |
 | [REGEXP](regexp.md) / [RLIKE](rlike.md) | Pattern matching with regex | `'databend' REGEXP '^data'` → `true` |
-| [NOT_REGEXP](not-regexp.md) / [NOT_RLIKE](not-rlike.md) | Negated regex matching | `'databend' NOT REGEXP '^cloud'` → `true` |
+| [NOT REGEXP](not-regexp.md) / [NOT RLIKE](not-rlike.md) | Negated regex matching | `'databend' NOT REGEXP '^cloud'` → `true` |
 | [REGEXP_LIKE](regexp-like.md) | Returns boolean for regex match | `REGEXP_LIKE('databend', '^data')` → `true` |
 | [REGEXP_INSTR](regexp-instr.md) | Returns position of regex match | `REGEXP_INSTR('databend', 'bend')` → `5` |
 | [REGEXP_SUBSTR](regexp-substr.md) | Returns substring matching regex | `REGEXP_SUBSTR('databend', 'bend')` → `'bend'` |
 | [REGEXP_REPLACE](regexp-replace.md) | Replaces regex matches | `REGEXP_REPLACE('databend', 'bend', 'cloud')` → `'datacloud'` |
-| [GLOB](glob.md) | Unix-style pattern matching | `'databend' GLOB 'data*'` → `true` |
+| [GLOB](glob.md) | Unix-style pattern matching | `GLOB('databend', 'data*')` → `true` |
 
 ## Encoding and Decoding
 
@@ -101,6 +101,6 @@ This page provides a comprehensive overview of String functions in Databend, org
 
 | Function | Description | Example |
 |----------|-------------|---------|
-| [QUOTE](quote.md) | Escapes string for SQL | `QUOTE('databend')` → `'"databend"'` |
+| [QUOTE](quote.md) | Escapes string for SQL | `QUOTE('Don''t')` → `'Don\'t'` |
 | [SOUNDEX](soundex.md) | Returns soundex code | `SOUNDEX('databend')` → `'D315'` |
-| [SOUNDSLIKE](soundslike.md) | Compares soundex values | `SOUNDSLIKE('databend', 'databand')` → `true` |
+| [SOUNDS LIKE](soundslike.md) | Compares soundex values | `'databend' SOUNDS LIKE 'databand'` → `true` |

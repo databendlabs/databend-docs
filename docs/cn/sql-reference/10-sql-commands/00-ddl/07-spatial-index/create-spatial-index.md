@@ -130,7 +130,7 @@ ORDER BY store_id;
 
 ### 在空间 Join 中过滤
 
-当 Join 条件是受支持的空间谓词时，空间索引同样有帮助。
+当 Join 条件是受支持的空间谓词时，空间索引同样有帮助。空间 Join 默认关闭（`enable_spatial_join = 0`），执行前需先开启：
 
 ```sql
 CREATE TABLE districts (
@@ -147,6 +147,8 @@ INSERT INTO districts VALUES
 ```
 
 ```sql
+SET enable_spatial_join = 1;
+
 SELECT d.district_name, s.store_name
 FROM districts AS d
 JOIN stores AS s

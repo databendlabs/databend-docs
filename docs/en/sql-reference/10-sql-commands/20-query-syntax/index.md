@@ -12,7 +12,7 @@ This page provides reference information for the query syntax in Databend. Each 
 | **[FROM / JOIN](query-syntax/query-join)** | Specify data sources and combine multiple tables |
 | **[WHERE](query-syntax/query-select#where-clause)** | Filter rows based on conditions |
 | **[GROUP BY](query-syntax/query-group-by)** | Group rows and perform aggregations (SUM, COUNT, AVG, etc.) |
-| **[HAVING](query-syntax/query-group-by#having-clause)** | Filter grouped results |
+| **[HAVING](query-syntax/query-select#having-clause)** | Filter grouped results |
 | **[ORDER BY](query-syntax/query-select#order-by-clause)** | Sort query results |
 | **[LIMIT / TOP](query-syntax/top)** | Restrict the number of rows returned |
 

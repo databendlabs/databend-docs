@@ -15,13 +15,13 @@ CREATE NETWORK POLICY office_and_agent_ips
     COMMENT = '仅允许办公网段与 Agent 出口 IP 访问';
 
 -- 2. 绑定到指定 SQL 用户
-ALTER USER agent_bot SET NETWORK_POLICY = 'office_and_agent_ips';
+ALTER USER agent_bot WITH SET NETWORK POLICY = 'office_and_agent_ips';
 
 -- 3. 查看、修改或解绑
 SHOW NETWORK POLICIES;
 DESCRIBE NETWORK POLICY office_and_agent_ips;
 ALTER NETWORK POLICY office_and_agent_ips SET ALLOWED_IP_LIST = ('203.0.113.0/24');
-ALTER USER agent_bot UNSET NETWORK_POLICY;
+ALTER USER agent_bot WITH UNSET NETWORK POLICY;
 ```
 
 - 完整语法请参阅[网络策略 SQL 参考](/sql/sql-commands/ddl/network-policy)（`CREATE`、`ALTER`、`DROP`、`DESCRIBE`、`SHOW`）。

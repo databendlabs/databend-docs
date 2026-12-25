@@ -140,8 +140,8 @@ FROM orders;
 
 - **解析与类型转换**：`parse_json`、`try_parse_json`、`to_variant`、`to_jsonb_binary`
 - **导航与投射**：`get_path`、`get_by_keypath`、`flatten`、箭头/路径/包含运算符
-- **修改操作**：`object_insert`、`object_remove_keys`、拼接 (`||`)、`array_*` 系列
-- **分析场景**：`json_extract_keys`、`json_length`、`jsonb_array_elements`、`json_array_agg`
+- **修改操作**：`object_insert`、`object_delete`、`delete_by_keypath`、拼接 (`||`)、`array_*` 系列
+- **分析场景**：`object_keys`、`array_length`、`flatten`、`json_array_agg`
 
 这些函数都直接作用于 JSONB 缓冲区，并运行在 Databend 的向量化执行引擎中。
 

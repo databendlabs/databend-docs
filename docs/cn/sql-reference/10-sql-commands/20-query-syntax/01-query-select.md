@@ -15,10 +15,10 @@ import DetailsWrap from '@site/src/components/DetailsWrap';
 ```sql
 [WITH]
 SELECT
-    [ALL | DISTINCT]
+    [DISTINCT]
     [ TOP <n> ]
     <select_expr> | <col_name> [[AS] <alias>] | $<col_position> [, ...] | *
-    COLUMNS <expr>
+    COLUMNS(<expr>)
     [EXCLUDE (<col_name1> [, <col_name2>, <col_name3>, ...] ) ]
     [FROM table_references]
     [AT ...]
@@ -26,8 +26,10 @@ SELECT
     [GROUP BY {{<col_name> | <expr> | <col_alias> | <col_position>},
          ... | <extended_grouping_expr>}]
     [HAVING <expr>]
-    [ORDER BY {<col_name> | <expr> | <col_alias> | <col_position>} [ASC | DESC],
-         [ NULLS { FIRST | LAST }]
+    [WINDOW <window_name> AS ( <window_spec> ) [, ...]]
+    [QUALIFY <expr>]
+    [ORDER BY {<col_name> | <expr> | <col_alias> | <col_position>} [ASC | DESC]
+         [ NULLS { FIRST | LAST }] [, ...]]
     [LIMIT <row_count>]
     [OFFSET <row_count>]
     [IGNORE_RESULT]
@@ -104,7 +106,7 @@ SELECT MAX(number) AS b, number % 3 AS c FROM numbers(100) GROUP BY c HAVING b >
 如果为列分配别名，并且别名与列名相同，则 WHERE 和 GROUP BY 子句会将别名识别为列名。但是，HAVING 子句会将别名识别为别名本身。
 
 ```sql
-SELECT number * 2 AS number FROM numbers(3)
+SELECT number * 2 AS number FROM numbers(10)
 WHERE (number + 1) % 3 = 0
 GROUP BY number
 HAVING number > 5;

@@ -30,6 +30,7 @@ This page provides a comprehensive overview of Conversion functions in Databend,
 | [TO_UINT64](to-uint64.md) | Converts a value to UINT64 type | `TO_UINT64('123')` → `123` |
 | [TO_FLOAT32](to-float32.md) | Converts a value to FLOAT32 type | `TO_FLOAT32('123.45')` → `123.45` |
 | [TO_FLOAT64](to-float64.md) | Converts a value to FLOAT64 type | `TO_FLOAT64('123.45')` → `123.45` |
+| [TO_DECIMAL](to-decimal.md) | Converts a value to DECIMAL type | `TO_DECIMAL('123.45', 10, 2)` → `123.45` |
 
 ## Binary and Specialized Conversion Functions
 
@@ -41,10 +42,10 @@ This page provides a comprehensive overview of Conversion functions in Databend,
 | [TRY_CONVERT_FROM](convert-from.md) | Decodes bytes, returning NULL on conversion failure | `TRY_CONVERT_FROM(FROM_HEX('C4'), 'gbk')` → `NULL` |
 | [CONVERT_TO](convert-to.md) | Encodes a STRING in a specified character set to BINARY | `TO_HEX(CONVERT_TO('你好', 'gbk'))` → `'c4e3bac3'` |
 | [TRY_CONVERT_TO](convert-to.md) | Encodes a STRING, returning NULL on conversion failure | `TRY_CONVERT_TO('😀', 'gbk')` → `NULL` |
-| [TO_HEX](to-hex.md) | Converts a value to hexadecimal string | `TO_HEX(255)` → `'FF'` |
-| [TO_VARIANT](to-variant.md) | Converts a value to VARIANT type | `TO_VARIANT('{"a": 1}')` → `{"a": 1}` |
+| [TO_HEX](to-hex.md) | Converts a value to hexadecimal string | `TO_HEX(255)` → `'ff'` |
+| [TO_VARIANT](to-variant.md) | Converts a value to VARIANT type (strings encode as JSON strings) | `TO_VARIANT([1, 2, 3])` → `[1,2,3]` |
 | [BUILD_BITMAP](build-bitmap.md) | Builds a bitmap from an array of integers | `BUILD_BITMAP([1,2,3])` → `bitmap value` |
-| [TO_BITMAP](to-bitmap.md) | Converts a value to BITMAP type | `TO_BITMAP([1,2,3])` → `bitmap value` |
+| [TO_BITMAP](to-bitmap.md) | Converts a value to BITMAP type | `TO_BITMAP('1,2,3')` → `bitmap value` |
 
 Please note the following when converting a value from one type to another:
 

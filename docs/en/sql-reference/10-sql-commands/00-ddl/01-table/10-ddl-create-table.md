@@ -49,10 +49,12 @@ CREATE [ OR REPLACE ] TABLE [ IF NOT EXISTS ] [ <database_name>. ]<table_name>
 )
 [ ENGINE = FUSE ]
 [ PARTITION BY ( <expr> [ , <expr> ... ] ) ]
-[ CLUSTER BY ( <expr> [ , <expr> ... ] ) ]
+[ CLUSTER BY [ LINEAR | HILBERT ] ( <expr> [ , <expr> ... ] ) ]
 [ TTL <ttl_expression> ]
 [ <fuse_engine_option> = <value> ... ]
 ```
+
+`CLUSTER BY` defaults to `LINEAR` ordering. `HILBERT` uses a 2D Hilbert curve and requires exactly 2 columns or expressions.
 
 ### Row-Level TTL
 
@@ -201,10 +203,10 @@ By default, **all columns are nullable(NULL)** in Databend. If you need a column
 
 **Parameters:**
 
-- `start_num`: The initial value for the auto-increment sequence (default: 1)
-- `step_num`: The increment value for each new row (default: 1)
-- `ORDER`: Guarantees monotonically increasing values (with potential gaps)
-- `NOORDER`: Does not guarantee order (default)
+- `start_num`: The initial value for the auto-increment sequence (default: `0`)
+- `step_num`: The increment value for each new row (default: `1`)
+- `ORDER`: Guarantees monotonically increasing values, with potential gaps (default)
+- `NOORDER`: Accepted in syntax, but not currently supported
 
 **Key Points:**
 

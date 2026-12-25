@@ -15,4 +15,8 @@ CALL SYSTEM$FUSE_AMEND('<database_name>', '<table_name>');
 
 ## 示例
 
-此函数设计用于故障安全场景。详情请参阅[故障安全指南](/sql/sql-functions/table-functions/fuse-amend)。
+```sql
+CALL SYSTEM$FUSE_AMEND('default', 'mytable');
+```
+
+此函数用于基于 S3 兼容对象存储版本控制的紧急快照修复场景。如需常规的快照恢复或还原已删除的表，请参阅[历史快照与恢复](/guides/data-management/time-travel)。

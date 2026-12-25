@@ -50,7 +50,7 @@ import StepContent from '@site/src/components/Steps/step-content';
 ```sql
 SELECT COUNT(*)
 FROM covid_19_us_2022_3812
-WHERE date IS NULL OR country IS NULL OR state IS NULL OR fips IS NULL OR cases IS NULL OR deaths IS NULL;
+WHERE date IS NULL OR county IS NULL OR state IS NULL OR fips IS NULL OR cases IS NULL OR deaths IS NULL;
 ```
 
 返回的 `41571` 表示至少包含一个 NULL 的行数。
@@ -59,7 +59,7 @@ WHERE date IS NULL OR country IS NULL OR state IS NULL OR fips IS NULL OR cases 
 
 ```sql
 DELETE FROM covid_19_us_2022_3812
-WHERE date IS NULL OR country IS NULL OR state IS NULL OR fips IS NULL OR cases IS NULL OR deaths IS NULL;
+WHERE date IS NULL OR county IS NULL OR state IS NULL OR fips IS NULL OR cases IS NULL OR deaths IS NULL;
 ```
 
 </StepContent>
@@ -71,9 +71,9 @@ WHERE date IS NULL OR country IS NULL OR state IS NULL OR fips IS NULL OR cases 
 1. 在同一个 Worksheet 中运行以下 SQL 检查重复记录：
 
 ```sql
-SELECT date, country, state, fips, cases, deaths, COUNT(*)
+SELECT date, county, state, fips, cases, deaths, COUNT(*)
 FROM covid_19_us_2022_3812
-GROUP BY date, country, state, fips, cases, deaths
+GROUP BY date, county, state, fips, cases, deaths
 HAVING COUNT(*) > 1;
 ```
 
@@ -166,7 +166,7 @@ WHERE
     OR date = '2022-10-31'
     OR date = '2022-11-30'
     OR date = '2022-12-31')
-    AND country = 'St. John' ORDER BY date;
+    AND county = 'St. John' ORDER BY date;
 ```
 
 2. 创建折线图展示结果：

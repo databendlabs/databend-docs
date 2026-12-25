@@ -3,65 +3,64 @@ title: ARRAY_REMOVE_LAST
 ---
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="引入或更新于：v1.2.762"/>
+<FunctionDescription description="Introduced or updated: v1.2.762"/>
 
-从数组中移除最后一个出现的元素。
+移除数组的最后一个元素。
 
 ## 语法
 
 ```sql
-ARRAY_REMOVE_LAST(array, element)
+ARRAY_REMOVE_LAST(<array>)
 ```
 
 ## 参数
 
 | 参数 | 说明 |
 |-----------|-------------|
-| array     | 要从中移除元素的源数组。 |
-| element   | 要从数组中移除的元素。 |
+| `<array>` | 源数组。 |
 
 ## 返回类型
 
-返回移除了指定元素最后一个匹配项的数组。
+移除末尾元素后的数组。
 
 ## 说明
 
-此函数适用于标准数组类型 (Standard Array) 和变体数组类型 (Variant Array)。
+此函数适用于标准数组和 Variant 数组。
 
 ## 示例
 
-### 示例 1：从标准数组中移除
+### 示例 1：标准数组
 
 ```sql
-SELECT ARRAY_REMOVE_LAST([1, 2, 2, 3], 2);
+SELECT ARRAY_REMOVE_LAST([1, 2, 3]);
 ```
 
 结果：
 
 ```
-[1, 2, 3]
+[1, 2]
 ```
 
-### 示例 2：从变体数组中移除
+### 示例 2：Variant 数组
 
 ```sql
-SELECT ARRAY_REMOVE_LAST(PARSE_JSON('["apple", "banana", "apple", "orange"]'), 'apple');
+SELECT ARRAY_REMOVE_LAST(PARSE_JSON('["apple", "banana", "orange"]'));
 ```
 
 结果：
 
 ```
-["apple", "banana", "orange"]
+["apple", "banana"]
 ```
 
-### 示例 3：未找到元素
+### 示例 3：单元素数组
 
 ```sql
-SELECT ARRAY_REMOVE_LAST([1, 2, 3], 4);
+SELECT ARRAY_REMOVE_LAST([1]);
 ```
 
 结果：
 
 ```
-[1, 2, 3]
+[]
 ```

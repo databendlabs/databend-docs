@@ -12,8 +12,10 @@ title: FUSE_SEGMENT
 ## 语法
 
 ```sql
-FUSE_SEGMENT('<database_name>', '<table_name>','<snapshot_id>')
+FUSE_SEGMENT('<database_name>', '<table_name>'[, '<snapshot_id>'])
 ```
+
+如果省略 `<snapshot_id>`，函数将返回表当前快照的段信息。
 
 ## 示例
 

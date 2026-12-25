@@ -25,8 +25,8 @@ If a MERGE statement includes multiple MATCHED clauses, a condition needs to be 
 ## Syntax
 
 ```sql
-MERGE INTO <target_table>
-    USING (SELECT ... ) [AS] <alias> ON <join_expr> { matchedClause | notMatchedClause } [ ... ]
+MERGE INTO <target_table> [ [AS] <target_alias> ]
+    USING { <source_table> | ( <subquery> ) } [ [AS] <source_alias> ] ON <join_expr> { matchedClause | notMatchedClause } [ ... ]
 
 matchedClause ::=
   WHEN MATCHED [ AND <condition> ] THEN

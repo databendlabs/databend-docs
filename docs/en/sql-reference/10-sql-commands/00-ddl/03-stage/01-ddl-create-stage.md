@@ -23,7 +23,7 @@ CREATE [ OR REPLACE ] STAGE [ IF NOT EXISTS ] <internal_stage_name>
   [ COMMENT = '<string_literal>' ]
 
 -- External stage
-CREATE STAGE [ IF NOT EXISTS ] <external_stage_name>
+CREATE [ OR REPLACE ] STAGE [ IF NOT EXISTS ] <external_stage_name>
     externalStageParams
   [ FILE_FORMAT = (
          FORMAT_NAME = '<your-custom-format>'
@@ -40,14 +40,11 @@ For external stages, it is recommended to use the `CONNECTION` parameter to refe
 
 ```sql
 externalStageParams ::=
-  '<protocol>://<location>'
-  CONNECTION = (
-        <connection_parameters>
-  )
-|
-  CONNECTION = (
+  URL = '<protocol>://<location>'
+  [ CONNECTION = (
         CONNECTION_NAME = '<your-connection-name>'
-  );
+        | <connection_parameters>
+  ) ]
 ```
 
 For the connection parameters available for different storage services, see [Connection Parameters](/sql/sql-reference/connect-parameters).

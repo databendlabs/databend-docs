@@ -50,7 +50,7 @@ Before the analytics work, it is recommended to check for NULL and duplicate val
 ```sql
 SELECT COUNT(*)
 FROM covid_19_us_2022_3812
-WHERE date IS NULL OR country IS NULL OR state IS NULL OR fips IS NULL OR cases IS NULL OR deaths IS NULL;
+WHERE date IS NULL OR county IS NULL OR state IS NULL OR fips IS NULL OR cases IS NULL OR deaths IS NULL;
 ```
 
 This SQL statement returns `41571`, indicating the number of rows that contain at least one NULL value.
@@ -59,7 +59,7 @@ This SQL statement returns `41571`, indicating the number of rows that contain a
 
 ```sql
 DELETE FROM covid_19_us_2022_3812
-WHERE date IS NULL OR country IS NULL OR state IS NULL OR fips IS NULL OR cases IS NULL OR deaths IS NULL;
+WHERE date IS NULL OR county IS NULL OR state IS NULL OR fips IS NULL OR cases IS NULL OR deaths IS NULL;
 ```
 
 </StepContent>
@@ -71,9 +71,9 @@ WHERE date IS NULL OR country IS NULL OR state IS NULL OR fips IS NULL OR cases 
 1. In the same worksheet, check for duplicate values in the table with the following SQL statement:
 
 ```sql
-SELECT date, country, state, fips, cases, deaths, COUNT(*)
+SELECT date, county, state, fips, cases, deaths, COUNT(*)
 FROM covid_19_us_2022_3812
-GROUP BY date, country, state, fips, cases, deaths
+GROUP BY date, county, state, fips, cases, deaths
 HAVING COUNT(*) > 1;
 ```
 
@@ -166,7 +166,7 @@ WHERE
     OR date = '2022-10-31'
     OR date = '2022-11-30'
     OR date = '2022-12-31')
-    AND country = 'St. John' ORDER BY date;
+    AND county = 'St. John' ORDER BY date;
 ```
 
 2. Create a line chart within the worksheet using the query result:

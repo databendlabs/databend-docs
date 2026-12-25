@@ -16,7 +16,7 @@ CREATE TASK 语句用于定义一个新任务，该任务可按计划或基于 D
 ```sql
 CREATE [ OR REPLACE ] TASK [ IF NOT EXISTS ] <name>
  WAREHOUSE = <string>
- SCHEDULE = { <num> MINUTE | <num> SECOND | USING CRON <expr> <time_zone> }
+ [ SCHEDULE = { <num> MINUTE | <num> SECOND | USING CRON <expr> <time_zone> } ]
  [ AFTER <string> ]
  [ WHEN <boolean_expr> ]
  [ SUSPEND_TASK_AFTER_NUM_FAILURES = <num> ]
@@ -39,7 +39,7 @@ AS
 | IF NOT EXISTS | 可选。若指定，则仅当同名任务不存在时才创建任务。 |
 | name | 任务名称。必填。 |
 | WAREHOUSE | 必填。指定任务使用的虚拟计算集群（Warehouse）。 |
-| SCHEDULE | 必填。定义任务运行计划。可用分钟数或 CRON 表达式加时区表示。 |
+| SCHEDULE | 指定 `AFTER` 时可选；独立任务或根任务必填。定义任务运行计划，可按秒、分钟或 CRON 表达式加时区指定。 |
 | SUSPEND_TASK_AFTER_NUM_FAILURES | 可选。连续失败多少次后任务将自动挂起。 |
 | AFTER | 列出在此任务开始前必须完成的任务。 |
 | WHEN boolean_expr | 任务运行前必须为真的条件。 |

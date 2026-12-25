@@ -11,8 +11,10 @@ See also:
 ## Syntax
 
 ```sql
-ALTER TABLE [ IF EXISTS ] <name> CLUSTER BY ( <expr1> [ , <expr2> ... ] )
+ALTER TABLE [ IF EXISTS ] <name> CLUSTER BY [ LINEAR | HILBERT ] ( <expr1> [ , <expr2> ... ] )
 ```
+
+`LINEAR` is the default ordering. `HILBERT` uses a 2D Hilbert curve and requires exactly 2 columns or expressions.
 
 ## Examples
 
@@ -33,6 +35,6 @@ SELECT * FROM clustering_information('db1','playground');
 -- Delete cluster key
 ALTER TABLE playground DROP CLUSTER KEY;
 
--- Add cluster key by expressions
-ALTER TABLE playground CLUSTER BY(rand()+a); 
+-- Add cluster key by deterministic expressions
+ALTER TABLE playground CLUSTER BY (a + b);
 ```

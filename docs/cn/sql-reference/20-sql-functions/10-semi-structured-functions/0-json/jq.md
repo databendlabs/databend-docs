@@ -5,7 +5,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 <FunctionDescription description="引入或更新于：v1.2.622"/>
 
-JQ 函数是一个返回集合的 SQL 函数，允许你将 [jq](https://jqlang.github.io/jq/) 过滤器应用于存储在 Variant（Variant）列中的 JSON 数据。通过此函数，你可以应用指定的 jq 过滤器来处理 JSON 数据，并将结果作为行集返回。
+JQ 函数是一个返回集合的 SQL 函数，允许你将 [jq](https://jqlang.github.io/jq/) 过滤器应用于存储在 Variant 列中的 JSON 数据。通过此函数，你可以应用指定的 jq 过滤器来处理 JSON 数据，并将结果作为行集返回。
 
 ## 语法
 
@@ -21,6 +21,11 @@ JQ (<jq_expression>, <json_data>)
 ## 返回类型
 
 JQ 函数返回一个 JSON 值集合，其中每个值对应于基于 `<jq_expression>` 转换或提取结果的一个元素。
+
+## 注意事项
+
+- `env` 已被禁用，无法访问环境变量。
+- `halt` 和 `halt_error` 会抛出查询错误。
 
 ## 示例
 

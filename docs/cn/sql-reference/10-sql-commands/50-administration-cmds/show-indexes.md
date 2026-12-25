@@ -13,7 +13,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 ## 语法
 
 ```sql
-SHOW INDEXES [LIKE '<pattern>' | WHERE <expr>] | [LIMIT <limit>]
+SHOW INDEXES [LIKE '<pattern>' | WHERE <expr>] [LIMIT <limit>]
 ```
 
 ## 示例

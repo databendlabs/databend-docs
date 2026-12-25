@@ -12,13 +12,14 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 ## 语法
 
 ```sql
-SHOW SEQUENCES [ LIKE '<pattern>' | WHERE <expr> ]
+SHOW SEQUENCES [ LIKE '<pattern>' | WHERE <expr> ] [ LIMIT <limit> ]
 ```
 
 | 参数      | 描述                                                                                                                      |
 |-----------|---------------------------------------------------------------------------------------------------------------------------|
-| LIKE      | 使用区分大小写的模式匹配按名称筛选结果。                                                                                                         |
-| WHERE     | 使用 WHERE 子句中的表达式筛选结果。您可以根据结果集中的任何列进行筛选，例如 `name`、`start`、`interval`、`current`、`created_on`、`updated_on` 或 `comment`。例如：`WHERE start > 0` 或 `WHERE name LIKE 's%'`。 |
+| LIKE      | 使用区分大小写的模式匹配按名称筛选结果。                                                                                  |
+| WHERE     | 使用 WHERE 子句中的表达式筛选结果。你可以根据结果集中的任何列进行筛选，例如 `name`、`start`、`interval`、`current`、`created_on`、`updated_on` 或 `comment`。例如：`WHERE start > 0` 或 `WHERE name LIKE 's%'`。 |
+| LIMIT     | 限制返回的最大行数。                                                                                                      |
 
 ## 示例
 
@@ -65,3 +66,4 @@ SHOW SEQUENCES LIKE 's%';
 ├────────┼────────┼──────────┼─────────┼────────────────────────────┼────────────────────────────┼──────────────────┤
 │ seq    │      1 │        1 │       4 │ 2025-05-20 02:48:49.749338 │ 2025-05-20 02:49:14.302917 │ NULL             │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+```

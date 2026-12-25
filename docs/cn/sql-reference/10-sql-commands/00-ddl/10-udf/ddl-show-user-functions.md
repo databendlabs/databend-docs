@@ -11,7 +11,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 ## 语法
 
 ```sql
-SHOW USER FUNCTIONS [ LIKE '<pattern>' | WHERE <expr> | LIMIT <n> ]
+SHOW USER FUNCTIONS [ LIKE '<pattern>' | WHERE <expr> ] [ LIMIT <n> ]
 ```
 
 ## 输出列

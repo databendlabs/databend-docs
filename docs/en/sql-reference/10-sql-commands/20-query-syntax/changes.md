@@ -19,11 +19,13 @@ FROM ...
    AT ( { TIMESTAMP => <timestamp> |
           OFFSET => <time_interval> |
           SNAPSHOT => '<snapshot_id>' |
+          TAG => <tag_name> |
           STREAM => <stream_name> } )
 
     [ END ( { TIMESTAMP => <timestamp> |
              OFFSET => <time_interval> |
-             SNAPSHOT => '<snapshot_id>' } ) ]
+             SNAPSHOT => '<snapshot_id>' |
+             TAG => <tag_name> } ) ]
 ```
 
 | Parameter   | Description                                                                                                                                                                                                                                                                                                                           |
@@ -34,11 +36,12 @@ FROM ...
 | TIMESTAMP   | Specifies a specific timestamp as the reference point for querying change tracking metadata.                                                                                                                                                                                                                                          |
 | OFFSET      | Specifies a time interval in seconds relative to the current time as the reference point for querying change tracking metadata. It should be in the form of a negative integer, where the absolute value represents the time difference in seconds. For example, `-3600` represents traveling back in time by 1 hour (3,600 seconds). |
 | SNAPSHOT    | Specifies a snapshot ID as the reference point for querying change tracking metadata.                                                                                                                                                                                                                                                 |
+| TAG         | Specifies a snapshot tag name as the reference point for querying change tracking metadata.                                                                                                                                                                                                                                           |
 | STREAM      | Specifies a stream name as the reference point for querying change tracking metadata.                                                                                                                                                                                                                                                 |
 
 ## Enabling Change Tracking
 
-The CHANGES clause requires that the Fuse engine option `change_tracking` must be set to `true` on the table. For more information about the `change_tracking` option, see [Fuse Engine Options](/sql/sql-reference/table-engines/fuse#options).
+The CHANGES clause requires that the Fuse engine option `change_tracking` must be set to `true` on the table. For more information about the `change_tracking` option, see [Fuse Engine Options](/sql/sql-reference/table-engines/fuse#fuse-engine-options).
 
 ```sql title='Example:'
 -- Enable change tracking for table 't'

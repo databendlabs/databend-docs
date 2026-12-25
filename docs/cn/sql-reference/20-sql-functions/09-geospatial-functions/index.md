@@ -2,7 +2,7 @@
 title: 地理空间函数
 ---
 
-Databend 内置两套互补的地理空间能力：PostGIS 风格的几何（Geometry）函数，用于构建与分析形状；以及 H3 实用工具，用于全球六边形索引。下表按任务对函数进行分组，方便您快速定位所需工具，布局方式与 Snowflake 文档类似。
+Databend 内置两套互补的地理空间能力：PostGIS 风格的几何（Geometry）函数，用于构建与分析形状；以及 H3 实用工具，用于全球六边形索引。下表按任务对函数进行分组，方便你快速定位所需工具，布局方式与 Snowflake 文档类似。
 
 ## 构造函数
 
@@ -38,7 +38,7 @@ Databend 内置两套互补的地理空间能力：PostGIS 风格的几何（Geo
 | [ST_ASTEXT](st-astext.md) | 将几何体转换为 WKT |  | `ST_ASTEXT(ST_MAKEGEOMPOINT(-122.35, 37.55))` → `'POINT(-122.35 37.55)'` |
 | [ST_ASWKT](st-aswkt.md) | 将几何体转换为 WKT |  | `ST_ASWKT(ST_MAKEGEOMPOINT(-122.35, 37.55))` → `'POINT(-122.35 37.55)'` |
 | [ST_ASBINARY](st-asbinary.md) / [ST_ASWKB](st-aswkb.md) | 将几何体转换为 WKB |  | `ST_ASBINARY(ST_MAKEGEOMPOINT(-122.35, 37.55))` → `WKB representation` |
-| [ST_ASEWKT](st-asewkt.md) | 将几何体转换为 EWKT |  | `ST_ASEWKT(ST_MAKEGEOMPOINT(-122.35, 37.55))` → `'SRID=4326;POINT(-122.35 37.55)'` |
+| [ST_ASEWKT](st-asewkt.md) | 将几何体转换为 EWKT | `ST_MAKEGEOMPOINT` 的 SRID 为 `0` | `ST_ASEWKT(ST_MAKEPOINT(-122.35, 37.55))` → `'SRID=4326;POINT(-122.35 37.55)'` |
 | [ST_ASEWKB](st-asewkb.md) | 将几何体转换为 EWKB |  | `ST_ASEWKB(ST_MAKEGEOMPOINT(-122.35, 37.55))` → `EWKB representation` |
 | [ST_ASGEOJSON](st-asgeojson.md) | 将几何体转换为 GeoJSON |  | `ST_ASGEOJSON(ST_MAKEGEOMPOINT(-122.35, 37.55))` → `'{"type":"Point","coordinates":[-122.35,37.55]}'` |
 | [ST_GEOHASH](st-geohash.md) | 将几何体转换为 GeoHash |  | `ST_GEOHASH(ST_MAKEGEOMPOINT(-122.35, 37.55), 7)` → `'9q8yyk8'` |
@@ -51,7 +51,7 @@ Databend 内置两套互补的地理空间能力：PostGIS 风格的几何（Geo
 | [ST_DIMENSION](st-dimension.md) | 返回拓扑维度 |  | `ST_DIMENSION(ST_MAKEGEOMPOINT(-122.35, 37.55))` → `0` |
 | [ST_CENTROID](st-centroid.md) | 返回几何体的质心 | 仅 GEOMETRY | `ST_CENTROID(TO_GEOMETRY('LINESTRING(0 0, 2 0)'))` → `POINT(1 0)` |
 | [ST_ENVELOPE](st-envelope.md) | 返回最小外接矩形 | 仅 GEOMETRY | `ST_ENVELOPE(TO_GEOMETRY('LINESTRING(0 0, 2 3)'))` → `POLYGON((0 0,2 0,2 3,0 3,0 0))` |
-| [ST_SRID](st-srid.md) | 返回几何体的 SRID |  | `ST_SRID(ST_MAKEGEOMPOINT(-122.35, 37.55))` → `4326` |
+| [ST_SRID](st-srid.md) | 返回几何体的 SRID | `ST_MAKEGEOMPOINT` 返回 `0` | `ST_SRID(ST_MAKEPOINT(-122.35, 37.55))` → `4326` |
 | [ST_POINTN](st-pointn.md) | 返回 LineString 中的指定点 |  | `ST_POINTN(ST_MAKELINE(...), 1)` → `POINT(-122.35 37.55)` |
 | [ST_STARTPOINT](st-startpoint.md) | 返回 LineString 的起点 |  | `ST_STARTPOINT(ST_MAKELINE(...))` → `POINT(-122.35 37.55)` |
 | [ST_ENDPOINT](st-endpoint.md) | 返回 LineString 的终点 |  | `ST_ENDPOINT(ST_MAKELINE(...))` → `POINT(-122.40 37.60)` |
@@ -73,8 +73,8 @@ Databend 内置两套互补的地理空间能力：PostGIS 风格的几何（Geo
 | [ST_DISJOINT](st-disjoint.md) | 测试两个几何体是否相离 | 仅 GEOMETRY | `ST_DISJOINT(TO_GEOMETRY('POINT(3 3)'), TO_GEOMETRY('POLYGON((0 0,2 0,2 2,0 2,0 0))'))` → `TRUE` |
 | [ST_WITHIN](st-within.md) | 测试一个几何体是否完全位于另一个几何体内 | 仅 GEOMETRY | `ST_WITHIN(TO_GEOMETRY('POINT(1 1)'), TO_GEOMETRY('POLYGON((0 0,2 0,2 2,0 2,0 0))'))` → `TRUE` |
 | [ST_EQUALS](st-equals.md) | 测试两个几何体是否空间相等 | 仅 GEOMETRY | `ST_EQUALS(TO_GEOMETRY('POINT(1 1)'), TO_GEOMETRY('POINT(1 1)'))` → `TRUE` |
-| [ST_LENGTH](st-length.md) | 测量 LineString 的长度 |  | `ST_LENGTH(ST_MAKELINE(...))` → `5.57` |
-| [ST_DISTANCE](st-distance.md) | 测量几何体之间的距离 |  | `ST_DISTANCE(ST_MAKEGEOMPOINT(-122.35, 37.55), ST_MAKEGEOMPOINT(-122.40, 37.60))` → `5.57` |
+| [ST_LENGTH](st-length.md) | 测量 LineString 的长度 | GEOMETRY 按平面计算；GEOGRAPHY 单位为米 | `ST_LENGTH(ST_MAKELINE(...))` → `0.0707` |
+| [ST_DISTANCE](st-distance.md) | 测量几何体之间的距离 | GEOMETRY 按平面计算；GEOGRAPHY 单位为米 | `ST_DISTANCE(ST_MAKEGEOMPOINT(-122.35, 37.55), ST_MAKEGEOMPOINT(-122.40, 37.60))` → `0.0707` |
 | [ST_DWITHIN](st-dwithin.md) | 测试两个几何体是否在指定距离内 | 仅 GEOMETRY | `ST_DWITHIN(TO_GEOMETRY('POINT(0 0)'), TO_GEOMETRY('POINT(1 1)'), 1.5)` → `TRUE` |
 | [ST_UNION](st-union.md) | 返回两个几何体的合并结果 | 仅 GEOMETRY | `ST_UNION(TO_GEOMETRY('POINT(0 0)'), TO_GEOMETRY('POINT(1 1)'))` → `MULTIPOINT(0 0,1 1)` |
 | [ST_INTERSECTION](st-intersection.md) | 返回两个几何体的重叠部分 | 仅 GEOMETRY | `ST_INTERSECTION(TO_GEOMETRY('LINESTRING(0 0, 1 1)'), TO_GEOMETRY('LINESTRING(0 0, 1 1)'))` → `LINESTRING(0 0,1 1)` |
@@ -94,11 +94,11 @@ Databend 内置两套互补的地理空间能力：PostGIS 风格的几何（Geo
 | 函数 | 描述 | 示例 |
 |----------|-------------|---------|
 | [GEO_TO_H3](geo-to-h3.md) | 将经度/纬度转换为 H3 索引 | `GEO_TO_H3(37.7950, 55.7129, 15)` → `644325524701193974` |
-| [H3_TO_GEO](h3-to-geo.md) | 将 H3 索引转换为经度/纬度 | `H3_TO_GEO(644325524701193974)` → `[37.7950, 55.7129]` |
+| [H3_TO_GEO](h3-to-geo.md) | 将 H3 索引转换为经度/纬度 | `H3_TO_GEO(644325524701193974)` → `(37.7950, 55.7129)` |
 | [H3_TO_STRING](h3-to-string.md) | 将 H3 索引转换为字符串形式 | `H3_TO_STRING(644325524701193974)` → `'8f2830828052d25'` |
 | [STRING_TO_H3](string-to-h3.md) | 将 H3 字符串转换为索引 | `STRING_TO_H3('8f2830828052d25')` → `644325524701193974` |
 | [GEOHASH_ENCODE](geohash-encode.md) | 将经度/纬度编码为 GeoHash | `GEOHASH_ENCODE(37.7950, 55.7129, 12)` → `'ucfv0nzpt3s7'` |
-| [GEOHASH_DECODE](geohash-decode.md) | 将 GeoHash 解码为经度/纬度 | `GEOHASH_DECODE('ucfv0nzpt3s7')` → `[37.7950, 55.7129]` |
+| [GEOHASH_DECODE](geohash-decode.md) | 将 GeoHash 解码为经度/纬度 | `GEOHASH_DECODE('ucfv0nzpt3s7')` → `(37.7950, 55.7129)` |
 
 ## H3 单元格属性
 
@@ -122,7 +122,7 @@ Databend 内置两套互补的地理空间能力：PostGIS 风格的几何（Geo
 | [GEO_DISTANCE](geo-distance.md) | 使用 WGS84 近似计算米级距离 | `GEO_DISTANCE(0, 0, 0, 0)` → `0` |
 | [GREAT_CIRCLE_DISTANCE](great-circle-distance.md) | 球面大圆距离（米） | `GREAT_CIRCLE_DISTANCE(0, 0, 0, 0)` → `0` |
 | [GREAT_CIRCLE_ANGLE](great-circle-angle.md) | 球面中心角（度） | `GREAT_CIRCLE_ANGLE(0, 0, 45, 0)` → `45` |
-| [POINT_IN_POLYGON](point-in-polygon.md) | 检查点是否位于多边形内部 | `POINT_IN_POLYGON([lon, lat], [[p1_lon, p1_lat], ...])` → `TRUE` |
+| [POINT_IN_POLYGON](point-in-polygon.md) | 检查点是否位于多边形内部 | `POINT_IN_POLYGON((lon, lat), [(x1, y1), ...])` → `1` |
 | [POINT_IN_ELLIPSES](point-in-ellipses.md) | 检查点是否位于任一椭圆内 | `POINT_IN_ELLIPSES(10, 10, 10, 9.1, 1, 0.9999)` → `1` |
 
 ## H3 邻域

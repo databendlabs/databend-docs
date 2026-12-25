@@ -39,7 +39,7 @@ COPY INTO [<database_name>.]<table_name> [ ( <col_name> [ , <col_name> ... ] ) ]
             [<alias>.]<column> [, [<alias>.]<column> ...] -- 按名称查询列
             | [<alias>.]$<col_position> [, [<alias>.]$<col_position> ...] -- 按位置查询列
             | [<alias>.]$1[:<column>] [, [<alias>.]$1[:<column>]  ...] -- 将行作为 Variant 查询
-            } ]
+            }
         FROM {@<stage_name>[/<path>] | '<uri>'} 
     )
 [ FILES = ( '<file_name>' [ , '<file_name>' ] [ , ... ] ) ]
@@ -182,6 +182,7 @@ copyOptions ::=
   [ MAX_FILES = <num> ]
   [ RETURN_FAILED_ONLY = <bool> ]
   [ COLUMN_MATCH_MODE = { CASE_SENSITIVE | CASE_INSENSITIVE } ]
+  [ SORTED_BY_CLUSTER_KEY = TRUE | FALSE ]
   [ SCHEMA_EVOLUTION = (
       [ SAMPLE_FILES = AUTO | <positive_integer> ]
       [ , SAMPLE_RECORDS_PER_FILE = AUTO | <positive_integer> ]
@@ -299,6 +300,7 @@ copyOptions ::=
 | MAX_FILES | 最大加载文件数（上限 15,000） | - |
 | RETURN_FAILED_ONLY | 仅返回记录了错误的文件，包括已加载部分行且容忍跳过错误行的文件 | `false` |
 | COLUMN_MATCH_MODE | Parquet 列名匹配模式 | `CASE_INSENSITIVE` |
+| SORTED_BY_CLUSTER_KEY | 声明输入数据已按表的 Cluster Key 排序，加载时可跳过排序阶段 | `false` |
 | SCHEMA_EVOLUTION | NDJSON 专用：用于推断目标表中缺失列的采样选项。要求目标表启用 `ENABLE_SCHEMA_EVOLUTION = true`，并且执行角色拥有目标表的 `ALTER` 权限。 | `AUTO` 采样 |
 
 ### SCHEMA_EVOLUTION 选项
@@ -489,7 +491,7 @@ COPY INTO mytable
 
 <TabItem value="Remote Files" label="远程文件">
 
-本示例从三个远程 CSV 文件加载数据，出错时跳过文件：
+本示例从三个远程 CSV 文件加载数据，遇到行解析错误时跳过错误行：
 
 ```sql
 COPY INTO mytable
@@ -644,7 +646,7 @@ COPY INTO books_with_language (title, author, date)
     FILE_FORMAT = (TYPE = CSV);
 ```
 
-若表列多于文件字段且额外列位于表末尾，可使用 [FILE_FORMAT](#file_format) 选项 `ERROR_ON_COLUMN_COUNT_MISMATCH` 加载数据，无需逐列指定。目前该选项仅支持 CSV 格式。
+若表列多于文件字段且额外列位于表末尾，可使用 [FILE_FORMAT](#格式类型选项) 选项 `ERROR_ON_COLUMN_COUNT_MISMATCH` 加载数据，无需逐列指定。该选项适用于 `CSV` 和 `TEXT`/`TSV` 格式。
 
 ```sql
 CREATE TABLE books_with_extra_columns
@@ -670,8 +672,8 @@ COPY INTO books_with_extra_columns
 本示例从 CSV 文件 "data.csv" 加载数据，内容如下：
 
 ```json
-1,"U00010","{\"carPriceList\":[{\"carTypeId":10,\"distance":5860},{\"carTypeId":11,\"distance\":5861}]}"
-2,"U00011","{\"carPriceList\":[{\"carTypeId":12,\"distance":5862},{\"carTypeId":13,\"distance\":5863}]}"
+1,"U00010","{\"carPriceList\":[{\"carTypeId\":10,\"distance\":5860},{\"carTypeId\":11,\"distance\":5861}]}"
+2,"U00011","{\"carPriceList\":[{\"carTypeId\":12,\"distance\":5862},{\"carTypeId\":13,\"distance\":5863}]}"
 ```
 
 每行三列，第三列为含 JSON 数据的字符串。为正确加载含 JSON 字段的 CSV，需设置合适的转义字符。本例使用反斜杠 \ 作为转义字符，因 JSON 内含双引号 "。

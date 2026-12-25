@@ -12,7 +12,7 @@ Before you start, ensure you have the following prerequisites in place:
 - [Docker](https://www.docker.com/) is installed on your local machine, as it will be used to launch a self-hosted Databend.
 - An AWS S3 bucket used as storage for your self-hosted Databend. [Learn how to create an S3 bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-bucket-overview.html).
 - AWS Access Key ID and Secret Access Key with sufficient permissions for accessing your S3 bucket. [Manage your AWS credentials](https://docs.aws.amazon.com/general/latest/gr/aws-sec-cred-types.html#access-keys-and-secret-access-keys).
-- BendSQL is installed on your local machine. See [Installing BendSQL](/guides/connect/bendsql#installing-bendsql) for instructions on how to install BendSQL using various package managers.
+- BendSQL is installed on your local machine. See [Install BendSQL](/guides/connect/bendsql#1-install-bendsql) for instructions on how to install BendSQL using various package managers.
 
 ## Step 1: Launch Databend in Docker
 
@@ -23,9 +23,9 @@ docker run \
     -p 8000:8000 \
     -e QUERY_STORAGE_TYPE=s3 \
     -e AWS_S3_ENDPOINT="https://s3.us-east-2.amazonaws.com" \
-    -e AWS_S3_BUCKET=databend-doc\
+    -e AWS_S3_BUCKET=databend-doc \
     -e AWS_ACCESS_KEY_ID=<your-aws-access-key-id> \
-    -e AWS_SECRET_ACCESS_KEY=<your-aws-secrect-access-key> \
+    -e AWS_SECRET_ACCESS_KEY=<your-aws-secret-access-key> \
     datafuselabs/databend:v1.2.699-nightly
 ```
 

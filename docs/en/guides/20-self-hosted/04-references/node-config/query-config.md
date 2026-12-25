@@ -230,7 +230,7 @@ The following is a list of the parameters available within the [log.history] sec
 `tables` are an array of objects, each object has two parameters:
 | Parameter | Description |
 | --------- | ----------- |
-| table_name | The name of the history table. (currently support: `log_history`, `profile_history`, `query_history`, `login_history`) |
+| table_name | The name of the history table. (currently supported: `log_history`, `profile_history`, `query_history`, `login_history`, `access_history`, `lineage_history`) |
 | retention | The retention period in hours for that table. |
 Note: `log_history` table is enabled by default.
 
@@ -255,7 +255,7 @@ The following is a list of the parameters available within the [storage] section
 
 | Parameter                            | Description                                                                                                                                                                                                                            |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| type                                 | The type of object or distributed storage used. Valid values: `s3`, `azblob`, `gcs`, `oss`, `obs`, `cos`, `webhdfs`, `hdfs`. To use `hdfs`, build Databend with the `storage-hdfs` feature.                                                               |
+| type                                 | The type of object or distributed storage used. Valid values: `s3`, `azblob`, `gcs`, `oss`, `obs`, `cos`, `webhdfs`.                                                                                                                   |
 | num_cpus                             | The minimum number of worker threads for the query runtime. Databend uses the largest of this value, half of the CPU cores, and 2. Default: `0`.                                                                                       |
 | allow_insecure                       | Allows SQL statements to use insecure external storage. Default: `false`. See [External Storage Access Control](#external-storage-access-control).                                                                                     |
 | endpoint_url_policy                  | Sets how Databend validates the endpoint URL of external storage in SQL statements. Valid values: `permissive`, `strict`, `allowlist`. Default: `permissive`. See [External Storage Access Control](#external-storage-access-control). |
@@ -290,7 +290,6 @@ Databend considers these locations insecure:
 
 - An endpoint URL that does not start with `https://`.
 - An FTP endpoint that does not start with `ftps://`.
-- A location of the `hdfs` storage type.
 
 If `allow_insecure` is `false`, Databend rejects an insecure location before it connects to the endpoint. The error message is:
 
@@ -376,7 +375,7 @@ from the Google documentation to create and download a service account key file.
 convert it into a base64 string via the following command:
 
 ```
-base64 -i -o ~/Desktop/base64-encoded-key.txt
+base64 -i <path-to-your-key-file> -o ~/Desktop/base64-encoded-key.txt
 ```
 
 ### [storage.oss] Section
@@ -430,15 +429,6 @@ The following is a list of the parameters available within the [storage.webhdfs]
 | delegation         | The delegation token for authentication with WebHDFS.                                  |
 | user_name          | The user name for WebHDFS requests.                                                    |
 | disable_list_batch | Set it to `true` if the HDFS service does not support batch listing. Default: `false`. |
-
-### [storage.hdfs] Section
-
-To use this section, build Databend with the `storage-hdfs` feature. The following is a list of the parameters available within the [storage.hdfs] section:
-
-| Parameter | Description                                             |
-| --------- | ------------------------------------------------------- |
-| name_node | The address of the HDFS NameNode.                       |
-| root      | The directory in HDFS from which Databend will operate. |
 
 ## [cache] Section
 

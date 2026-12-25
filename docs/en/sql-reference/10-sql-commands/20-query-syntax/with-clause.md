@@ -11,9 +11,9 @@ The WITH clause is an optional clause that precedes the body of the SELECT state
 
 ```sql
 [ WITH
-    cte_name1 [ ( cte_column_list ) ] AS ( SELECT ... )
-  [ , cte_name2 [ ( cte_column_list ) ] AS ( SELECT ... ) ]
-  [ , cte_nameN [ ( cte_column_list ) ] AS ( SELECT ... ) ]
+    cte_name1 [ ( cte_column_list ) ] AS [ MATERIALIZED ] ( SELECT ... )
+  [ , cte_name2 [ ( cte_column_list ) ] AS [ MATERIALIZED ] ( SELECT ... ) ]
+  [ , cte_nameN [ ( cte_column_list ) ] AS [ MATERIALIZED ] ( SELECT ... ) ]
 ]
 SELECT ...
 ```
@@ -98,6 +98,7 @@ ORDER BY num DESC;
 ## Usage Notes
 
 - CTEs are temporary named result sets that exist only for the duration of the query
+- Use `AS MATERIALIZED (...)` to evaluate and materialize a CTE once when it is referenced multiple times in the query
 - CTE names must be unique within the same WITH clause
 - A CTE can reference previously defined CTEs in the same WITH clause
 - Recursive CTEs require both an anchor clause and a recursive clause connected by UNION ALL

@@ -15,7 +15,11 @@ Databend 中的 `PIVOT` 操作允许您通过旋转表并根据指定的列聚�
 SELECT ...
 FROM ...
    PIVOT ( <aggregate_function> ( <pivot_column> )
-            FOR <value_column> IN ( <pivot_value_1> [ , <pivot_value_2> ... ] ) )
+            FOR <value_column> IN (
+                <pivot_value_1> [ , <pivot_value_2> ... ]
+                | ANY [ ORDER BY <expr> [ ASC | DESC ] ]
+                | SELECT <expr> FROM ...
+            ) )
 
 [ ... ]
 ```
@@ -26,6 +30,8 @@ FROM ...
 - `<pivot_column>`：将使用指定的 `<aggregate_function>` 聚合的列。
 - `<value_column>`：其唯一值将成为透视结果集中的新列的列。
 - `<pivot_value_N>`：来自 `<value_column>` 的唯一值，它将成为透视结果集中的新列。
+- `ANY [ ORDER BY ... ]`：动态透视 `<value_column>` 中的所有唯一值。
+- `SELECT ...`：动态透视子查询返回的值。
 
 ## 示例
 
@@ -80,5 +86,34 @@ ORDER BY EMPID;
 +-------+-------+-------+-------+-------+
 |     1 | 10400 |  8000 | 11000 | 18000 |
 |     2 | 39500 | 90700 | 12000 |  5300 |
++-------+-------+-------+-------+-------+
+```
+
+### 动态 PIVOT
+
+在 `IN` 子句中使用 `ANY` 或 `SELECT` 子查询动态生成透视列：
+
+```sql
+-- 按字母顺序动态透视所有唯一月份
+SELECT *
+FROM monthly_sales
+PIVOT(SUM(amount) FOR month IN (ANY ORDER BY month))
+ORDER BY empid;
+
+-- 动态透视子查询返回的月份
+SELECT *
+FROM monthly_sales
+PIVOT(SUM(amount) FOR month IN (SELECT DISTINCT month FROM monthly_sales ORDER BY month))
+ORDER BY empid;
+```
+
+输出：
+
+```sql
++-------+-------+-------+-------+-------+
+| empid | apr   | feb   | jan   | mar   |
++-------+-------+-------+-------+-------+
+|     1 | 18000 |  8000 | 10400 | 11000 |
+|     2 |  5300 | 90700 | 39500 | 12000 |
 +-------+-------+-------+-------+-------+
 ```

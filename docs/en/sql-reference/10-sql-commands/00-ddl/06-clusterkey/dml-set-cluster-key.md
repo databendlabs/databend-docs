@@ -17,8 +17,10 @@ See also:
 ## Syntax
 
 ```sql
-CREATE TABLE <name> ... CLUSTER BY ( <expr1> [ , <expr2> ... ] )
+CREATE TABLE <name> ... CLUSTER BY [ LINEAR | HILBERT ] ( <expr1> [ , <expr2> ... ] )
 ```
+
+`LINEAR` is the default ordering. `HILBERT` uses a 2D Hilbert curve and requires exactly 2 columns or expressions.
 
 ## Examples
 

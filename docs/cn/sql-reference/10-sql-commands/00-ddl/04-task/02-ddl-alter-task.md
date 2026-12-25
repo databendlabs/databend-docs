@@ -21,10 +21,13 @@ ALTER TASK [ IF EXISTS ] <name> RESUME | SUSPEND
 ALTER TASK [ IF EXISTS ] <name> SET
   [ WAREHOUSE = <string> ]
   [ SCHEDULE = { <number> MINUTE | <number> SECOND | USING CRON <expr> <time_zone> } ]
-  [ SUSPEND_TASK_AFTER_NUM_FAILURES = <num ]
+  [ SUSPEND_TASK_AFTER_NUM_FAILURES = <num> ]
   [ ERROR_INTEGRATION = <string> ]
-   [ <session_parameter> = <value> [ , <session_parameter> = <value> ... ] ]
+  [ <session_parameter> = <value> [ , <session_parameter> = <value> ... ] ]
   [ COMMENT = <string> ]
+
+--- 取消 task 设置
+ALTER TASK [ IF EXISTS ] <name> UNSET <param_name> [ , <param_name> ... ]
 
 --- 更改 task SQL
 ALTER TASK [ IF EXISTS ] <name> MODIFY AS <sql>
@@ -40,7 +43,8 @@ ALTER TASK [ IF EXISTS ] <name> MODIFY WHEN <boolean_expr>
 | IF EXISTS         | 可选。如果指定，则仅当已存在同名的 task 时，才会更改该 task。                           |
 | name              | task 的名称。这是一个必填字段。                                                         |
 | RESUME \| SUSPEND | 恢复或暂停 task。                                                                       |
-| SET               | 更改 task 设置。详细的参数描述可以在 [Create Task](01-ddl-create_task.md) 中找到。      |
+| SET               | 更改 task 设置。详细的参数描述请参见 [CREATE TASK](01-ddl-create_task.md)。             |
+| UNSET             | 将 task 参数（如 `SCHEDULE`、`COMMENT`、`ERROR_INTEGRATION`、`SUSPEND_TASK_AFTER_NUM_FAILURES` 或会话参数）重置为默认值。 |
 | MODIFY AS         | 更改 task SQL。                                                                         |
 | REMOVE AFTER      | 从 task dag 中删除前置 task，如果未留下前置 task，则 task 将成为独立的 task 或根 task。 |
 | ADD AFTER         | 将前置 task 添加到 task dag。                                                           |
@@ -77,10 +81,10 @@ ALTER TASK mytaskchild MODIFY WHEN STREAM_STATUS('stream3') = False;
 在此示例中，我们正在修改 mytaskchild task 以更改其 WHEN 条件。现在，仅当 'stream3' 的 STREAM_STATUS 函数评估为 False 时，该 task 才会运行。这意味着当 'stream3' 不包含更改数据时，该 task 将执行。
 
 ```sql
-ALTER TASK MyTask1 ADD AFTER 'task2', 'task3';
+ALTER TASK MyTask1 ADD AFTER 'task2';
 ```
 
-在此示例中，我们正在向 MyTask1 task 添加依赖项。现在，它将在 'task2' 和 'task3' 成功完成后运行。这会在 task 的有向无环图 (DAG) 中创建依赖关系。
+在此示例中，我们为 `MyTask1` 添加前置依赖，使其在 `'task2'` 成功完成后运行，从而在任务有向无环图（DAG）中建立依赖关系。
 
 ```sql
 ALTER TASK MyTask1 REMOVE AFTER 'task2';

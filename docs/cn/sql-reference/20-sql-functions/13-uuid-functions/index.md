@@ -13,15 +13,14 @@ title: UUID 函数
 
 ## 使用示例
 
-### 生成主键
+### 生成唯一标识符
 
 ```sql
--- 创建带 UUID 主键的表
+-- 创建自动生成 UUID 列的表
 CREATE TABLE users (
-  id UUID DEFAULT GEN_RANDOM_UUID(),
+  id VARCHAR DEFAULT GEN_RANDOM_UUID(),
   username VARCHAR,
-  email VARCHAR,
-  PRIMARY KEY(id)
+  email VARCHAR
 );
 
 -- 插入数据时不指定 UUID

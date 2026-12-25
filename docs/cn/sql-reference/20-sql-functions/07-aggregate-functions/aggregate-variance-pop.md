@@ -3,6 +3,6 @@ title: VARIANCE_POP
 ---
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="引入或更新: v1.2.738"/>
+<FunctionDescription description="Introduced or updated: v1.2.738"/>
 
-[COVAR_POP](aggregate-covar-pop.md) 的别名。
+[VAR_POP](aggregate-var-pop.md) 的别名。

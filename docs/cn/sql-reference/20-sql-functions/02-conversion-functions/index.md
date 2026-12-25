@@ -30,6 +30,7 @@ title: '转换函数（Conversion Functions）'
 | [TO_UINT64](to-uint64.md) | 将值转换为 UINT64 类型 | `TO_UINT64('123')` → `123` |
 | [TO_FLOAT32](to-float32.md) | 将值转换为 FLOAT32 类型 | `TO_FLOAT32('123.45')` → `123.45` |
 | [TO_FLOAT64](to-float64.md) | 将值转换为 FLOAT64 类型 | `TO_FLOAT64('123.45')` → `123.45` |
+| [TO_DECIMAL](to-decimal.md) | 将值转换为 DECIMAL 类型 | `TO_DECIMAL('123.45', 10, 2)` → `123.45` |
 
 ## 二进制和专用转换函数（Binary and Specialized Conversion Functions）
 
@@ -41,10 +42,10 @@ title: '转换函数（Conversion Functions）'
 | [TRY_CONVERT_FROM](convert-from.md) | 解码字节，转换失败时返回 NULL | `TRY_CONVERT_FROM(FROM_HEX('C4'), 'gbk')` → `NULL` |
 | [CONVERT_TO](convert-to.md) | 将 STRING 编码为指定字符集的 BINARY | `TO_HEX(CONVERT_TO('你好', 'gbk'))` → `'c4e3bac3'` |
 | [TRY_CONVERT_TO](convert-to.md) | 编码 STRING，转换失败时返回 NULL | `TRY_CONVERT_TO('😀', 'gbk')` → `NULL` |
-| [TO_HEX](to-hex.md) | 将值转换为十六进制字符串 | `TO_HEX(255)` → `'FF'` |
-| [TO_VARIANT](to-variant.md) | 将值转换为 VARIANT 类型 | `TO_VARIANT('{"a": 1}')` → `{"a": 1}` |
+| [TO_HEX](to-hex.md) | 将值转换为十六进制字符串 | `TO_HEX(255)` → `'ff'` |
+| [TO_VARIANT](to-variant.md) | 将值转换为 VARIANT 类型（字符串编码为 JSON 字符串） | `TO_VARIANT([1, 2, 3])` → `[1,2,3]` |
 | [BUILD_BITMAP](build-bitmap.md) | 从整数数组构建位图 | `BUILD_BITMAP([1,2,3])` → `bitmap value` |
-| [TO_BITMAP](to-bitmap.md) | 将值转换为 BITMAP 类型 | `TO_BITMAP([1,2,3])` → `bitmap value` |
+| [TO_BITMAP](to-bitmap.md) | 将值转换为 BITMAP 类型 | `TO_BITMAP('1,2,3')` → `bitmap value` |
 
 在将值从一种类型转换为另一种类型时，请注意以下事项：
 

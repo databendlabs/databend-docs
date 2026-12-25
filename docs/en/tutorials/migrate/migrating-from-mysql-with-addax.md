@@ -46,7 +46,7 @@ For the available parameters and their descriptions, refer to the documentation 
           "postSql": [],
           "username": "u1",
           "password": "123",
-          "database": "migrate_db",
+          "database": "migrated_db",
           "table": "tb01",
           "jdbcUrl": "jdbc:mysql://127.0.0.1:3307/migrated_db",
           "loadUrl": ["127.0.0.1:8000", "127.0.0.1:8000"],

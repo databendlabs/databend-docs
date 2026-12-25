@@ -39,7 +39,7 @@ COPY INTO [<database_name>.]<table_name> [ ( <col_name> [ , <col_name> ... ] ) ]
             [<alias>.]<column> [, [<alias>.]<column> ...] -- Query columns by name
             | [<alias>.]$<col_position> [, [<alias>.]$<col_position> ...] -- Query columns by position
             | [<alias>.]$1[:<column>] [, [<alias>.]$1[:<column>]  ...] -- Query rows as Variants
-            } ]
+            }
         FROM {@<stage_name>[/<path>] | '<uri>'} 
     )
 [ FILES = ( '<file_name>' [ , '<file_name>' ] [ , ... ] ) ]
@@ -181,6 +181,7 @@ copyOptions ::=
   [ MAX_FILES = <num> ]
   [ RETURN_FAILED_ONLY = <bool> ]
   [ COLUMN_MATCH_MODE = { CASE_SENSITIVE | CASE_INSENSITIVE } ]
+  [ SORTED_BY_CLUSTER_KEY = TRUE | FALSE ]
   [ SCHEMA_EVOLUTION = (
       [ SAMPLE_FILES = AUTO | <positive_integer> ]
       [ , SAMPLE_RECORDS_PER_FILE = AUTO | <positive_integer> ]
@@ -297,6 +298,7 @@ These options are available for all file formats:
 | MAX_FILES | Maximum number of files to load (up to 15,000) | - |
 | RETURN_FAILED_ONLY | Only returns files with recorded errors, including files with loaded rows and tolerated skipped rows | `false` |
 | COLUMN_MATCH_MODE | For Parquet: column name matching mode | `CASE_INSENSITIVE` |
+| SORTED_BY_CLUSTER_KEY | Indicates that input data is already sorted by the table's cluster key so Databend can skip sorting during load | `false` |
 | SCHEMA_EVOLUTION | For NDJSON: sampling options used to infer columns that are missing from the target table. Requires `ENABLE_SCHEMA_EVOLUTION = true` and the `ALTER` privilege on the target table. | `AUTO` sampling |
 
 ### SCHEMA_EVOLUTION Options
@@ -487,7 +489,7 @@ COPY INTO mytable
 
 <TabItem value="Remote Files" label="Remote Files">
 
-This example loads data from three remote CSV files and skips a file in case of errors.
+This example loads data from three remote CSV files and skips bad rows when row parsing errors occur.
 
 ```sql
 COPY INTO mytable
@@ -642,7 +644,7 @@ COPY INTO books_with_language (title, author, date)
     FILE_FORMAT = (TYPE = CSV);
 ```
 
-If your table has more columns than the file, and the additional columns are at the end of the table, you can load data using the [FILE_FORMAT](#file_format) option `ERROR_ON_COLUMN_COUNT_MISMATCH`. This allows you to load data without specifying each column individually. Please note that ERROR_ON_COLUMN_COUNT_MISMATCH currently works for the CSV file format.
+If your table has more columns than the file, and the additional columns are at the end of the table, you can load data using the [FILE_FORMAT](#format-type-options) option `ERROR_ON_COLUMN_COUNT_MISMATCH`. This lets you load data without specifying each column individually. `ERROR_ON_COLUMN_COUNT_MISMATCH` applies to both `CSV` and `TEXT`/`TSV` formats.
 
 ```sql
 CREATE TABLE books_with_extra_columns
@@ -668,8 +670,8 @@ Extra columns in a table can have default values specified by [CREATE TABLE](../
 This example loads data from a CSV file "data.csv" with the following content:
 
 ```json
-1,"U00010","{\"carPriceList\":[{\"carTypeId":10,\"distance":5860},{\"carTypeId":11,\"distance\":5861}]}"
-2,"U00011","{\"carPriceList\":[{\"carTypeId":12,\"distance":5862},{\"carTypeId":13,\"distance\":5863}]}"
+1,"U00010","{\"carPriceList\":[{\"carTypeId\":10,\"distance\":5860},{\"carTypeId\":11,\"distance\":5861}]}"
+2,"U00011","{\"carPriceList\":[{\"carTypeId\":12,\"distance\":5862},{\"carTypeId\":13,\"distance\":5863}]}"
 ```
 
 Each line contains three columns of data, with the third column being a string containing JSON data. To load CSV data correctly with JSON fields, we need to set the correct escape character. This example uses the backslash \ as the escape character, as the JSON data contains double quotes ".

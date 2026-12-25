@@ -10,8 +10,8 @@ Defines a stored procedure that executes SQL operations and returns a result.
 ## Syntax
 
 ```sql
-CREATE PROCEDURE <procedure_name>(<parameter_name> <data_type>, ...)
-RETURNS <return_data_type> [NOT NULL]
+CREATE [ OR REPLACE ] PROCEDURE [ IF NOT EXISTS ] <procedure_name>(<parameter_name> <data_type>, ...)
+RETURNS { <return_data_type> [NOT NULL] | TABLE ( <col_name> <data_type>, ... ) }
 LANGUAGE <language>
 [ COMMENT = '<comment>' ]
 AS $$
@@ -28,10 +28,10 @@ $$;
 |-----------------------------------------|---------------------------------------------------------------------------------------------------------------------------|
 | `<procedure_name>`                      | Name of the procedure.                                                                                                    |
 | `<parameter_name> <data_type>`          | Input parameters (optional), each with a specified data type. Multiple parameters can be defined and separated by commas. |
-| `RETURNS <return_data_type> [NOT NULL]` | Specifies the data type of the return value. `NOT NULL` ensures the returned value cannot be NULL.                        |
+| `RETURNS ...`                           | Declares a scalar return type (with optional `NOT NULL`) or a tabular return schema with `TABLE ( <col_name> <data_type>, ... )`. |
 | `LANGUAGE`                              | Specifies the language in which the procedure body is written. Currently, only `SQL` is supported.                       |
 | `COMMENT`                               | Optional text describing the procedure.                                                                                   |
-| `AS ...`                                | Encloses the procedure body, which contains SQL statements, variable declarations, loops, and a  RETURN statement.        |
+| `AS ...`                                | Encloses the procedure body, which contains SQL statements, variable declarations, loops, and a RETURN statement.         |
 
 ## Access control requirements
 

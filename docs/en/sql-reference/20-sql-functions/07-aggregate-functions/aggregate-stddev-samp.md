@@ -1,5 +1,6 @@
 ---
 title: STDDEV_SAMP
+title_includes: STDDEV
 ---
 
 Returns the sample standard deviation (the square root of VAR_SAMP()) of an expression.
@@ -11,7 +12,12 @@ Returns the sample standard deviation (the square root of VAR_SAMP()) of an expr
 
 ```sql
 STDDEV_SAMP(<expr>)
+STDDEV(<expr>)
 ```
+
+## Aliases
+
+- `STDDEV`
 
 ## Arguments
 

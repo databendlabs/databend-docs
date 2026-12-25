@@ -25,7 +25,7 @@ TRUNC(<date_or_timestamp>, <datetime_interval_type>)
 - `week_start = 1` (默认): 周一被视为一周的第一天
 - `week_start = 0`: 周日被视为一周的第一天
 
-您可以使用 `SETTINGS` 子句为特定查询更改此设置:
+你可以使用 `SETTINGS` 子句为特定查询更改此设置:
 
 ```sql
 -- 设置周日为一周的第一天

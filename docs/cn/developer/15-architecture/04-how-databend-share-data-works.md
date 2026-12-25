@@ -70,7 +70,7 @@ SELECT order_date, SUM(profit) FROM finance_view GROUP BY order_date;
 **实时更新**：当源数据更改时，所有附加表立即看到变化
 ```sql
 INSERT INTO company_sales VALUES (1001, 501, 'Laptop', 1299.99, 299.99, 'user@email.com', '2025-01-20');
-SELECT COUNT(*) FROM marketing_view WHERE order_date = '2024-01-20'; -- 返回：1
+SELECT COUNT(*) FROM marketing_view WHERE order_date = '2025-01-20'; -- 返回：1
 ```
 
 **列级安全性**：团队只能看到需要的内容——营销看不到利润，财务看不到客户邮箱
@@ -116,7 +116,7 @@ SELECT COUNT(*) FROM marketing_view WHERE order_date = '2024-01-20'; -- 返回�
 ┌───────────────────┐    ┌─────────────────────────────────────┐
 │ 3. 检查统计信息   │───►│ • 段最小/最大值                     │
 │    和索引         │    │ • 布隆过滤器（Bloom Filter）        │
-└───────────────────┘    │ • 聚合索引（Aggregate Index）       │
+└───────────────────┘    │ • 倒排索引与向量索引                │
         │                └─────────────────────────────────────┘
         ▼
 ┌───────────────────┐    ┌─────────────────────────────────────┐

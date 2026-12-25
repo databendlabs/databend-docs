@@ -142,7 +142,7 @@ FILE_FORMAT = (TYPE = PARQUET);
 3. 使用 staged Parquet 文件和 `REPLACE INTO` 替换现有数据
 
 :::tip
-您可以使用 [COPY INTO](dml-copy-into-table.md) 命令中的 FILE_FORMAT 和 COPY_OPTIONS 指定文件格式和各种与复制相关的设置。
+在 `FROM` 子句中查询 Stage 文件时，可以使用 `FILE_FORMAT`、`FILES`、`PATTERN`、`CONNECTION` 和 `CASE_SENSITIVE` 等 Stage 查询选项（例如 `@mystage (FILE_FORMAT => 'parquet', PATTERN => '.*[.]parquet')`）。详情请参阅 [查询 Stage 文件](/guides/load-data/stages)。
 :::
 
 ```sql

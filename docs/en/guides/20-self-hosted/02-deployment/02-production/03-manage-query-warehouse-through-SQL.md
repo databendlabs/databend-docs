@@ -63,7 +63,7 @@ node_group = "node_group"
 - Start Databend Query
 
 ```shell
-./databend-query --config databend-query.toml
+./databend-query -c databend-query.toml
 ```
 
 

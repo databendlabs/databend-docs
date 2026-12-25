@@ -30,8 +30,8 @@ This section provides reference information for the map functions in Databend. M
 
 | Function | Description | Example |
 |----------|-------------|--------|
-| [MAP_TRANSFORM_KEYS](map/map-transform-keys) | Applies a function to each key in a map | `MAP_TRANSFORM_KEYS({'a':1,'b':2}, x -> UPPER(x))` → `{'A':1,'B':2}` |
-| [MAP_TRANSFORM_VALUES](map/map-transform-values) | Applies a function to each value in a map | `MAP_TRANSFORM_VALUES({'a':1,'b':2}, x -> x * 10)` → `{'a':10,'b':20}` |
+| [MAP_TRANSFORM_KEYS](map/map-transform-keys) | Applies a function to each key in a map | `MAP_TRANSFORM_KEYS({'a':1,'b':2}, (k, v) -> UPPER(k))` → `{'A':1,'B':2}` |
+| [MAP_TRANSFORM_VALUES](map/map-transform-values) | Applies a function to each value in a map | `MAP_TRANSFORM_VALUES({'a':1,'b':2}, (k, v) -> v * 10)` → `{'a':10,'b':20}` |
 
 ## Map Filtering and Selection
 

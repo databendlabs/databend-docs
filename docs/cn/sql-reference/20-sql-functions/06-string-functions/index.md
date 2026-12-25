@@ -10,7 +10,7 @@ title: 字符串函数
 |----------|-------------|---------|
 | [CONCAT](concat.md) | 拼接字符串 | `CONCAT('data', 'bend')` → `'databend'` |
 | [CONCAT_WS](concat-ws.md) | 使用分隔符拼接字符串 | `CONCAT_WS('-', 'data', 'bend')` → `'data-bend'` |
-| [INSERT](insert.md) | 在指定位置插入字符串 | `INSERT('databend', 5, 0, 'cloud')` → `'databcloudbend'` |
+| [INSERT](insert.md) | 在指定位置插入字符串 | `INSERT('databend', 5, 0, 'cloud')` → `'datacloudbend'` |
 | [REPLACE](replace.md) | 替换子字符串 | `REPLACE('databend', 'bend', 'cloud')` → `'datacloud'` |
 | [TRANSLATE](translate.md) | 将字符替换为映射字符 | `TRANSLATE('databend', 'abn', '123')` → `'d1t12e3d'` |
 
@@ -25,7 +25,7 @@ title: 字符串函数
 | [SPLIT](split.md) | 将字符串拆分为数组 | `SPLIT('data,bend', ',')` → `['data', 'bend']` |
 | [SPLIT_PART](split-part.md) | 返回拆分后的指定部分 | `SPLIT_PART('data,bend', ',', 2)` → `'bend'` |
 | [REGEXP_SPLIT_TO_ARRAY](regexp-split-array.md) | 使用正则表达式将字符串拆分为子字符串数组 | `regexp_split_to_array('apple,banana,orange', ',');` → `'['apple','banana','orange']'` |
-| [REGEXP_SPLIT_TO_TABLE](regexp-split-table.md) | 使用正则表达式将字符串拆分为行组成的表 | `regexp_split_to_table('data,bend', ',', 2)` |
+| [REGEXP_SPLIT_TO_TABLE](regexp-split-table.md) | 使用正则表达式将字符串拆分为行组成的表 | `REGEXP_SPLIT_TO_TABLE('data,bend', ',', 'i')` |
 
 ## 字符串填充与格式化
 
@@ -74,14 +74,14 @@ title: 字符串函数
 | 函数 | 描述 | 示例 |
 |----------|-------------|---------|
 | [LIKE](like.md) | 使用通配符匹配模式 | `'databend' LIKE 'data%'` → `true` |
-| [NOT_LIKE](not-like.md) | LIKE 的否定形式 | `'databend' NOT LIKE 'cloud%'` → `true` |
+| [NOT LIKE](not-like.md) | LIKE 的否定形式 | `'databend' NOT LIKE 'cloud%'` → `true` |
 | [REGEXP](regexp.md) / [RLIKE](rlike.md) | 使用正则表达式匹配 | `'databend' REGEXP '^data'` → `true` |
-| [NOT_REGEXP](not-regexp.md) / [NOT_RLIKE](not-rlike.md) | 正则匹配的否定形式 | `'databend' NOT REGEXP '^cloud'` → `true` |
+| [NOT REGEXP](not-regexp.md) / [NOT RLIKE](not-rlike.md) | 正则匹配的否定形式 | `'databend' NOT REGEXP '^cloud'` → `true` |
 | [REGEXP_LIKE](regexp-like.md) | 返回正则匹配结果 | `REGEXP_LIKE('databend', '^data')` → `true` |
 | [REGEXP_INSTR](regexp-instr.md) | 返回正则匹配位置 | `REGEXP_INSTR('databend', 'bend')` → `5` |
 | [REGEXP_SUBSTR](regexp-substr.md) | 返回正则匹配的子字符串 | `REGEXP_SUBSTR('databend', 'bend')` → `'bend'` |
 | [REGEXP_REPLACE](regexp-replace.md) | 替换正则匹配项 | `REGEXP_REPLACE('databend', 'bend', 'cloud')` → `'datacloud'` |
-| [GLOB](glob.md) | Unix 风格模式匹配 | `'databend' GLOB 'data*'` → `true` |
+| [GLOB](glob.md) | Unix 风格模式匹配 | `GLOB('databend', 'data*')` → `true` |
 
 ## 编码与解码
 
@@ -101,6 +101,6 @@ title: 字符串函数
 
 | 函数 | 描述 | 示例 |
 |----------|-------------|---------|
-| [QUOTE](quote.md) | SQL 转义字符串 | `QUOTE('databend')` → `'"databend"'` |
+| [QUOTE](quote.md) | SQL 转义字符串 | `QUOTE('Don''t')` → `'Don\'t'` |
 | [SOUNDEX](soundex.md) | 返回 Soundex 编码 | `SOUNDEX('databend')` → `'D315'` |
-| [SOUNDSLIKE](soundslike.md) | 比较 Soundex 值 | `SOUNDSLIKE('databend', 'databand')` → `true` |
+| [SOUNDS LIKE](soundslike.md) | 比较 Soundex 值 | `'databend' SOUNDS LIKE 'databand'` → `true` |

@@ -12,27 +12,34 @@ Databend provides official drivers for multiple programming languages, enabling 
 
 ## Connection String (DSN)
 
-All Databend drivers use the same DSN (Data Source Name) format:
+Python, Go, Node.js, and Rust drivers use the `databend://` DSN (Data Source Name) format:
 
 ```
 databend://user:pwd@host[:port]/[database][?sslmode=disable][&arg1=value1]
+```
+
+The Java (JDBC) driver uses the `jdbc:databend://` URL format:
+
+```
+jdbc:databend://<host>[:port]/<db>[?ssl=false][&arg1=value1]
 ```
 
 > The `user:pwd` refers to SQL users in Databend. See [CREATE USER](/sql/sql-commands/ddl/user/user-create-user) to create users and grant privileges.
 
 ### Connection Examples
 
-| Deployment         | Connection String                                        |
-| ------------------ | -------------------------------------------------------- |
-| **Self-hosted**    | `databend://user:pwd@host:8000/database?sslmode=disable` |
-| **Databend Cloud** | `databend://user:pwd@host:443/database?warehouse=wh`     |
+| Deployment         | DSN (Python / Go / Node.js / Rust)                       | JDBC URL (Java)                                                  |
+| ------------------ | -------------------------------------------------------- | ---------------------------------------------------------------- |
+| **Self-hosted**    | `databend://user:pwd@host:8000/database?sslmode=disable` | `jdbc:databend://<host>:8000/<db>?ssl=false`                     |
+| **Databend Cloud** | `databend://user:pwd@host:443/database?warehouse=wh`     | `jdbc:databend://<host>:443/<db>?warehouse=<warehouse>&ssl=true` |
 
 ### Parameters Reference
 
-| Parameter   | Description    | Self-hosted          | Databend Cloud | Example                 |
-| ----------- | -------------- | -------------------- | -------------- | ----------------------- |
-| `sslmode`   | SSL mode       | `disable` (required) | Not used       | `?sslmode=disable`      |
-| `warehouse` | Warehouse name | Not used             | Required       | `?warehouse=compute_wh` |
+| Parameter   | Description       | Self-hosted          | Databend Cloud | Example                 |
+| ----------- | ----------------- | -------------------- | -------------- | ----------------------- |
+| `sslmode`   | SSL mode (DSN)    | `disable` (required) | Not used       | `?sslmode=disable`      |
+| `ssl`       | SSL mode (JDBC)   | `false`              | `true`         | `?ssl=false` / `?ssl=true` |
+| `warehouse` | Warehouse name    | Not used             | Required       | `?warehouse=compute_wh` |
 
 > **Databend Cloud**: [Get connection info →](/guides/cloud/resources/warehouses#obtaining-connection-information)
 

@@ -63,7 +63,7 @@ node_group = "node_group"
 - 启动 Databend Query
 
 ```shell
-./databend-query --config databend-query.toml
+./databend-query -c databend-query.toml
 ```
 
 
@@ -183,7 +183,6 @@ root@localhost:8000/default> create warehouse test_warehouse(assign 1 nodes from
 
 root@localhost:8000/default> show online nodes;
 
-```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
 │           id           │      type     │ node_group │    warehouse   │ cluster │           version           │
 ├────────────────────────┼───────────────┼────────────┼────────────────┼─────────┼─────────────────────────────┤

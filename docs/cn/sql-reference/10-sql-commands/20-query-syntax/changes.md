@@ -19,11 +19,13 @@ FROM ...
    AT ( { TIMESTAMP => <timestamp> |
           OFFSET => <time_interval> |
           SNAPSHOT => '<snapshot_id>' |
+          TAG => <tag_name> |
           STREAM => <stream_name> } )
 
     [ END ( { TIMESTAMP => <timestamp> |
              OFFSET => <time_interval> |
-             SNAPSHOT => '<snapshot_id>' } ) ]
+             SNAPSHOT => '<snapshot_id>' |
+             TAG => <tag_name> } ) ]
 ```
 
 | 参数        | 描述                                                                                                                                                                            |
@@ -34,11 +36,12 @@ FROM ...
 | TIMESTAMP   | 指定一个特定的时间戳作为查询变更追踪元数据的参考点。                                                                                                                            |
 | OFFSET      | 指定相对于当前时间的以秒为单位的时间间隔，作为查询变更追踪元数据的参考点。它应该采用负整数的形式，其中绝对值表示以秒为单位的时间差。例如，`-3600` 表示回溯 1 小时（3,600 秒）。 |
 | SNAPSHOT    | 指定一个快照 ID 作为查询变更追踪元数据的参考点。                                                                                                                                |
+| TAG         | 指定一个快照标签名称作为查询变更追踪元数据的参考点。                                                                                                                            |
 | STREAM      | 指定一个流名称作为查询变更追踪元数据的参考点。                                                                                                                                  |
 
 ## 启用变更追踪
 
-`CHANGES` 子句要求在表上将 Fuse engine 选项 `change_tracking` 设置为 `true`。有关 `change_tracking` 选项的更多信息，请参见 [Fuse Engine Options](/sql/sql-reference/table-engines/fuse#options)。
+`CHANGES` 子句要求在表上将 Fuse engine 选项 `change_tracking` 设置为 `true`。有关 `change_tracking` 选项的更多信息，请参见 [Fuse Engine 选项](/sql/sql-reference/table-engines/fuse#fuse-engine-选项)。
 
 ```sql title='Example:'
 -- 启用表 't' 的变更追踪

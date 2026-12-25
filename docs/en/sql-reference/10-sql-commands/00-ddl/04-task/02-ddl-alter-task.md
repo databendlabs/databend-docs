@@ -20,10 +20,13 @@ ALTER TASK [ IF EXISTS ] <name> RESUME | SUSPEND
 ALTER TASK [ IF EXISTS ] <name> SET
   [ WAREHOUSE = <string> ]
   [ SCHEDULE = { <number> MINUTE | <number> SECOND | USING CRON <expr> <time_zone> } ]
-  [ SUSPEND_TASK_AFTER_NUM_FAILURES = <num ]
+  [ SUSPEND_TASK_AFTER_NUM_FAILURES = <num> ]
   [ ERROR_INTEGRATION = <string> ]
-   [ <session_parameter> = <value> [ , <session_parameter> = <value> ... ] ]
+  [ <session_parameter> = <value> [ , <session_parameter> = <value> ... ] ]
   [ COMMENT = <string> ]
+
+--- unset task settings
+ALTER TASK [ IF EXISTS ] <name> UNSET <param_name> [ , <param_name> ... ]
 
 --- change task SQL
 ALTER TASK [ IF EXISTS ] <name> MODIFY AS <sql>
@@ -39,7 +42,8 @@ ALTER TASK [ IF EXISTS ] <name> MODIFY WHEN <boolean_expr>
 | IF EXISTS                        | Optional. If specified, the task will only be altered if a task of the same name already exists. |
 | name                             | The name of the task. This is a mandatory field.                                                       |
 | RESUME \| SUSPEND                | Resume or suspend the task.                                                                          |
-| SET                              | Change task settings. details parameter descriptions could be found on see [Create Task](01-ddl-create_task.md).                                                                               |
+| SET                              | Change task settings. For parameter descriptions, see [CREATE TASK](01-ddl-create_task.md).                                                                          |
+| UNSET                            | Reset task parameters (such as `SCHEDULE`, `COMMENT`, `ERROR_INTEGRATION`, `SUSPEND_TASK_AFTER_NUM_FAILURES`, or session parameters) to their defaults.              |
 | MODIFY AS                        | Change task SQL.                                                                                     |
 | REMOVE AFTER |  Remove predecessor task from the task dag, task would become a standalone task or a root task if no predecessor tasks left. |
 | ADD AFTER | Add predecessor task to the task dag. |
@@ -74,7 +78,7 @@ In this example, we are modifying the mytaskchild task to change its WHEN condit
 ```sql
 ALTER TASK MyTask1 ADD AFTER 'task2';
 ```
-In this example, we are adding dependencies to the MyTask1 task. It will now run after the successful completion of both 'task2' and 'task3'. This creates a dependency relationship in a Directed Acyclic Graph (DAG) of tasks.
+In this example, `MyTask1` is updated to run after the successful completion of `'task2'`, creating a dependency relationship in a Directed Acyclic Graph (DAG) of tasks.
 
 ```sql
 ALTER TASK MyTask1 REMOVE AFTER 'task2';

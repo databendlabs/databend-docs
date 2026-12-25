@@ -15,10 +15,6 @@ Converts a specified number of seconds into an Interval type.
 TO_SECONDS(<seconds>)
 ```
 
-## Aliases
-
-- [EPOCH](epoch.md)
-
 ## Return Type
 
 Interval (in the format `hh:mm:ss`).

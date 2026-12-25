@@ -19,7 +19,7 @@ ARRAY_SLICE(array, start, end)
 |-----------|-------------|
 | array     | The source array from which to extract a slice. |
 | start     | The starting position of the slice (inclusive). |
-| end       | The ending position of the slice (exclusive). |
+| end       | The ending position of the slice (inclusive for standard arrays; exclusive for Variant JSON arrays). |
 
 ## Return Type
 
@@ -27,12 +27,12 @@ Array (slice of the original array).
 
 ## Important Note on Indexing
 
-- For standard array types: Indexing is **1-based** (first element is at position 1).
-- For variant array types: Indexing is **0-based** (first element is at position 0), for compatibility with Snowflake.
+- For standard SQL array types: Indexing is **1-based** with an **inclusive** `end` (first element is at position 1).
+- For Variant JSON array types: Indexing is **0-based** with an **exclusive** `end` (first element is at position 0), for compatibility with Snowflake.
 
 ## Examples
 
-### Example 1: Slicing a Standard Array (1-based indexing)
+### Example 1: Slicing a Standard Array (1-based indexing, inclusive `end`)
 
 ```sql
 SELECT ARRAY_SLICE([10, 20, 30, 40, 50], 2, 4);
@@ -41,10 +41,10 @@ SELECT ARRAY_SLICE([10, 20, 30, 40, 50], 2, 4);
 Result:
 
 ```
-[20, 30]
+[20, 30, 40]
 ```
 
-### Example 2: Slicing a Variant Array (0-based indexing)
+### Example 2: Slicing a Variant Array (0-based indexing, exclusive `end`)
 
 ```sql
 SELECT ARRAY_SLICE(PARSE_JSON('["apple", "banana", "orange", "grape", "kiwi"]'), 1, 3);

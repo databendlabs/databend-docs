@@ -31,7 +31,7 @@ title: 数组函数
 |----------|-------------|---------|
 | [ARRAY_APPEND](array/array-append) | 在数组末尾追加元素 | `ARRAY_APPEND([1,2], 3)` → `[1,2,3]` |
 | [ARRAY_PREPEND](array/array-prepend) | 在数组开头添加元素 | `ARRAY_PREPEND(0, [1,2])` → `[0,1,2]` |
-| [ARRAY_INSERT](array/array-insert) | 在指定位置插入元素 | `ARRAY_INSERT([1,3], 1, 2)` → `[1,2,3]` |
+| [ARRAY_INSERT](array/array-insert) | 在指定位置插入元素 | `ARRAY_INSERT(PARSE_JSON('[1,3]'), 1, 2::VARIANT)` → `[1,2,3]` |
 | [ARRAY_REMOVE](array/array-remove) | 移除所有指定元素 | `ARRAY_REMOVE([1,2,2,3], 2)` → `[1,3]` |
 | [ARRAY_REMOVE_FIRST](array/array-remove-first) | 移除数组首个元素 | `ARRAY_REMOVE_FIRST([1,2,3])` → `[2,3]` |
 | [ARRAY_REMOVE_LAST](array/array-remove-last) | 移除数组末尾元素 | `ARRAY_REMOVE_LAST([1,2,3])` → `[1,2]` |
@@ -50,7 +50,7 @@ title: 数组函数
 | 函数 | 描述 | 示例 |
 |----------|-------------|---------|
 | [ARRAY_DISTINCT](array/array-distinct) | 返回数组唯一元素 | `ARRAY_DISTINCT([1,2,2,3])` → `[1,2,3]` |
-| [ARRAY_UNIQUE](array/array-unique) | ARRAY_DISTINCT 函数的别名 | `ARRAY_UNIQUE([1,2,2,3])` → `[1,2,3]` |
+| [ARRAY_UNIQUE](array/array-unique) | 返回数组中唯一元素的数量 | `ARRAY_UNIQUE([1,2,2,3])` → `3` |
 | [ARRAY_INTERSECTION](array/array-intersection) | 返回数组交集元素 | `ARRAY_INTERSECTION([1,2,3], [2,3,4])` → `[2,3]` |
 | [ARRAY_EXCEPT](array/array-except) | 返回数组差集元素 | `ARRAY_EXCEPT([1,2,3], [2,4])` → `[1,3]` |
 | [ARRAY_OVERLAP](array/array-overlap) | 检查数组是否存在交集 | `ARRAY_OVERLAP([1,2,3], [3,4,5])` → `true` |
@@ -62,7 +62,7 @@ title: 数组函数
 |----------|-------------|---------|
 | [ARRAY_TRANSFORM](array/array-transform) | 对每个元素应用函数 | `ARRAY_TRANSFORM([1,2,3], x -> x * 2)` → `[2,4,6]` |
 | [ARRAY_FILTER](array/array-filter) | 按条件筛选数组元素 | `ARRAY_FILTER([1,2,3,4], x -> x > 2)` → `[3,4]` |
-| [ARRAY_REDUCE](array/array-reduce) | 使用聚合函数归约数组 | `ARRAY_REDUCE([1,2,3], 0, (acc,x) -> acc + x)` → `6` |
+| [ARRAY_REDUCE](array/array-reduce) | 使用聚合函数归约数组 | `ARRAY_REDUCE([1,2,3], (acc, x) -> acc + x)` → `6` |
 | [ARRAY_AGGREGATE](array/array-aggregate) | 使用函数聚合数组元素 | `ARRAY_AGGREGATE([1,2,3], 'sum')` → `6` |
 
 ## 数组统计函数
@@ -87,6 +87,6 @@ title: 数组函数
 | [ARRAY_COMPACT](array/array-compact) | 移除数组中的空值（null） | `ARRAY_COMPACT([1,null,2,null,3])` → `[1,2,3]` |
 | [ARRAY_FLATTEN](array/array-flatten) | 展平嵌套数组 | `ARRAY_FLATTEN([[1,2],[3,4]])` → `[1,2,3,4]` |
 | [ARRAY_REVERSE](array/array-reverse) | 反转数组元素顺序 | `ARRAY_REVERSE([1,2,3])` → `[3,2,1]` |
-| [ARRAY_INDEXOF](array/array-indexof) | 返回元素首次出现的索引 | `ARRAY_INDEXOF([1,2,3,2], 2)` → `1` |
+| [ARRAY_INDEXOF](array/array-indexof) | 返回元素首次出现的索引 | `ARRAY_INDEXOF([1,2,3,2], 2)` → `2` |
 | [ARRAY_TO_STRING](array/array-to-string) | 将字符串数组拼接为文本 | `ARRAY_TO_STRING(['a','b'], ',')` → `'a,b'` |
 | [UNNEST](array/unnest) | 将数组展开为独立行 | `UNNEST([1,2,3])` → `1, 2, 3` (作为独立行) |

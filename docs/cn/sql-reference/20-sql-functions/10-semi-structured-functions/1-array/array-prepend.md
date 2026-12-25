@@ -57,7 +57,7 @@ SELECT ARRAY_PREPEND('apple', PARSE_JSON('["banana", "orange"]'));
 ### 示例 3：前置复杂元素
 
 ```sql
-SELECT ARRAY_PREPEND(PARSE_JSON('{"value": 0}'), [1, 2, 3]);
+SELECT ARRAY_PREPEND(PARSE_JSON('{"value": 0}'), PARSE_JSON('[1, 2, 3]'));
 ```
 
 结果：

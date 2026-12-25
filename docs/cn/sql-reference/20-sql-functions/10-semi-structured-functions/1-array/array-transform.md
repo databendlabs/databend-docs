@@ -1,22 +1,29 @@
 ---
-title: JSON_ARRAY_TRANSFORM
+title: ARRAY_TRANSFORM
+title_includes: ARRAY_MAP, ARRAY_APPLY, JSON_ARRAY_TRANSFORM
 ---
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="引入或更新于：v1.2.762"/>
+<FunctionDescription description="Introduced or updated: v1.2.762"/>
 
-使用指定的转换 Lambda 表达式对 JSON 数组中的每个元素进行转换。有关 Lambda 表达式的更多信息，请参阅 [Lambda 表达式](../../../30-stored-procedure-scripting/index.md#lambda-expressions)。
+使用指定的 Lambda 表达式对数组中的每个元素进行转换。有关 Lambda 表达式的更多信息，请参阅 [Lambda 表达式](../../../30-stored-procedure-scripting/index.md#lambda-expressions)。
+
+## 别名
+
+- `ARRAY_MAP`
+- `ARRAY_APPLY`
+- `JSON_ARRAY_TRANSFORM`（用于 JSON 数组）
 
 ## 语法
 
 ```sql
-ARRAY_TRANSFORM(<json_array>, <lambda_expression>)
+ARRAY_TRANSFORM(<array>, <lambda_expression>)
 ```
 
 ## 返回类型
 
-JSON 数组。
+`ARRAY`（对于 JSON 数组则为 `VARIANT`）。
 
 ## 示例
 

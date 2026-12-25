@@ -100,7 +100,6 @@ gift
 | Coffee    |
 | Soda      |
 +-----------+
-```
 
 sensor_readings
 +-----------+---------------------+-------------+
@@ -769,7 +768,7 @@ ASOF（近似排序合并）连接会将左表的每一行与右表中"时间不
 ```sql
 SELECT select_list
 FROM table_a
-ASOF [LEFT | RIGHT] JOIN table_b
+ASOF [LEFT | RIGHT | FULL [OUTER]] JOIN table_b
        ON table_a.time >= table_b.time
       [AND table_a.key = table_b.key];
 ```
@@ -780,23 +779,26 @@ ASOF [LEFT | RIGHT] JOIN table_b
 
 ```sql
 CREATE OR REPLACE TABLE sensor_readings (
+    room VARCHAR,
     reading_time TIMESTAMP,
     temperature  DOUBLE
 );
 INSERT INTO sensor_readings VALUES
-    ('2024-01-01 10:00:00', 23.1),
-    ('2024-01-01 10:05:00', 23.3),
-    ('2024-01-01 10:10:00', 23.8),
-    ('2024-01-01 10:15:00', 24.0);
+    ('LivingRoom', '2024-01-01 09:55:00', 22.8),
+    ('LivingRoom', '2024-01-01 10:00:00', 23.1),
+    ('LivingRoom', '2024-01-01 10:05:00', 23.3),
+    ('LivingRoom', '2024-01-01 10:10:00', 23.8),
+    ('LivingRoom', '2024-01-01 10:15:00', 24.0);
 
 CREATE OR REPLACE TABLE hvac_mode (
+    room VARCHAR,
     mode_time TIMESTAMP,
     mode      VARCHAR
 );
 INSERT INTO hvac_mode VALUES
-    ('2024-01-01 09:58:00', 'Cooling'),
-    ('2024-01-01 10:06:00', 'Fan'),
-    ('2024-01-01 10:30:00', 'Heating');
+    ('LivingRoom', '2024-01-01 09:58:00', 'Cooling'),
+    ('LivingRoom', '2024-01-01 10:06:00', 'Fan'),
+    ('LivingRoom', '2024-01-01 10:30:00', 'Heating');
 ```
 
 ### 示例

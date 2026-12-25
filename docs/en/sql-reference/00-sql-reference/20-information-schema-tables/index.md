@@ -19,13 +19,14 @@ SHOW VIEWS FROM INFORMATION_SCHEMA;
 │ Views_in_information_schema │
 │            String           │
 ├─────────────────────────────┤
+│ character_sets              │
 │ columns                     │
 │ key_column_usage            │
 │ keywords                    │
+│ referential_constraints     │
 │ schemata                    │
 │ statistics                  │
 │ tables                      │
 │ views                       │
 ╰─────────────────────────────╯
-
 ```

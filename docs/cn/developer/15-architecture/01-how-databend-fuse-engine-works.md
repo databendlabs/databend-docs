@@ -211,10 +211,12 @@ Fuse 引擎的快照架构支持以下强大数据管理能力：
 
 | 索引类型                | 简要描述                                                  | 加速查询类型...                                     | 示例查询片段                            |
 | :------------------ | :-------------------------------------------------------- | :-------------------------------------------------- | :-------------------------------------- |
-| **聚合索引 (Aggregate Index)** | 为指定分组预计算聚合结果                                  | 加速 `COUNT`/`SUM`/`AVG` + `GROUP BY`             | `SELECT COUNT(*)... GROUP BY city`      |
-| **全文索引 (Full-Text Index)** | 支持文本关键词快速检索的倒排索引                          | `MATCH` 文本搜索（如日志分析）                     | `WHERE MATCH(log_entry, 'error')`     |
+| **向量索引 (Vector Index)** | 基于 HNSW 的近似最近邻向量索引                            | 向量检索与相似度搜索（如 RAG、Embedding）           | `ORDER BY cosine_distance(vec, [...]) LIMIT 10` |
+| **全文索引 (Full-Text Index)** | 支持文本关键词快速检索的倒排索引                          | `MATCH` 全文检索（如日志分析）                     | `WHERE MATCH(log_entry, 'error')`     |
 | **JSON 索引 (JSON Index)**      | 索引 JSON 文档内特定路径/键值                             | 基于 JSON 路径/值的过滤                             | `WHERE event_data:user.id = 123`      |
 | **布隆过滤器索引 (Bloom Filter Index)** | 概率性检查快速跳过不匹配块                                | 点查询 (`=`) 和 `IN` 列表过滤                      | `WHERE user_id = 'xyz'` |
+
+如需对 `COUNT`、`SUM`、`AVG` 与 `GROUP BY` 进行预计算加速，请使用**物化视图（Materialized Views）**。
 
 
 

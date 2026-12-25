@@ -22,13 +22,13 @@ CREATE PASSWORD POLICY strict_auth
     COMMENT = 'Production credential policy';
 
 -- 2. Attach to a user
-ALTER USER analyst_1 SET PASSWORD POLICY strict_auth;
+ALTER USER analyst_1 WITH SET PASSWORD POLICY = 'strict_auth';
 
 -- 3. Inspect, modify, or detach
 SHOW PASSWORD POLICIES;
 DESCRIBE PASSWORD POLICY strict_auth;
 ALTER PASSWORD POLICY strict_auth SET PASSWORD_MAX_AGE_DAYS = 60;
-ALTER USER analyst_1 UNSET PASSWORD POLICY;
+ALTER USER analyst_1 WITH UNSET PASSWORD POLICY;
 ```
 
 See [Password Policy DDL](/sql/sql-commands/ddl/password-policy) for all policy parameters and default values.

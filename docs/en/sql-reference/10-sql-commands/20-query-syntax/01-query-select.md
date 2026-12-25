@@ -14,19 +14,21 @@ Retrieves data from a table.
 ```sql
 [WITH]
 SELECT
-    [ALL | DISTINCT]
+    [DISTINCT]
     [ TOP <n> ]
-    <select_expr> | <col_name> [[AS] <alias>] | $<col_position> [, ...] | * 
-    COLUMNS <expr>
+    <select_expr> | <col_name> [[AS] <alias>] | $<col_position> [, ...] | *
+    COLUMNS(<expr>)
     [EXCLUDE (<col_name1> [, <col_name2>, <col_name3>, ...] ) ]
     [FROM table_references]
     [AT ...]
     [WHERE <expr>]
-    [GROUP BY {{<col_name> | <expr> | <col_alias> | <col_position>}, 
+    [GROUP BY {{<col_name> | <expr> | <col_alias> | <col_position>},
          ... | <extended_grouping_expr>}]
     [HAVING <expr>]
-    [ORDER BY {<col_name> | <expr> | <col_alias> | <col_position>} [ASC | DESC],
-         [ NULLS { FIRST | LAST }]
+    [WINDOW <window_name> AS ( <window_spec> ) [, ...]]
+    [QUALIFY <expr>]
+    [ORDER BY {<col_name> | <expr> | <col_alias> | <col_position>} [ASC | DESC]
+         [ NULLS { FIRST | LAST }] [, ...]]
     [LIMIT <row_count>]
     [OFFSET <row_count>]
     [IGNORE_RESULT]
@@ -103,7 +105,7 @@ SELECT MAX(number) AS b, number % 3 AS c FROM numbers(100) GROUP BY c HAVING b >
 If you assign an alias to a column and the alias name is the same as the column name, the WHERE and GROUP BY clauses will recognize the alias as the column name. However, the HAVING clause will recognize the alias as the alias itself.
 
 ```sql
-SELECT number * 2 AS number FROM numbers(3)
+SELECT number * 2 AS number FROM numbers(10)
 WHERE (number + 1) % 3 = 0
 GROUP BY number
 HAVING number > 5;

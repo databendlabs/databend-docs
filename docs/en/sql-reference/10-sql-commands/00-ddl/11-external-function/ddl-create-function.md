@@ -32,7 +32,7 @@ CREATE [ OR REPLACE ] FUNCTION [ IF NOT EXISTS ] <function_name>
 | `HANDLER` | The remote handler name. |
 | `ADDRESS` | The HTTP(S) address of an Arrow Flight UDF server, not a REST endpoint. |
 | `HEADERS` | Optional static HTTP headers sent to the Flight server. Values are masked in `system.user_functions`. |
-| `EXTERNAL_ACCESS_INTEGRATIONS` | Optional, nonempty list of integration identifiers. Supported only with a remote `ADDRESS`. |
+| `EXTERNAL_ACCESS_INTEGRATIONS` | Optional, nonempty list of integration identifiers controlling allowed external network destinations. Also supported for embedded Python UDFs. |
 | `DESC` | Optional function description. |
 
 ## Access Control

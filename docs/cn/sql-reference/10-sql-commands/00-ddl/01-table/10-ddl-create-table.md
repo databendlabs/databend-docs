@@ -49,10 +49,12 @@ CREATE [ OR REPLACE ] TABLE [ IF NOT EXISTS ] [ <database_name>. ]<table_name>
 )
 [ ENGINE = FUSE ]
 [ PARTITION BY ( <expr> [ , <expr> ... ] ) ]
-[ CLUSTER BY ( <expr> [ , <expr> ... ] ) ]
+[ CLUSTER BY [ LINEAR | HILBERT ] ( <expr> [ , <expr> ... ] ) ]
 [ TTL <ttl_expression> ]
 [ <fuse_engine_option> = <value> ... ]
 ```
+
+`CLUSTER BY` 默认采用 `LINEAR` 排序。`HILBERT` 使用二维 Hilbert 曲线，必须且仅能指定 2 个列或表达式。
 
 ### 行级 TTL {/* #row-level-ttl */}
 
@@ -193,10 +195,10 @@ create table t_new compression='lz4' as select * from t_old;
 
 **参数：**
 
-- `start_num`：起始值（默认 1）
-- `step_num`：步长（默认 1）
-- `ORDER`：保证单调递增（可能有间隙）
-- `NOORDER`：不保证顺序（默认）
+- `start_num`：起始值（默认 `0`）
+- `step_num`：步长（默认 `1`）
+- `ORDER`：保证单调递增，可能存在间隙（默认）
+- `NOORDER`：语法可解析，但当前暂不支持
 
 **要点：**
 

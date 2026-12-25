@@ -15,13 +15,19 @@ Creates an Ngram index on a column for a table.
 -- Create an Ngram index on an existing table
 CREATE [OR REPLACE] NGRAM INDEX [IF NOT EXISTS] <index_name>
 ON [<database>.]<table_name>(<column>)
-[gram_size = <number>] [bloom_size = <number>]
+[gram_size = <number>]
+[bloom_size = <number>]
+[false_positive_rate = <float>]
+[hash_algorithm = 'city64_v0' | 'rolling_v1']
 
 -- Create an Ngram index when creating a table
 CREATE [OR REPLACE] TABLE <table_name> (
     <column_definitions>,
     NGRAM INDEX <index_name> (<column>)
-        [gram_size = <number>] [bloom_size = <number>]
+        [gram_size = <number>]
+        [bloom_size = <number>]
+        [false_positive_rate = <float>]
+        [hash_algorithm = 'city64_v0' | 'rolling_v1']
 )...
 ```
 
@@ -36,6 +42,10 @@ CREATE [OR REPLACE] TABLE <table_name> (
   - A larger `bloom_size` reduces false positives in string lookups, improving query precision at the cost of more memory.
   - A smaller `bloom_size` saves memory but may increase false positives.
   - If not explicitly set, the default is 1,048,576 bytes (1m) per indexed column per block. The valid range is from 512 bytes to 10,485,760 bytes (10m).
+
+- `false_positive_rate` (defaults to `0.1`) specifies the target false positive rate for the Bloom filter. Lower values improve filtering accuracy at the cost of a larger index.
+
+- `hash_algorithm` specifies the hash algorithm used for n-grams: `'city64_v0'` or `'rolling_v1'`.
 
 ## Examples
 
@@ -71,12 +81,12 @@ SHOW INDEXES;
 
 Result:
 ```
-┌─────────────────┬───────┬──────────┬─────────────────────────┬──────────────────────────┐
-│ name            │ type  │ original │ definition              │ created_on               │
-├─────────────────┼───────┼──────────┼─────────────────────────┼──────────────────────────┤
-│ idx_content     │ NGRAM │          │ articles(content)       │ 2025-05-13 01:22:34.123  │
-│ idx_description │ NGRAM │          │ products(description)   │ 2025-05-13 01:23:45.678  │
-└─────────────────┴───────┴──────────┴─────────────────────────┴──────────────────────────┘
+┌─────────────────┬───────┬──────────┬──────────┬──────────┬───────────────┬────────────────────────────┬────────────┐
+│ name            │ type  │ database │ table    │ original │ definition    │ created_on                 │ updated_on │
+├─────────────────┼───────┼──────────┼──────────┼──────────┼───────────────┼────────────────────────────┼────────────┤
+│ idx_content     │ NGRAM │ default  │ articles │          │ (content)     │ 2025-05-13 01:22:34.123456 │ NULL       │
+│ idx_description │ NGRAM │ default  │ products │          │ (description) │ 2025-05-13 01:23:45.678901 │ NULL       │
+└─────────────────┴───────┴──────────┴──────────┴──────────┴───────────────┴────────────────────────────┴────────────┘
 ```
 
 ### Using NGRAM Index

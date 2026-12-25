@@ -32,7 +32,7 @@ CREATE [ OR REPLACE ] FUNCTION [ IF NOT EXISTS ] <function_name>
 | `HANDLER` | 远程 handler 名称。 |
 | `ADDRESS` | Arrow Flight UDF 服务器的 HTTP(S) 地址，不是 REST 端点。 |
 | `HEADERS` | 可选的静态 HTTP 请求头，其值在 `system.user_functions` 中自动脱敏。 |
-| `EXTERNAL_ACCESS_INTEGRATIONS` | 可选、非空的 integration 标识符列表，仅支持带远程 `ADDRESS` 的定义。 |
+| `EXTERNAL_ACCESS_INTEGRATIONS` | 可选、非空的 integration 标识符列表，用于控制允许访问的外部网络目标。同样适用于嵌入式 Python UDF。 |
 | `DESC` | 可选的函数描述。 |
 
 ## 访问控制

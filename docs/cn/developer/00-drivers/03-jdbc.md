@@ -24,7 +24,14 @@ title: Java (JDBC)
 implementation 'com.databend:databend-jdbc:0.4.1'
 ```
 
-**连接字符串**：关于 DSN 格式和连接示例，请参见 [驱动程序概述](./index.md#connection-string-dsn)。
+## 连接字符串（JDBC URL）
+
+| 部署方式           | JDBC URL                                                         |
+| ------------------ | ---------------------------------------------------------------- |
+| **私有化部署**     | `jdbc:databend://<host>:8000/<db>?ssl=false`                     |
+| **Databend Cloud** | `jdbc:databend://<host>:443/<db>?warehouse=<warehouse>&ssl=true` |
+
+通过 `DriverManager.getConnection(url, user, password)`（或 `Properties`）传入 SQL 用户名与密码。更多驱动连接格式请参见[驱动概述](./index.md#connection-string-dsn)。
 
 ---
 
@@ -70,8 +77,12 @@ implementation 'com.databend:databend-jdbc:0.4.1'
 ```java
 import java.sql.*;
 
-// 连接到 Databend
-Connection conn = DriverManager.getConnection("<your-dsn>");
+// 连接到 Databend（私有化部署示例；连接 Databend Cloud 请使用 443 端口并设置 warehouse 与 ssl=true）
+Connection conn = DriverManager.getConnection(
+    "jdbc:databend://<host>:8000/<db>?ssl=false",
+    "<user>",
+    "<password>"
+);
 
 // DDL：创建表
 Statement stmt = conn.createStatement();

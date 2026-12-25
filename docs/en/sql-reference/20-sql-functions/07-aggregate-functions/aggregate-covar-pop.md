@@ -20,11 +20,6 @@ COVAR_POP(<expr1>, <expr2>)
 | `<expr1>` | Any numerical expression |
 | `<expr2>` | Any numerical expression |
 
-## Aliases
-
-- [VAR_POP](aggregate-var-pop.md)
-- [VARIANCE_POP](aggregate-variance-pop.md)
-
 ## Return Type
 
 float64

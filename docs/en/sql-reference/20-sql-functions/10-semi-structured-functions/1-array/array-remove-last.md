@@ -5,63 +5,62 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 
 <FunctionDescription description="Introduced or updated: v1.2.762"/>
 
-Removes the last occurrence of an element from an array.
+Removes the last element from an array.
 
 ## Syntax
 
 ```sql
-ARRAY_REMOVE_LAST(array, element)
+ARRAY_REMOVE_LAST(<array>)
 ```
 
 ## Parameters
 
 | Parameter | Description |
 |-----------|-------------|
-| array     | The source array from which to remove the element. |
-| element   | The element to remove from the array. |
+| `<array>` | The source array. |
 
 ## Return Type
 
-Array with the last occurrence of the specified element removed.
+Array with the last element removed.
 
 ## Notes
 
-This function works with both standard array types and variant array types.
+This function works with both standard arrays and Variant arrays.
 
 ## Examples
 
-### Example 1: Removing from a Standard Array
+### Example 1: Standard Array
 
 ```sql
-SELECT ARRAY_REMOVE_LAST([1, 2, 2, 3], 2);
+SELECT ARRAY_REMOVE_LAST([1, 2, 3]);
 ```
 
 Result:
 
 ```
-[1, 2, 3]
+[1, 2]
 ```
 
-### Example 2: Removing from a Variant Array
+### Example 2: Variant Array
 
 ```sql
-SELECT ARRAY_REMOVE_LAST(PARSE_JSON('["apple", "banana", "apple", "orange"]'), 'apple');
+SELECT ARRAY_REMOVE_LAST(PARSE_JSON('["apple", "banana", "orange"]'));
 ```
 
 Result:
 
 ```
-["apple", "banana", "orange"]
+["apple", "banana"]
 ```
 
-### Example 3: Element Not Found
+### Example 3: Single-Element Array
 
 ```sql
-SELECT ARRAY_REMOVE_LAST([1, 2, 3], 4);
+SELECT ARRAY_REMOVE_LAST([1]);
 ```
 
 Result:
 
 ```
-[1, 2, 3]
+[]
 ```

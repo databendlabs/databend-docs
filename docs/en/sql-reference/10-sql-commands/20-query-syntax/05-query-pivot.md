@@ -16,7 +16,11 @@ It is a useful operation for summarizing and analyzing large amounts of data in 
 SELECT ...
 FROM ...
    PIVOT ( <aggregate_function> ( <pivot_column> )
-            FOR <value_column> IN ( <pivot_value_1> [ , <pivot_value_2> ... ] ) )
+            FOR <value_column> IN (
+                <pivot_value_1> [ , <pivot_value_2> ... ]
+                | ANY [ ORDER BY <expr> [ ASC | DESC ] ]
+                | SELECT <expr> FROM ...
+            ) )
 
 [ ... ]
 ```
@@ -26,6 +30,8 @@ Where:
 * `<pivot_column>`: The column that will be aggregated using the specified `<aggregate_function>`.
 * `<value_column>`: The column whose unique values will become new columns in the pivoted result set.
 * `<pivot_value_N>`: A unique value from the `<value_column>` that will become a new column in the pivoted result set.
+* `ANY [ ORDER BY ... ]`: Dynamically pivots all distinct values from `<value_column>`.
+* `SELECT ...`: Dynamically pivots the values returned by a subquery.
 
 
 ## Examples
@@ -81,5 +87,33 @@ Output:
 +-------+-------+-------+-------+-------+
 |     1 | 10400 |  8000 | 11000 | 18000 |
 |     2 | 39500 | 90700 | 12000 |  5300 |
++-------+-------+-------+-------+-------+
+```
+
+### Dynamic PIVOT
+
+Use `ANY` or a `SELECT` subquery in the `IN` clause to generate pivot columns dynamically:
+
+```sql
+-- Pivot all distinct months sorted alphabetically
+SELECT *
+FROM monthly_sales
+PIVOT(SUM(amount) FOR month IN (ANY ORDER BY month))
+ORDER BY empid;
+
+-- Pivot months returned by a subquery
+SELECT *
+FROM monthly_sales
+PIVOT(SUM(amount) FOR month IN (SELECT DISTINCT month FROM monthly_sales ORDER BY month))
+ORDER BY empid;
+```
+
+Output:
+```sql
++-------+-------+-------+-------+-------+
+| empid | apr   | feb   | jan   | mar   |
++-------+-------+-------+-------+-------+
+|     1 | 18000 |  8000 | 10400 | 11000 |
+|     2 |  5300 | 90700 | 39500 | 12000 |
 +-------+-------+-------+-------+-------+
 ```

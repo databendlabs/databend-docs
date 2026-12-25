@@ -119,7 +119,7 @@ In this tutorial, you'll integrate Databend Cloud with [Tableau Desktop](https:/
 
 ### Step 1. Obtain Connection Information
 
-Obtain the connection information from Databend Cloud. For how to do that, refer to [Connecting to a Warehouse](/guides/cloud/resources/warehouses#connecting).
+Obtain the connection information from Databend Cloud. For how to do that, refer to [Connecting to a Warehouse](/guides/cloud/resources/warehouses#connecting-to-a-warehouse).
 
 ### Step 2. Install databend-jdbc
 

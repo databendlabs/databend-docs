@@ -176,7 +176,7 @@ SHOW DATABASES;
 
 5. 执行示例查询，对 TPC-H 数据进行聚合：
 
-```bash
+```sql
 SELECT
     l_returnflag,
     l_linestatus,
@@ -217,12 +217,12 @@ ORDER BY
 | Apache Iceberg™                             | Databend                                                                 |
 | ------------------------------------------- | ------------------------------------------------------------------------ |
 | BOOLEAN                                     | [BOOLEAN](/sql/sql-reference/data-types/boolean)                         |
-| INT                                         | [INT32](/sql/sql-reference/data-types/numeric#integer-data-types)        |
-| LONG                                        | [INT64](/sql/sql-reference/data-types/numeric#integer-data-types)        |
+| INT                                         | [INT32](/sql/sql-reference/data-types/numeric#整数类型)                  |
+| LONG                                        | [INT64](/sql/sql-reference/data-types/numeric#整数类型)                  |
 | DATE                                        | [DATE](/sql/sql-reference/data-types/datetime)                           |
 | TIMESTAMP/TIMESTAMPZ                        | [TIMESTAMP](/sql/sql-reference/data-types/datetime)                      |
-| FLOAT                                       | [FLOAT](/sql/sql-reference/data-types/numeric#floating-point-data-types) |
-| DOUBLE                                      | [DOUBLE](/sql/sql-reference/data-types/numeric#floating-point-data-type) |
+| FLOAT                                       | [FLOAT](/sql/sql-reference/data-types/numeric#浮点类型)                  |
+| DOUBLE                                      | [DOUBLE](/sql/sql-reference/data-types/numeric#浮点类型)                 |
 | STRING/BINARY                               | [STRING](/sql/sql-reference/data-types/string)                           |
 | DECIMAL                                     | [DECIMAL](/sql/sql-reference/data-types/decimal)                         |
 | ARRAY&lt;TYPE&gt;                           | [ARRAY](/sql/sql-reference/data-types/array)，支持嵌套                   |

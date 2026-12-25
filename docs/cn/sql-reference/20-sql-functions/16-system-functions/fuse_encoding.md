@@ -10,8 +10,10 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 ## 语法
 
 ```sql
-FUSE_ENCODING('<database_name>', '<table_name>', '<column_name>')
+FUSE_ENCODING('<database_name>'[, '<table_name>'[, '<column_name>']])
 ```
+
+省略 `<column_name>` 可查看表中的所有列；同时省略 `<table_name>` 和 `<column_name>` 可查看数据库中的所有表。
 
 该函数返回包含以下列的结果集：
 

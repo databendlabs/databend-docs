@@ -2,4 +2,4 @@
 title: ST_GEOMFROMWKB
 ---
 
-[ST_GEOMTRYFROMWKB](st-geometryfromwkb.md) 的别名。
+[ST_GEOMETRYFROMWKB](st-geometryfromwkb.md) 的别名。

@@ -25,11 +25,6 @@ COVAR_SAMP(<expr1>, <expr2>)
 | `<expr1>` | 任何数值表达式       |
 | `<expr2>` | 任何数值表达式       |
 
-## 别名
-
-- [VAR_SAMP](aggregate-var-samp.md)
-- [VARIANCE_SAMP](aggregate-variance-samp.md)
-
 ## 返回类型
 
 float64，当 `n <= 1` 时，返回 +∞。

@@ -12,15 +12,25 @@ Remote UDF metadata hides server header values as `***`. It also masks URL usern
 
 See also: [SHOW USER FUNCTIONS](/sql/sql-commands/administration-cmds/show-user-functions).
 
+| Column         | Type      | Description                                                                   |
+|----------------|-----------|-------------------------------------------------------------------------------|
+| `name`         | String    | Name of the user-defined function.                                            |
+| `is_aggregate` | Boolean   | `true` for aggregate functions; `false` for scalar functions.                 |
+| `description`  | String    | Optional function description.                                                |
+| `arguments`    | String    | JSON-formatted argument and return type metadata.                             |
+| `language`     | String    | Implementation language (for example, `SQL` or `python`).                     |
+| `definition`   | String    | Function body or external server definition (with sensitive values masked).   |
+| `created_on`   | Timestamp | Timestamp when the function was created.                                      |
+| `update_on`    | Timestamp | Timestamp when the function was last updated.                                 |
+
 ```sql
 SELECT * FROM system.user_functions;
 
-
-┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│      name      │    is_aggregate   │ description │                         arguments                         │ language │                                                 definition                                                │
-├────────────────┼───────────────────┼─────────────┼───────────────────────────────────────────────────────────┼──────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────┤
-│ binary_reverse │ NULL              │             │ {"arg_types":["Binary NULL"],"return_type":"Binary NULL"} │ python   │  (Binary NULL) RETURNS Binary NULL LANGUAGE python HANDLER = binary_reverse ADDRESS = http://0.0.0.0:8815 │
-│ echo           │ NULL              │             │ {"arg_types":["String NULL"],"return_type":"String NULL"} │ python   │  (String NULL) RETURNS String NULL LANGUAGE python HANDLER = echo ADDRESS = http://0.0.0.0:8815           │
-│ isnotempty     │ NULL              │             │ {"parameters":["p"]}                                      │ SQL      │  (p) -> (NOT is_null(p))                                                                                  │
-└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│      name      │ is_aggregate │ description │                         arguments                         │ language │                                                 definition                                                │         created_on         │          update_on         │
+├────────────────┼──────────────┼─────────────┼───────────────────────────────────────────────────────────┼──────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────────┼────────────────────────────┼────────────────────────────┤
+│ binary_reverse │ false        │             │ {"arg_types":["Binary NULL"],"return_type":"Binary NULL"} │ python   │  (Binary NULL) RETURNS Binary NULL LANGUAGE python HANDLER = binary_reverse ADDRESS = http://0.0.0.0:8815 │ 2025-06-12 03:30:10.123456 │ 2025-06-12 03:30:10.123456 │
+│ echo           │ false        │             │ {"arg_types":["String NULL"],"return_type":"String NULL"} │ python   │  (String NULL) RETURNS String NULL LANGUAGE python HANDLER = echo ADDRESS = http://0.0.0.0:8815           │ 2025-06-12 03:30:22.234567 │ 2025-06-12 03:30:22.234567 │
+│ isnotempty     │ false        │             │ {"parameters":["p"]}                                      │ SQL      │  (p) -> (NOT is_null(p))                                                                                  │ 2025-06-12 03:31:05.345678 │ 2025-06-12 03:31:05.345678 │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```

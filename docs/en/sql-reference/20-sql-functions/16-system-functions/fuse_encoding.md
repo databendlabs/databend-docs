@@ -10,8 +10,10 @@ Returns storage and encoding details for a column in a table, including its stor
 ## Syntax
 
 ```sql
-FUSE_ENCODING('<database_name>', '<table_name>', '<column_name>')
+FUSE_ENCODING('<database_name>'[, '<table_name>'[, '<column_name>']])
 ```
+
+Omit `<column_name>` to inspect all columns in the table, or omit both `<table_name>` and `<column_name>` to inspect all tables in the database.
 
 The function returns a result set with the following columns:
 

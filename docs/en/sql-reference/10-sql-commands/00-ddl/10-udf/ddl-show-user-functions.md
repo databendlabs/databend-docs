@@ -11,7 +11,7 @@ Lists all user-defined functions including scalar functions, table functions, em
 ## Syntax
 
 ```sql
-SHOW USER FUNCTIONS [ LIKE '<pattern>' | WHERE <expr> | LIMIT <n> ]
+SHOW USER FUNCTIONS [ LIKE '<pattern>' | WHERE <expr> ] [ LIMIT <n> ]
 ```
 
 ## Output Columns

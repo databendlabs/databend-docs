@@ -25,8 +25,8 @@ MERGE 语句可以包含多个 MATCHED 和/或 NOT MATCHED 子句，为你提供
 ## 语法
 
 ```sql
-MERGE INTO <target_table>
-    USING (SELECT ... ) [AS] <alias> ON <join_expr> { matchedClause | notMatchedClause } [ ... ]
+MERGE INTO <target_table> [ [AS] <target_alias> ]
+    USING { <source_table> | ( <subquery> ) } [ [AS] <source_alias> ] ON <join_expr> { matchedClause | notMatchedClause } [ ... ]
 
 matchedClause ::=
   WHEN MATCHED [ AND <condition> ] THEN

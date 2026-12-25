@@ -20,7 +20,7 @@ Structured and semi-structured functions in Databend enable efficient processing
 | [JSON_PATH_QUERY](semi-structured-functions/json/json-path-query) | Queries JSON data using JSONPath | `JSON_PATH_QUERY(json_obj, '$.items[*]')` |
 | [JSON_PATH_QUERY_ARRAY](semi-structured-functions/json/json-path-query-array) | Queries JSON data and returns results as an array | `JSON_PATH_QUERY_ARRAY(json_obj, '$.items')` |
 | [JSON_PATH_QUERY_FIRST](semi-structured-functions/json/json-path-query-first) | Returns the first result from a JSON path query | `JSON_PATH_QUERY_FIRST(json_obj, '$.items[*]')` |
-| [JSON_PATH_MATCH](semi-structured-functions/json/json-path-match) | Matches JSON values against a path pattern | `JSON_PATH_MATCH(json_obj, '$.age')` |
+| [JSON_PATH_MATCH](semi-structured-functions/json/json-path-match) | Evaluates a JSONPath predicate and returns a boolean | `JSON_PATH_MATCH(json_obj, '$.age > 18')` |
 | [JQ](semi-structured-functions/json/jq) | Advanced JSON processing using jq syntax | `JQ('.name', json_obj)` |
 
 ### Value Extraction
@@ -54,7 +54,7 @@ Structured and semi-structured functions in Databend enable efficient processing
 | [ARRAY_CONSTRUCT](semi-structured-functions/array/array-construct) | Creates an array from individual values | `ARRAY_CONSTRUCT(1, 2, 3)` |
 | [RANGE](semi-structured-functions/array/range) | Generates an array of sequential numbers | `RANGE(1, 5)` |
 | [ARRAY_GENERATE_RANGE](semi-structured-functions/array/array-generate-range) | Generates a sequence with optional step | `ARRAY_GENERATE_RANGE(0, 6, 2)` |
-| [GET](semi-structured-functions/array/get) | Gets an element from an array by index | `GET([1,2,3], 0)` |
+| [GET](semi-structured-functions/array/get) | Gets an element from an array by index | `GET([1,2,3], 1)` |
 | [ARRAY_GET](semi-structured-functions/array/array-get) | Alias for GET function | `ARRAY_GET([1,2,3], 1)` |
 | [CONTAINS](semi-structured-functions/array/contains) | Checks if an array contains a specific value | `CONTAINS([1,2,3], 2)` |
 | [ARRAY_CONTAINS](semi-structured-functions/array/array-contains) | Checks if an array contains a specific value | `ARRAY_CONTAINS([1,2,3], 2)` |
@@ -62,8 +62,8 @@ Structured and semi-structured functions in Databend enable efficient processing
 | [ARRAY_COUNT](semi-structured-functions/array/array-count) | Counts the non-`NULL` elements | `ARRAY_COUNT([1,NULL,2])` |
 | [ARRAY_ANY](semi-structured-functions/array/array-any) | Returns the first non-`NULL` entry | `ARRAY_ANY([NULL,'a','b'])` |
 | [ARRAY_APPEND](semi-structured-functions/array/array-append) | Appends an element to the end of an array | `ARRAY_APPEND([1,2], 3)` |
-| [ARRAY_PREPEND](semi-structured-functions/array/array-prepend) | Prepends an element to the beginning of an array | `ARRAY_PREPEND([2,3], 1)` |
-| [ARRAY_INSERT](semi-structured-functions/array/array-insert) | Inserts an element at a specific position | `ARRAY_INSERT([1,3], 1, 2)` |
+| [ARRAY_PREPEND](semi-structured-functions/array/array-prepend) | Prepends an element to the beginning of an array | `ARRAY_PREPEND(1, [2,3])` |
+| [ARRAY_INSERT](semi-structured-functions/array/array-insert) | Inserts an element at a specific position | `ARRAY_INSERT(PARSE_JSON('[1,3]'), 1, 2::VARIANT)` |
 | [ARRAY_REMOVE](semi-structured-functions/array/array-remove) | Removes all occurrences of a specified element | `ARRAY_REMOVE([1,2,2,3], 2)` |
 | [ARRAY_REMOVE_FIRST](semi-structured-functions/array/array-remove-first) | Removes the first element from an array | `ARRAY_REMOVE_FIRST([1,2,3])` |
 | [ARRAY_REMOVE_LAST](semi-structured-functions/array/array-remove-last) | Removes the last element from an array | `ARRAY_REMOVE_LAST([1,2,3])` |
@@ -72,13 +72,13 @@ Structured and semi-structured functions in Databend enable efficient processing
 | [SLICE](semi-structured-functions/array/slice) | Alias for ARRAY_SLICE function | `SLICE([1,2,3,4], 1, 2)` |
 | [ARRAYS_ZIP](semi-structured-functions/array/arrays-zip) | Combines multiple arrays element-wise | `ARRAYS_ZIP([1,2], ['a','b'])` |
 | [ARRAY_DISTINCT](semi-structured-functions/array/array-distinct) | Returns unique elements from an array | `ARRAY_DISTINCT([1,2,2,3])` |
-| [ARRAY_UNIQUE](semi-structured-functions/array/array-unique) | Alias for ARRAY_DISTINCT function | `ARRAY_UNIQUE([1,2,2,3])` |
+| [ARRAY_UNIQUE](semi-structured-functions/array/array-unique) | Returns the number of unique elements in an array | `ARRAY_UNIQUE([1,2,2,3])` → `3` |
 | [ARRAY_INTERSECTION](semi-structured-functions/array/array-intersection) | Returns common elements between arrays | `ARRAY_INTERSECTION([1,2,3], [2,3,4])` |
 | [ARRAY_EXCEPT](semi-structured-functions/array/array-except) | Returns elements in first array but not in second | `ARRAY_EXCEPT([1,2,3], [2,3])` |
 | [ARRAY_OVERLAP](semi-structured-functions/array/array-overlap) | Checks if arrays have common elements | `ARRAY_OVERLAP([1,2], [2,3])` |
 | [ARRAY_TRANSFORM](semi-structured-functions/array/array-transform) | Applies a function to each array element | `ARRAY_TRANSFORM([1,2,3], x -> x * 2)` |
 | [ARRAY_FILTER](semi-structured-functions/array/array-filter) | Filters array elements based on a condition | `ARRAY_FILTER([1,2,3,4], x -> x > 2)` |
-| [ARRAY_REDUCE](semi-structured-functions/array/array-reduce) | Reduces array to a single value using aggregation | `ARRAY_REDUCE([1,2,3], 0, (acc, x) -> acc + x)` |
+| [ARRAY_REDUCE](semi-structured-functions/array/array-reduce) | Reduces array to a single value using aggregation | `ARRAY_REDUCE([1,2,3], (acc, x) -> acc + x)` |
 | [ARRAY_AGGREGATE](semi-structured-functions/array/array-aggregate) | Aggregates array elements using a function | `ARRAY_AGGREGATE([1,2,3], 'sum')` |
 | [ARRAY_SUM](semi-structured-functions/array/array-sum) | Sum of numeric values | `ARRAY_SUM([1,2,3])` |
 | [ARRAY_AVG](semi-structured-functions/array/array-avg) | Average of numeric values | `ARRAY_AVG([1,2,3])` |
@@ -95,7 +95,7 @@ Structured and semi-structured functions in Databend enable efficient processing
 | [ARRAY_COMPACT](semi-structured-functions/array/array-compact) | Removes null values from an array | `ARRAY_COMPACT([1, NULL, 2, NULL, 3])` |
 | [ARRAY_FLATTEN](semi-structured-functions/array/array-flatten) | Flattens nested arrays into a single array | `ARRAY_FLATTEN([[1,2], [3,4]])` |
 | [ARRAY_REVERSE](semi-structured-functions/array/array-reverse) | Reverses the order of array elements | `ARRAY_REVERSE([1,2,3])` |
-| [ARRAY_INDEXOF](semi-structured-functions/array/array-indexof) | Returns the index of first occurrence of an element | `ARRAY_INDEXOF([1,2,3,2], 2)` |
+| [ARRAY_INDEXOF](semi-structured-functions/array/array-indexof) | Returns the index of first occurrence of an element | `ARRAY_INDEXOF([1,2,3,2], 2)` → `2` |
 | [UNNEST](semi-structured-functions/array/unnest) | Expands an array into individual rows | `UNNEST([1,2,3])` |
 
 ## Object Functions
@@ -120,8 +120,8 @@ Structured and semi-structured functions in Databend enable efficient processing
 | [MAP_CONTAINS_KEY](semi-structured-functions/map/map-contains-key) | Checks if a map contains a specific key | `MAP_CONTAINS_KEY({'a':1}, 'a')` |
 | [MAP_INSERT](semi-structured-functions/map/map-insert) | Inserts a key-value pair into a map | `MAP_INSERT({'a':1}, 'b', 2)` |
 | [MAP_DELETE](semi-structured-functions/map/map-delete) | Removes a key-value pair from a map | `MAP_DELETE({'a':1, 'b':2}, 'b')` |
-| [MAP_TRANSFORM_KEYS](semi-structured-functions/map/map-transform-keys) | Applies a function to each key in a map | `MAP_TRANSFORM_KEYS(map, k -> UPPER(k))` |
-| [MAP_TRANSFORM_VALUES](semi-structured-functions/map/map-transform-values) | Applies a function to each value in a map | `MAP_TRANSFORM_VALUES(map, v -> v * 2)` |
+| [MAP_TRANSFORM_KEYS](semi-structured-functions/map/map-transform-keys) | Applies a function to each key in a map | `MAP_TRANSFORM_KEYS(map, (k, v) -> UPPER(k))` |
+| [MAP_TRANSFORM_VALUES](semi-structured-functions/map/map-transform-values) | Applies a function to each value in a map | `MAP_TRANSFORM_VALUES(map, (k, v) -> v * 2)` |
 | [MAP_FILTER](semi-structured-functions/map/map-filter) | Filters key-value pairs based on a predicate | `MAP_FILTER(map, (k, v) -> v > 10)` |
 | [MAP_PICK](semi-structured-functions/map/map-pick) | Creates a new map with only specified keys | `MAP_PICK({'a':1, 'b':2, 'c':3}, 'a', 'c')` |
 

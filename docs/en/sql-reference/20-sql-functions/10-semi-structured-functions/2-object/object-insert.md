@@ -18,12 +18,17 @@ Inserts or updates a key-value pair in a JSON object.
 OBJECT_INSERT(<json_object>, <key>, <value>[, <update_flag>])
 ```
 
-| Parameter           | Description                                                                                                                                                                                                                                          |   |
-|---------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---|
-| `<json_object>`     | The input JSON object.                                                                                                                                                                                                                               |   |
-| `<key>`             | The key to be inserted or updated.                                                                                                                                                                                                                   |   |
-| `<value>`           | The value to assign to the key.                                                                                                                                                                                                                      |   |
-| `<update_flag>` | A boolean flag that controls whether to replace the value if the specified key already exists in the JSON object. If `true`, the function replaces the value if the key already exists. If `false`  (or omitted), an error occurs if the key exists. |   |
+| Parameter       | Description |
+|-----------------|-------------|
+| `<json_object>` | The input JSON object. |
+| `<key>`         | The key to insert or update. |
+| `<value>`       | The value to assign to the key. |
+| `<update_flag>` | A boolean flag that controls whether to replace an existing key. If `true`, the function replaces the value (or deletes the key when `<value>` is `NULL`). If `false` (or omitted), an error occurs when the key already exists. |
+
+## NULL Handling
+
+- When `<update_flag>` is `true` and `<value>` is `NULL`, the specified `<key>` is deleted from the object.
+- Otherwise, if `<key>` or `<value>` is `NULL`, the object is returned unchanged.
 
 ## Return Type
 

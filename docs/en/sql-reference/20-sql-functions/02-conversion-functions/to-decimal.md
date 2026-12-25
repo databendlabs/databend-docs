@@ -1,18 +1,24 @@
 ---
 title: TO_DECIMAL
+title_includes: TRY_TO_DECIMAL, TO_NUMBER, TO_NUMERIC, TRY_TO_NUMBER, TRY_TO_NUMERIC
 ---
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
 <FunctionDescription description="Introduced or updated: v1.2.959"/>
 
-Converts a value to DECIMAL data type.
+Converts a value to DECIMAL data type. `TRY_TO_DECIMAL` performs the same conversion but returns `NULL` instead of raising an error when the input value cannot be converted.
+
+## Aliases
+
+- `TO_NUMBER`, `TO_NUMERIC` (aliases for `TO_DECIMAL`)
+- `TRY_TO_NUMBER`, `TRY_TO_NUMERIC` (aliases for `TRY_TO_DECIMAL`)
 
 ## Syntax
 
 ```sql
-TO_DECIMAL
-( <expr> [, '<format>' ] [, <precision> [, <scale> ] ] )
+TO_DECIMAL( <expr> [, '<format>' ] [, <precision> [, <scale> ] ] )
+TRY_TO_DECIMAL( <expr> [, '<format>' ] [, <precision> [, <scale> ] ] )
 ```
 
 ## Arguments
@@ -21,8 +27,8 @@ TO_DECIMAL
 |-----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | expr      | An expression of a boolean, number, string, or variant type.                                                                                                                            |
 | format    | Optional. A format string specifying the desired precision and scale for the decimal result. It may define the total number of digits and the number of digits after the decimal point. |
-| precision | Optional. Total number of significant digits in the result, the default is 38.                                                                                                          |
-| scale     | Optional. Number of digits after the decimal point. Must not exceed precision, the default is 0.                                                                                        |
+| precision | Optional. Constant integer specifying the total number of significant digits in the result (`1` to `76`, default `38`). Non-constant or out-of-range values raise an error.             |
+| scale     | Optional. Constant integer specifying the number of digits after the decimal point (`0` to `<precision>`, default `0`). Non-constant or out-of-range values raise an error.             |
 
 ### Format Specifiers
 
