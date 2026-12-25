@@ -95,5 +95,5 @@ fmt.Printf("User: %d, %s\n", id, name)
 ## 相关资源
 
 - **GitHub 仓库**：[databend-go](https://github.com/databendlabs/databend-go)
-- **Go 包**：[pkg.go.dev](https://pkg.go.dev/github.com/databendlabs/databend-go)
+- **Go 包**：[pkg.go.dev](https://pkg.go.dev/github.com/datafuselabs/databend-go)
 - **示例**：[GitHub 示例](https://github.com/databendlabs/databend-go/tree/main/examples)
