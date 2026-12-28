@@ -1,7 +1,7 @@
 ---
-title: Alert Subscriptions and Audit Logs
-sidebar_label: Alerts and Audit Logs
-description: Manage alert subscriptions, test notifications, and read delivery history and organization audit logs with an account API token.
+title: Alert Subscriptions
+sidebar_label: Alerts
+description: Manage alert subscriptions, test notifications, and read delivery history with an account API token.
 ---
 
 See the [Overview](./index.md) for authentication. Send `X-DATABENDCLOUD-TOKEN` and, for JSON bodies, `Content-Type: application/json`. If present, `X-DATABENDCLOUD-ORG` must match `orgSlug`.
@@ -65,16 +65,3 @@ Current names include `TooManyTaskErrors` (frequent errors), `WarehouseQueuedQue
 - Pages include `data.total`, `page`, `perPage`, and `list`. Create and update example: `{"success":true,"data":{"id":12,"name":"ops-alerts"}}`.
 - Subscription: `id`, `orgId`, `name`, `alerts`, `templateMode`, `template`, `channels`, `createdAccountId`, `createdAccountName`, `createdAccountEmail`, `updatedAccountId`, `updatedAccountName`, `updatedAccountEmail`, `createdAt`, `updatedAt`, `deletedAt`. Editor and timestamp fields may be absent or null. Target fields `accountName`, `accountEmail`, and `datasourceName` are for display. Send only IDs when writing.
 - Delivery: `id`, `alert`, `subscriptionName`, `createdAt`, `payload` (notification text), `summary` (counts `total`, `success`, `fail`), and `results`. Each result has `kind`, `targets`, `success` (boolean), and `error`. Targets use the same fields as subscription targets. Timestamps use RFC 3339. Restrict access to notification text because it may contain business data.
-
-## Audit Logs
-
-Both Read endpoints require active `account_admin` membership in the organization in the path. A body cannot override this scope. Account API tokens cannot call `/api/v1/admin/` endpoints.
-
-- `GET /api/v1/orgs/{orgSlug}/audit-logs/options/action`: no body. `data` is an array of objects with `index` and `value`. Filter by `value`, not the index.
-- `POST /api/v1/orgs/{orgSlug}/audit-logs/query`: send `{}` or optional filters. Integers `page` and `perPage` default to 1 and 50. Exact filters: `accountID` (integer), `accountEmail`, `ip`, `subject`, and `action` (strings). Dates `createdAtStart` and `createdAtEnd` use `YYYY-MM-DD` in UTC, from 00:00:00 through 23:59:59.
-
-```json
-{"page":1,"perPage":50,"subject":"warehouse","action":"create","createdAtStart":"2026-12-01","createdAtEnd":"2026-12-07"}
-```
-
-`data` includes `total`, `page`, `perPage`, and `list` in descending ID order. Each row contains `id`, `orgId`, `orgName`, `orgAvatar`, `tenantId`, `accountId`, `accountName`, `accountAvatar`, `accountEmail`, `ip`, `subject`, `action`, `args`, and `createdAt`. Account API tokens receive the string `"{}"` in `args` instead of the original operation parameters.

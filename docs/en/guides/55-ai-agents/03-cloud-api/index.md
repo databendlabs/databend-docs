@@ -181,7 +181,7 @@ Type `Read` does not change any resource. Type `Write` creates, changes, starts,
 
 | Category | Method | Path | Type | Access |
 |---|---|---|---|---|
-| [Alerts](./17-alerts-and-audit.md) | `POST` | `/api/v2/alerts/presets` | Read | Member |
+| [Alerts](./17-alerts.md) | `POST` | `/api/v2/alerts/presets` | Read | Member |
 | | `POST` | `/api/v2/alerts/subscriptions` | Read | Member |
 | | `POST` | `/api/v2/alerts/subscription/create` | Write | Member |
 | | `POST` | `/api/v2/alerts/subscription/{subscriptionId}/info` | Read | Member |
@@ -189,7 +189,7 @@ Type `Read` does not change any resource. Type `Write` creates, changes, starts,
 | | `POST` | `/api/v2/alerts/subscription/{subscriptionId}/delete` | Write | Member |
 | | `POST` | `/api/v2/alerts/subscription/test` | Write | Member |
 | | `POST` | `/api/v2/alerts/delivery-histories` | Read | Member |
-| [Audit logs](./17-alerts-and-audit.md#audit-logs) | `GET` | `/api/v1/orgs/{orgSlug}/audit-logs/options/action` | Read | Admin |
+| [Audit logs](./18-audit-logs.md) | `GET` | `/api/v1/orgs/{orgSlug}/audit-logs/options/action` | Read | Admin |
 | | `POST` | `/api/v1/orgs/{orgSlug}/audit-logs/query` | Read | Admin |
 | [Task flows](./12-task-flows.md) | `POST` | `/api/v2/taskflow` | Read | Member |
 | | `POST` | `/api/v2/taskflow/names` | Read | Member |

@@ -19,7 +19,8 @@ A change that can cause existing calls to fail has the mark **Breaking**. The en
 
 ## 2026-12-28
 
-Added [Alerts and Audit Logs](./17-alerts-and-audit.md): manage subscriptions, test notifications, read delivery history, and query audit logs and action options as an organization admin.
+- [Alerts](./17-alerts.md): Manage subscriptions, test notifications, and read delivery history.
+- [Audit Logs](./18-audit-logs.md): Query organization audit logs and action options. Requires active `account_admin` membership in the organization.
 
 ## 2026-12-09
 

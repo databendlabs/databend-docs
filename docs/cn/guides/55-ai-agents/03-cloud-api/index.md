@@ -181,7 +181,7 @@ Catalog 和计算集群接口还会应用您账户的 SQL 权限。成员只能�
 
 | 分类 | 方法 | 路径 | 类型 | 权限 |
 |---|---|---|---|---|
-| [告警](./17-alerts-and-audit.md) | `POST` | `/api/v2/alerts/presets` | Read | Member |
+| [告警](./17-alerts.md) | `POST` | `/api/v2/alerts/presets` | Read | Member |
 | | `POST` | `/api/v2/alerts/subscriptions` | Read | Member |
 | | `POST` | `/api/v2/alerts/subscription/create` | Write | Member |
 | | `POST` | `/api/v2/alerts/subscription/{subscriptionId}/info` | Read | Member |
@@ -189,7 +189,7 @@ Catalog 和计算集群接口还会应用您账户的 SQL 权限。成员只能�
 | | `POST` | `/api/v2/alerts/subscription/{subscriptionId}/delete` | Write | Member |
 | | `POST` | `/api/v2/alerts/subscription/test` | Write | Member |
 | | `POST` | `/api/v2/alerts/delivery-histories` | Read | Member |
-| [审计日志](./17-alerts-and-audit.md#audit-logs) | `GET` | `/api/v1/orgs/{orgSlug}/audit-logs/options/action` | Read | Admin |
+| [审计日志](./18-audit-logs.md) | `GET` | `/api/v1/orgs/{orgSlug}/audit-logs/options/action` | Read | Admin |
 | | `POST` | `/api/v1/orgs/{orgSlug}/audit-logs/query` | Read | Admin |
 | [任务流](./12-task-flows.md) | `POST` | `/api/v2/taskflow` | Read | Member |
 | | `POST` | `/api/v2/taskflow/names` | Read | Member |
