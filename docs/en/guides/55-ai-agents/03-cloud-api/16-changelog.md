@@ -17,6 +17,10 @@ Each entry has a date. An entry can have these parts:
 
 A change that can cause existing calls to fail has the mark **Breaking**. The entry gives the steps to migrate.
 
+## 2026-12-28
+
+Added [Alerts and Audit Logs](./17-alerts-and-audit.md): manage subscriptions, test notifications, read delivery history, and query audit logs and action options as an organization admin.
+
 ## 2026-12-09
 
 ### Changed

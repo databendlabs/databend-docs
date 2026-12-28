@@ -121,6 +121,7 @@ v2 的 `message` 以 `[<KIND>-<CODE>]` 开头。`CLIENT-5001` 表示参数错误
 |---|---|
 | Self | token 所属的账户。接口只返回该账户自己的数据。 |
 | Member | 组织的任意有效成员。 |
+| Admin | 当前组织中角色为 `account_admin` 的活跃成员。 |
 | Creator | 资源的创建者。 |
 | Creator or Admin | 资源的创建者，或组织管理员。 |
 | Export | 具有导出权限的成员。 |
@@ -180,6 +181,16 @@ Catalog 和计算集群接口还会应用您账户的 SQL 权限。成员只能�
 
 | 分类 | 方法 | 路径 | 类型 | 权限 |
 |---|---|---|---|---|
+| [告警](./17-alerts-and-audit.md) | `POST` | `/api/v2/alerts/presets` | Read | Member |
+| | `POST` | `/api/v2/alerts/subscriptions` | Read | Member |
+| | `POST` | `/api/v2/alerts/subscription/create` | Write | Member |
+| | `POST` | `/api/v2/alerts/subscription/{subscriptionId}/info` | Read | Member |
+| | `POST` | `/api/v2/alerts/subscription/{subscriptionId}/update` | Write | Member |
+| | `POST` | `/api/v2/alerts/subscription/{subscriptionId}/delete` | Write | Member |
+| | `POST` | `/api/v2/alerts/subscription/test` | Write | Member |
+| | `POST` | `/api/v2/alerts/delivery-histories` | Read | Member |
+| [审计日志](./17-alerts-and-audit.md#audit-logs) | `GET` | `/api/v1/orgs/{orgSlug}/audit-logs/options/action` | Read | Admin |
+| | `POST` | `/api/v1/orgs/{orgSlug}/audit-logs/query` | Read | Admin |
 | [任务流](./12-task-flows.md) | `POST` | `/api/v2/taskflow` | Read | Member |
 | | `POST` | `/api/v2/taskflow/names` | Read | Member |
 | | `POST` | `/api/v2/taskflow/dag` | Read | Member |
@@ -227,7 +238,6 @@ API token 不能调用其他控制台接口，例如：
 | 凭证 | API token 管理、SQL 用户密码重置、连接信息、切换组织、续期 token | 泄露的 token 不能用于创建或读取凭证。 |
 | 成员和角色 | 邀请、接受或拒绝邀请、授权、修改角色、移除成员 | 涉及权限变更。 |
 | 账单和支付 | 支付方式、支付链接、确认账单、优惠券、消费上限、云市场 | 涉及资金操作。 |
-| 审计日志 | 查询审计日志 | 当前版本未开放。 |
 | 工单附件 | 上传、下载 | 当前版本未开放。 |
 | AI 功能 | Cloud Agent 会话、技能和模型调用 | 涉及成本和配额。 |
 | 计算集群变更 | 创建、调整规格、恢复、暂停、重命名、删除 | 请通过 Query API 执行计算集群管理 SQL。 |
