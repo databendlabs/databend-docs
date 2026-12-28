@@ -8,18 +8,18 @@ See the [Overview](./index.md) for authentication. Send `X-DATABENDCLOUD-TOKEN` 
 
 ## Alerts
 
-An active organization member can call the following eight POST endpoints. Every body requires `orgSlug` (string). Replace `{subscriptionId}` in the path with a positive int32 subscription ID in this organization. Do not repeat it in the body. Successful responses include `success: true`.
+An active organization member can call the following endpoints. Every body requires `orgSlug` (string). Replace `{subscriptionId}` in the path with a positive int32 subscription ID in this organization. Do not repeat it in the body. Successful responses include `success: true`.
 
-| Path | Type | Body besides orgSlug | Response data |
-|---|---|---|---|
-| `/api/v2/alerts/presets` | Read | None | `alerts` (allowed names), `template` (default template) |
-| `/api/v2/alerts/subscriptions` | Read | `page`, `perPage` | Subscription page |
-| `/api/v2/alerts/subscription/create` | Write | Full subscription | `id`, `name` |
-| `/api/v2/alerts/subscription/{subscriptionId}/info` | Read | None | One subscription |
-| `/api/v2/alerts/subscription/{subscriptionId}/update` | Write | Full replacement | `id`, `name` |
-| `/api/v2/alerts/subscription/{subscriptionId}/delete` | Write | None | `success` only |
-| `/api/v2/alerts/subscription/test` | Write | Full subscription, no ID | `success` only; sends real notifications |
-| `/api/v2/alerts/delivery-histories` | Read | `page`, `perPage` | Delivery history page |
+| Path | Method | Type | Body besides orgSlug | Response data |
+|---|---|---|---|---|
+| `/api/v2/alerts/presets` | `POST` | Read | None | `alerts` (allowed names), `template` (default template) |
+| `/api/v2/alerts/subscriptions` | `POST` | Read | `page`, `perPage` | Subscription page |
+| `/api/v2/alerts/subscription/create` | `POST` | Write | Full subscription | `id`, `name` |
+| `/api/v2/alerts/subscription/{subscriptionId}/info` | `POST` | Read | None | One subscription |
+| `/api/v2/alerts/subscription/{subscriptionId}/update` | `POST` | Write | Full replacement | `id`, `name` |
+| `/api/v2/alerts/subscription/{subscriptionId}/delete` | `POST` | Write | None | `success` only |
+| `/api/v2/alerts/subscription/test` | `POST` | Write | Full subscription, no ID | `success` only; sends real notifications |
+| `/api/v2/alerts/delivery-histories` | `POST` | Read | `page`, `perPage` | Delivery history page |
 
 Start with `{"orgSlug":"acme"}` for presets. After creation, use the returned ID in the path, for example `/api/v2/alerts/subscription/12/info`. Send only `orgSlug` for details and deletion. Both lists accept `{"orgSlug":"acme","page":1,"perPage":20}`. The optional int32 fields `page` and `perPage` default to 1 and 20 for omitted or nonpositive values. Set them explicitly because responses echo the request values. Lists sort by descending ID.
 

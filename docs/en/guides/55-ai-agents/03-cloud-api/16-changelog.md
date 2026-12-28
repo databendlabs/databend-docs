@@ -1,6 +1,7 @@
 ---
 title: Changelog
 sidebar_label: Changelog
+sidebar_position: 9999
 description: Changes to the Databend Cloud API for Agents, newest first.
 ---
 

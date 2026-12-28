@@ -8,18 +8,18 @@ description: 使用账户 API Token 管理告警订阅、发送测试通知和�
 
 ## 告警接口 {/* #alerts */}
 
-组织活跃成员可调用以下 8 个 POST 接口。每个请求体都必须包含 `orgSlug`（字符串，组织标识）。路径中的 `{subscriptionId}` 是当前组织的订阅 ID（正 int32），不要在请求体重复传入。成功时返回 `success: true`，下表列出 `data` 内容。
+组织活跃成员可调用以下接口。每个请求体都必须包含 `orgSlug`（字符串，组织标识）。路径中的 `{subscriptionId}` 是当前组织的订阅 ID（正 int32），不要在请求体重复传入。成功时返回 `success: true`，下表列出 `data` 内容。
 
-| 路径 | 类型 | 除 orgSlug 外的请求体字段 | 成功结果 |
-|---|---|---|---|
-| `/api/v2/alerts/presets` | Read | 无 | `alerts` 可选名称数组、`template` 默认模板 |
-| `/api/v2/alerts/subscriptions` | Read | `page`、`perPage` | 订阅分页 |
-| `/api/v2/alerts/subscription/create` | Write | 完整订阅配置 | `id`、`name` |
-| `/api/v2/alerts/subscription/{subscriptionId}/info` | Read | 无 | 单条订阅 |
-| `/api/v2/alerts/subscription/{subscriptionId}/update` | Write | 完整订阅配置，替换旧配置 | `id`、`name` |
-| `/api/v2/alerts/subscription/{subscriptionId}/delete` | Write | 无 | 仅 `success` |
-| `/api/v2/alerts/subscription/test` | Write | 完整订阅配置，不传 ID | 仅 `success`，实际发送通知 |
-| `/api/v2/alerts/delivery-histories` | Read | `page`、`perPage` | 投递历史分页 |
+| 路径 | 请求方法 | 类型 | 除 orgSlug 外的请求体字段 | 成功结果 |
+|---|---|---|---|---|
+| `/api/v2/alerts/presets` | `POST` | Read | 无 | `alerts` 可选名称数组、`template` 默认模板 |
+| `/api/v2/alerts/subscriptions` | `POST` | Read | `page`、`perPage` | 订阅分页 |
+| `/api/v2/alerts/subscription/create` | `POST` | Write | 完整订阅配置 | `id`、`name` |
+| `/api/v2/alerts/subscription/{subscriptionId}/info` | `POST` | Read | 无 | 单条订阅 |
+| `/api/v2/alerts/subscription/{subscriptionId}/update` | `POST` | Write | 完整订阅配置，替换旧配置 | `id`、`name` |
+| `/api/v2/alerts/subscription/{subscriptionId}/delete` | `POST` | Write | 无 | 仅 `success` |
+| `/api/v2/alerts/subscription/test` | `POST` | Write | 完整订阅配置，不传 ID | 仅 `success`，实际发送通知 |
+| `/api/v2/alerts/delivery-histories` | `POST` | Read | `page`、`perPage` | 投递历史分页 |
 
 例如，先用 `{"orgSlug":"acme"}` 查询预设。创建后用返回的 `id`（如 `12`）替换路径参数，向 `/api/v2/alerts/subscription/12/info` 提交相同请求体查询详情。删除也只传 `orgSlug`。两种列表均可使用 `{"orgSlug":"acme","page":1,"perPage":20}`。`page` 和 `perPage` 为可选 int32，缺省或非正时分别按 1 和 20 查询，按 ID 降序排列；建议显式传入分页值，响应回显请求值。
 

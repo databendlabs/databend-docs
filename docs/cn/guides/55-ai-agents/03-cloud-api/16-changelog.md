@@ -1,6 +1,7 @@
 ---
 title: 更新记录
 sidebar_label: 更新记录
+sidebar_position: 9999
 description: 面向 Agent 的 Databend Cloud API 的变更记录，最新的在最前。
 ---
 
