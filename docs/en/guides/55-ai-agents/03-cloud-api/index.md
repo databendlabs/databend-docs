@@ -121,6 +121,7 @@ Each endpoint has an access level. The server checks it on every request.
 |---|---|
 | Self | The account that owns the token. The endpoint returns only the data of that account. |
 | Member | Any active member of the organization. |
+| Admin | An active member with the `account_admin` role in the organization. |
 | Creator | The account that created the resource. |
 | Creator or Admin | The account that created the resource, or an organization admin. |
 | Export | A member who has the export permission. |
@@ -180,6 +181,16 @@ Type `Read` does not change any resource. Type `Write` creates, changes, starts,
 
 | Category | Method | Path | Type | Access |
 |---|---|---|---|---|
+| [Alerts](./17-alerts.md) | `POST` | `/api/v2/alerts/presets` | Read | Member |
+| | `POST` | `/api/v2/alerts/subscriptions` | Read | Member |
+| | `POST` | `/api/v2/alerts/subscription/create` | Write | Member |
+| | `POST` | `/api/v2/alerts/subscription/{subscriptionId}/info` | Read | Member |
+| | `POST` | `/api/v2/alerts/subscription/{subscriptionId}/update` | Write | Member |
+| | `POST` | `/api/v2/alerts/subscription/{subscriptionId}/delete` | Write | Member |
+| | `POST` | `/api/v2/alerts/subscription/test` | Write | Member |
+| | `POST` | `/api/v2/alerts/delivery-histories` | Read | Member |
+| [Audit logs](./18-audit-logs.md) | `GET` | `/api/v1/orgs/{orgSlug}/audit-logs/options/action` | Read | Admin |
+| | `POST` | `/api/v1/orgs/{orgSlug}/audit-logs/query` | Read | Admin |
 | [Task flows](./12-task-flows.md) | `POST` | `/api/v2/taskflow` | Read | Member |
 | | `POST` | `/api/v2/taskflow/names` | Read | Member |
 | | `POST` | `/api/v2/taskflow/dag` | Read | Member |
@@ -227,7 +238,6 @@ API tokens cannot call other console endpoints. These are some examples:
 | Credentials | API token management, SQL user password reset, connection information, organization switch, token renewal | A leaked token must not be able to create or read credentials. |
 | Members and roles | Invite, accept or reject an invitation, grant, change role, remove member | Privilege changes. |
 | Billing and payment | Payment methods, payment links, bill confirmation, coupons, spend limits, cloud marketplace | Money operations. |
-| Audit logs | Audit log search | Not open in this version. |
 | Ticket attachments | Upload, download | Not open in this version. |
 | AI features | Cloud Agent sessions, skills, and model calls | Cost and quota. |
 | Warehouse changes | Create, resize, resume, suspend, rename, drop | Use warehouse management SQL through the Query API. |
