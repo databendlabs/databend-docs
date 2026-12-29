@@ -5,7 +5,7 @@ title: 查询配置
 import FunctionDescription from '@site/src/components/FunctionDescription';
 import DetailsWrap from '@site/src/components/DetailsWrap';
 
-<FunctionDescription description="Introduced or updated: v1.2.980"/>
+<FunctionDescription description="Introduced or updated: v1.2.982"/>
 
 本页介绍 [databend-query.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-query.toml) 配置文件中可用的 Query 节点配置。
 
@@ -35,6 +35,46 @@ import DetailsWrap from '@site/src/components/DetailsWrap';
 | table_engine_memory_enabled | 是否启用 Memory 表引擎，默认为 `true`。 |
 | max_running_queries | 可同时执行的最大查询数，默认为 `8`，`0` 表示无限制。 |
 | data_retention_time_in_days_max | 设置 `data_retention_time_in_days` 的上限，默认为 `90` 天。 |
+| tls_key_exchange_groups | TLS 密钥交换组，按客户端偏好顺序排列，默认为 `["X25519MLKEM768", "X25519", "secp256r1", "secp384r1"]`。请参见 [TLS 策略](#tls-policy)。 |
+| tls_min_protocol_version | 最低 TLS 协议版本，可选 `"1.2"` 或 `"1.3"`，默认为 `"1.2"`。请参见 [TLS 策略](#tls-policy)。 |
+
+<a id="tls-policy"></a>
+
+### TLS 策略
+
+`tls_key_exchange_groups` 和 `tls_min_protocol_version` 控制 Query 节点作为服务端和客户端时的 TLS 连接。默认值如下：
+
+```toml
+[query]
+tls_key_exchange_groups = ["X25519MLKEM768", "X25519", "secp256r1", "secp384r1"]
+tls_min_protocol_version = "1.2"
+```
+
+- **升级**：无需任何操作。使用默认值时，支持 ML-KEM 的对端会协商后量子密钥交换，其他对端的连接方式保持不变。
+- **支持的密钥交换组**：`X25519MLKEM768`、`secp256r1MLKEM768`、`MLKEM768`、`MLKEM1024`、`X25519`、`secp256r1`（或 `P-256`）和 `secp384r1`（或 `P-384`）。名称不区分大小写。
+- **顺序**：仅当 Databend 作为 TLS 客户端时，顺序才生效。作为服务端时，该列表只限制可接受的密钥交换组。
+- **无效值**：如果配置值无效，Query 节点将无法启动，例如存在未知的组、重复的组或列表为空。ML-KEM 组需要 TLS 1.3。如果列表中只有 ML-KEM 组，请将 `tls_min_protocol_version` 设为 `"1.3"`。
+- **配置方式**：请使用配置文件，不要使用命令行参数。旧版本的 Query 会忽略未知的配置字段并输出警告，但遇到未知的命令行参数时无法启动。
+
+如需更严格的策略，请从列表中移除不允许的密钥交换组。以下示例移除了 256 位曲线：
+
+```toml
+[query]
+tls_key_exchange_groups = ["X25519MLKEM768", "secp384r1"]
+```
+
+使用该策略后，既不支持 `X25519MLKEM768` 也不支持 P-384 的对端将无法连接。请在应用前检查对端。例如，确认服务端是否接受 P-384：
+
+```shell
+openssl s_client -connect host:443 -groups P-384
+```
+
+:::note
+以下组件暂不受这些配置控制：
+
+- Iceberg Glue 和 S3 Tables Catalog（[#21631](https://github.com/databendlabs/databend/issues/21631)）。
+- `databend-meta`，始终使用默认值（[#21632](https://github.com/databendlabs/databend/issues/21632)）。如果 Query 节点通过 TLS 连接 `databend-meta`，请在列表中至少保留一个默认的密钥交换组。
+:::
 
 <a id="remote-udf-servers"></a>
 

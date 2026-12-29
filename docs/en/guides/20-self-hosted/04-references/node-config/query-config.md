@@ -5,7 +5,7 @@ title: Query Configurations
 import FunctionDescription from '@site/src/components/FunctionDescription';
 import DetailsWrap from '@site/src/components/DetailsWrap';
 
-<FunctionDescription description="Introduced or updated: v1.2.980"/>
+<FunctionDescription description="Introduced or updated: v1.2.982"/>
 
 This page describes the Query node configurations available in the [databend-query.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-query.toml) configuration file.
 
@@ -35,6 +35,44 @@ The following is a list of the parameters available within the [query] section:
 | table_engine_memory_enabled     | Flag to enable the Memory table engine. Defaults to `true`.                                                 |
 | max_running_queries             | Maximum number of queries that can execute simultaneously. Defaults to `8` (`0` means unlimited).           |
 | data_retention_time_in_days_max | Upper limit for the `data_retention_time_in_days` setting. Defaults to `90` days.                           |
+| tls_key_exchange_groups         | TLS key exchange groups, in client preference order. Defaults to `["X25519MLKEM768", "X25519", "secp256r1", "secp384r1"]`. See [TLS Policy](#tls-policy). |
+| tls_min_protocol_version        | Minimum TLS protocol version: `"1.2"` or `"1.3"`. Defaults to `"1.2"`. See [TLS Policy](#tls-policy).       |
+
+### TLS Policy
+
+`tls_key_exchange_groups` and `tls_min_protocol_version` control the TLS connections of the Query node, both as a server and as a client. These are the default values:
+
+```toml
+[query]
+tls_key_exchange_groups = ["X25519MLKEM768", "X25519", "secp256r1", "secp384r1"]
+tls_min_protocol_version = "1.2"
+```
+
+- **Upgrade**: No action is necessary. With the defaults, peers that support ML-KEM negotiate post-quantum key exchange. All other peers connect as before.
+- **Supported groups**: `X25519MLKEM768`, `secp256r1MLKEM768`, `MLKEM768`, `MLKEM1024`, `X25519`, `secp256r1` (or `P-256`), and `secp384r1` (or `P-384`). Names are not case-sensitive.
+- **Group order**: The order applies only when Databend is the TLS client. When Databend is the server, the list only limits which groups are accepted.
+- **Invalid values**: The Query node does not start if a value is invalid. Examples are an unknown group, a duplicate group, or an empty list. The ML-KEM groups require TLS 1.3. If the list contains only ML-KEM groups, set `tls_min_protocol_version` to `"1.3"`.
+- **Configuration method**: Use the configuration file, not command-line flags. An older Query binary ignores an unknown configuration field and logs a warning, but it does not start with an unknown flag.
+
+To apply a stricter policy, remove the groups that you do not want to allow. This example removes the 256-bit curves:
+
+```toml
+[query]
+tls_key_exchange_groups = ["X25519MLKEM768", "secp384r1"]
+```
+
+With this policy, peers that support neither `X25519MLKEM768` nor P-384 cannot connect. Check your peers before you apply it. For example, make sure that a server accepts P-384:
+
+```shell
+openssl s_client -connect host:443 -groups P-384
+```
+
+:::note
+These settings do not apply to the following components yet:
+
+- Iceberg Glue and S3 Tables catalogs ([#21631](https://github.com/databendlabs/databend/issues/21631)).
+- `databend-meta`, which always uses the default values ([#21632](https://github.com/databendlabs/databend/issues/21632)). If the Query node connects to `databend-meta` over TLS, keep at least one default group in the list.
+:::
 
 ### Remote UDF Servers
 
