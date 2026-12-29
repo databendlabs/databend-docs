@@ -5,7 +5,7 @@ title: Query Configurations
 import FunctionDescription from '@site/src/components/FunctionDescription';
 import DetailsWrap from '@site/src/components/DetailsWrap';
 
-<FunctionDescription description="Introduced or updated: v1.2.980"/>
+<FunctionDescription description="Introduced or updated: v1.2.982"/>
 
 This page describes the Query node configurations available in the [databend-query.toml](https://github.com/databendlabs/databend/blob/main/scripts/distribution/configs/databend-query.toml) configuration file.
 
@@ -35,6 +35,21 @@ The following is a list of the parameters available within the [query] section:
 | table_engine_memory_enabled     | Flag to enable the Memory table engine. Defaults to `true`.                                                 |
 | max_running_queries             | Maximum number of queries that can execute simultaneously. Defaults to `8` (`0` means unlimited).           |
 | data_retention_time_in_days_max | Upper limit for the `data_retention_time_in_days` setting. Defaults to `90` days.                           |
+
+### TLS
+
+Configure listener and inter-node TLS in `[query]`. PEM private keys support PKCS#8, PKCS#1, and SEC1 (`BEGIN EC PRIVATE KEY`) formats:
+
+| Parameter | Description |
+|-----------|-------------|
+| `http_handler_tls_server_cert` / `http_handler_tls_server_key` | PEM certificate and private key for serving the HTTP Query API over HTTPS. |
+| `mysql_tls_server_cert` / `mysql_tls_server_key` | PEM certificate and private key for TLS connections on the MySQL listener. |
+| `api_tls_server_cert` / `api_tls_server_key` | PEM certificate and private key for the Admin REST API over HTTPS. |
+| `rpc_tls_server_cert` / `rpc_tls_server_key` | PEM certificate and private key for inter-node Flight RPC (`rpc_tls_query_server_root_ca_cert` and `rpc_tls_query_service_domain_name` configure peer verification). |
+| `tls_min_protocol_version` | Minimum TLS protocol version for node TLS connections: `"1.2"` (default) or `"1.3"`. |
+| `tls_key_exchange_groups` | Enabled key-exchange groups (default `["X25519MLKEM768", "X25519", "secp256r1", "secp384r1"]`). Peers supporting ML-KEM negotiate hybrid post-quantum `X25519MLKEM768` automatically. |
+
+`tls_min_protocol_version` and `tls_key_exchange_groups` are not yet applied to Iceberg Glue and S3 Tables catalogs.
 
 ### Remote UDF Servers
 
@@ -279,7 +294,7 @@ The parameters `allow_insecure`, `endpoint_url_policy`, and the `endpoint_url_*`
 
 - Locations in `CREATE STAGE` and `CREATE CONNECTION`.
 - URI locations in `SELECT` and `COPY INTO`, including an inline `CONNECTION`.
-- Locations of Iceberg tables and `ALTER DATABASE`.
+- Locations and endpoints in Iceberg/Paimon catalogs, Iceberg tables, and `ALTER DATABASE`.
 - Existing external stages that a query uses.
 
 These parameters do not apply to the storage that you configure for Databend in the `[storage]` section.

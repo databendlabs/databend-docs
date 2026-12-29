@@ -6,7 +6,7 @@ slug: /sql-commands/ddl/table/alter-table
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.979"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 import EEFeature from '@site/src/components/EEFeature';
 
@@ -304,7 +304,7 @@ ALTER TABLE [ IF EXISTS ] [ <database_name>. ]<table_name> MATERIALIZE TTL
 
 ### 清理行为
 
-`MATERIALIZE TTL` 同步执行删除，并保持 TTL 定义不变。定义 TTL 不会创建定时清理任务，也不会使过期行在普通查询中自动隐藏。
+自动与手动 [`OPTIMIZE TABLE`](../../45-maintenance/01-optimize-table.md)（`COMPACT` 与 `RECLUSTER`）会在表维护时自动丢弃过期数据（默认开启 `enable_maintenance_ttl = 1`）。如需立即对全表同步执行清理，可运行 `MATERIALIZE TTL`。定义 TTL 不会在清理前使过期行在普通 `SELECT` 查询中自动隐藏。
 
 令 `cutoff` 表示此命令捕获的当前时间。清理使用以下比较规则：
 

@@ -4,9 +4,12 @@ sidebar_label: 存储计算列
 sidebar_position: 4
 ---
 
+import FunctionDescription from '@site/src/components/FunctionDescription';
 import EEFeature from '@site/src/components/EEFeature';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+
+<FunctionDescription description="Introduced or updated: v1.2.982"/>
 
 <EEFeature featureName='COMPUTED COLUMN'/>
 
@@ -36,9 +39,9 @@ ALTER TABLE events ADD COLUMN event_region VARCHAR        AS (payload['region']:
 ALTER TABLE events ADD COLUMN user_tier    VARCHAR        AS (payload['user_tier']::VARCHAR) STORED;
 ALTER TABLE events ADD COLUMN amount       DECIMAL(18, 2) AS (TRY_CAST(payload['amount']::VARCHAR AS DECIMAL(18, 2))) STORED;
 
--- 3. 一次性回填历史数据（可先回填近期热数据，再按批处理完剩余数据直至返回 0）
-REFRESH STORED COLUMNS event_region, user_tier, amount ON events WHERE event_date >= '2026-01-01';
-REFRESH STORED COLUMNS event_region, user_tier, amount ON events LIMIT 1000;
+-- 3. 单遍扫描回填历史数据（也可先按时间窗口回填近期热数据）
+OPTIMIZE TABLE events REFRESH WHERE event_date >= '2026-01-01';
+OPTIMIZE TABLE events REFRESH;
 
 -- 4. 原 SQL 一字不改直接重跑——查询自动改读 STORED 列并跳过 `payload`
 EXPLAIN
@@ -101,9 +104,8 @@ WHERE QUERY('title:(+Noise -Earbuds)');
 ALTER TABLE products ADD COLUMN title STRING AS (payload['title']::STRING) STORED;
 CREATE INVERTED INDEX idx_products_title ON products(title);
 
--- 2. 一次性回填历史数据（先回填 STORED 列，再回填全文索引）
-REFRESH STORED COLUMN title ON products;
-REFRESH INVERTED INDEX idx_products_title ON products;
+-- 2. 单遍扫描同时回填 STORED 列与全文索引
+OPTIMIZE TABLE products REFRESH;
 
 -- 3. 后续写入自动建索引，原有 MATCH(...) 查询无需改动
 SELECT id, SCORE() AS score
@@ -116,7 +118,7 @@ ORDER BY score DESC;
 </Tabs>
 
 :::tip
-`MATCH()` 既可传入 `STORED` 列名（`MATCH(title, ...)`），也可直接保留原表达式（`MATCH(payload['title']::STRING, ...)`）；`QUERY('title:...')` 则需填写 `STORED` 列名。存量表回填时，请先执行 `REFRESH STORED COLUMN`，再执行 `REFRESH INVERTED INDEX`。
+`MATCH()` 既可传入 `STORED` 列名（`MATCH(title, ...)`），也可直接保留原表达式（`MATCH(payload['title']::STRING, ...)`）；`QUERY('title:...')` 则需填写 `STORED` 列名。存量表回填时，一条 `OPTIMIZE TABLE <table> REFRESH` 即可单遍完成 `STORED` 列与二级索引回填。
 :::
 
 ## 使用要点

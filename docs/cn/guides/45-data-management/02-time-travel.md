@@ -3,6 +3,10 @@ title: 历史快照与恢复（Time Travel）
 sidebar_label: 历史快照与恢复
 ---
 
+import FunctionDescription from '@site/src/components/FunctionDescription';
+
+<FunctionDescription description="Introduced or updated: v1.2.982"/>
+
 在数据保留期（`data_retention_time_in_days`，默认 `1` 天）内按任意历史快照查询数据、原地回滚误执行的 `UPDATE` / `DELETE` / `TRUNCATE` / `ALTER TABLE` 变更，或恢复误删的表与数据库。
 
 ## 1. 查询历史时间点状态（`SELECT ... AT`）
@@ -49,5 +53,5 @@ UNDROP DATABASE sales_data;
 GRANT OWNERSHIP ON sales_data.orders TO ROLE analyst_role;
 ```
 
-- **注意事项**：`FLASHBACK` 与 `UNDROP` 仅在 `data_retention_time_in_days`（默认 `1` 天）内有效，且不适用于不保存历史快照的 `TRANSIENT` 表。若当前已存在同名对象，请先[重命名现有表](/sql/sql-commands/ddl/table/ddl-rename-table)或[数据库](/sql/sql-commands/ddl/database/ddl-alter-database)。
-- **集群级灾备**：私有化集群整库备份与恢复请参阅 [BendSave 教程](/tutorials/operate-and-recover/bendsave)；开启 S3 版本控制场景下的底层快照修复请参阅 [`SYSTEM$FUSE_AMEND`](/sql/sql-functions/table-functions/fuse-amend)。
+- **注意事项**：历史快照查询（`AT`）、`FLASHBACK` 与 `UNDROP` 仅在 `data_retention_time_in_days`（默认 `1` 天）内有效，且不适用于 `TRANSIENT` 表或[数据共享（Share）表](/guides/data-management/data-sharing)。当前生效的[动态数据脱敏](/guides/security/masking-policy)与[行级访问控制策略](/guides/security/row-access-policy)同样会作用于历史快照查询。若当前已存在同名对象，请先[重命名现有表](/sql/sql-commands/ddl/table/ddl-rename-table)或[数据库](/sql/sql-commands/ddl/database/ddl-alter-database)。
+- **集群级灾备**：私有化部署集群备份请使用 `databend-metactl` 导出元数据（参阅 [Meta 服务备份与恢复](/guides/self-hosted/deployment/production/metasrv-backup-restore)）并配合对象存储桶备份；开启 S3 版本控制场景下的底层快照修复请参阅 [`SYSTEM$FUSE_AMEND`](/sql/sql-functions/table-functions/fuse-amend)。

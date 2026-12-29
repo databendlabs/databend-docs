@@ -5,7 +5,7 @@ sidebar_position: 1
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.979"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 import EEFeature from '@site/src/components/EEFeature';
 
@@ -56,7 +56,7 @@ CREATE [ OR REPLACE ] TABLE [ IF NOT EXISTS ] [ <database_name>. ]<table_name>
 
 ### Row-Level TTL
 
-TTL defines when rows expire. The TTL definition does not schedule cleanup. Use [`ALTER TABLE ... MATERIALIZE TTL`](90-alter-table.md#row-level-ttl) to delete expired rows explicitly. The manual cleanup command and the expression rules below are available in v1.2.953.
+TTL defines when rows expire. Automatic and manual [`OPTIMIZE TABLE`](../../45-maintenance/01-optimize-table.md) (`COMPACT` and `RECLUSTER`) drop expired rows automatically during maintenance; run [`ALTER TABLE ... MATERIALIZE TTL`](90-alter-table.md#row-level-ttl) when you need an immediate full-table sweep.
 
 ```sql
 CREATE TABLE retained_events (

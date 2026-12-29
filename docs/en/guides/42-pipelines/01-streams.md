@@ -5,7 +5,7 @@ sidebar_label: Streams
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.953"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 A [`STREAM`](/sql/sql-commands/ddl/stream/create-stream) tracks committed row-level changes (`INSERT`, `UPDATE`, `DELETE`) on a Fuse table without duplicating underlying Parquet storage—forming the change-capture building block for incremental ETL pipelines.
 
@@ -54,5 +54,6 @@ GROUP BY c.segment;
 - **Read vs. consume**: A plain `SELECT` without [`WITH CONSUME`](/sql/sql-commands/query-syntax/with-consume) inspects the stream without advancing its offset.
 - **No-op DML still advances**: A succeeding consuming DML statement commits the stream offset even when a `WHERE` filter matches zero rows and produces no new target table snapshot.
 - **Atomicity & concurrency**: In autocommit mode, the offset commits with the statement; inside an explicit transaction, [`COMMIT`](/sql/sql-commands/ddl/transaction/commit) persists the offset and [`ROLLBACK`](/sql/sql-commands/ddl/transaction/rollback) leaves the stream unconsumed. Only one concurrent consumer can drain a given stream at a time.
+- **Privileges & policies**: Creating, reading, or consuming a stream requires `SELECT` on the base table (plus `ALTER` when enabling change tracking), and enforces the base table's [masking](/guides/security/masking-policy) and [row access policies](/guides/security/row-access-policy).
 
 Pair streams with [`Tasks`](./02-tasks.md) (`WHEN STREAM_STATUS('<db>.<stream>') = TRUE`) to automate continuous incremental pipelines.

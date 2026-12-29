@@ -4,7 +4,7 @@ sidebar_position: 1
 ---
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.391"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 import EEFeature from '@site/src/components/EEFeature';
 
@@ -27,6 +27,11 @@ CREATE [ OR REPLACE ] STREAM [ IF NOT EXISTS ] [ <database_name>. ]<stream_name>
 | `< database_name >` | A stream is treated as an object belonging to a specific database, similar to a table or a view. CREATE STREAM allows for different databases between the stream and the associated table. If a database is not explicitly specified, the current database is applied as the database for the stream you create.               |
 | AT                  | When using `AT` followed by `TIMESTAMP =>`or `SNAPSHOT =>` , you can create a stream containing data changes after a specific historical point by the timestamp or snapshot ID; When `AT` is followed by `STREAM =>` , it allows for the creation of a new stream identical to an existing one, preserving the same captured data changes. |
 | APPEND_ONLY         | When set to `true`, the stream operates in `Append-Only` mode; when set to `false`, it operates in `Standard` mode. Defaults to `true`. For additional details on stream operation modes, see [How Stream Works](/guides/pipelines/streams#how-stream-works).                                        |
+
+## Access Control Requirements
+
+- Creating a stream requires `CREATE` on the target database and `SELECT` on the base table (plus `ALTER` on the base table if change tracking is not yet enabled). System history tables (`default.system_history`) do not support streams.
+- Querying or consuming a stream requires `SELECT` on both the stream and its base table, and enforces the base table's masking and row access policies.
 
 ## Examples
 

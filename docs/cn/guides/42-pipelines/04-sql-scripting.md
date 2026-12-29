@@ -3,6 +3,10 @@ title: SQL 脚本与变量
 sidebar_label: SQL 脚本与变量
 ---
 
+import FunctionDescription from '@site/src/components/FunctionDescription';
+
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
+
 在 Databend 中，可以用变量给查询传参，用脚本写判断和循环，再把脚本封装成存储过程，或交给 [Task](./02-tasks.md) 定时执行。本文按场景介绍这些用法。完整语法见 [SQL 变量](/sql/sql-commands/ddl/variable) 和 [存储过程与 SQL 脚本](/sql/stored-procedure-scripting)。
 
 ## 两类变量 {/* #two-kinds-of-variables */}
@@ -66,7 +70,7 @@ $$;
 ```
 
 :::caution
-变量和列同名时，漏写冒号可能不报错，结果却是错的。例如变量 `region` 和列 `region` 同名，`WHERE region = region` 比较的是列和它自己。请写成 `WHERE region = :region`。
+在 SQL 语句和子查询中请统一使用 `:name` 引用脚本变量，避免与列名冲突。在独立 SQL 语句（如 `RETURN TABLE(SELECT ...)`）中漏写冒号会把同名标识符当作列（`WHERE region = region` 变成列与自身比较）；在脚本表达式的子查询（如 `LET x := (SELECT ...)`）中，与列名冲突的无冒号写法会直接报歧义错误。
 :::
 
 ## 场景三：封装成存储过程 {/* #scenario-3-put-the-logic-in-a-stored-procedure */}

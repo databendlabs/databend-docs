@@ -7,7 +7,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-<FunctionDescription description="Introduced or updated: v1.2.957"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 COPY INTO allows you to load data from files located in one of the following locations:
 
@@ -218,12 +218,12 @@ These options are available for all file formats:
 | RECORD_DELIMITER | Character(s) separating records | newline |
 | FIELD_DELIMITER | Character(s) separating fields | comma (,) |
 | SKIP_HEADER | Number of header lines to skip | 0 |
-| QUOTE | Character used to quote fields | double-quote (") |
+| QUOTE | Character used to quote fields (alias: `FIELD_OPTIONALLY_ENCLOSED_BY`) | double-quote (") |
 | ESCAPE | Escape character for enclosed fields | NONE |
 | NAN_DISPLAY | String representing NaN values | NaN |
-| NULL_DISPLAY | String representing NULL values | \N |
+| NULL_DISPLAY | String representing NULL values (also accepts `NULL_IF = ('<str>')`) | \N |
 | ERROR_ON_COLUMN_COUNT_MISMATCH | Error if column count doesn't match | TRUE |
-| EMPTY_FIELD_AS | How to handle empty fields | null |
+| EMPTY_FIELD_AS | How to handle empty fields (also accepts `EMPTY_FIELD_AS_NULL = TRUE \| FALSE`) | null |
 | BINARY_FORMAT | Encoding format(HEX or BASE64) for binary data | HEX |
 | TRIM_SPACE | Trim leading/trailing ASCII whitespace from fields | FALSE |
 | ENCODING | Character set encoding of source file | UTF-8 |
@@ -297,7 +297,7 @@ These options are available for all file formats:
 | ON_ERROR | How to handle errors: `continue`, `abort`, or `abort_N` | `abort` |
 | MAX_FILES | Maximum number of files to load (up to 15,000) | - |
 | RETURN_FAILED_ONLY | Only returns files with recorded errors, including files with loaded rows and tolerated skipped rows | `false` |
-| COLUMN_MATCH_MODE | For Parquet: column name matching mode | `CASE_INSENSITIVE` |
+| COLUMN_MATCH_MODE | For Parquet: column name matching mode (Snowflake `MATCH_BY_COLUMN_NAME` is also accepted) | `CASE_INSENSITIVE` |
 | SORTED_BY_CLUSTER_KEY | Indicates that input data is already sorted by the table's cluster key so Databend can skip sorting during load | `false` |
 | SCHEMA_EVOLUTION | For NDJSON: sampling options used to infer columns that are missing from the target table. Requires `ENABLE_SCHEMA_EVOLUTION = true` and the `ALTER` privilege on the target table. | `AUTO` sampling |
 

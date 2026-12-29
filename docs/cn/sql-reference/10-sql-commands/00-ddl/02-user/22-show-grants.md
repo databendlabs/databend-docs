@@ -4,7 +4,7 @@ sidebar_position: 10
 ---
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.845"/>
+<FunctionDescription description="Introduced or updated: v1.2.981"/>
 
 列出授予角色的权限、授予用户的角色，以及特定对象的权限。
 
@@ -25,7 +25,7 @@ SHOW GRANTS FOR ROLE <role_name> [ LIKE '<pattern>' | WHERE <expr> | LIMIT <limi
 
 SHOW GRANTS ON { STAGE | TABLE | DATABASE | UDF | MASKING POLICY | ROW ACCESS POLICY } <object_name> [ LIKE '<pattern>' | WHERE <expr> | LIMIT <limit> ]
 
--- 列出所有已直接授予 role_name 的用户和角色。
+-- 列出直接获授 role_name 的用户和角色（拥有全局 GRANT 权限时显示全部对象；其他会话仅显示当前用户自身及其可用角色）。
 SHOW GRANTS OF ROLE <role_name>
      
 ```

@@ -5,7 +5,7 @@ sidebar_label: Stream 变更流
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.953"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 [`STREAM`](/sql/sql-commands/ddl/stream/create-stream) 基于快照版本差异追踪 Fuse 表上已提交的行级变更（`INSERT`、`UPDATE`、`DELETE`），不额外复制底层 Parquet 存储文件，是构建仓内增量 ETL 的核心原语。
 
@@ -54,5 +54,6 @@ GROUP BY c.segment;
 - **只读与消费区分**：不带 [`WITH CONSUME`](/sql/sql-commands/query-syntax/with-consume) 的普通 `SELECT` 仅预览数据，不推进位点。
 - **空变更 DML 仍推进位点**：只要消费型 DML 执行成功，即便 `WHERE` 条件过滤掉所有行导致目标表未生成新快照，本次读取的 Stream 增量也会被提交为已消费。
 - **事务原子性与并发**：自动提交模式下位点随语句一同提交；显式事务内，[`COMMIT`](/sql/sql-commands/ddl/transaction/commit) 持久化新位点，[`ROLLBACK`](/sql/sql-commands/ddl/transaction/rollback) 回滚保留原增量。同一 Stream 同一时刻仅允许一个并发消费者成功推进。
+- **权限与安全策略**：创建、查询或消费 Stream 均需拥有基表的 `SELECT` 权限（首次开启变更追踪还需 `ALTER` 权限），且读取结果会强制应用基表的[动态数据脱敏](/guides/security/masking-policy)与[行级访问控制策略](/guides/security/row-access-policy)。
 
 结合 [`Task`](./02-tasks.md)（`WHEN STREAM_STATUS('<db>.<stream>') = TRUE`）即可实现有数据变更才触发的全自动增量流水线。

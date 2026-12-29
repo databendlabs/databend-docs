@@ -4,98 +4,99 @@ sidebar_position: 1
 ---
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
+import DetailsWrap from '@site/src/components/DetailsWrap';
 
-<FunctionDescription description="Introduced or updated: v1.2.980"/>
+<FunctionDescription description="Introduced or updated: v1.2.982"/>
 
-`OPTIMIZE TABLE` 用于重组 Fuse 表或物化视图的底层物理存储——合并碎片化的 Segment 元数据、合并细碎的 Parquet 数据块，或按 Cluster Key 重新聚簇——从而在高频写入、更新或删除后保持高效的扫描与裁剪性能。
+`OPTIMIZE TABLE` 在线维护 Fuse 表的物理布局与派生加速结构，执行期间不阻塞并发写入。
 
-`OPTIMIZE TABLE` 会生成新快照并保留历史文件以支持 Time Travel；待历史快照超过保留期后，运行 [`VACUUM ALL`](02-vacuum-all.md) 即可回收对象存储空间。
+默认情况下，直接执行 `OPTIMIZE TABLE <table>` 会按顺序自动完成所需维护：合并小数据块、按 [`CLUSTER BY`](/guides/query/acceleration/cluster-key) 重聚簇（若已定义）、清理 [TTL 过期行](../00-ddl/01-table/90-alter-table.md#row-level-ttl)，并通过单遍扫描一次性补齐缺失的 `STORED` 存储计算列、二级索引与 `VARIANT` 虚拟列。
+
+`OPTIMIZE TABLE` 会生成新快照并保留历史文件以支持历史快照与恢复（Time Travel）；待历史快照超过保留期后，运行 [`VACUUM ALL`](02-vacuum-all.md) 即可回收对象存储空间。
 
 ## 语法
 
 ```sql
--- 1. 仅合并碎片化的 Segment 元数据文件（不重写 Parquet 数据块）
+-- 1. 推荐：自动一站式维护（COMPACT -> 若有聚簇键则 RECLUSTER -> 单遍 REFRESH）
 OPTIMIZE TABLE [ <catalog>. ][ <database>. ]<table_name>
-  COMPACT SEGMENT [ LIMIT <segment_count> ]
 
--- 2. 合并细碎的 Parquet 数据块与 Segment（定义了 Cluster Key 时会同步重聚簇）
+-- 2. 单遍扫描回填缺失的 STORED 列、二级索引与虚拟列（不重写底层数据块）
 OPTIMIZE TABLE [ <catalog>. ][ <database>. ]<table_name>
-  COMPACT [ LIMIT <segment_count> ]
+  REFRESH [ WHERE <condition> ] [ LIMIT <segment_count> ]
 
--- 3. 按 Cluster Key 重新组织表或物化视图的数据块
-OPTIMIZE TABLE [ <catalog>. ][ <database>. ]<target_name>
-  RECLUSTER [ FINAL ] [ WHERE <condition> ] [ LIMIT <segment_count> ]
+-- 3. 批量回填指定数据库（或当前目录）下所有表的派生数据
+OPTIMIZE TABLES [ FROM [ <catalog>. ]<database> ]
+  REFRESH [ LIMIT <segment_count> ]
+
+-- 4. 按顺序指定一个或多个维护阶段
+OPTIMIZE TABLE [ <catalog>. ][ <database>. ]<table_name>
+  <action> [ , <action> ... ]
 ```
 
-在多节点集群中，Databend 会自动将 Block Compaction 与 Re-clustering 调度到多个 Query 节点并行执行。
+其中 `<action>` 支持：
 
-## 维护操作说明
+- `COMPACT [ SEGMENT ] [ LIMIT <segment_count> ]`
+- `RECLUSTER [ FINAL ] [ WHERE <condition> ] [ LIMIT <segment_count> ]`
+- `REFRESH [ INDEX [ (<index_name>, ...) ] | STORED COLUMN [ (<col_name>, ...) ] | VIRTUAL COLUMN [ OVERWRITE ] ] [ WHERE <condition> ] [ LIMIT <segment_count> ]`
 
-### 1. Segment 元数据合并（`COMPACT SEGMENT`） {/* #segment-compaction */}
-
-Fuse 引擎每个 Segment 最多管理 `1,000` 个 Parquet 数据块（理想满块未压缩约 `100 MiB` 或 `1,000,000` 行）。高频小批次写入会产生大量只包含几个数据块的 Segment，增加元数据读取开销。
-
-`COMPACT SEGMENT` 仅合并 Segment 元数据文件，不重写 Parquet 数据块：
-
-- **触发时机**：[`FUSE_SNAPSHOT`](../../20-sql-functions/16-system-functions/fuse_snapshot.md) 中 `block_count / segment_count < 100`。
-- **`LIMIT <segment_count>`**：仅检查最新的 `<segment_count>` 个 Segment；建议定期省略 `LIMIT` 运行一次以合并早期碎片。
+## 推荐用法
 
 ```sql
--- 诊断 Segment 碎片程度
-SELECT
-  block_count,
-  segment_count,
-  IF(block_count / segment_count < 100, 'Run COMPACT SEGMENT', 'Healthy') AS advice
-FROM fuse_snapshot('default', 'events')
-LIMIT 1;
+-- 对写入碎片化或变慢的表执行常规维护
+OPTIMIZE TABLE default.orders;
 
--- 合并最新 50 个 Segment，或省略 LIMIT 合并全部碎片 Segment
-OPTIMIZE TABLE default.events COMPACT SEGMENT LIMIT 50;
+-- 深度重聚簇收敛 + 派生数据刷新
+OPTIMIZE TABLE default.orders COMPACT, RECLUSTER FINAL, REFRESH;
+
+-- 为存量表新增 STORED 列或索引后，单遍扫描完成历史数据回填
+OPTIMIZE TABLE default.products REFRESH;
+
+-- 预览维护执行计划（不修改数据）
+EXPLAIN OPTIMIZE TABLE default.orders;
+```
+
+命令执行后按阶段返回汇总结果（`action`、`status`、`blocks_before`、`blocks_after`、`refreshed_blocks`、`components`、`read_bytes`、`written_bytes`、`duration_ms`、`error`）。在多节点计算集群中，任务会自动分发到多个 Query 节点并行执行。
+
+## 定向阶段参数
+
+仅在需要将维护范围限制到特定阶段、时间窗口或最新 Segment 数量时指定子动作。
+
+### 数据块与元数据合并（`COMPACT`） {/* #block-compaction */}
+
+{/* #segment-compaction */}
+
+- `COMPACT [ LIMIT <segment_count> ]`：合并细碎的 Parquet 数据块与 Segment，同时自动构建所有同步与异步索引及虚拟列。
+- `COMPACT SEGMENT [ LIMIT <segment_count> ]`：仅合并碎片化的 Segment 元数据文件，不重写 Parquet 数据块（适用于高频微批提交导致 [`FUSE_SNAPSHOT`](../../20-sql-functions/16-system-functions/fuse_snapshot.md) 中 `block_count / segment_count < 100` 的场景）。
+
+```sql
+OPTIMIZE TABLE default.events COMPACT LIMIT 100;
 OPTIMIZE TABLE default.events COMPACT SEGMENT;
 ```
 
-### 2. 数据块合并（`COMPACT`） {/* #block-compaction */}
+### 数据重聚簇（`RECLUSTER`） {/* #recluster-syntax */}
 
-当流式写入、更新或删除产生大量小 Parquet 数据块（单块平均未压缩大小明显低于 `50 MiB`）时执行 `COMPACT`。若 Segment 与数据块同时碎片化，建议先执行 `COMPACT SEGMENT`，再执行 `COMPACT`。
-
-- **触发时机**：`FUSE_SNAPSHOT` 中 `bytes_uncompressed / block_count < 50 MiB`。
-- **`LIMIT <segment_count>`**：将合并范围限制在最新 `<segment_count>` 个 Segment 内。若表配置了 Cluster Key，合并时会自动重聚簇。
-
-```sql
--- 诊断小数据块碎片程度
-SELECT
-  block_count,
-  humanize_size(bytes_uncompressed / block_count) AS avg_uncompressed_block,
-  IF(bytes_uncompressed / block_count / 1024 / 1024 < 50, 'Run COMPACT', 'Healthy') AS advice
-FROM fuse_snapshot('default', 'events')
-LIMIT 1;
-
--- 合并数据块后回收已过保留期的历史文件
-OPTIMIZE TABLE default.events COMPACT;
-VACUUM ALL;
-```
-
-### 3. 数据重聚簇（`RECLUSTER`） {/* #recluster-syntax */}
-
-对于配置了 [Cluster Key](/guides/query/acceleration/cluster-key) 的表或物化视图，当增量写入导致数据块键域重叠度升高、分区/块裁剪变差时执行 `RECLUSTER`。合并数据块时会自动复用兼容的倒排索引。
+当配置了 [Cluster Key](/guides/query/acceleration/cluster-key) 的表或物化视图在 [`CLUSTERING_INFORMATION`](../../20-sql-functions/16-system-functions/clustering_information.md) 中的 `average_depth` 高于 `2.0` 时，重整重叠的数据块。
 
 | 选项 | 说明 |
 |------|------|
 | `FINAL` | 持续执行多轮重聚簇直至目标数据完全收敛，而非执行单轮后停止。 |
 | `WHERE <condition>` | 仅对满足条件的数据块执行重聚簇（仅支持普通表，物化视图不支持 `WHERE`）。 |
-| `LIMIT <segment_count>` | 限制单轮纳入整理的最新 Segment 数量（默认值为 `max_threads * 4`）。 |
-
-:::note
-- 执行 `RECLUSTER`（尤其是 `RECLUSTER FINAL`）期间，请避免对同一张表并发执行 `INSERT`、`UPDATE`、`DELETE` 或 `MERGE`。
-- 物化视图支持不带 `WHERE` 的 `OPTIMIZE TABLE <mv_name> RECLUSTER [FINAL] [LIMIT <n>]`（企业版）。重聚簇只重组底层物理块，不替代 `REFRESH MATERIALIZED VIEW`。
-:::
+| `LIMIT <segment_count>` | 限制单轮检查的最新 Segment 数量（默认值为 `max_threads * 4`）。 |
 
 ```sql
--- 通过 clustering_information 查看重叠深度（线性聚簇 average_depth < 2.0 代表聚簇良好）
-SELECT cluster_key, type, info
-FROM clustering_information('default', 'orders');
-
 -- 仅重聚簇近期时间窗口，或使用 FINAL 持续整理至完全收敛
 OPTIMIZE TABLE default.orders RECLUSTER WHERE order_date >= '2026-01-01' LIMIT 500;
 OPTIMIZE TABLE default.orders RECLUSTER FINAL;
 ```
+
+<DetailsWrap>
+
+<details>
+<summary>物化视图与 TTL 自动清理说明</summary>
+
+- **物化视图**：支持不带 `WHERE` 的 `OPTIMIZE TABLE <mv_name> RECLUSTER [FINAL] [LIMIT <n>]`（企业版）。重聚簇仅重组物理数据块，不替代 `REFRESH MATERIALIZED VIEW`。
+- **自动清理 TTL 过期数据**：对定义了 [`TTL`](../00-ddl/01-table/90-alter-table.md#row-level-ttl) 的表，`COMPACT` 与 `RECLUSTER` 会自动丢弃已过期的数据行（`RECLUSTER WHERE` 与显式事务内跳过）。如需在当前会话关闭该行为，可执行 `SET enable_maintenance_ttl = 0`。
+
+</details>
+
+</DetailsWrap>

@@ -4,7 +4,7 @@ title: AT
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.410"/>
+<FunctionDescription description="Introduced or updated: v1.2.982"/>
 
 通过 AT 子句，您可以通过指定快照 ID、时间戳、流名称或时间间隔来检索数据的先前版本。
 
@@ -43,6 +43,11 @@ SELECT snapshot_id,
        timestamp
 FROM   FUSE_SNAPSHOT('<database_name>', '<table_name>');
 ```
+
+## 使用说明
+
+- `TRANSIENT` 表与[数据共享（Share）表](/guides/data-management/data-sharing)不支持 `AT` 历史快照查询（基于共享表当前快照创建的 Stream 仍支持 `AT (STREAM => ...)`）。
+- 查询历史快照时，表上当前生效的[动态数据脱敏](/guides/security/masking-policy)、[行级访问控制策略](/guides/security/row-access-policy)以及 [`ATTACH TABLE`](../00-ddl/01-table/92-attach-table.md) 指定的可见列范围仍会强制生效。
 
 ## 示例
 

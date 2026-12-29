@@ -1,8 +1,11 @@
 ---
 title: 从 Snowflake 迁移数据
 sidebar_label: Snowflake 数据迁移
-
 ---
+
+import FunctionDescription from '@site/src/components/FunctionDescription';
+
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 > **能力**：全量
 
@@ -175,4 +178,24 @@ SELECT * FROM my_target_table;
 │               2 │ Bob              │              25 │
 │               3 │ Charlie          │              35 │
 └──────────────────────────────────────────────────────┘
+```
+
+## Snowflake SQL 语法兼容速查
+
+Databend 原生兼容常用的 Snowflake 数据类型、内置函数与 `COPY INTO` 选项，迁移时可直接复用原有 SQL 脚本：
+
+| 类别 | 直接支持的 Snowflake 写法 |
+|------|---------------------------|
+| **数据类型** | `NUMBER[(p, s)]`、`NUMERIC`、`DEC`（省略参数默认 `DECIMAL(38, 0)`）、`BYTEINT`、`FLOAT4`、`FLOAT8`、`NVARCHAR`、`NCHAR`、`TIMESTAMP_LTZ`、无参 `ARRAY` / `OBJECT`（映射为 `VARIANT`）、`OBJECT(col TYPE, ...)`、`VECTOR(FLOAT, n)` |
+| **函数与聚合** | `MAX_BY`、`MIN_BY`、`OBJECT_AGG`、`BOOLAND_AGG`、`BOOLOR_AGG`、`VARIANCE`、`SKEW`、`HLL`、`ZEROIFNULL`、`NULLIFZERO`、`DIV0NULL`、`LEN`、`CHARINDEX`、`REGEXP_SUBSTR_ALL`、`GETDATE`、`WEEKISO`、`UUID_STRING`、`BITAND` / `BITOR` / `BITXOR`、`ARRAY_CAT`、`ARRAYS_OVERLAP` |
+| **`COPY INTO` 选项** | `FIELD_OPTIONALLY_ENCLOSED_BY`、`EMPTY_FIELD_AS_NULL`、CSV `NULL_IF = ('<str>')`、`MATCH_BY_COLUMN_NAME`、导出 `HEADER = TRUE` |
+
+```sql
+CREATE TABLE orders (id NUMBER, amount NUMBER(10, 2), tags ARRAY, customer NVARCHAR(50));
+
+COPY INTO orders
+FROM @my_stage
+FILE_FORMAT = (TYPE = CSV FIELD_OPTIONALLY_ENCLOSED_BY = '"' NULL_IF = ('NULL'));
+
+SELECT MAX_BY(customer, amount), ZEROIFNULL(SUM(amount)) FROM orders;
 ```

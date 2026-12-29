@@ -4,7 +4,7 @@ sidebar_position: 10
 ---
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.845"/>
+<FunctionDescription description="Introduced or updated: v1.2.981"/>
 
 Lists privileges granted to roles, role assignments for users, or privileges on a specific object.
 
@@ -26,7 +26,7 @@ SHOW GRANTS FOR ROLE <role_name> [ LIKE '<pattern>' | WHERE <expr> | LIMIT <limi
 -- List privileges granted on an object
 SHOW GRANTS ON { STAGE | TABLE | DATABASE | UDF | MASKING POLICY | ROW ACCESS POLICY } <object_name> [ LIKE '<pattern>' | WHERE <expr> | LIMIT <limit> ]
 
--- Lists all users and roles that have been directly granted role_name.
+-- Lists direct grantees of role_name (callers with global GRANT see all grantees; other sessions see only themselves and their available roles).
 SHOW GRANTS OF ROLE <role_name>
      
 ```

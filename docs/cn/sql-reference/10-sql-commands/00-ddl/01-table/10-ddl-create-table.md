@@ -5,7 +5,7 @@ sidebar_position: 1
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.979"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 import EEFeature from '@site/src/components/EEFeature';
 
@@ -56,7 +56,7 @@ CREATE [ OR REPLACE ] TABLE [ IF NOT EXISTS ] [ <database_name>. ]<table_name>
 
 ### 行级 TTL {/* #row-level-ttl */}
 
-TTL 定义行何时过期。TTL 定义本身不会调度清理任务。请使用 [`ALTER TABLE ... MATERIALIZE TTL`](90-alter-table.md#row-level-ttl) 显式删除过期行。手动清理命令及以下表达式规则在 v1.2.953 中可用。
+TTL 定义行何时过期。自动与手动 [`OPTIMIZE TABLE`](../../45-maintenance/01-optimize-table.md)（`COMPACT` 与 `RECLUSTER`）会在表维护时自动清理过期行；如需立即全表清理，可执行 [`ALTER TABLE ... MATERIALIZE TTL`](90-alter-table.md#row-level-ttl)。
 
 ```sql
 CREATE TABLE retained_events (

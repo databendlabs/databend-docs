@@ -3,9 +3,9 @@ title: FUSE_TIME_TRAVEL_SIZE
 ---
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="引入或更新版本：v1.2.684"/>
+<FunctionDescription description="Introduced or updated: v1.2.981"/>
 
-计算表的历史数据（用于时间回溯）的存储大小。
+计算表的历史数据（用于历史快照与恢复）的存储大小。需要全局 `SUPER` 权限。
 
 ## 语法
 

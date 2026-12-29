@@ -6,7 +6,7 @@ sidebar_label: 数据共享
 import FunctionDescription from '@site/src/components/FunctionDescription';
 import EEFeature from '@site/src/components/EEFeature';
 
-<FunctionDescription description="Introduced or updated: v1.2.949"/>
+<FunctionDescription description="Introduced or updated: v1.2.982"/>
 
 <EEFeature featureName='Data Sharing'/>
 
@@ -135,6 +135,8 @@ SELECT id, region, amount FROM local_analytics.order_changes;
 ```
 
 若提供方删除了源表、暂停过 `change_tracking`，或消费方删除了共享数据库，需重建 Stream。
+
+- **仅限当前最新快照**：消费方仅可查询共享表的当前快照（不支持对共享表执行 `AT (...)` 历史快照查询，也不支持指定历史时间点创建 Stream）。如需共享历史时间点数据，提供方可通过 `CREATE TABLE ... CLONE ... AT (...)` 克隆历史表后再将该表授权给 Share。
 
 ## Share 与 ATTACH TABLE 对比
 

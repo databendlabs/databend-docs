@@ -3,6 +3,10 @@ title: SQL Scripting and Variables
 sidebar_label: SQL Scripting & Variables
 ---
 
+import FunctionDescription from '@site/src/components/FunctionDescription';
+
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
+
 In Databend, you can use variables to pass values to queries. You can use scripts to add conditions and loops. You can put a script in a stored procedure, or run it on a schedule with a [task](./02-tasks.md). This guide shows these uses by scenario. For the full syntax, see [SQL Variables](/sql/sql-commands/ddl/variable) and [Stored Procedure & SQL Scripting](/sql/stored-procedure-scripting).
 
 ## Two Kinds of Variables
@@ -66,7 +70,7 @@ $$;
 ```
 
 :::caution
-If a variable has the same name as a column and you forget the colon, Databend can return a wrong result without an error. For example, if the variable `region` and the column `region` have the same name, `WHERE region = region` compares the column with itself. Write `WHERE region = :region`.
+Always prefix script variables with `:name` in SQL statements and subqueries so they never collide with column names. In a standalone SQL statement (`RETURN TABLE(SELECT ...)`), omitting the colon resolves a matching column name as the column (`WHERE region = region`); in a script-expression subquery (`LET x := (SELECT ...)`), a colliding bare name raises an ambiguity error.
 :::
 
 ## Scenario 3: Put the Logic in a Stored Procedure

@@ -36,9 +36,6 @@ description: 查找覆盖连接、摄取、迁移、开发与运维 Databend 的
 - [SQLAlchemy 开发指南（Cloud）](/tutorials/develop/python/integrating-with-databend-cloud-using-databend-sqlalchemy)
 - [Python Driver 开发指南（自建）](/tutorials/develop/python/integrating-with-self-hosted-databend)
 
-## 备份与恢复
-- [使用 BendSave 备份与恢复数据](/tutorials/operate-and-recover/bendsave)
-
 ## Cloud 平台功能
 - [查看 AWS 账单](/tutorials/cloud-ops/aws-billing)
 - [仪表盘使用指南](/tutorials/cloud-ops/dashboard)

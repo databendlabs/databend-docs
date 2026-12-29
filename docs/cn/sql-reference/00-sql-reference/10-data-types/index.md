@@ -4,7 +4,7 @@ title: 数据类型
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.100"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 Databend 的列是强类型的。本页概述可用的数据类型、转换规则以及 NULL/默认值的行为。
 
@@ -14,21 +14,21 @@ Databend 的列是强类型的。本页概述可用的数据类型、转换规�
 |-----------------------------------------------|-----------|--------------------------------|-----------------------|-------------------------------|
 | [Boolean](boolean.md)                         | BOOL      | 1 字节                          | –                     | –                             |
 | [Binary](binary.md)                           | VARBINARY | 可变长                          | –                     | –                             |
-| [String](string.md)                           | STRING    | 可变长                          | –                     | –                             |
-| [TinyInt](numeric.md#integer-data-types)      | INT8      | 1 字节                          | -128                  | 127                           |
+| [String](string.md)                           | STRING, NVARCHAR | 可变长                    | –                     | –                             |
+| [TinyInt](numeric.md#integer-data-types)      | INT8, BYTEINT | 1 字节                       | -128                  | 127                           |
 | [SmallInt](numeric.md#integer-data-types)     | INT16     | 2 字节                          | -32768                | 32767                         |
 | [Int](numeric.md#integer-data-types)          | INT32     | 4 字节                          | -2147483648           | 2147483647                    |
 | [BigInt](numeric.md#integer-data-types)       | INT64     | 8 字节                          | -9223372036854775808  | 9223372036854775807           |
-| [Float](numeric.md#floating-point-data-types) | –         | 4 字节（Float32）              | -3.40e38              | 3.40e38                       |
-| [Double](numeric.md#floating-point-data-types)| –         | 8 字节（Float64）              | -1.79e308             | 1.79e308                      |
-| [Decimal](decimal.md)                         | –         | 16/32 字节（精度 ≤38/76）      | `-(10^P-1)/10^S`      | `(10^P-1)/10^S`               |
+| [Float](numeric.md#floating-point-data-types) | FLOAT4    | 4 字节（Float32）              | -3.40e38              | 3.40e38                       |
+| [Double](numeric.md#floating-point-data-types)| FLOAT8    | 8 字节（Float64）              | -1.79e308             | 1.79e308                      |
+| [Decimal](decimal.md)                         | NUMERIC, NUMBER, DEC | 16/32 字节（精度 ≤38/76，默认 `38, 0`） | `-(10^P-1)/10^S` | `(10^P-1)/10^S`       |
 
 ## 日期与时间
 
 | 数据类型             | 说明 |
 |----------------------|------|
 | [DATE](datetime.md)  | 仅存储日期。 |
-| [TIMESTAMP](datetime.md) | 微秒级时间戳，显示受会话时区影响。 |
+| [TIMESTAMP](datetime.md) | 微秒级时间戳（别名 `DATETIME`、`TIMESTAMP_LTZ`），显示受会话时区影响。 |
 | [TIMESTAMP_TZ](datetime.md) | 微秒级时间戳并记录偏移。 |
 | [INTERVAL](interval.md) | 微秒分辨率的时间间隔，可为负值。 |
 
@@ -37,16 +37,16 @@ Databend 的列是强类型的。本页概述可用的数据类型、转换规�
 | 数据类型                | 示例                                | 描述 |
 |-------------------------|-------------------------------------|------|
 | [ARRAY](array.md)       | `[1, 2, 3]`                         | 元素类型一致的变长集合。 |
-| [TUPLE](tuple.md)       | `('2023-02-14','Valentine's Day')`  | 定长且可混合类型。 |
+| [TUPLE](tuple.md)       | `('2023-02-14','Valentine's Day')`  | 定长且可混合类型（也支持 `OBJECT(col TYPE, ...)` 语法）。 |
 | [MAP](map.md)           | `{'a':1, 'b':2}`                    | 键值对集合，内部为二元 Tuple。 |
-| [VARIANT](variant.md)   | `[1, {"name":"databend"}]`       | JSON 风格的半结构化存储。 |
+| [VARIANT](variant.md)   | `[1, {"name":"databend"}]`       | JSON 风格的半结构化存储（无类型参数的 `ARRAY` 与 `OBJECT` 同样映射为 `VARIANT`）。 |
 | [BITMAP](bitmap.md)     | `<bitmap binary>`                   | 支持集合计数与按位运算的压缩位图。 |
 
 ## 特殊领域
 
 | 数据类型                               | 描述 |
 |----------------------------------------|------|
-| [VECTOR](vector.md)                    | Float32 向量，用于相似度搜索/ML。 |
+| [VECTOR](vector.md)                    | Float32 向量（`VECTOR(N)` 或 `VECTOR(FLOAT, N)`），用于向量检索与机器学习。 |
 | [GEOMETRY / GEOGRAPHY](geospatial.md)  | WKB/EWKB 格式的空间对象。 |
 
 ## 类型转换

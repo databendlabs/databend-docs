@@ -4,7 +4,7 @@ title: Data Types
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.100"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 Databend stores data in strongly typed columns. This page summarizes the supported data types, how automatic/explicit conversions work, and what happens with NULL or default values.
 
@@ -14,21 +14,21 @@ Databend stores data in strongly typed columns. This page summarizes the support
 |--------------------------------------------|------------|-----------------------------------|--------------------------|--------------------------------|
 | [BOOLEAN](boolean.md)                      | BOOL       | 1 byte                            | –                        | –                              |
 | [BINARY](binary.md)                        | VARBINARY  | variable                          | –                        | –                              |
-| [VARCHAR](string.md)                       | STRING     | variable                          | –                        | –                              |
-| [TINYINT](numeric.md#integer-data-types)   | INT8       | 1 byte                            | -128                     | 127                            |
+| [VARCHAR](string.md)                       | STRING, NVARCHAR | variable                    | –                        | –                              |
+| [TINYINT](numeric.md#integer-data-types)   | INT8, BYTEINT | 1 byte                         | -128                     | 127                            |
 | [SMALLINT](numeric.md#integer-data-types)  | INT16      | 2 bytes                           | -32768                   | 32767                          |
 | [INT](numeric.md#integer-data-types)       | INT32      | 4 bytes                           | -2147483648              | 2147483647                     |
 | [BIGINT](numeric.md#integer-data-types)    | INT64      | 8 bytes                           | -9223372036854775808     | 9223372036854775807            |
-| [FLOAT](numeric.md#floating-point-data-types) | –        | 4 bytes (Float32)                | -3.40e38                 | 3.40e38                        |
-| [DOUBLE](numeric.md#floating-point-data-types) | –       | 8 bytes (Float64)                | -1.79e308                | 1.79e308                       |
-| [DECIMAL](decimal.md)                      | –          | 16/32 bytes (precision ≤38/76)    | `-(10^P-1)/10^S`         | `(10^P-1)/10^S`                |
+| [FLOAT](numeric.md#floating-point-data-types) | FLOAT4  | 4 bytes (Float32)                | -3.40e38                 | -3.40e38 to 3.40e38            |
+| [DOUBLE](numeric.md#floating-point-data-types) | FLOAT8 | 8 bytes (Float64)                | -1.79e308                | 1.79e308                       |
+| [DECIMAL](decimal.md)                      | NUMERIC, NUMBER, DEC | 16/32 bytes (precision ≤38/76; default `38, 0`) | `-(10^P-1)/10^S` | `(10^P-1)/10^S`       |
 
 ## Date & Time Types
 
 | Data Type                 | Alias     | Resolution / Notes                   |
 |---------------------------|-----------|--------------------------------------|
 | [DATE](datetime.md)       | –         | Day precision                        |
-| [TIMESTAMP](datetime.md)  | DATETIME  | Microsecond, session timezone output |
+| [TIMESTAMP](datetime.md)  | DATETIME, TIMESTAMP_LTZ | Microsecond, session timezone output |
 | [TIMESTAMP_TZ](datetime.md) | –       | Microsecond + stored offset          |
 | [INTERVAL](interval.md)   | –         | Microseconds, supports negative span |
 
@@ -37,16 +37,16 @@ Databend stores data in strongly typed columns. This page summarizes the support
 | Data Type             | Sample                                | Description |
 |-----------------------|----------------------------------------|-------------|
 | [ARRAY](array.md)     | `[1, 2, 3]`                            | Ordered list of values with the same inner type. |
-| [TUPLE](tuple.md)     | `('2023-02-14','Valentine's Day')`     | Fixed-length ordered list with declared element types. |
+| [TUPLE](tuple.md)     | `('2023-02-14','Valentine's Day')`     | Fixed-length ordered list with declared element types (also accepts `OBJECT(col TYPE, ...)`). |
 | [MAP](map.md)         | `{'a': 1, 'b': 2}`                     | Key-value collection (internally tuples of key and value types). |
-| [VARIANT](variant.md) | `[1, {"name":"databend"}]`             | JSON-like container that can mix primitives, arrays, and objects. |
+| [VARIANT](variant.md) | `[1, {"name":"databend"}]`             | JSON-like container that can mix primitives, arrays, and objects (untyped `ARRAY` and `OBJECT` also map to `VARIANT`). |
 | [BITMAP](bitmap.md)   | `<bitmap binary>`                      | Compressed bitmap optimized for membership and set operations. |
 
 ## Domain-Specific Types
 
 | Data Type                           | Description |
 |------------------------------------|-------------|
-| [VECTOR](vector.md)                | Float32 embeddings for similarity search / ML workloads. |
+| [VECTOR](vector.md)                | Float32 embeddings (`VECTOR(N)` or `VECTOR(FLOAT, N)`) for similarity search / ML workloads. |
 | [GEOMETRY](geospatial.md) / GEOGRAPHY | Spatial objects stored in WKB/EWKB format. |
 
 ## Casting and Conversion

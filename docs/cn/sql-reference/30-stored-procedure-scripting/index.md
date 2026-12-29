@@ -5,7 +5,7 @@ slug: /stored-procedure-scripting/
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.833"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 Databend 中的存储过程允许你将 SQL 逻辑打包在服务器上运行，并支持控制流、变量、游标和动态语句。本页介绍如何创建存储过程以及编写驱动它们的内联脚本。
 
@@ -159,9 +159,10 @@ END;
 $$;
 ```
 
-冒号用来告诉 Databend 这个名字是变量，不是列。如果在 SQL 语句中漏写冒号，Databend 会把它当作列名，并返回 `column n doesn't exist` 之类的错误。
+冒号用来告诉 Databend 该标识符是脚本变量而非列名。在 SQL 语句和子查询中请统一写成 `:name`：
 
-如果变量和列同名，Databend 可能直接使用列的值，不报错，结果可能不正确。下面的例子中，`number` 既是 `numbers(5)` 的列，也是变量。要读取变量，必须写 `:number`：
+- 在独立 SQL 语句（如 `RETURN TABLE(SELECT ...)`）中，漏写冒号会把标识符当作列名解析——不存在同名列时报错，存在同名列时则会把列与自身比较：
+- 在脚本表达式的子查询（如 `LET cnt := (SELECT ...)`）中，无歧义的无冒号变量名可解析为脚本变量，若与列名或别名冲突则会直接报歧义错误。
 
 ```sql
 EXECUTE IMMEDIATE $$

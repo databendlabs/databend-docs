@@ -6,11 +6,11 @@ sidebar_position: 5
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.957"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 ## Overview
 
-`DECIMAL(P, S)` stores exact numeric values with precision `P` (total digits, 1–76) and scale `S` (digits to the right of the decimal point, 0–P). Values must sit within ±`(10^P - 1) / 10^S`.
+`DECIMAL(P, S)` stores exact numeric values with precision `P` (total digits, 1–76) and scale `S` (digits to the right of the decimal point, 0–P). Values must sit within ±`(10^P - 1) / 10^S`. Omitting precision and scale (`DECIMAL`) defaults to `DECIMAL(38, 0)` (`DECIMAL(P)` defaults to `DECIMAL(P, 0)`). `NUMERIC`, `NUMBER`, and `DEC` are aliases for `DECIMAL`.
 
 ## Examples
 

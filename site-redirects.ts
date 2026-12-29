@@ -716,7 +716,11 @@ const siteRedirects = [
   },
   {
     from: '/tutorials/recovery/bendsave',
-    to: '/tutorials/operate-and-recover/bendsave'
+    to: '/guides/self-hosted/deployment/production/metasrv-backup-restore'
+  },
+  {
+    from: '/tutorials/operate-and-recover/bendsave',
+    to: '/guides/self-hosted/deployment/production/metasrv-backup-restore'
   },
   {
     from: '/tutorials/databend-cloud/aws-billing',

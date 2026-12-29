@@ -7,7 +7,7 @@ slug: /sql-reference/table-engines/iceberg
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.725"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 Databend 支持集成 [Apache Iceberg™](https://iceberg.apache.org/) catalog，增强了数据管理和分析的兼容性与灵活性。通过将 Apache Iceberg™ 强大的元数据和存储管理能力无缝融入平台，进一步扩展了 Databend 的功能边界。
 
@@ -289,7 +289,7 @@ CONNECTION=(
 
 ### Catalog 类型
 
-Databend 支持四种 Iceberg catalog 类型。连接本地 `http://` 端点（例如 MinIO 或本地 REST catalog）时，需要在 `databend-query.toml` 中设置 `storage.allow_insecure = true`。
+Databend 支持四种 Iceberg catalog 类型。使用自定义 S3 兼容端点时，必须在 `CONNECTION` 中显式配置访问凭证与 `"s3.region"`（自定义端点不会读取节点本地默认 AWS 凭证链）。连接 `http://` 端点（例如本地 MinIO 或本地 REST catalog）或非云对象存储协议时，需要在 `databend-query.toml` 中设置 `storage.allow_insecure = true`。
 
 - REST Catalog
 
