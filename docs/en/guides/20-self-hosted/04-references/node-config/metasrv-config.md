@@ -53,6 +53,26 @@ Place these top-level parameters before any `[section]` header in `databend-meta
 When `admin_tls_server_cert` and `admin_tls_server_key` are configured, connect `databend-metactl` over HTTPS by passing `--admin-tls-ca-cert <ca.pem>` and `--admin-tls-domain-name <server-name>`.
 :::
 
+## TLS Policy
+
+These top-level settings apply to Meta gRPC, Raft, and Admin HTTPS connections when TLS is enabled. With no overrides, Meta keeps the same policy as before:
+
+```toml
+tls_key_exchange_groups = ["X25519MLKEM768", "X25519", "secp256r1", "secp384r1"]
+tls_min_protocol_version = "1.2"
+```
+
+| Setting | Environment variable | Command-line flag |
+|---------|----------------------|-------------------|
+| `tls_key_exchange_groups` | `METASRV_TLS_KEY_EXCHANGE_GROUPS` | `--tls-key-exchange-groups` |
+| `tls_min_protocol_version` | `METASRV_TLS_MIN_PROTOCOL_VERSION` | `--tls-min-protocol-version` |
+
+Use a comma-separated list of groups in the environment variable or flag. Flags override environment variables, which override the config file. Use `databend-meta --cmd show-config` to check the effective values.
+
+- The group order sets Meta's preference as a TLS client. As a TLS server, Meta accepts only the listed groups and uses the client's order.
+- Set the minimum version to `"1.3"` to require TLS 1.3. A list with only ML-KEM groups requires this setting. For all supported groups and aliases, see [Query Node TLS Policy](./query-config.md#tls-policy).
+- Invalid values prevent Meta from starting. Before restricting the policy, check that clients and Raft peers share a supported group and TLS version.
+
 ## [admin_auth] Section
 
 Authenticates every Admin HTTP API endpoint except `/v1/health` using `Authorization: Bearer <token>`. Configure this section in `databend-meta.toml` only (tokens cannot be passed via CLI flags, preventing exposure in process listings).

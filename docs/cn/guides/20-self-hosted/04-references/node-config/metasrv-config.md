@@ -53,6 +53,26 @@ single              = true
 启用 `admin_tls_server_cert` 与 `admin_tls_server_key` 后，使用 `databend-metactl` 访问 Admin API 时请同时传入 `--admin-tls-ca-cert <ca.pem>` 与 `--admin-tls-domain-name <server-name>` 以通过 HTTPS 连接。
 :::
 
+## TLS 策略 {/* #tls-policy */}
+
+这些顶层配置项适用于启用了 TLS 的 Meta gRPC、Raft 和 Admin HTTPS 连接。不修改这些配置时，Meta 沿用原有策略：
+
+```toml
+tls_key_exchange_groups = ["X25519MLKEM768", "X25519", "secp256r1", "secp384r1"]
+tls_min_protocol_version = "1.2"
+```
+
+| 配置项 | 环境变量 | 命令行参数 |
+|--------|----------|------------|
+| `tls_key_exchange_groups` | `METASRV_TLS_KEY_EXCHANGE_GROUPS` | `--tls-key-exchange-groups` |
+| `tls_min_protocol_version` | `METASRV_TLS_MIN_PROTOCOL_VERSION` | `--tls-min-protocol-version` |
+
+通过环境变量或命令行参数指定密钥交换组时，用逗号分隔组名。命令行参数优先于环境变量，环境变量优先于配置文件。运行 `databend-meta --cmd show-config` 可查看生效的配置。
+
+- Meta 作为 TLS 客户端时，列表顺序代表其偏好。作为 TLS 服务端时，Meta 只接受列表中的组，并按客户端的顺序选择。
+- 将最低版本设为 `"1.3"` 即可要求使用 TLS 1.3。列表中只有 ML-KEM 组时，必须将最低版本设为 `"1.3"`。支持的组及其别名见 [Query 节点 TLS 策略](./query-config.md#tls-policy)。
+- 配置值无效时，Meta 无法启动。收紧策略前，请确认客户端和 Raft 对端至少支持一个共同的密钥交换组和 TLS 版本。
+
 ## [admin_auth] 部分
 
 使用 `Authorization: Bearer <token>` 对除 `/v1/health` 以外的所有 Admin HTTP API 路径进行鉴权。该段落仅支持在 `databend-meta.toml` 文件中配置（不提供命令行参数，避免 Token 出现在进程参数列表中）。

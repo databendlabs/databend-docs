@@ -71,7 +71,8 @@ openssl s_client -connect host:443 -groups P-384
 These settings do not apply to the following components yet:
 
 - Iceberg Glue and S3 Tables catalogs ([#21631](https://github.com/databendlabs/databend/issues/21631)).
-- `databend-meta`, which always uses the default values ([#21632](https://github.com/databendlabs/databend/issues/21632)). If the Query node connects to `databend-meta` over TLS, keep at least one default group in the list.
+
+`databend-meta` has its own [TLS policy](./metasrv-config.md#tls-policy). If Query connects to Meta over TLS, configure both nodes to allow at least one common group and TLS version.
 :::
 
 ### TLS
