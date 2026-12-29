@@ -73,7 +73,8 @@ openssl s_client -connect host:443 -groups P-384
 以下组件暂不受这些配置控制：
 
 - Iceberg Glue 和 S3 Tables Catalog（[#21631](https://github.com/databendlabs/databend/issues/21631)）。
-- `databend-meta`，始终使用默认值（[#21632](https://github.com/databendlabs/databend/issues/21632)）。如果 Query 节点通过 TLS 连接 `databend-meta`，请在列表中至少保留一个默认的密钥交换组。
+
+`databend-meta` 有独立的 [TLS 策略](./metasrv-config.md#tls-policy)。如果 Query 节点通过 TLS 连接 Meta，请确保两端至少允许一个共同的密钥交换组和 TLS 版本。
 :::
 
 ### TLS 配置
