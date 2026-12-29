@@ -10,8 +10,6 @@ import DetailsWrap from '@site/src/components/DetailsWrap';
 
 `OPTIMIZE TABLE` maintains the physical layout and derived structures of a Fuse table online without blocking concurrent writes.
 
-By default, running `OPTIMIZE TABLE <table>` executes all needed maintenance stages in order—merging small blocks, re-clustering by [`CLUSTER BY`](/guides/query/acceleration/cluster-key) (when defined), dropping [TTL-expired rows](../00-ddl/01-table/90-alter-table.md#row-level-ttl), and refreshing any missing `STORED` columns, secondary indexes, and `VARIANT` virtual columns in a single pass.
-
 `OPTIMIZE TABLE` writes new snapshots and preserves historical files for Time Travel. Run [`VACUUM ALL`](02-vacuum-all.md) to reclaim storage after old snapshots expire.
 
 ## Syntax
@@ -28,7 +26,7 @@ OPTIMIZE TABLE [ <catalog>. ][ <database>. ]<table_name>
 OPTIMIZE TABLES [ FROM [ <catalog>. ]<database> ]
   REFRESH [ LIMIT <segment_count> ]
 
--- 4. Run one or more targeted stages in order
+-- 4. Run one or more targeted stages in canonical order (COMPACT -> RECLUSTER -> REFRESH)
 OPTIMIZE TABLE [ <catalog>. ][ <database>. ]<table_name>
   <action> [ , <action> ... ]
 ```
@@ -39,23 +37,47 @@ Where `<action>` is one of:
 - `RECLUSTER [ FINAL ] [ WHERE <condition> ] [ LIMIT <segment_count> ]`
 - `REFRESH [ INDEX [ (<index_name>, ...) ] | STORED COLUMN [ (<col_name>, ...) ] | VIRTUAL COLUMN [ OVERWRITE ] ] [ WHERE <condition> ] [ LIMIT <segment_count> ]`
 
-## Recommended Usage
+## What Default `OPTIMIZE TABLE` Does
+
+Running `OPTIMIZE TABLE [<db>.]<table>` without explicit actions executes up to three stages in canonical order. Each stage commits independently and returns one report row:
+
+| Order | Stage | Equivalent Operation & Behavior | When Executed |
+|-------|-------|---------------------------------|---------------|
+| **1** | `COMPACT` | Merges small Parquet blocks and fragmented segments, drops [TTL-expired rows](../00-ddl/01-table/90-alter-table.md#row-level-ttl), and builds all `SYNC`/`ASYNC` secondary indexes and `VARIANT` virtual columns inline on rewritten blocks | Always (`CLEAN` if already compact) |
+| **2** | `RECLUSTER` | Runs 1 pass of [`CLUSTER BY`](/guides/query/acceleration/cluster-key) sorting on overlapping blocks (not `FINAL`), drops TTL-expired rows, and builds all indexes and virtual columns inline | Only if `CLUSTER BY` is defined |
+| **3** | `REFRESH` | Scans remaining untouched blocks in a single pass to backfill any missing `STORED` columns, secondary indexes (`INVERTED`, `NGRAM`, `VECTOR`, `SPATIAL`), and `VARIANT` virtual columns without rewriting base data blocks | Always (`CLEAN` if nothing is missing) |
+
+## Examples & Output
 
 ```sql
--- Routine maintenance on a slow or fragmented table
+-- 1. Recommended routine maintenance (runs COMPACT -> 1-pass RECLUSTER if clustered -> single-pass REFRESH)
 OPTIMIZE TABLE default.orders;
-
--- Full cluster-key convergence + derived-data refresh
-OPTIMIZE TABLE default.orders COMPACT, RECLUSTER FINAL, REFRESH;
-
--- Backfill newly added STORED columns and indexes on an existing table in one scan
-OPTIMIZE TABLE default.products REFRESH;
-
--- Preview planned maintenance actions without modifying data
-EXPLAIN OPTIMIZE TABLE default.orders;
 ```
 
-Each run returns a summary row per stage (`action`, `status`, `blocks_before`, `blocks_after`, `refreshed_blocks`, `components`, `read_bytes`, `written_bytes`, `duration_ms`, `error`). In a multi-node cluster, Databend distributes work across Query nodes automatically.
+Sample output:
+
+```text
++----------+--------+-----------+--------+---------------+--------------+------------------+----------------------+------------+---------------+-------------+-------+
+| database | table  | action    | status | blocks_before | blocks_after | refreshed_blocks | components           | read_bytes | written_bytes | duration_ms | error |
++----------+--------+-----------+--------+---------------+--------------+------------------+----------------------+------------+---------------+-------------+-------+
+| default  | orders | COMPACT   | DONE   |            42 |           25 |                0 | -                    |   83886080 |      79691776 |        1420 | NULL  |
+| default  | orders | RECLUSTER | DONE   |            25 |           24 |                0 | -                    |  268435456 |     262144000 |        4850 | NULL  |
+| default  | orders | REFRESH   | DONE   |            24 |           24 |                8 | stored+index+virtual |  134217728 |      41943040 |        2110 | NULL  |
++----------+--------+-----------+--------+---------------+--------------+------------------+----------------------+------------+---------------+-------------+-------+
+```
+
+`status` reports `DONE`, `CLEAN` (no work needed), `PARTIAL_LIMIT` (`LIMIT` reached with work remaining), `SKIPPED_BUSY`, or `FAILED`. In a multi-node cluster, Databend distributes work across Query nodes automatically.
+
+```sql
+-- 2. Full cluster-key convergence (multi-pass RECLUSTER FINAL) + derived-data refresh
+OPTIMIZE TABLE default.orders COMPACT, RECLUSTER FINAL, REFRESH;
+
+-- 3. Backfill newly added STORED columns and indexes on an existing table in one scan
+OPTIMIZE TABLE default.products REFRESH;
+
+-- 4. Preview planned maintenance stages without modifying data
+EXPLAIN OPTIMIZE TABLE default.orders;
+```
 
 ## Targeted Stage Options
 

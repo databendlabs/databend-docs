@@ -10,8 +10,6 @@ import DetailsWrap from '@site/src/components/DetailsWrap';
 
 `OPTIMIZE TABLE` 在线维护 Fuse 表的物理布局与派生加速结构，执行期间不阻塞并发写入。
 
-默认情况下，直接执行 `OPTIMIZE TABLE <table>` 会按顺序自动完成所需维护：合并小数据块、按 [`CLUSTER BY`](/guides/query/acceleration/cluster-key) 重聚簇（若已定义）、清理 [TTL 过期行](../00-ddl/01-table/90-alter-table.md#row-level-ttl)，并通过单遍扫描一次性补齐缺失的 `STORED` 存储计算列、二级索引与 `VARIANT` 虚拟列。
-
 `OPTIMIZE TABLE` 会生成新快照并保留历史文件以支持历史快照与恢复（Time Travel）；待历史快照超过保留期后，运行 [`VACUUM ALL`](02-vacuum-all.md) 即可回收对象存储空间。
 
 ## 语法
@@ -28,7 +26,7 @@ OPTIMIZE TABLE [ <catalog>. ][ <database>. ]<table_name>
 OPTIMIZE TABLES [ FROM [ <catalog>. ]<database> ]
   REFRESH [ LIMIT <segment_count> ]
 
--- 4. 按顺序指定一个或多个维护阶段
+-- 4. 按固定顺序（COMPACT -> RECLUSTER -> REFRESH）执行指定的一个或多个阶段
 OPTIMIZE TABLE [ <catalog>. ][ <database>. ]<table_name>
   <action> [ , <action> ... ]
 ```
@@ -39,23 +37,47 @@ OPTIMIZE TABLE [ <catalog>. ][ <database>. ]<table_name>
 - `RECLUSTER [ FINAL ] [ WHERE <condition> ] [ LIMIT <segment_count> ]`
 - `REFRESH [ INDEX [ (<index_name>, ...) ] | STORED COLUMN [ (<col_name>, ...) ] | VIRTUAL COLUMN [ OVERWRITE ] ] [ WHERE <condition> ] [ LIMIT <segment_count> ]`
 
-## 推荐用法
+## 默认 `OPTIMIZE TABLE` 具体执行内容
+
+不指定子动作直接执行 `OPTIMIZE TABLE [<db>.]<table>` 时，系统按固定顺序自动编排最多 3 个阶段；每个阶段独立提交快照并返回一行执行报告：
+
+| 顺序 | 阶段 | 具体执行操作与行为 | 触发条件 |
+|------|------|--------------------|----------|
+| **1** | `COMPACT` | 合并小 Parquet 数据块与碎片 Segment，清理 [TTL 过期行](../00-ddl/01-table/90-alter-table.md#row-level-ttl)，并在重写块时内联构建所有同步/异步二级索引与 `VARIANT` 虚拟列 | 始终检查（无需合并时返回 `CLEAN`） |
+| **2** | `RECLUSTER` | 按 [`CLUSTER BY`](/guides/query/acceleration/cluster-key) 对重叠数据块执行 1 轮重排序（非 `FINAL`），清理 TTL 过期行并内联构建所有索引与虚拟列 | 仅当表定义了 `CLUSTER BY` 时执行 |
+| **3** | `REFRESH` | 对前两步未重写的存量数据块做单遍扫描，一次性补齐缺失的 `STORED` 存储计算列、二级索引（`INVERTED`、`NGRAM`、`VECTOR`、`SPATIAL`）与 `VARIANT` 虚拟列，不重写原数据块 | 始终检查（无缺失时返回 `CLEAN`） |
+
+## 示例与返回结果
 
 ```sql
--- 对写入碎片化或变慢的表执行常规维护
+-- 1. 推荐常规维护（自动依次执行 COMPACT -> 若有聚簇键则 1 轮 RECLUSTER -> 单遍 REFRESH）
 OPTIMIZE TABLE default.orders;
-
--- 深度重聚簇收敛 + 派生数据刷新
-OPTIMIZE TABLE default.orders COMPACT, RECLUSTER FINAL, REFRESH;
-
--- 为存量表新增 STORED 列或索引后，单遍扫描完成历史数据回填
-OPTIMIZE TABLE default.products REFRESH;
-
--- 预览维护执行计划（不修改数据）
-EXPLAIN OPTIMIZE TABLE default.orders;
 ```
 
-命令执行后按阶段返回汇总结果（`action`、`status`、`blocks_before`、`blocks_after`、`refreshed_blocks`、`components`、`read_bytes`、`written_bytes`、`duration_ms`、`error`）。在多节点计算集群中，任务会自动分发到多个 Query 节点并行执行。
+返回结果示例：
+
+```text
++----------+--------+-----------+--------+---------------+--------------+------------------+----------------------+------------+---------------+-------------+-------+
+| database | table  | action    | status | blocks_before | blocks_after | refreshed_blocks | components           | read_bytes | written_bytes | duration_ms | error |
++----------+--------+-----------+--------+---------------+--------------+------------------+----------------------+------------+---------------+-------------+-------+
+| default  | orders | COMPACT   | DONE   |            42 |           25 |                0 | -                    |   83886080 |      79691776 |        1420 | NULL  |
+| default  | orders | RECLUSTER | DONE   |            25 |           24 |                0 | -                    |  268435456 |     262144000 |        4850 | NULL  |
+| default  | orders | REFRESH   | DONE   |            24 |           24 |                8 | stored+index+virtual |  134217728 |      41943040 |        2110 | NULL  |
++----------+--------+-----------+--------+---------------+--------------+------------------+----------------------+------------+---------------+-------------+-------+
+```
+
+其中 `status` 可能返回 `DONE`（已完成）、`CLEAN`（无需处理）、`PARTIAL_LIMIT`（达到 `LIMIT` 仍有剩余块）、`SKIPPED_BUSY` 或 `FAILED`。在多节点计算集群中，任务会自动分发到多个 Query 节点并行执行。
+
+```sql
+-- 2. 深度重聚簇完全收敛（多轮 RECLUSTER FINAL）+ 派生数据刷新
+OPTIMIZE TABLE default.orders COMPACT, RECLUSTER FINAL, REFRESH;
+
+-- 3. 为存量表新增 STORED 列或索引后，单遍扫描完成历史数据回填
+OPTIMIZE TABLE default.products REFRESH;
+
+-- 4. 预览计划执行的维护阶段（不修改数据）
+EXPLAIN OPTIMIZE TABLE default.orders;
+```
 
 ## 定向阶段参数
 
