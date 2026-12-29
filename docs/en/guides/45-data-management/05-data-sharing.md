@@ -6,7 +6,7 @@ sidebar_label: Data Sharing
 import FunctionDescription from '@site/src/components/FunctionDescription';
 import EEFeature from '@site/src/components/EEFeature';
 
-<FunctionDescription description="Introduced or updated: v1.2.949"/>
+<FunctionDescription description="Introduced or updated: v1.2.982"/>
 
 <EEFeature featureName='Data Sharing'/>
 
@@ -135,6 +135,8 @@ SELECT id, region, amount FROM local_analytics.order_changes;
 ```
 
 If the source table is dropped, the shared database is dropped, or `change_tracking` is paused, drop and re-create the stream.
+
+- **Current snapshot only**: Consumers can query only the latest snapshot of a shared table (`AT (...)` Time Travel and starting a stream at a historical snapshot/timestamp are not supported). To share a historical state, the provider clones a snapshot (`CREATE TABLE ... CLONE ... AT (...)`) and grants `SELECT` on the cloned table to the Share.
 
 ## Share vs. ATTACH TABLE
 

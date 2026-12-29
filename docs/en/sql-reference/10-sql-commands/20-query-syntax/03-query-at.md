@@ -3,7 +3,7 @@ title: AT
 ---
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.410"/>
+<FunctionDescription description="Introduced or updated: v1.2.982"/>
 
 The AT clause enables you to retrieve previous versions of your data by specifying a snapshot ID, timestamp, stream name, or a time interval.
 
@@ -42,6 +42,11 @@ SELECT snapshot_id,
        timestamp 
 FROM   FUSE_SNAPSHOT('<database_name>', '<table_name>'); 
 ```
+
+## Usage Notes
+
+- Time Travel (`AT`) is not supported on `TRANSIENT` tables or [shared tables](/guides/data-management/data-sharing) (`AT (STREAM => ...)` on an existing shared-table stream remains supported).
+- Current [masking policies](/guides/security/masking-policy), [row access policies](/guides/security/row-access-policy), and [`ATTACH TABLE`](../00-ddl/01-table/92-attach-table.md) column lists remain enforced when querying historical snapshots.
 
 ## Examples
 

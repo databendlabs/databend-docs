@@ -6,11 +6,11 @@ sidebar_position: 5
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.957"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 ## 概览
 
-`DECIMAL(P, S)` 存储精确的数值，其中精度 `P`（总位数，1–76）和标度 `S`（小数点后的位数，0–P）。数值必须位于 ±`(10^P - 1) / 10^S` 范围内。
+`DECIMAL(P, S)` 存储精确的数值，其中精度 `P`（总位数，1–76）和标度 `S`（小数点后的位数，0–P）。数值必须位于 ±`(10^P - 1) / 10^S` 范围内。省略精度和标度（`DECIMAL`）时默认为 `DECIMAL(38, 0)`（`DECIMAL(P)` 默认为 `DECIMAL(P, 0)`）。`NUMERIC`、`NUMBER` 和 `DEC` 均为 `DECIMAL` 的别名。
 
 ## 示例
 

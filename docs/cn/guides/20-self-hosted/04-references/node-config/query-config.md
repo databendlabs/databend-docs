@@ -76,6 +76,21 @@ openssl s_client -connect host:443 -groups P-384
 - `databend-meta`，始终使用默认值（[#21632](https://github.com/databendlabs/databend/issues/21632)）。如果 Query 节点通过 TLS 连接 `databend-meta`，请在列表中至少保留一个默认的密钥交换组。
 :::
 
+### TLS 配置
+
+在 `[query]` 中配置客户端监听器与节点间通信的 TLS。PEM 私钥支持 PKCS#8、PKCS#1 与 SEC1（`BEGIN EC PRIVATE KEY`）格式：
+
+| 参数 | 说明 |
+|------|------|
+| `http_handler_tls_server_cert` / `http_handler_tls_server_key` | HTTP 查询接口的 HTTPS PEM 证书与私钥路径。 |
+| `mysql_tls_server_cert` / `mysql_tls_server_key` | MySQL 协议监听器的 TLS PEM 证书与私钥路径。 |
+| `api_tls_server_cert` / `api_tls_server_key` | Admin REST API 的 HTTPS PEM 证书与私钥路径。 |
+| `rpc_tls_server_cert` / `rpc_tls_server_key` | 节点间 Flight RPC 的 PEM 证书与私钥路径（配合 `rpc_tls_query_server_root_ca_cert` 与 `rpc_tls_query_service_domain_name` 校验对端证书）。 |
+| `tls_min_protocol_version` | 节点 TLS 连接的最低协议版本：`"1.2"`（默认）或 `"1.3"`。 |
+| `tls_key_exchange_groups` | 允许的密钥交换算法组，默认 `["X25519MLKEM768", "X25519", "secp256r1", "secp384r1"]`。对端支持 ML-KEM 时默认自动协商混合后量子 `X25519MLKEM768`。 |
+
+注：Iceberg 的 Glue 与 S3 Tables Catalog 暂未应用 `tls_min_protocol_version` 与 `tls_key_exchange_groups`。
+
 <a id="remote-udf-servers"></a>
 
 ### 远程 UDF 服务器
@@ -323,7 +338,7 @@ on = true
 
 - `CREATE STAGE` 和 `CREATE CONNECTION` 中的位置。
 - `SELECT` 和 `COPY INTO` 中的 URI 位置，包括内联的 `CONNECTION`。
-- Iceberg 表和 `ALTER DATABASE` 的位置。
+- Iceberg/Paimon Catalog、Iceberg 表和 `ALTER DATABASE` 中的位置与端点。
 - 查询使用的已有外部 stage。
 
 这些参数不影响你在 `[storage]` 部分为 Databend 自身配置的存储。

@@ -37,10 +37,6 @@ Pick a task to get started:
 - [Python + Databend Cloud (SQLAlchemy)](/tutorials/develop/python/integrating-with-databend-cloud-using-databend-sqlalchemy)
 - [Python + Self-hosted Databend](/tutorials/develop/python/integrating-with-self-hosted-databend)
 
-## Operate & Recover
-
-- [Disaster recovery with BendSave](/tutorials/operate-and-recover/bendsave)
-
 ## Cloud Operations
 
 - [Understand AWS billing](/tutorials/cloud-ops/aws-billing)

@@ -3,9 +3,9 @@ title: FUSE_TIME_TRAVEL_SIZE
 ---
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.684"/>
+<FunctionDescription description="Introduced or updated: v1.2.981"/>
 
-Calculates the storage size of historical data (for Time Travel) for tables.
+Calculates the storage size of historical data (for Time Travel) for tables. Requires the global `SUPER` privilege.
 
 ## Syntax
 

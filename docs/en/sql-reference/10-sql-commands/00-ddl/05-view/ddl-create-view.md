@@ -5,7 +5,7 @@ sidebar_position: 1
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.339"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 Creates a new view based on a query; the Logical View does not store any physical data, when we access a logical view, it will convert the sql into the subquery format to finish it.
 
@@ -36,6 +36,8 @@ CREATE [ OR REPLACE ] VIEW [ IF NOT EXISTS ] [ db. ]view_name [ (<column>, ...) 
 To access a view, users only require the SELECT privilege on the view itself. 
 
 Separate permissions are not required on the view’s underlying tables. This mechanism simplifies access control and enhances data security.
+
+Views cannot reference temporary tables. Querying a view also fails if a temporary table in the current session has the same name as one of the view's base tables.
 
 ## Examples
 

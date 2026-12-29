@@ -3,6 +3,10 @@ title: Migrate from Snowflake to Databend
 sidebar_label: Snowflake → Databend
 ---
 
+import FunctionDescription from '@site/src/components/FunctionDescription';
+
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
+
 > **Capabilities**: Full Load
 
 This tutorial walks you through the process of migrating your data from Snowflake to Databend. The migration involves exporting data from Snowflake to an Amazon S3 bucket and then loading it into Databend. The process is broken down into three main steps:
@@ -187,4 +191,24 @@ SELECT * FROM my_target_table;
 │               2 │ Bob              │              25 │
 │               3 │ Charlie          │              35 │
 └──────────────────────────────────────────────────────┘
+```
+
+## Snowflake SQL Compatibility
+
+Databend natively accepts common Snowflake DDL types, functions, and `COPY INTO` options so existing scripts run without manual rewrites:
+
+| Area | Supported Snowflake Spellings |
+|------|-------------------------------|
+| **Data types** | `NUMBER[(p, s)]`, `NUMERIC`, `DEC` (default `DECIMAL(38, 0)`), `BYTEINT`, `FLOAT4`, `FLOAT8`, `NVARCHAR`, `NCHAR`, `TIMESTAMP_LTZ`, untyped `ARRAY` / `OBJECT` (`VARIANT`), `OBJECT(col TYPE, ...)`, `VECTOR(FLOAT, n)` |
+| **Functions & aggregates** | `MAX_BY`, `MIN_BY`, `OBJECT_AGG`, `BOOLAND_AGG`, `BOOLOR_AGG`, `VARIANCE`, `SKEW`, `HLL`, `ZEROIFNULL`, `NULLIFZERO`, `DIV0NULL`, `LEN`, `CHARINDEX`, `REGEXP_SUBSTR_ALL`, `GETDATE`, `WEEKISO`, `UUID_STRING`, `BITAND` / `BITOR` / `BITXOR`, `ARRAY_CAT`, `ARRAYS_OVERLAP` |
+| **`COPY INTO` options** | `FIELD_OPTIONALLY_ENCLOSED_BY`, `EMPTY_FIELD_AS_NULL`, CSV `NULL_IF = ('<str>')`, `MATCH_BY_COLUMN_NAME`, unload `HEADER = TRUE` |
+
+```sql
+CREATE TABLE orders (id NUMBER, amount NUMBER(10, 2), tags ARRAY, customer NVARCHAR(50));
+
+COPY INTO orders
+FROM @my_stage
+FILE_FORMAT = (TYPE = CSV FIELD_OPTIONALLY_ENCLOSED_BY = '"' NULL_IF = ('NULL'));
+
+SELECT MAX_BY(customer, amount), ZEROIFNULL(SUM(amount)) FROM orders;
 ```

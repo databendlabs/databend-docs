@@ -7,7 +7,7 @@ slug: /sql-reference/table-engines/iceberg
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.725"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 Databend supports the integration of an [Apache Iceberg™](https://iceberg.apache.org/) catalog, enhancing its compatibility and versatility for data management and analytics. This extends Databend's capabilities by seamlessly incorporating the powerful metadata and storage management capabilities of Apache Iceberg™ into the platform.
 
@@ -289,7 +289,7 @@ CONNECTION=(
 
 ### Catalog Types
 
-Databend supports four types of Iceberg catalogs. Local `http://` endpoints (such as MinIO or a local REST catalog) require `storage.allow_insecure = true` in `databend-query.toml`.
+Databend supports four types of Iceberg catalogs. Custom S3-compatible endpoints require explicit credentials and `"s3.region"` in `CONNECTION` (node-level default AWS credentials are not used for custom endpoints). Local `http://` endpoints (such as MinIO or a local REST catalog) or non-cloud storage schemes require `storage.allow_insecure = true` in `databend-query.toml`.
 
 - REST Catalog
 

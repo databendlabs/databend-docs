@@ -15,7 +15,6 @@ import DatabendTable from '@site/src/components/DatabendTable';
 | [数据共享 (Data Sharing)](/guides/data-management/data-sharing) | 数据共享 | 向已授权租户提供同一 Meta 集群内指定 FUSE 表的只读访问。需要 `DataSharing` 许可功能。 |
 | [掩码策略 (Masking Policy)](/sql/sql-commands/ddl/mask-policy)                             | 安全与合规 | 基于角色掩码策略保护敏感数据。                                                                                                                                                                                                                                                                                                                                                                                                                |
 | 存储加密 (Storage Encryption)                                                               | 安全与合规 | 使用服务托管、KMS 或客户管理密钥对静态数据加密。                                                                                                                                                                                                                                                                                                                                                                                               |
-| [BendSave](/tutorials/operate-and-recover/bendsave) | 灾难恢复 | 备份并恢复整个 Databend 集群数据，用于灾难恢复。 |
 | [故障安全 (Fail-Safe)](/sql/sql-functions/table-functions/fuse-amend)                                          | 灾难恢复  | 从 S3 兼容对象存储恢复丢失或误删的数据。                                                                                                                                                                                                                                                                                                                                                                                            |
 | [虚拟列 (Virtual Column)](/sql/sql-commands/ddl/virtual-column)                          | 查询性能  | 零配置即可自动加速 VARIANT 数据的 JSON 查询。                                                                                                                                                                                                                                                                                                                                                                                               |
 | [动态列 (Dynamic Column)](/sql/sql-commands/ddl/table/ddl-create-table#computed-columns)  | 查询性能  | 以存储或虚拟计算模式，从标量表达式自动生成列。                                                                                                                                                                                                                                                                                                                                                                                                        |
@@ -119,7 +118,6 @@ tbody={[
 ['冷/热数据分离', '✕', '✓'],
 ['自动过期数据清理', '✕', '✓'],
 ['自动垃圾数据清理', '✕', '✓'],
-['BendSave（集群备份与恢复）', '✕', '✓'],
 ['故障安全（从对象存储恢复数据）', '✕', '✓'],
 ]}
 />

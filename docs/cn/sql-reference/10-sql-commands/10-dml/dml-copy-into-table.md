@@ -7,7 +7,7 @@ import FunctionDescription from '@site/src/components/FunctionDescription';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-<FunctionDescription description="Introduced or updated: v1.2.957"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 COPY INTO 允许你从以下任一位置的文件中加载数据：
 
@@ -219,12 +219,12 @@ copyOptions ::=
 | RECORD_DELIMITER | 分隔记录的字符 | 换行符 |
 | FIELD_DELIMITER | 分隔字段的字符 | 逗号 (,) |
 | SKIP_HEADER | 跳过的标题行数 | 0 |
-| QUOTE | 用于引用字段的字符 | 双引号 (") |
+| QUOTE | 用于引用字段的字符（别名：`FIELD_OPTIONALLY_ENCLOSED_BY`） | 双引号 (") |
 | ESCAPE | 用于转义被引用字段的字符 | NONE |
 | NAN_DISPLAY | 表示 NaN 值的字符串 | NaN |
-| NULL_DISPLAY | 表示 NULL 值的字符串 | \N |
+| NULL_DISPLAY | 表示 NULL 值的字符串（也支持 `NULL_IF = ('<str>')`） | \N |
 | ERROR_ON_COLUMN_COUNT_MISMATCH | 列数不匹配时报错 | TRUE |
-| EMPTY_FIELD_AS | 空字段的处理方式 | null |
+| EMPTY_FIELD_AS | 空字段的处理方式（也支持 `EMPTY_FIELD_AS_NULL = TRUE \| FALSE`） | null |
 | BINARY_FORMAT | 二进制数据的编码格式（HEX 或 BASE64） | HEX |
 | TRIM_SPACE | 去除字段前后 ASCII 空白字符 | FALSE |
 | ENCODING | 源文件字符集编码 | UTF-8 |
@@ -299,7 +299,7 @@ copyOptions ::=
 | ON_ERROR | 错误处理方式：`continue`、`abort` 或 `abort_N` | `abort` |
 | MAX_FILES | 最大加载文件数（上限 15,000） | - |
 | RETURN_FAILED_ONLY | 仅返回记录了错误的文件，包括已加载部分行且容忍跳过错误行的文件 | `false` |
-| COLUMN_MATCH_MODE | Parquet 列名匹配模式 | `CASE_INSENSITIVE` |
+| COLUMN_MATCH_MODE | Parquet 列名匹配模式（同时兼容 Snowflake `MATCH_BY_COLUMN_NAME`） | `CASE_INSENSITIVE` |
 | SORTED_BY_CLUSTER_KEY | 声明输入数据已按表的 Cluster Key 排序，加载时可跳过排序阶段 | `false` |
 | SCHEMA_EVOLUTION | NDJSON 专用：用于推断目标表中缺失列的采样选项。要求目标表启用 `ENABLE_SCHEMA_EVOLUTION = true`，并且执行角色拥有目标表的 `ALTER` 权限。 | `AUTO` 采样 |
 

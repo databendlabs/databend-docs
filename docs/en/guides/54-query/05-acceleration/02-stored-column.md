@@ -4,9 +4,12 @@ sidebar_label: Stored Column
 sidebar_position: 4
 ---
 
+import FunctionDescription from '@site/src/components/FunctionDescription';
 import EEFeature from '@site/src/components/EEFeature';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+
+<FunctionDescription description="Introduced or updated: v1.2.982"/>
 
 <EEFeature featureName='COMPUTED COLUMN'/>
 
@@ -36,9 +39,9 @@ ALTER TABLE events ADD COLUMN event_region VARCHAR        AS (payload['region']:
 ALTER TABLE events ADD COLUMN user_tier    VARCHAR        AS (payload['user_tier']::VARCHAR) STORED;
 ALTER TABLE events ADD COLUMN amount       DECIMAL(18, 2) AS (TRY_CAST(payload['amount']::VARCHAR AS DECIMAL(18, 2))) STORED;
 
--- 3. Backfill historical data once (recent partitions first, then in batches until 0)
-REFRESH STORED COLUMNS event_region, user_tier, amount ON events WHERE event_date >= '2026-01-01';
-REFRESH STORED COLUMNS event_region, user_tier, amount ON events LIMIT 1000;
+-- 3. Backfill historical data in one scan (optionally filter a recent window first)
+OPTIMIZE TABLE events REFRESH WHERE event_date >= '2026-01-01';
+OPTIMIZE TABLE events REFRESH;
 
 -- 4. Run the original SQL unchanged—Databend reads the STORED columns and skips `payload`
 EXPLAIN
@@ -101,9 +104,8 @@ WHERE QUERY('title:(+Noise -Earbuds)');
 ALTER TABLE products ADD COLUMN title STRING AS (payload['title']::STRING) STORED;
 CREATE INVERTED INDEX idx_products_title ON products(title);
 
--- 2. Backfill historical data once (refresh the STORED column first, then the index)
-REFRESH STORED COLUMN title ON products;
-REFRESH INVERTED INDEX idx_products_title ON products;
+-- 2. Backfill the STORED column and full-text index together in one scan
+OPTIMIZE TABLE products REFRESH;
 
 -- 3. Future writes index automatically; existing MATCH(...) queries work unchanged
 SELECT id, SCORE() AS score
@@ -116,7 +118,7 @@ ORDER BY score DESC;
 </Tabs>
 
 :::tip
-`MATCH()` accepts either the `STORED` column (`MATCH(title, ...)`) or its source expression (`MATCH(payload['title']::STRING, ...)`). `QUERY('title:...')` uses the `STORED` column name. On existing tables, run `REFRESH STORED COLUMN` before `REFRESH INVERTED INDEX`.
+`MATCH()` accepts either the `STORED` column (`MATCH(title, ...)`) or its source expression (`MATCH(payload['title']::STRING, ...)`). `QUERY('title:...')` uses the `STORED` column name. On existing tables, `OPTIMIZE TABLE <table> REFRESH` backfills `STORED` columns and secondary indexes together in one pass.
 :::
 
 ## Key Notes

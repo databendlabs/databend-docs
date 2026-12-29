@@ -715,10 +715,6 @@ const siteRedirects = [
     to: '/tutorials/develop/python/integrating-with-self-hosted-databend'
   },
   {
-    from: '/tutorials/recovery/bendsave',
-    to: '/tutorials/operate-and-recover/bendsave'
-  },
-  {
     from: '/tutorials/databend-cloud/aws-billing',
     to: '/tutorials/cloud-ops/aws-billing'
   },

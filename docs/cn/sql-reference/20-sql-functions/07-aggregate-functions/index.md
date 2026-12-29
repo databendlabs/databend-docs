@@ -2,6 +2,10 @@
 title: '聚合函数'
 ---
 
+import FunctionDescription from '@site/src/components/FunctionDescription';
+
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
+
 本页面按功能分类，全面概述了 Databend 中的聚合函数，便于快速查阅。
 
 ## 基本聚合
@@ -10,14 +14,14 @@ title: '聚合函数'
 |----------|-------------|---------|
 | [COUNT](aggregate-count.md) | 计算行数或非 NULL 值的数量 | `COUNT(*)` → `10` |
 | [COUNT_DISTINCT](aggregate-count-distinct.md) | 计算不同值的数量 | `COUNT(DISTINCT city)` → `5` |
-| [APPROX_COUNT_DISTINCT](aggregate-approx-count-distinct.md) | 近似计算不同值的数量 | `APPROX_COUNT_DISTINCT(user_id)` → `9955` |
+| [APPROX_COUNT_DISTINCT](aggregate-approx-count-distinct.md) / `HLL` | 近似计算不同值的数量 | `APPROX_COUNT_DISTINCT(user_id)` → `9955` |
 | [SUM](aggregate-sum.md) | 计算值的总和 | `SUM(sales)` → `1250.75` |
 | [AVG](aggregate-avg.md) | 计算值的平均值 | `AVG(temperature)` → `72.5` |
 | [MIN](aggregate-min.md) | 返回最小值 | `MIN(price)` → `9.99` |
 | [MAX](aggregate-max.md) | 返回最大值 | `MAX(price)` → `99.99` |
 | [ANY_VALUE](aggregate-any-value.md) | 从分组中返回任意一个值 | `ANY_VALUE(status)` → `'active'` |
-| [BOOL_AND](aggregate-bool-and.md) | 如果所有非 NULL 值均为 true，则返回 true | `BOOL_AND(is_active)` → `true` |
-| [BOOL_OR](aggregate-bool-or.md) | 如果至少有一个非 NULL 值为 true，则返回 true | `BOOL_OR(is_active)` → `true` |
+| [BOOL_AND](aggregate-bool-and.md) / `BOOLAND_AGG` | 如果所有非 NULL 值均为 true，则返回 true | `BOOL_AND(is_active)` → `true` |
+| [BOOL_OR](aggregate-bool-or.md) / `BOOLOR_AGG` | 如果至少有一个非 NULL 值为 true，则返回 true | `BOOL_OR(is_active)` → `true` |
 
 ## 条件聚合
 
@@ -34,13 +38,13 @@ title: '聚合函数'
 | 函数 | 描述 | 示例 |
 |----------|-------------|---------|
 | [VAR_POP](aggregate-var-pop.md) / [VARIANCE_POP](aggregate-variance-pop.md) | 总体方差 | `VAR_POP(height)` → `10.25` |
-| [VAR_SAMP](aggregate-var-samp.md) / [VARIANCE_SAMP](aggregate-variance-samp.md) | 样本方差 | `VAR_SAMP(height)` → `12.3` |
+| [VAR_SAMP](aggregate-var-samp.md) / [VARIANCE_SAMP](aggregate-variance-samp.md) / `VARIANCE` | 样本方差 | `VAR_SAMP(height)` → `12.3` |
 | [STDDEV_POP](aggregate-stddev-pop.md) | 总体标准差 | `STDDEV_POP(height)` → `3.2` |
 | [STDDEV_SAMP](aggregate-stddev-samp.md) | 样本标准差 | `STDDEV_SAMP(height)` → `3.5` |
 | [COVAR_POP](aggregate-covar-pop.md) | 总体协方差 | `COVAR_POP(x, y)` → `2.5` |
 | [COVAR_SAMP](aggregate-covar-samp.md) | 样本协方差 | `COVAR_SAMP(x, y)` → `2.7` |
 | [KURTOSIS](aggregate-kurtosis.md) | 衡量分布的峰度 | `KURTOSIS(values)` → `2.1` |
-| [SKEWNESS](aggregate-skewness.md) | 衡量分布的偏度 | `SKEWNESS(values)` → `0.2` |
+| [SKEWNESS](aggregate-skewness.md) / `SKEW` | 衡量分布的偏度 | `SKEWNESS(values)` → `0.2` |
 
 ## 百分位数与分布
 
@@ -85,14 +89,14 @@ title: '聚合函数'
 | 函数 | 描述 | 示例 |
 |----------|-------------|---------|
 | [JSON_ARRAY_AGG](aggregate-json-array-agg.md) | 将值聚合为 JSON 数组 | `JSON_ARRAY_AGG(name)` → `'["Alice", "Bob", "Charlie"]'` |
-| [JSON_OBJECT_AGG](aggregate-json-object-agg.md) | 从键值对创建 JSON 对象 | `JSON_OBJECT_AGG(name, score)` → `'{"Alice": 95, "Bob": 87}'` |
+| [JSON_OBJECT_AGG](aggregate-json-object-agg.md) / `OBJECT_AGG` | 从键值对创建 JSON 对象 | `JSON_OBJECT_AGG(name, score)` → `'{"Alice": 95, "Bob": 87}'` |
 
 ## 参数选择
 
 | 函数 | 描述 | 示例 |
 |----------|-------------|---------|
-| [ARG_MAX](aggregate-arg-max.md) | 返回 expr2 最大时 expr1 的值 | `ARG_MAX(name, score)` → `'Alice'` |
-| [ARG_MIN](aggregate-arg-min.md) | 返回 expr2 最小时 expr1 的值 | `ARG_MIN(name, score)` → `'Charlie'` |
+| [ARG_MAX](aggregate-arg-max.md) / `MAX_BY` | 返回 expr2 最大时 expr1 的值 | `ARG_MAX(name, score)` → `'Alice'` |
+| [ARG_MIN](aggregate-arg-min.md) / `MIN_BY` | 返回 expr2 最小时 expr1 的值 | `ARG_MIN(name, score)` → `'Charlie'` |
 
 ## 漏斗分析
 

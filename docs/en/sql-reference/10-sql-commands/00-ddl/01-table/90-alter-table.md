@@ -6,7 +6,7 @@ slug: /sql-commands/ddl/table/alter-table
  
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.979"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 import EEFeature from '@site/src/components/EEFeature';
 
@@ -389,7 +389,7 @@ See [CREATE TABLE: Row-Level TTL](10-ddl-create-table.md#row-level-ttl) for supp
 
 ### Cleanup Behavior
 
-`MATERIALIZE TTL` runs a synchronous deletion. It keeps the TTL definition unchanged. Defining TTL does not create a scheduled cleanup job or make expired rows invisible to ordinary queries.
+Automatic and manual [`OPTIMIZE TABLE`](../../45-maintenance/01-optimize-table.md) (`COMPACT` and `RECLUSTER`) drop expired rows automatically during maintenance (`enable_maintenance_ttl = 1` by default). Use `MATERIALIZE TTL` when you need an immediate synchronous full-table deletion. Defining TTL does not hide uncleaned expired rows from ordinary `SELECT` queries.
 
 Let `cutoff` be the current time captured for this command. Cleanup uses these comparisons:
 

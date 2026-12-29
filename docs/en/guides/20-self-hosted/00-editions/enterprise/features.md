@@ -15,7 +15,6 @@ This page provides an updated list of available enterprise features. To access t
 | [Data Sharing](/guides/data-management/data-sharing)                            | Data Sharing          | Give authorized tenants read-only access to selected FUSE tables in the same Meta cluster. Requires the `DataSharing` license feature. |
 | [Masking Policy](/sql/sql-commands/ddl/mask-policy)                             | Security & Compliance | Protect sensitive data with role-based masking policies.                                                                               |
 | Storage Encryption                                                              | Security & Compliance | Encrypt data at rest with service-managed, KMS, or customer-managed keys.                                                              |
-| [BendSave](/tutorials/operate-and-recover/bendsave)                      | Disaster Recovery     | Backup and restore entire Databend cluster data for disaster recovery.                                                                 |
 | [Fail-Safe](/sql/sql-functions/table-functions/fuse-amend)                                         | Disaster Recovery     | Recover lost or accidentally deleted data from S3-compatible object storage.                                                           |
 | [Virtual Column](/sql/sql-commands/ddl/virtual-column)                          | Query Performance     | Automatically accelerate JSON queries with zero-configuration performance optimization for VARIANT data.                               |
 | [Dynamic Column](/sql/sql-commands/ddl/table/ddl-create-table#computed-columns) | Query Performance     | Generate columns automatically from scalar expressions with stored or virtual calculation modes.                                       |
@@ -123,7 +122,6 @@ tbody={[
 ['Cold/Hot Data Separation', '✕', '✓'],
 ['Automatic Expiry Data Cleaning', '✕', '✓'],
 ['Automatic Garbage Data Cleaning', '✕', '✓'],
-['BendSave (Cluster Backup & Restore)', '✕', '✓'],
 ['Fail-Safe (Data Recovery from Object Storage)', '✕', '✓'],
 ]}
 />

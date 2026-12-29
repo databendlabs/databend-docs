@@ -5,7 +5,7 @@ slug: /stored-procedure-scripting/
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.833"/>
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
 
 Stored procedures in Databend let you package SQL logic that runs on the server with access to control flow, variables, cursors, and dynamic statements. This page explains how to create procedures and write the inline scripting that powers them.
 
@@ -159,9 +159,10 @@ END;
 $$;
 ```
 
-The colon tells Databend that the name is a variable, not a column. If you forget the colon in a SQL statement, Databend reads the name as a column and returns an error such as `column n doesn't exist`.
+The colon tells Databend that the name is a variable, not a column. Always write `:name` in SQL statements and subqueries:
 
-If the variable has the same name as a column, Databend can use the column without an error. The result can be wrong. In the next example, `number` is a column of `numbers(5)` and also a variable. Use `:number` to read the variable:
+- In a standalone SQL statement (such as `RETURN TABLE(SELECT ...)`), omitting the colon treats the identifier as a column—raising an error if no matching column exists, or comparing the column with itself if a same-named column exists.
+- In a subquery inside a script expression (such as `LET cnt := (SELECT ...)`), an unambiguous bare variable name resolves to the variable, while a name that collides with a column or alias raises an ambiguity error.
 
 ```sql
 EXECUTE IMMEDIATE $$

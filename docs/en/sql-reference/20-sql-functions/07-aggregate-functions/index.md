@@ -2,6 +2,10 @@
 title: 'Aggregate Functions'
 ---
 
+import FunctionDescription from '@site/src/components/FunctionDescription';
+
+<FunctionDescription description="Introduced or updated: v1.2.980"/>
+
 This page provides a comprehensive overview of aggregate functions in Databend, organized by functionality for easy reference.
 
 ## Basic Aggregation
@@ -10,14 +14,14 @@ This page provides a comprehensive overview of aggregate functions in Databend, 
 |----------|-------------|---------|
 | [COUNT](aggregate-count.md) | Counts the number of rows or non-NULL values | `COUNT(*)` → `10` |
 | [COUNT_DISTINCT](aggregate-count-distinct.md) | Counts distinct values | `COUNT(DISTINCT city)` → `5` |
-| [APPROX_COUNT_DISTINCT](aggregate-approx-count-distinct.md) | Approximates count of distinct values | `APPROX_COUNT_DISTINCT(user_id)` → `9955` |
+| [APPROX_COUNT_DISTINCT](aggregate-approx-count-distinct.md) / `HLL` | Approximates count of distinct values | `APPROX_COUNT_DISTINCT(user_id)` → `9955` |
 | [SUM](aggregate-sum.md) | Calculates the sum of values | `SUM(sales)` → `1250.75` |
 | [AVG](aggregate-avg.md) | Calculates the average of values | `AVG(temperature)` → `72.5` |
 | [MIN](aggregate-min.md) | Returns the minimum value | `MIN(price)` → `9.99` |
 | [MAX](aggregate-max.md) | Returns the maximum value | `MAX(price)` → `99.99` |
 | [ANY_VALUE](aggregate-any-value.md) | Returns any value from the group | `ANY_VALUE(status)` → `'active'` |
-| [BOOL_AND](aggregate-bool-and.md) | Returns true if all non-NULL values are true | `BOOL_AND(is_active)` → `true` |
-| [BOOL_OR](aggregate-bool-or.md) | Returns true if at least one non-NULL value is true | `BOOL_OR(is_active)` → `true` |
+| [BOOL_AND](aggregate-bool-and.md) / `BOOLAND_AGG` | Returns true if all non-NULL values are true | `BOOL_AND(is_active)` → `true` |
+| [BOOL_OR](aggregate-bool-or.md) / `BOOLOR_AGG` | Returns true if at least one non-NULL value is true | `BOOL_OR(is_active)` → `true` |
 
 ## Conditional Aggregation
 
@@ -34,13 +38,13 @@ This page provides a comprehensive overview of aggregate functions in Databend, 
 | Function | Description | Example |
 |----------|-------------|---------|
 | [VAR_POP](aggregate-var-pop.md) / [VARIANCE_POP](aggregate-variance-pop.md) | Population variance | `VAR_POP(height)` → `10.25` |
-| [VAR_SAMP](aggregate-var-samp.md) / [VARIANCE_SAMP](aggregate-variance-samp.md) | Sample variance | `VAR_SAMP(height)` → `12.3` |
+| [VAR_SAMP](aggregate-var-samp.md) / [VARIANCE_SAMP](aggregate-variance-samp.md) / `VARIANCE` | Sample variance | `VAR_SAMP(height)` → `12.3` |
 | [STDDEV_POP](aggregate-stddev-pop.md) | Population standard deviation | `STDDEV_POP(height)` → `3.2` |
 | [STDDEV_SAMP](aggregate-stddev-samp.md) | Sample standard deviation | `STDDEV_SAMP(height)` → `3.5` |
 | [COVAR_POP](aggregate-covar-pop.md) | Population covariance | `COVAR_POP(x, y)` → `2.5` |
 | [COVAR_SAMP](aggregate-covar-samp.md) | Sample covariance | `COVAR_SAMP(x, y)` → `2.7` |
 | [KURTOSIS](aggregate-kurtosis.md) | Measures peakedness of distribution | `KURTOSIS(values)` → `2.1` |
-| [SKEWNESS](aggregate-skewness.md) | Measures asymmetry of distribution | `SKEWNESS(values)` → `0.2` |
+| [SKEWNESS](aggregate-skewness.md) / `SKEW` | Measures asymmetry of distribution | `SKEWNESS(values)` → `0.2` |
 
 ## Percentile and Distribution
 
@@ -85,14 +89,14 @@ This page provides a comprehensive overview of aggregate functions in Databend, 
 | Function | Description | Example |
 |----------|-------------|---------|
 | [JSON_ARRAY_AGG](aggregate-json-array-agg.md) | Aggregates values as JSON array | `JSON_ARRAY_AGG(name)` → `'["Alice", "Bob", "Charlie"]'` |
-| [JSON_OBJECT_AGG](aggregate-json-object-agg.md) | Creates JSON object from key-value pairs | `JSON_OBJECT_AGG(name, score)` → `'{"Alice": 95, "Bob": 87}'` |
+| [JSON_OBJECT_AGG](aggregate-json-object-agg.md) / `OBJECT_AGG` | Creates JSON object from key-value pairs | `JSON_OBJECT_AGG(name, score)` → `'{"Alice": 95, "Bob": 87}'` |
 
 ## Argument Selection
 
 | Function | Description | Example |
 |----------|-------------|---------|
-| [ARG_MAX](aggregate-arg-max.md) | Returns value of expr1 at maximum expr2 | `ARG_MAX(name, score)` → `'Alice'` |
-| [ARG_MIN](aggregate-arg-min.md) | Returns value of expr1 at minimum expr2 | `ARG_MIN(name, score)` → `'Charlie'` |
+| [ARG_MAX](aggregate-arg-max.md) / `MAX_BY` | Returns value of expr1 at maximum expr2 | `ARG_MAX(name, score)` → `'Alice'` |
+| [ARG_MIN](aggregate-arg-min.md) / `MIN_BY` | Returns value of expr1 at minimum expr2 | `ARG_MIN(name, score)` → `'Charlie'` |
 
 ## Funnel Analysis
 

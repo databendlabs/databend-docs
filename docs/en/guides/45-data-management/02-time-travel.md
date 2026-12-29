@@ -3,6 +3,10 @@ title: Time Travel & Recovery
 sidebar_label: Time Travel
 ---
 
+import FunctionDescription from '@site/src/components/FunctionDescription';
+
+<FunctionDescription description="Introduced or updated: v1.2.982"/>
+
 Query historical table snapshots, revert accidental `UPDATE` / `DELETE` / `TRUNCATE` / `ALTER TABLE` mutations in place, or restore dropped tables and databases within the retention period (`data_retention_time_in_days`, `1` day by default).
 
 ## 1. Query Historical State (`SELECT ... AT`)
@@ -49,5 +53,5 @@ UNDROP DATABASE sales_data;
 GRANT OWNERSHIP ON sales_data.orders TO ROLE analyst_role;
 ```
 
-- **Limits**: `FLASHBACK` and `UNDROP` work only within `data_retention_time_in_days` (default `1` day) and do not apply to `TRANSIENT` tables. If a new object already uses the same name, [rename the existing table](/sql/sql-commands/ddl/table/ddl-rename-table) or [database](/sql/sql-commands/ddl/database/ddl-alter-database) first.
-- **Cluster disaster recovery**: For full self-hosted cluster backups see [BendSave](/tutorials/operate-and-recover/bendsave); for S3 bucket-versioning emergency snapshot repair see [`SYSTEM$FUSE_AMEND`](/sql/sql-functions/table-functions/fuse-amend).
+- **Limits**: Time Travel (`AT`), `FLASHBACK`, and `UNDROP` work only within `data_retention_time_in_days` (default `1` day) and do not apply to `TRANSIENT` or [shared tables](/guides/data-management/data-sharing). Active [masking](/guides/security/masking-policy) and [row access policies](/guides/security/row-access-policy) remain enforced on historical snapshots. If a new object already uses the same name, [rename the existing table](/sql/sql-commands/ddl/table/ddl-rename-table) or [database](/sql/sql-commands/ddl/database/ddl-alter-database) first.
+- **Cluster disaster recovery**: For self-hosted cluster backups, export metadata with `databend-metactl` (see [Backup and Restore Meta Service](/guides/self-hosted/deployment/production/metasrv-backup-restore)) and back up your object-storage bucket; for S3 bucket-versioning emergency snapshot repair, see [`SYSTEM$FUSE_AMEND`](/sql/sql-functions/table-functions/fuse-amend).
