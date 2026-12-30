@@ -76,7 +76,7 @@ REFRESH MATERIALIZED VIEW paid_orders_by_customer;
 
 <h3 id="cross-database-source">使用其他数据库中的源表</h3>
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
+<FunctionDescription description="Introduced or updated: v1.2.967-nightly"/>
 
 物化视图与源表可以位于同一 `default` catalog 中的不同数据库。请使用数据库名称限定源表。未限定的源表名称在当前会话数据库中解析，而不是在目标数据库中解析。
 
@@ -152,9 +152,11 @@ DROP MATERIALIZED VIEW IF EXISTS paid_orders_by_customer;
 
 ## 访问控制要求
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
+<FunctionDescription description="Introduced or updated: v1.2.967-nightly"/>
 
-直接读取需要对物化视图拥有有效的 `SELECT` 权限。数据库级 `SELECT` 授权（`db.*`）或全局 `SELECT` 授权（`*.*`）也允许此类读取。仅拥有源表的 `SELECT` 权限不再允许直接读取物化视图。
+现在，直接读取物化视图需要对该视图拥有有效的 `SELECT` 权限。数据库级 `SELECT` 授权（`db.*`）或全局 `SELECT` 授权（`*.*`）已满足此要求。仅有源表的 `SELECT` 权限不再允许直接读取物化视图。
+
+升级前，请找出仅依赖源表 `SELECT` 权限的读取者。升级后，请先授予这些读取者物化视图的 `SELECT` 权限，再恢复直接查询。
 
 管理员可以向已有角色授予访问权限：
 
@@ -164,7 +166,7 @@ GRANT SELECT ON MATERIALIZED VIEW default.paid_orders_by_customer TO ROLE reader
 
 使用该有效角色的用户可以查询物化视图，无需源表访问权限。此规则适用于首次刷新前、刷新后，以及读取包含尚未刷新的源表变更时。同一查询中显式引用源表仍需源表访问权限。优化器对源表查询进行改写时，仍要求源表 `SELECT`，不要求物化视图 `SELECT`。
 
-创建物化视图需要数据库 `CREATE` 和源表 `SELECT`。创建不会自动授予物化视图的所有权或 `SELECT`。此规则同样适用于创建者。升级前，请向此前仅依赖源表访问权限的读取者授予物化视图 `SELECT`。已有有效数据库级或全局 `SELECT` 授权的用户无需额外的单视图授权。
+创建物化视图需要数据库的 `CREATE` 权限和源表的 `SELECT` 权限。创建者不会自动获得物化视图的所有权或 `SELECT` 权限。
 
 `system.materialized_views` 的可见性取决于有效的物化视图 `SELECT`。物化视图 `SELECT` 不授予维护权限。现有管理权限要求不变。例如，刷新和查看定义仍需源表 `SELECT` 或等效访问权限。删除物化视图仍需数据库 `DROP`。重命名源表不会改变基于源表对象身份的检查。
 

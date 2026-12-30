@@ -12,9 +12,9 @@ Vector indexes are **automatically built as data is written**. When you insert o
 
 ## Rolling Upgrades
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
+<FunctionDescription description="Introduced or updated: v1.2.967-nightly"/>
 
-When upgrading to a build with vector TopN row pruning, upgrade all Query nodes before resuming distributed vector searches. Distributed vector queries can fail while Query nodes run versions from both sides of this change.
+Distributed vector searches can fail if some Query nodes support vector TopN row pruning and others do not. When upgrading to a version with row pruning, upgrade all Query nodes before resuming distributed vector searches.
 
 ## Vector Index Management
 

@@ -76,7 +76,7 @@ REFRESH MATERIALIZED VIEW paid_orders_by_customer;
 
 <h3 id="cross-database-source">Use a source table in another database</h3>
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
+<FunctionDescription description="Introduced or updated: v1.2.967-nightly"/>
 
 The materialized view and its source table can use different databases in the same `default` catalog. Qualify the source table with its database name. An unqualified source name resolves in the current session database, not the target database.
 
@@ -152,9 +152,11 @@ DROP MATERIALIZED VIEW IF EXISTS paid_orders_by_customer;
 
 ## Access control requirements
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
+<FunctionDescription description="Introduced or updated: v1.2.967-nightly"/>
 
-Direct reads require effective `SELECT` on the materialized view. A database-level `SELECT` grant (`db.*`) or global `SELECT` grant (`*.*`) also authorizes these reads. Source-table `SELECT` alone no longer authorizes a direct materialized-view read.
+Direct reads now require effective `SELECT` on the materialized view. A database-level `SELECT` grant (`db.*`) or global `SELECT` grant (`*.*`) already satisfies this requirement. Source-table `SELECT` alone no longer authorizes a direct read.
+
+Before upgrading, identify readers who rely on source-table `SELECT` alone. After upgrading, grant them `SELECT` on the materialized view before they resume direct queries.
 
 An administrator can grant access to an existing role:
 
@@ -164,7 +166,7 @@ GRANT SELECT ON MATERIALIZED VIEW default.paid_orders_by_customer TO ROLE reader
 
 A user with that effective role can query the materialized view without source-table access. This applies before the first refresh, after a refresh, and when reads include pending source changes. An explicit reference to the source table in the same query still requires source-table access. Optimizer rewrites of source-table queries continue to require source-table `SELECT`, not materialized-view `SELECT`.
 
-Creating a materialized view requires database `CREATE` and source-table `SELECT`. Creation does not automatically grant ownership or `SELECT` on the materialized view. This also applies to the creator. Before an upgrade, grant materialized-view `SELECT` to readers who previously relied only on source-table access. Existing effective database-level or global `SELECT` grants do not require an additional per-view grant.
+Creating a materialized view requires database `CREATE` and source-table `SELECT`. The creator does not automatically get ownership or `SELECT` on the materialized view.
 
 `system.materialized_views` visibility follows effective materialized-view `SELECT`. Materialized-view `SELECT` does not grant maintenance privileges. Existing management requirements are unchanged. For example, refresh and definition inspection still require source-table `SELECT` or equivalent access. Dropping a materialized view still requires database `DROP`. Source-table renames do not change source-identity checks.
 

@@ -107,7 +107,7 @@ GRANT USAGE ON UDF gcd TO ROLE udf_reader;
 
 ## 本地 Python UDF 访问
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
+<FunctionDescription description="Introduced or updated: v1.2.967-nightly"/>
 
 本地 Python 标量和聚合 UDF 可以通过 integration 发起受控的 HTTP(S) 请求。每个执行查询的 Query 节点都需使用支持此功能的版本。Operator 必须在每个节点启用以下独立选项：
 

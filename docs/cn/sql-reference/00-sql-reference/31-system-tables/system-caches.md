@@ -2,8 +2,6 @@
 title: system.caches
 ---
 
-import FunctionDescription from '@site/src/components/FunctionDescription';
-
 Databend 中各类缓存的概览，包含使用量和命中率统计信息。
 
 ## 列说明
@@ -42,8 +40,6 @@ Databend 中各类缓存的概览，包含使用量和命中率统计信息。
 
 <h2 id="disk-cache-statistics">磁盘缓存统计</h2>
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
-
 启用[统一磁盘缓存](/guides/self-hosted/references/node-config/query-config#unified-disk-cache)后，`disk_cache_*` 行按缓存类型统计磁盘字节占用（磁盘容量按池管理，因此各类型行的 `capacity` 为 `NULL`）。
 
 ```sql
@@ -52,7 +48,7 @@ FROM system.caches
 WHERE name LIKE 'disk_cache_%';
 ```
 
-如需在运行时调整磁盘缓存配置，请参阅[磁盘缓存控制](/sql/sql-functions/table-functions/set-cache-capacity#disk-cache-controls)。
+版本要求和运行时设置见[磁盘缓存控制](/sql/sql-functions/table-functions/set-cache-capacity#disk-cache-controls)。
 
 ## 示例
 

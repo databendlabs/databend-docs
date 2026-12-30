@@ -127,8 +127,6 @@ Include a header row with column names.
 
 Controls how CSV values are quoted during output.
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
-
 | Available Values          | Description                                                  |
 |---------------------------|--------------------------------------------------------------|
 | `QUOTE_NOT_NULL` (Default)| Quote every non-NULL field, including numbers, BOOLEAN, and BINARY. |
@@ -139,7 +137,9 @@ Controls how CSV values are quoted during output.
 
 All styles quote empty non-NULL values and non-NULL values equal to `NULL_DISPLAY`. This rule also applies to numbers under `QUOTE_NON_NUMERIC`. Actual NULL values use the unquoted `NULL_DISPLAY` marker.
 
-`QUOTE_NON_NUMERIC` and the corrected quoting rules are Unreleased. For upgrade effects and reload settings, see [CSV output compatibility](/guides/load-data/unload-data#csv-output-compatibility). Upgrade all Meta and Query nodes before you use `QUOTE_NON_NUMERIC` in a named file format. Older nodes cannot read that stored option.
+Before you use `QUOTE_NON_NUMERIC` in a named file format, upgrade all Meta and Query nodes to a version that supports this option. Older nodes cannot read the stored option.
+
+For version requirements, quoting changes, and reload settings, see [CSV output compatibility](/guides/load-data/unload-data#csv-output-compatibility).
 
 ### NAN_DISPLAY
 

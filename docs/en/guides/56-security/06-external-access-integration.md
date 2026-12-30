@@ -106,7 +106,7 @@ GRANT USAGE ON UDF gcd TO ROLE udf_reader;
 
 ## Local Python UDF Access
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
+<FunctionDescription description="Introduced or updated: v1.2.967-nightly"/>
 
 Local Python scalar and aggregate UDFs can use integrations for controlled HTTP(S) requests. Use feature-supporting versions on every executing Query node. The operator must enable this separate option on each node:
 
