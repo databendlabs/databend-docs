@@ -52,7 +52,7 @@ Kafka Consumer 任务保存的是 Kafka 消息内容对应的对象文件。如�
 | **Data Format** | 是 | Kafka 消息的数据格式，当前为 **JSON** |
 | **Start Position** | 是 | 无已提交 offset 时的消费起始位置，支持 **Latest** 和 **Earliest** |
 | **Max Batch Bytes** | 否 | 单批最大数据量，默认值为 **16 MiB** |
-| **Max Batch Wait Interval** | 否 | 单批最大等待时间，默认值为 **1 Minute** |
+| **Max Batch Wait Interval** | 否 | 单批最大等待时间。可选 1、5、10、30 秒或 1、2、5 分钟，默认为 **1 分钟**。缩短等待时间可以降低延迟，但可能产生更多小文件。 |
 
 :::tip
 **Latest** 只消费新消息，**Earliest** 从 Kafka 中最早保留的消息开始消费。该设置仅在 Consumer Group 没有已提交 offset 时生效，不会重置已有 offset。

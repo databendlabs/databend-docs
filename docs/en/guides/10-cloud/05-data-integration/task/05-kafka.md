@@ -52,7 +52,7 @@ Before creating a Kafka Consumer task, make sure:
 | **Data Format** | Yes | Kafka message data format. Currently, this is **JSON** |
 | **Start Position** | Yes | Start position when no committed offset exists. Supports **Latest** and **Earliest** |
 | **Max Batch Bytes** | No | Maximum data size per batch. The default value is **16 MiB** |
-| **Max Batch Wait Interval** | No | Maximum wait time per batch. The default value is **1 Minute** |
+| **Max Batch Wait Interval** | No | Maximum wait time per batch. Select 1, 5, 10, or 30 seconds, or 1, 2, or 5 minutes. The default is **1 minute**. A shorter wait can reduce latency but may produce more small files. |
 
 :::tip
 **Latest** consumes only new messages, while **Earliest** starts from the earliest retained messages in Kafka. This setting applies only when the Consumer Group has no committed offset and does not reset existing offsets.
