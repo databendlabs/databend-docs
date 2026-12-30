@@ -22,7 +22,7 @@ CREATE DATABASE IF NOT EXISTS etl;
 USE etl;
 
 -- 根任务（Bronze）：每 5 分钟幂等加载对象存储中的新增 Parquet 文件
-CREATE OR REPLACE TASK task_load_bronze
+CREATE TASK task_load_bronze
     WAREHOUSE = 'etl_wh'
     SCHEDULE = 5 MINUTE
     SUSPEND_TASK_AFTER_NUM_FAILURES = 3
@@ -33,7 +33,7 @@ PATTERN = '.*[.]parquet'
 FILE_FORMAT = (TYPE = PARQUET);
 
 -- 子任务（Silver）：父任务成功后触发，且仅当 Stream 有新变更时按主键去重 MERGE
-CREATE OR REPLACE TASK task_merge_silver
+CREATE TASK task_merge_silver
     WAREHOUSE = 'etl_wh'
     AFTER 'task_load_bronze'
     WHEN STREAM_STATUS('etl.bronze_orders_stream') = TRUE

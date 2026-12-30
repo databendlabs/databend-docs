@@ -22,7 +22,7 @@ CREATE DATABASE IF NOT EXISTS etl;
 USE etl;
 
 -- Root Task (Bronze): Load new Parquet files from stage every 5 minutes
-CREATE OR REPLACE TASK task_load_bronze
+CREATE TASK task_load_bronze
     WAREHOUSE = 'etl_wh'
     SCHEDULE = 5 MINUTE
     SUSPEND_TASK_AFTER_NUM_FAILURES = 3
@@ -33,7 +33,7 @@ PATTERN = '.*[.]parquet'
 FILE_FORMAT = (TYPE = PARQUET);
 
 -- Child Task (Silver): Runs AFTER task_load_bronze ONLY when bronze_orders_stream has new rows
-CREATE OR REPLACE TASK task_merge_silver
+CREATE TASK task_merge_silver
     WAREHOUSE = 'etl_wh'
     AFTER 'task_load_bronze'
     WHEN STREAM_STATUS('etl.bronze_orders_stream') = TRUE
