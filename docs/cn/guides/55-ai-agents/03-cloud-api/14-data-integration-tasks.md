@@ -231,7 +231,8 @@ toc_max_heading_level: 4
   "kafkaConsumer": {
     "topics": "orders,payments",
     "offsetReset": "EARLIEST",
-    "dataFormat": "JSON"
+    "dataFormat": "JSON",
+    "maxBatchWaitSeconds": 5
   },
   "runtimeConfig": { "unit": "4XSmall" }
 }
@@ -613,7 +614,7 @@ Kafka 配置中属于任务的部分。连接配置在[数据源](./13-data-sour
 | `dataFormat` | string | 否 | 只支持 `JSON`。默认：`JSON`。 |
 | `offsetReset` | string（枚举） | 否 | `EARLIEST` 或 `LATEST`。默认：`LATEST`。 |
 | `maxBatchSizeBytes` | integer | 否 | 单个输出文件的最大字节数。默认：`16777216`。 |
-| `maxBatchWaitSeconds` | integer | 否 | 写出一个文件前的最长等待时间。默认：`60`。 |
+| `maxBatchWaitSeconds` | integer | 否 | 写出一个文件前的最长等待时间，单位为秒。请填写正整数，默认值为 `60`。控制台提供 `1`、`5`、`10`、`30`、`60`、`120` 和 `300` 秒选项。API 也接受其他值，例如 `15` 秒。 |
 
 #### MysqlTaskArgs {/* #mysqltaskargs */}
 

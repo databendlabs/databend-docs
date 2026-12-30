@@ -230,7 +230,8 @@ Request example (Kafka). The task writes files. It does not need `warehouse`, `d
   "kafkaConsumer": {
     "topics": "orders,payments",
     "offsetReset": "EARLIEST",
-    "dataFormat": "JSON"
+    "dataFormat": "JSON",
+    "maxBatchWaitSeconds": 5
   },
   "runtimeConfig": { "unit": "4XSmall" }
 }
@@ -612,7 +613,7 @@ The task part of the Kafka settings. The connection is on the [data source](./13
 | `dataFormat` | string | No | Only `JSON`. Default: `JSON`. |
 | `offsetReset` | string (enum) | No | `EARLIEST` or `LATEST`. Default: `LATEST`. |
 | `maxBatchSizeBytes` | integer | No | Maximum size of one output file, in bytes. Default: `16777216`. |
-| `maxBatchWaitSeconds` | integer | No | Maximum wait before the task writes a file. Default: `60`. |
+| `maxBatchWaitSeconds` | integer | No | Maximum wait in seconds before the task writes a file. Specify a positive integer. Default: `60`. The console offers `1`, `5`, `10`, `30`, `60`, `120`, and `300` seconds. The API also accepts other values, such as `15`. |
 
 #### MysqlTaskArgs
 
