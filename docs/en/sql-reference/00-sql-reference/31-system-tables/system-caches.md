@@ -2,8 +2,6 @@
 title: system.caches
 ---
 
-import FunctionDescription from '@site/src/components/FunctionDescription';
-
 An overview of various caches managed in Databend, including usage and hit rate statistics.
 
 ## Columns
@@ -42,8 +40,6 @@ An overview of various caches managed in Databend, including usage and hit rate 
 
 <h2 id="disk-cache-statistics">Disk Cache Statistics</h2>
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
-
 When the [unified disk cache](/guides/self-hosted/references/node-config/query-config#unified-disk-cache) is enabled, `disk_cache_*` rows report on-disk byte usage per cache type (`capacity` is `NULL` because disk capacity is managed at the pool level).
 
 ```sql
@@ -52,7 +48,7 @@ FROM system.caches
 WHERE name LIKE 'disk_cache_%';
 ```
 
-See [Runtime Controls](/sql/sql-functions/table-functions/set-cache-capacity#disk-cache-controls) to adjust disk cache targets at runtime.
+For version requirements and runtime settings, see [Disk Cache Controls](/sql/sql-functions/table-functions/set-cache-capacity#disk-cache-controls).
 
 ## Example
 

@@ -19,7 +19,7 @@ go tool pprof -http="0.0.0.0:8081" http://localhost:8080/debug/pprof/profile?sec
 
 ## 对正在运行的查询进行性能分析
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
+<FunctionDescription description="Introduced or updated: v1.2.967-nightly"/>
 
 查询变慢后，可以通过 Query Admin API 采集 CPU 样本。无需使用 `EXPLAIN PERF` 重新运行查询。请使用可信的管理连接。不要将管理端口暴露到公共网络。这些端点不在 SQL HTTP 端口上。
 

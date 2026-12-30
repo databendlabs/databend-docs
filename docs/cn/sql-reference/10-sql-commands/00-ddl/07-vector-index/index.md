@@ -14,9 +14,9 @@ Vector Index **随数据写入自动构建**。当你向包含 Vector Index 的�
 
 ## 滚动升级
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
+<FunctionDescription description="Introduced or updated: v1.2.967-nightly"/>
 
-升级到包含向量 TopN 行裁剪的构建时，请先完成所有 Query 节点的升级，再恢复分布式向量搜索。如果 Query 节点同时运行此变更前后的版本，分布式向量查询可能失败。
+如果只有部分 Query 节点支持向量 TopN 行裁剪，分布式向量检索可能失败。升级到支持行裁剪的版本时，请先升级所有 Query 节点，再恢复分布式向量检索。
 
 ## Vector Index 管理
 

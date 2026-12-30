@@ -19,7 +19,7 @@ Open `<your-ip>:8081` and select `Flame Graph` from the VIEW menus in the site h
 
 ## Profile an Already Running Query
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
+<FunctionDescription description="Introduced or updated: v1.2.967-nightly"/>
 
 Use the Query Admin API to collect CPU samples after a slow query starts. You do not need to rerun the query with `EXPLAIN PERF`. Use a trusted admin connection. Do not expose the admin port to public networks. These endpoints are not on the SQL HTTP port.
 

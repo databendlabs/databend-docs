@@ -36,9 +36,10 @@ FILE_FORMAT = (TYPE = NDJSON);
 
 ### CSV 输出兼容性 {/* #csv-output-compatibility */}
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
+<FunctionDescription description="Introduced or updated: v1.2.967-nightly"/>
 
-- 默认 `QUOTE_STYLE = 'QUOTE_NOT_NULL'` 会对所有非 NULL 值（含数值、`BOOLEAN` 与非空 `BINARY`）加引号；若需让整数、浮点数和 `DECIMAL` 不加引号，请设置 [`QUOTE_STYLE = 'QUOTE_NON_NUMERIC'`](/sql/sql-reference/file-format-options#csv-quote-style)。TSV 输出不变。
+- 默认的 `QUOTE_STYLE = 'QUOTE_NOT_NULL'` 现在会为所有非 `NULL` 值加引号，包括数值、`BOOLEAN` 和非空 `BINARY`。旧版不会为数值加引号。
+- 如果下游程序要求数值不带引号，请使用新增的 [`QUOTE_STYLE = 'QUOTE_NON_NUMERIC'`](/sql/sql-reference/file-format-options#csv-quote-style)。除非 CSV 格式要求加引号，否则此策略不会为整数、浮点数和 `DECIMAL` 加引号。TSV 输出不变。
 - 所有策略都会对空 `STRING`、空 `BINARY` 及等于 `NULL_DISPLAY` 的非 NULL 值加引号。回载时请保持 `QUOTED_EMPTY_FIELD_AS = STRING` 和 `ALLOW_QUOTED_NULLS = false`，并与导出时的分隔符、引号字符、`NULL_DISPLAY` 和 `BINARY_FORMAT` 保持一致。
 
 ## 2. 下载导出的文件

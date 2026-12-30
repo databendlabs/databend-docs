@@ -27,7 +27,7 @@ CALL system$set_cache_capacity('<cache_name>', <new_capacity>)
 
 <h2 id="disk-cache-controls">磁盘缓存控制</h2>
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
+<FunctionDescription description="Introduced or updated: v1.2.967-nightly"/>
 
 以下控制方式要求已启用[统一磁盘缓存](/guides/self-hosted/references/node-config/query-config#unified-disk-cache)。两种内存后端均可使用。命令在 Warehouse 的 Query 节点上执行。运行时修改不会在重启后保留。
 

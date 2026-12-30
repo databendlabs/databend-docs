@@ -27,7 +27,7 @@ CALL system$set_cache_capacity('<cache_name>', <new_capacity>)
 
 <h2 id="disk-cache-controls">Disk Cache Controls</h2>
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
+<FunctionDescription description="Introduced or updated: v1.2.967-nightly"/>
 
 These controls require the [unified disk cache](/guides/self-hosted/references/node-config/query-config#unified-disk-cache) to be enabled. They work with either memory backend. The command applies across the warehouse's query nodes. Runtime changes do not persist after restart.
 

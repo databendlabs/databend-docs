@@ -36,9 +36,10 @@ Supported export types: `PARQUET`, `CSV`, `TSV`, and `NDJSON`. Run `LIST @export
 
 ### CSV Output Compatibility {/* #csv-output-compatibility */}
 
-<FunctionDescription description="Introduced or updated: Unreleased"/>
+<FunctionDescription description="Introduced or updated: v1.2.967-nightly"/>
 
-- Default `QUOTE_STYLE = 'QUOTE_NOT_NULL'` quotes every non-NULL value (including numbers, `BOOLEAN`, and non-empty `BINARY`). To leave integers, floats, and `DECIMAL` unquoted, set [`QUOTE_STYLE = 'QUOTE_NON_NUMERIC'`](/sql/sql-reference/file-format-options#csv-quote-style). TSV output is unchanged.
+- The default `QUOTE_STYLE = 'QUOTE_NOT_NULL'` now quotes every non-NULL value, including numbers, `BOOLEAN`, and non-empty `BINARY`. Older builds left numeric values unquoted.
+- If a downstream reader expects unquoted numbers, use the new [`QUOTE_STYLE = 'QUOTE_NON_NUMERIC'`](/sql/sql-reference/file-format-options#csv-quote-style). This style leaves integers, floats, and `DECIMAL` unquoted unless the CSV format requires quotes. TSV output is unchanged.
 - All styles quote empty `STRING`/`BINARY` values and non-NULL values equal to `NULL_DISPLAY`. On reload, keep `QUOTED_EMPTY_FIELD_AS = STRING` and `ALLOW_QUOTED_NULLS = false` with matching delimiters, quote character, `NULL_DISPLAY`, and `BINARY_FORMAT`.
 
 ## 2. Download Exported Files
