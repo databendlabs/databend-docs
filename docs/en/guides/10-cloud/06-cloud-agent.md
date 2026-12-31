@@ -64,6 +64,7 @@ Both entries have the same elements:
 - **Recent chats**: your previous conversations. Open a chat to continue your earlier work.
 - **Attach file**: attach files to your message, or drop them on the input box. Supported files are text files (such as TXT, Markdown, JSON, SQL, and logs), CSV, Parquet, NDJSON, DOCX, XLSX, images, and PDF. Each image can be up to 20 MB.
 - **Skills**: click **Skills**, or type `/` at the start of the input box, to attach up to 5 Skills to your message. See [Skills](#skills).
+- **Semantic models** (experimental): select published metric definitions for this conversation. See [Semantic Models](#semantic-models).
 - **Reasoning effort**: select **Medium** or **High**. High can give better answers for complex tasks but takes longer.
 - **Suggested next questions**: after a reply, the Agent can suggest follow-up questions. Click one to send it.
 - **Feedback**: click **Helpful** or **Not Helpful** on a reply to tell us how it went.
@@ -164,6 +165,53 @@ Sometimes you ask the Agent to find, classify, or extract information across a l
 
 - Batch analysis covers only the rows that were fetched. If the query result was truncated, narrow the query or filter the rows first.
 - The findings are candidates and can miss some matches. For exact counts or totals, ask the Agent to use SQL filters or aggregation.
+
+## Semantic Models
+
+Semantic models are an **experimental** feature. A model defines how to calculate a metric and which dimensions you can group it by. For example, a team can agree to count sales on the payment date, exclude refunded orders, and group sales by region.
+
+### Ask Questions with a Published Model
+
+Semantic models are off by default in new conversations. If no model is available, [create one](#create-and-publish-a-model) first.
+
+1. Select a warehouse, database, and role. Your role needs access to the underlying tables.
+2. Click **Semantic models** next to **Skills** below the input box.
+3. Look under **My models** or **Shared in the organization**. You can search by name, metric, or alias.
+
+   ![The semantic model picker with no published models under My models](@site/static/img/documents/cloud-agent/semantic-model-picker.png)
+
+4. Select up to 10 published models, or choose **All available models**. Click **Apply**.
+5. Ask a question. For example, “What was paid GMV by region last month?”
+
+The selection applies to follow-up questions in this conversation. To turn it off, clear the selection and click **Apply**.
+
+Check the model name and version on the result card. **With AI post-processing** means the Agent performed an additional calculation, such as a ranking, on the model results. If no selected model fits, the Agent can run an exploratory SQL query. That result does not use a published definition.
+
+### Create and Publish a Model
+
+On the full Cloud Agent page, click **Semantic models** in the sidebar. Click **Create semantic model** to start a conversation.
+
+![The Semantic models page with the Create semantic model button](@site/static/img/documents/cloud-agent/semantic-model-management.png)
+
+If you already calculated a metric in a chat, you can also click **Save as semantic model** when it appears after a successful aggregate query.
+
+1. Describe the source table and the business rules. For example:
+
+   > Create a model for paid GMV from `sales.orders`. Each row represents one order. Sum `amount` only for rows where `status` is `paid`. Use `paid_at` as the payment date. Let me group results by `region`.
+
+2. Answer the Agent's questions about the rules. Review the definition and confirm that you want to save the draft.
+3. Check the preview for a short date range against a known total. Ask the Agent to correct any differences. A draft preview is not a published result.
+4. Confirm publication after you check the preview and any table joins. Select the published model in **Semantic models** to use it in a conversation.
+
+A model supports one fact table and many-to-one joins to dimension tables. It does not support many-to-many joins.
+
+### Share and Update a Model
+
+Publishing creates a version. It does not automatically share a private model. In the sidebar, open **Semantic models** and select a model you own.
+
+- **Make public** lets other members of your organization use the published version. It does not grant access to the underlying tables. **Hide** makes the model private again. Earlier results remain in conversations.
+- **Change in conversation** creates a draft when you save your changes. Queries keep using the published version until you publish the draft.
+- **Restore as draft** replaces your current draft with an earlier version. Publish the draft to make it active as a new version. The version history stays intact.
 
 ## Skills
 
