@@ -5,7 +5,7 @@ sidebar_position: 1
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.738"/>
+<FunctionDescription description="Introduced or updated: Unreleased"/>
 
 The CREATE TASK statement is used to define a new task that executes a specified SQL statement on a scheduled basis or dag based task graph.
 
@@ -14,7 +14,7 @@ The CREATE TASK statement is used to define a new task that executes a specified
 ## Syntax
 
 ```sql
-CREATE [ OR REPLACE ] TASK [ IF NOT EXISTS ] <name>
+CREATE TASK [ IF NOT EXISTS ] <name>
  WAREHOUSE = <string>
  [ SCHEDULE = { <num> MINUTE | <num> SECOND | USING CRON <expr> <time_zone> } ]
  [ AFTER <string> ]
@@ -50,6 +50,7 @@ Wrap multiple SQL statements in a `BEGIN ... END;` block so the task executes th
 
 ### Usage Notes
 
+- To recreate an existing task, first delete it with [`DROP TASK`](./03-ddl-drop-task.md). Then run `CREATE TASK`.
 - A schedule must be defined for a standalone task or the root task in a DAG of tasks; otherwise, the task only runs if manually executed using EXECUTE TASK.
 - A schedule cannot be specified for child tasks in a DAG.
 - After creating a task, you must execute ALTER TASK … RESUME before the task will run based on the parameters specified in the task definition.
@@ -144,7 +145,7 @@ This example creates a task named `nightly_refresh` that executes a script conta
 ### Dynamic SQL (EXECUTE IMMEDIATE)
 
 ```sql
-CREATE OR REPLACE TASK log_ingestion
+CREATE TASK log_ingestion
   WAREHOUSE = 'default'
   SCHEDULE = 1 MINUTE
 AS

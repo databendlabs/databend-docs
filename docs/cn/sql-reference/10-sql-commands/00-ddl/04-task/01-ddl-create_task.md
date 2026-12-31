@@ -5,7 +5,7 @@ sidebar_position: 1
 
 import FunctionDescription from '@site/src/components/FunctionDescription';
 
-<FunctionDescription description="Introduced or updated: v1.2.738"/>
+<FunctionDescription description="Introduced or updated: Unreleased"/>
 
 CREATE TASK 语句用于定义一个新任务，该任务可按计划或基于 DAG（有向无环图）的任务图执行指定的 SQL 语句。
 
@@ -14,7 +14,7 @@ CREATE TASK 语句用于定义一个新任务，该任务可按计划或基于 D
 ## 语法
 
 ```sql
-CREATE [ OR REPLACE ] TASK [ IF NOT EXISTS ] <name>
+CREATE TASK [ IF NOT EXISTS ] <name>
  WAREHOUSE = <string>
  [ SCHEDULE = { <num> MINUTE | <num> SECOND | USING CRON <expr> <time_zone> } ]
  [ AFTER <string> ]
@@ -50,6 +50,7 @@ AS
 
 ### 使用须知
 
+- 如需重建已有任务，先执行 [`DROP TASK`](./03-ddl-drop-task.md) 删除任务，再执行 `CREATE TASK`。
 - 独立任务或任务 DAG 中的根任务必须定义计划；否则，任务仅在使用 EXECUTE TASK 手动执行时运行。
 - DAG 中的子任务不能指定计划。
 - 创建任务后，必须执行 ALTER TASK … RESUME，任务才会按定义参数运行。
@@ -144,7 +145,7 @@ END;
 ### 动态 SQL（EXECUTE IMMEDIATE）
 
 ```sql
-CREATE OR REPLACE TASK log_ingestion
+CREATE TASK log_ingestion
   WAREHOUSE = 'default'
   SCHEDULE = 1 MINUTE
 AS

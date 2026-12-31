@@ -99,7 +99,7 @@ Task 和通知功能仅在 Databend Cloud 中开箱即用。
 把脚本放进 Task，就能定时执行。下面的 Task 每小时检查一次，如果 `orders` 当天还没有数据，就发送通知：
 
 ```sql
-CREATE OR REPLACE TASK check_orders
+CREATE TASK check_orders
     WAREHOUSE = 'etl_wh'
     SCHEDULE = 60 MINUTE
 AS

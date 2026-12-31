@@ -99,7 +99,7 @@ Tasks and notifications work out of the box only in Databend Cloud.
 To run a script on a schedule, put it in a task. The next task runs every hour. If `orders` has no rows for the current day, the task sends a notification:
 
 ```sql
-CREATE OR REPLACE TASK check_orders
+CREATE TASK check_orders
     WAREHOUSE = 'etl_wh'
     SCHEDULE = 60 MINUTE
 AS

@@ -363,7 +363,7 @@ FROM ai_documents;
 一个定时导入 Task + 一个 Stream 条件触发的 Embedding Task：
 
 ```sql
-CREATE OR REPLACE TASK ingest_documents
+CREATE TASK ingest_documents
     WAREHOUSE = 'etl_wh'
     SCHEDULE = 1 MINUTE
 AS
@@ -391,7 +391,7 @@ FILE_FORMAT = (
 ```
 
 ```sql
-CREATE OR REPLACE TASK embed_new_documents
+CREATE TASK embed_new_documents
     WAREHOUSE = 'etl_wh'
     SCHEDULE = 1 MINUTE
     WHEN STREAM_STATUS('document_ai.document_raw_stream') = TRUE
